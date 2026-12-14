@@ -7,12 +7,17 @@ import { TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
 import {
   type IconComponent,
   IconBlockquote,
+  IconCode,
   IconH1,
   IconH2,
   IconH3,
   IconH4,
   IconH5,
   IconH6,
+  IconList,
+  IconListCheck,
+  IconListNumbers,
+  IconMinus,
   IconTextSize,
 } from 'twenty-ui/icon';
 
@@ -100,6 +105,78 @@ export const useTurnIntoBlockOptions = (editor: Editor) => {
           return currentEditor.isActive('heading', { level });
         },
       })),
+      ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.BULLET_LIST)
+        ? [
+            {
+              id: TIPTAP_NODE_TYPES.BULLET_LIST,
+              title: t`Bullet List`,
+              icon: IconList,
+              onClick: () => {
+                return liftOutOfBlockquote(currentEditor.chain().focus())
+                  .setParagraph()
+                  .toggleBulletList()
+                  .run();
+              },
+              disabled: () => !currentEditor.can().toggleBulletList(),
+              isActive: () =>
+                currentEditor.isActive(TIPTAP_NODE_TYPES.BULLET_LIST),
+            },
+          ]
+        : []),
+      ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.ORDERED_LIST)
+        ? [
+            {
+              id: TIPTAP_NODE_TYPES.ORDERED_LIST,
+              title: t`Ordered List`,
+              icon: IconListNumbers,
+              onClick: () => {
+                return liftOutOfBlockquote(currentEditor.chain().focus())
+                  .setParagraph()
+                  .toggleOrderedList()
+                  .run();
+              },
+              disabled: () => !currentEditor.can().toggleOrderedList(),
+              isActive: () =>
+                currentEditor.isActive(TIPTAP_NODE_TYPES.ORDERED_LIST),
+            },
+          ]
+        : []),
+      ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.TASK_LIST)
+        ? [
+            {
+              id: TIPTAP_NODE_TYPES.TASK_LIST,
+              title: t`Check List`,
+              icon: IconListCheck,
+              onClick: () => {
+                return liftOutOfBlockquote(currentEditor.chain().focus())
+                  .setParagraph()
+                  .toggleTaskList()
+                  .run();
+              },
+              disabled: () => !currentEditor.can().toggleTaskList(),
+              isActive: () =>
+                currentEditor.isActive(TIPTAP_NODE_TYPES.TASK_LIST),
+            },
+          ]
+        : []),
+      ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.CODE_BLOCK)
+        ? [
+            {
+              id: TIPTAP_NODE_TYPES.CODE_BLOCK,
+              title: t`Code Block`,
+              icon: IconCode,
+              onClick: () => {
+                return liftOutOfBlockquote(currentEditor.chain().focus())
+                  .setParagraph()
+                  .toggleCodeBlock()
+                  .run();
+              },
+              disabled: () => !currentEditor.can().toggleCodeBlock(),
+              isActive: () =>
+                currentEditor.isActive(TIPTAP_NODE_TYPES.CODE_BLOCK),
+            },
+          ]
+        : []),
       ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.BLOCKQUOTE)
         ? [
             {
@@ -121,6 +198,47 @@ export const useTurnIntoBlockOptions = (editor: Editor) => {
                 );
               },
               isActive: () => isInBlockquote,
+            },
+          ]
+        : []),
+      ...(hasEditorExtension(currentEditor, TIPTAP_NODE_TYPES.DIVIDER)
+        ? [
+            {
+              id: TIPTAP_NODE_TYPES.DIVIDER,
+              title: t`Divider`,
+              icon: IconMinus,
+              onClick: () => {
+                const { selection } = currentEditor.state;
+                const doc = currentEditor.state.doc;
+                const anchor = selection.anchor;
+                const resolved = doc.resolve(anchor);
+                const blockStart =
+                  resolved.depth > 0 ? resolved.before(1) : anchor;
+                const blockNode = doc.nodeAt(blockStart);
+                const blockEnd = blockNode
+                  ? blockStart + blockNode.nodeSize
+                  : anchor;
+                const text = blockNode
+                  ? doc.textBetween(blockStart, blockEnd, ' ')
+                  : '';
+                const replacement = text.trim()
+                  ? [
+                      { type: TIPTAP_NODE_TYPES.DIVIDER },
+                      {
+                        type: TIPTAP_NODE_TYPES.PARAGRAPH,
+                        content: [{ type: TIPTAP_NODE_TYPES.TEXT, text }],
+                      },
+                    ]
+                  : [{ type: TIPTAP_NODE_TYPES.DIVIDER }];
+                return currentEditor
+                  .chain()
+                  .focus()
+                  .deleteRange({ from: blockStart, to: blockEnd })
+                  .insertContentAt(blockStart, replacement)
+                  .run();
+              },
+              disabled: () => false,
+              isActive: () => false,
             },
           ]
         : []),

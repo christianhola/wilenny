@@ -1,9 +1,11 @@
 import { AdvancedTextEditorBlockHandleMenu } from '@/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu';
 import { AdvancedTextEditorDragPreview } from '@/advanced-text-editor/components/AdvancedTextEditorDragPreview';
+import { PageBlockInsertMenu } from '@/pages/components/PageBlockInsertMenu';
 import { getAdvancedTextEditorBlockDisplay } from '@/advanced-text-editor/utils/getAdvancedTextEditorBlockDisplay';
 import { getBlockHandleAnchorRect } from '@/advanced-text-editor/utils/getBlockHandleAnchorRect';
 import { offset } from '@floating-ui/react';
 import { styled } from '@linaria/react';
+import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { type Editor } from '@tiptap/core';
 import {
@@ -57,11 +59,14 @@ type HoveredBlock = {
 type AdvancedTextEditorBlockHandleProps = {
   editor: Editor;
   onOpenBlockSettings?: () => void;
+  /** Muestra el botón “+” de inserción junto al asa (sólo en páginas). */
+  showInsertButton?: boolean;
 };
 
 export const AdvancedTextEditorBlockHandle = ({
   editor,
   onOpenBlockSettings,
+  showInsertButton = false,
 }: AdvancedTextEditorBlockHandleProps) => {
   const { i18n } = useLingui();
   const dragPreviewRef = useRef<HTMLDivElement>(null);
@@ -138,6 +143,16 @@ export const AdvancedTextEditorBlockHandle = ({
       <StyledHandleSlot ref={handleSlotRef}>
         {isDefined(hoveredBlock) && (
           <>
+            {showInsertButton && (
+              <PageBlockInsertMenu
+                editor={editor}
+                afterPos={
+                  hoveredBlock.pos +
+                  (editor.state.doc.nodeAt(hoveredBlock.pos)?.nodeSize ?? 0)
+                }
+                buttonLabel={i18n._(msg`Insert block below`) as string}
+              />
+            )}
             <AdvancedTextEditorBlockHandleMenu
               editor={editor}
               blockPos={hoveredBlock.pos}

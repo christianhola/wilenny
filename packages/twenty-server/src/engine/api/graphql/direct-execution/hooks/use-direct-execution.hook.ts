@@ -29,6 +29,27 @@ export type DirectExecutionPluginConfig = {
   isProductionEnvironment: boolean;
 };
 
+const PUBLIC_AUTH_FIELDS = new Set([
+  'checkUserExists',
+  'getAuthorizationUrlForSSO',
+  'getLoginTokenFromCredentials',
+  'signIn',
+  'signUp',
+  'getAuthTokensFromLoginToken',
+  'getAuthTokensFromOTP',
+  'getAuthTokensFromEmailVerificationToken',
+  'getAuthTokensFromTwoFactorAuthenticationRecoveryCode',
+  'verifyEmailAndGetLoginToken',
+  'verifyEmailAndGetWorkspaceAgnosticToken',
+  'sendResetPasswordEmail',
+  'updatePasswordViaResetToken',
+  'checkWorkspaceInviteHashIsValid',
+  'findWorkspaceFromInviteHash',
+  'validatePasswordResetToken',
+  'getPublicWorkspaceDataByDomain',
+  'resendEmailVerificationToken',
+]);
+
 export function useDirectExecution(
   config: DirectExecutionPluginConfig,
 ): Plugin<Record<string, unknown>, { req: Request }> {
@@ -42,6 +63,27 @@ export function useDirectExecution(
           isDevelopmentToolingRequest(req)
         ) {
           return;
+        }
+
+        // Public auth operations must run before any workspace exists;
+        // they are still guarded at the resolver level (captcha, access policy).
+        const queryString = req.body?.query;
+        if (isDefined(queryString)) {
+          try {
+            const fields = extractTopLevelFieldsSafely(
+              parse(queryString as string),
+              req.body?.operationName as string | undefined,
+            );
+            if (
+              fields.every((field) =>
+                PUBLIC_AUTH_FIELDS.has(field.name.value),
+              )
+            ) {
+              return;
+            }
+          } catch {
+            // fall through to authentication error
+          }
         }
 
         const result: DirectExecutionResult = {

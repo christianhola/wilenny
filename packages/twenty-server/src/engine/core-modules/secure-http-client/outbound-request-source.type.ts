@@ -6,4 +6,5 @@ export type OutboundRequestSource =
   | 'logic-function'
   | 'mcp-server'
   | 'connection-provider'
-  | 'web-push';
+  | 'web-push'
+  | 'mcp-connector';

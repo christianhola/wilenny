@@ -1,8 +1,8 @@
 import { styled } from '@linaria/react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
+import { AppPath } from 'twenty-shared/types';
 
 import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
-import { getTwentyWebsiteUrl } from '@/auth/utils/getTwentyWebsiteUrl';
 import { useIsCurrentLocationOnAWorkspace } from '@/domain-manager/hooks/useIsCurrentLocationOnAWorkspace';
 import { ONBOARDING_CONTENT_BLOCK_WIDTH } from '@/onboarding/constants/OnboardingContentBlockWidth';
 import { themeCssVariables } from 'twenty-ui/theme';
@@ -59,7 +59,6 @@ const StyledSeparator = styled.span`
 
 export const FooterNote = () => {
   const { isOnAWorkspace } = useIsCurrentLocationOnAWorkspace();
-  const { i18n } = useLingui();
 
   const { shouldOfferBypass, shouldUseBypass, enableBypass } =
     useWorkspaceBypass();
@@ -68,9 +67,9 @@ export const FooterNote = () => {
     return (
       <StyledCopyContainer>
         <Trans>
-          By using Twenty, you agree to the{' '}
+          By using Wilenny, you agree to the{' '}
           <a
-            href={getTwentyWebsiteUrl(i18n.locale, 'terms')}
+            href={AppPath.Terms}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -78,7 +77,7 @@ export const FooterNote = () => {
           </a>{' '}
           and{' '}
           <a
-            href={getTwentyWebsiteUrl(i18n.locale, 'privacy-policy')}
+            href={AppPath.PrivacyPolicy}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -100,19 +99,11 @@ export const FooterNote = () => {
           <StyledSeparator>•</StyledSeparator>
         </>
       )}
-      <a
-        href={getTwentyWebsiteUrl(i18n.locale, 'privacy-policy')}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href={AppPath.PrivacyPolicy}>
         <Trans>Privacy Policy</Trans>
       </a>
       <StyledSeparator>•</StyledSeparator>
-      <a
-        href={getTwentyWebsiteUrl(i18n.locale, 'terms')}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href={AppPath.Terms}>
         <Trans>Terms of Service</Trans>
       </a>
     </StyledLinksContainer>

@@ -21,16 +21,16 @@ export const SettingsPrivacySharingWithTwenty = () => {
   return (
     <Section.Root>
       <Section.Header
-        title={t`Sharing with Twenty`}
-        description={t`Choose what Twenty can access to support you and improve the product.`}
+        title={t`Sharing with Wilenny`}
+        description={t`Choose what Wilenny can access to support you and improve the product.`}
       />
       <Card.Root>
         <ImpersonationSwitch divider={isTwentyCloud} />
         {isTwentyCloud && (
           <SettingsOptionCardContentSwitch
             Icon={IconChartLine}
-            title={t`Help improve Twenty`}
-            description={t`Share session replays and AI conversations to help us improve Twenty`}
+            title={t`Help improve Wilenny`}
+            description={t`Share session replays and AI conversations to help us improve Wilenny`}
             checked={
               getWorkspaceAiDataPolicy(currentWorkspace)
                 .isProductImprovementDataSharingEnabled

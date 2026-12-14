@@ -207,6 +207,23 @@ export const ToggleNode = Node.create({
       parseHTML: (element) => element.getAttribute('data-toggle-id'),
       renderHTML: (attributes) => ({ 'data-toggle-id': attributes.id }),
     },
+    /* Estado abierto/cerrado guardado en el bloque (no en memoria): al
+       recargar la página el toggle sigue como se dejó. Por defecto
+       null = comportamiento histórico (localStorage por id). */
+    open: {
+      default: null,
+      keepOnSplit: false,
+      parseHTML: (element) =>
+        element.getAttribute('data-open') === 'true'
+          ? true
+          : element.getAttribute('data-open') === 'false'
+            ? false
+            : null,
+      renderHTML: (attributes) =>
+        isDefined(attributes.open)
+          ? { 'data-open': String(attributes.open) }
+          : {},
+    },
   }),
 
   parseHTML: () => [{ tag: 'div[data-type="toggle"]' }],

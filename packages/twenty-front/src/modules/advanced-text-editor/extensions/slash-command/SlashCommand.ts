@@ -32,6 +32,7 @@ const createSlashCommandItem = (
   isActive: () => config.getIsActive(editor),
   isVisible: () => config.getIsVisible(editor),
   command: ({ editor: ed, range }) => {
+    recordSlashUsage(config.id);
     const onSelect = config.getOnSelect(ed, range);
     onSelect();
   },
@@ -57,16 +58,66 @@ const filterByQuery = (
   });
 };
 
-const buildItems = (editor: Editor, query: string): SlashCommandItem[] => {
-  const allItems = DEFAULT_SLASH_COMMANDS.map((config) =>
+const PAGE_SLASH_RECENCY_STORAGE_KEY = 'pages-slash-recency-v1';
+
+const readSlashRecency = (): string[] => {
+  try {
+    const raw = localStorage.getItem(PAGE_SLASH_RECENCY_STORAGE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+const recordSlashUsage = (id: string) => {
+  try {
+    const next = [id, ...readSlashRecency().filter((item) => item !== id)];
+    localStorage.setItem(
+      PAGE_SLASH_RECENCY_STORAGE_KEY,
+      JSON.stringify(next.slice(0, 20)),
+    );
+  } catch {
+    // Storage can be unavailable; ordering simply falls back to defaults.
+  }
+};
+
+const sortByRecency = (items: SlashCommandItem[]): SlashCommandItem[] => {
+  const recency = readSlashRecency();
+  if (recency.length === 0) return items;
+  const rank = new Map(recency.map((id, index) => [id, index]));
+  return [...items].sort((a, b) => {
+    const rankA = rank.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = rank.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+    return rankA - rankB;
+  });
+};
+
+const buildItems = (
+  editor: Editor,
+  query: string,
+  options?: SlashCommandOptions,
+): SlashCommandItem[] => {
+  const commands = options?.commands ?? DEFAULT_SLASH_COMMANDS;
+  const allItems = commands.map((config) =>
     createSlashCommandItem(config, editor),
   );
-  const visibleItems = filterVisibleItems(allItems);
-  return filterByQuery(visibleItems, query);
+  const visibleItems = filterVisibleItems(allItems).filter(
+    (item) => !options?.allowedIds || options.allowedIds.includes(item.id),
+  );
+  const filtered = filterByQuery(visibleItems, query);
+  return options?.sortByRecency && !query.trim()
+    ? sortByRecency(filtered)
+    : filtered;
 };
 
 export type SlashCommandOptions = {
   suggestions: Omit<SuggestionOptions, 'editor'>;
+  commands?: SlashCommandConfig[];
+  allowedIds?: string[];
+  sortByRecency?: boolean;
 };
 
 export const SlashCommand = Extension.create<SlashCommandOptions>({
@@ -75,6 +126,7 @@ export const SlashCommand = Extension.create<SlashCommandOptions>({
     return {
       suggestions: {
         char: '/',
+        allowedPrefixes: null,
         command: ({ editor, range, props }) => {
           props.command({ editor, range });
         },
@@ -86,7 +138,7 @@ export const SlashCommand = Extension.create<SlashCommandOptions>({
       Suggestion({
         editor: this.editor,
         ...this.options.suggestions,
-        items: ({ query, editor: ed }) => buildItems(ed, query),
+        items: ({ query, editor: ed }) => buildItems(ed, query, this.options),
         render: () =>
           createSuggestionRenderLifecycle<
             SlashCommandItem,

@@ -1,4 +1,5 @@
 import { GettingStartedOpenedSection } from '@/getting-started/components/GettingStartedOpenedSection';
+import { PagesNavigationDrawerSection } from '@/pages/components/PagesNavigationDrawerSection';
 import { MainNavigationDrawerEmptyState } from '@/navigation/components/MainNavigationDrawerEmptyState';
 import { useMainNavigationDrawerEmptyState } from '@/navigation/hooks/useMainNavigationDrawerEmptyState';
 import { NavigationDrawerOpenedSection } from '@/navigation-menu-item/display/sections/components/NavigationDrawerOpenedSection';
@@ -42,6 +43,7 @@ export const MainNavigationDrawerScrollableItems = () => {
       <StyledScrollableItemsContainer isFullHeight={isEmptyStateShown}>
         <NavigationDrawerOpenedSection />
         <GettingStartedOpenedSection />
+        <PagesNavigationDrawerSection />
         {isNavigationContentShown && (
           <Suspense
             fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}
@@ -61,6 +63,7 @@ export const MainNavigationDrawerScrollableItems = () => {
     <StyledScrollableItemsContainer isFullHeight={isEmptyStateShown}>
       <NavigationDrawerOpenedSection />
       <GettingStartedOpenedSection />
+      <PagesNavigationDrawerSection />
       {isNavigationContentShown && (
         <Suspense fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}>
           <NavigationMenuTabContent containerId={null} />

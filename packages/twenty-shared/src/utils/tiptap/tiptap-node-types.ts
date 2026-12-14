@@ -28,6 +28,9 @@ export const TIPTAP_NODE_TYPES = {
   TABLE_CELL: 'tableCell',
   FILE: 'file',
   TOGGLE: 'toggle',
+  SUB_PAGE: 'subPage',
+  DATABASE: 'database',
+  TABLE_OF_CONTENTS: 'tableOfContents',
 } as const;
 
 export type TipTapNodeType =

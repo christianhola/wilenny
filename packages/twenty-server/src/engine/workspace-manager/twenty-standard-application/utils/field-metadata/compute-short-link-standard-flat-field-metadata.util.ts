@@ -216,6 +216,7 @@ export const buildShortLinkStandardFlatFieldMetadatas = (
       isSystem: true,
       isNullable: false,
       isUIEditable: false,
+      defaultValue: "''",
     }),
   };
 };

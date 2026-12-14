@@ -1905,6 +1905,46 @@ export class ConfigVariables {
   ENCRYPTION_KEY: string;
 
   @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Notion MCP connector (per-user connections). Leave unset to disable the Notion connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  NOTION_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Notion MCP connector (per-user connections). Leave unset to disable the Notion connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  NOTION_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.GOOGLE_AUTH,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Google Drive connector (per-user connections, Drive API). Leave unset to disable the Drive connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  GOOGLE_DRIVE_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.GOOGLE_AUTH,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Google Drive connector (per-user connections, Drive API). Leave unset to disable the Drive connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  GOOGLE_DRIVE_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.SERVER_CONFIG,
     isSensitive: true,
     description:

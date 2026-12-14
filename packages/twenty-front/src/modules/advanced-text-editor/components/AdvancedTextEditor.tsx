@@ -576,6 +576,7 @@ export const AdvancedTextEditor = ({
   editor,
   minHeight,
   variant,
+  hideBubbleMenus,
 }: AdvancedTextEditorProps) => {
   const colorScheme = useThemeColorScheme();
   const hasTextBubbleMenu = TEXT_BUBBLE_MENU_EXTENSION_NAMES.some(
@@ -609,12 +610,17 @@ export const AdvancedTextEditor = ({
           onCellCommandRun={clearHoveredTableCell}
         />
       )}
-      {hasEditorExtension(editor, 'image') &&
+      {!hideBubbleMenus &&
+        hasEditorExtension(editor, 'image') &&
         !hasEditorExtension(editor, 'section') && (
           <ImageBubbleMenu editor={editor} />
         )}
-      {hasTextBubbleMenu && <TextBubbleMenu editor={editor} />}
-      {hasEditorExtension(editor, 'link') && <LinkBubbleMenu editor={editor} />}
+      {!hideBubbleMenus && hasTextBubbleMenu && (
+        <TextBubbleMenu editor={editor} />
+      )}
+      {!hideBubbleMenus && hasEditorExtension(editor, 'link') && (
+        <LinkBubbleMenu editor={editor} />
+      )}
     </StyledEditorContainer>
   );
 };

@@ -10,7 +10,7 @@ import { LayoutCustomizationMobileBar } from '@/layout-customization/components/
 import { LAYOUT_CUSTOMIZATION_VIEWPORT_PADDING } from '@/layout-customization/constants/LayoutCustomizationViewportPadding';
 import { isLayoutCustomizationModeEnabledState } from '@/layout-customization/states/isLayoutCustomizationModeEnabledState';
 import { computeLayoutCustomizationFit } from '@/layout-customization/utils/computeLayoutCustomizationFit';
-import { MobileNavigationBar } from '@/navigation/components/MobileNavigationBar';
+import { MobileShell } from '@/mobile-shell/components/MobileShell';
 import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
 import { NodeDimensionEffect } from '@/ui/utilities/dimensions/components/NodeDimensionEffect';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
@@ -193,7 +193,7 @@ export const DefaultLayout = () => {
                   </StyledMainContainer>
                 </PageDragDropProvider>
               </StyledPageContainer>
-              {isMobile && <MobileNavigationBar />}
+              {isMobile && <MobileShell />}
             </AppErrorBoundary>
           </StyledLayout>
           {!isMobile && <LayoutCustomizationBar />}

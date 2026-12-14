@@ -114,6 +114,8 @@ export const usePageChangeEffectNavigateLocation = () => {
     !someMatchingLocationOf([
       ...ONGOING_USER_CREATION_PATHS,
       AppPath.ResetPassword,
+      AppPath.PrivacyPolicy,
+      AppPath.Terms,
     ])
   ) {
     return AppPath.SignInUp;

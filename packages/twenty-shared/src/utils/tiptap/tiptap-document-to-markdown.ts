@@ -243,6 +243,20 @@ const renderTipTapNodeToMarkdown = (node: TipTapNode): string => {
       return typeof node.attrs?.html === 'string' ? node.attrs.html : '';
     case TIPTAP_NODE_TYPES.DIVIDER:
       return '---\n\n';
+    case TIPTAP_NODE_TYPES.SUB_PAGE: {
+      const targetPageId =
+        typeof node.attrs?.pageId === 'string' ? node.attrs.pageId : '';
+      return targetPageId === ''
+        ? ''
+        : `[${escapeMarkdownText(targetPageId)}](/pages/${targetPageId})\n\n`;
+    }
+    case TIPTAP_NODE_TYPES.DATABASE: {
+      const objectMetadataId =
+        typeof node.attrs?.objectMetadataId === 'string'
+          ? node.attrs.objectMetadataId
+          : '';
+      return objectMetadataId === '' ? '' : `[database:${escapeMarkdownText(objectMetadataId)}]\n\n`;
+    }
     case TIPTAP_NODE_TYPES.CODE_BLOCK:
       return renderCodeBlock(node);
     case TIPTAP_NODE_TYPES.TABLE:

@@ -114,9 +114,9 @@ export const BrowserNotificationSetupDialog = () => {
     SystemNotificationSettings['operatingSystem'],
     string
   > = {
-    mac: t`macOS can block notifications even when ${browserLabel} allows Twenty. Open Notifications, select ${settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test.`,
-    windows: t`Windows can block ${browserLabel} even when Twenty is allowed. Open Notifications, turn on ${settingsEntryLabel} and turn off Do not disturb. Then send a test.`,
-    other: t`Your system can block ${browserLabel} even when Twenty is allowed. Allow notifications for ${browserLabel} in your system settings, then send a test.`,
+    mac: t`macOS can block notifications even when ${browserLabel} allows Wilenny. Open Notifications, select ${settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test.`,
+    windows: t`Windows can block ${browserLabel} even when Wilenny is allowed. Open Notifications, turn on ${settingsEntryLabel} and turn off Do not disturb. Then send a test.`,
+    other: t`Your system can block ${browserLabel} even when Wilenny is allowed. Allow notifications for ${browserLabel} in your system settings, then send a test.`,
   };
 
   const titleByStep: Record<BrowserNotificationSetupStep, string> = {
@@ -132,7 +132,7 @@ export const BrowserNotificationSetupDialog = () => {
   };
 
   const descriptionByStep: Record<BrowserNotificationSetupStep, string> = {
-    allow: t`Your browser will ask to show notifications from Twenty. Choose Allow.`,
+    allow: t`Your browser will ask to show notifications from Wilenny. Choose Allow.`,
     'prompt-not-shown': t`Your browser closed the request or showed it as an icon in the address bar. Click that icon and choose Allow, then continue.`,
     confirm: t`We just sent one. It shows up in a corner of your screen.`,
     'system-settings':

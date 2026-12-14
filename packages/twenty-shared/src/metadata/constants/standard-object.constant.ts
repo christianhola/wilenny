@@ -1169,6 +1169,28 @@ export const STANDARD_OBJECTS = {
       },
     },
   },
+  page: {
+    universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.page,
+    fields: STANDARD_OBJECT_FIELDS.page,
+    indexes: {
+      searchVectorGinIndex: {
+        universalIdentifier: '41fd06ee-1d28-40a4-9c90-722569c1f9ec',
+      },
+    },
+    views: {
+      allPages: buildStandardObjectIndexView({
+        objectUniversalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.page,
+        fields: STANDARD_OBJECT_FIELDS.page,
+        viewFieldNames: ['title', 'icon', 'parentPage', 'createdBy', 'createdAt'],
+      }),
+    },
+  },
+  block: {
+    universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.block,
+    fields: STANDARD_OBJECT_FIELDS.block,
+    indexes: {},
+    views: {},
+  },
   accessGroup: {
     universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.accessGroup,
     fields: STANDARD_OBJECT_FIELDS.accessGroup,

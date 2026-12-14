@@ -184,12 +184,12 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
       {
         primaryLinkUrl: 'twenty.com',
         primaryLinkLabel: '',
-        secondaryLinks: [{ url: 'twenty.com', label: 'Twenty' }],
+        secondaryLinks: [{ url: 'wilenny.com', label: 'Wilenny' }],
       },
       {
         primaryLinkUrl: 'github.com/twentyhq/twenty',
-        primaryLinkLabel: 'Twenty Repo',
-        secondaryLinks: [{ url: 'twenty.com', label: '' }],
+        primaryLinkLabel: 'Wilenny Repo',
+        secondaryLinks: [{ url: 'wilenny.com', label: '' }],
       },
       {
         primaryLinkUrl: 'react.dev',

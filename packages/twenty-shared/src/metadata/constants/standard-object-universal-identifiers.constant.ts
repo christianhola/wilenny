@@ -46,6 +46,8 @@ export const STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS = {
   messageParticipant: '20202020-a433-4456-aa2d-fd9cb26b774a',
   messageThread: '20202020-849a-4c3e-84f5-a25a7d802271',
   messageThreadTarget: '378ad1b0-592d-4084-80ee-86fef44725b9',
+  page: 'ebf14cf2-6c5d-4fcd-9048-bee1e37aec48',
+  block: '2f8bba2d-fe8f-4978-8c60-3466bc0d33f5',
 } as const;
 
 export type StandardObjectWithUniversalIdentifierName =

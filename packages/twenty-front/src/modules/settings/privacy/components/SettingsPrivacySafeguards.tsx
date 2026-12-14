@@ -53,7 +53,7 @@ export const SettingsPrivacySafeguards = () => {
                 stroke={theme.icon.stroke.md}
                 color={theme.accent.accent9}
               />
-              <StyledSettingsBillingCardTitleLabel>{t`Twenty Cloud`}</StyledSettingsBillingCardTitleLabel>
+              <StyledSettingsBillingCardTitleLabel>{t`Wilenny Cloud`}</StyledSettingsBillingCardTitleLabel>
             </StyledSettingsBillingCardTitle>
             <Button
               size="sm"
@@ -73,7 +73,7 @@ export const SettingsPrivacySafeguards = () => {
                 {t`Own database schema`}
               </DetailFieldRow>
               <DetailFieldRow Icon={IconCpu} label={t`AI training`}>
-                {t`Never, by Twenty or providers`}
+                {t`Never, by Wilenny or providers`}
               </DetailFieldRow>
             </StyledSettingsBillingCardFieldList>
             <StyledSettingsBillingCardFieldListWithDivider>

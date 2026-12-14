@@ -3,9 +3,9 @@ import { themeCssVariables } from 'twenty-ui/theme';
 
 const StyledLogo = styled.img`
   animation: onboardingPulsingLogo 0.8s ease-in-out infinite alternate;
-  height: ${themeCssVariables.spacing[12]};
+  height: 160px;
   margin-bottom: ${themeCssVariables.spacing[8]};
-  width: ${themeCssVariables.spacing[12]};
+  width: auto;
 
   @keyframes onboardingPulsingLogo {
     from {
@@ -23,5 +23,5 @@ const StyledLogo = styled.img`
 `;
 
 export const OnboardingPulsingLogo = () => (
-  <StyledLogo src="/images/integrations/twenty-logo.svg" alt="" />
+  <StyledLogo src="/images/branding/wilenny-creature.png" alt="Wilenny" />
 );

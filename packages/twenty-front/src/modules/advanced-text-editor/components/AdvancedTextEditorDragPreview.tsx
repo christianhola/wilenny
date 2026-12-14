@@ -29,7 +29,8 @@ const StyledDragPreview = styled.div`
 
 const StyledInsertionBadge = styled.span`
   align-items: center;
-  background-color: ${themeCssVariables.accent.accent9};
+  /* Lima de Wilenny para la guía de inserción */
+  background-color: var(--t-color-lime9);
   border-radius: ${themeCssVariables.border.radius.rounded};
   display: inline-flex;
   height: 16px;

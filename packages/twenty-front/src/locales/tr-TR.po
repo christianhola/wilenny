@@ -18,8 +18,18 @@ msgstr ""
 "X-Crowdin-File: /packages/twenty-front/src/locales/en.po\n"
 "X-Crowdin-File-ID: 29\n"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "database.saveFailed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "database.description"
+msgstr ""
+
 #. js-lingui-id: SEVGQb
-#. placeholder {0}: httpRequestTestData.output.duration
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/HttpRequestExecutionResult.tsx
 msgid " - {0}ms"
 msgstr " - {0} ms"
@@ -216,314 +226,256 @@ msgid "[empty string]"
 msgstr "[boş dize]"
 
 #. js-lingui-id: gJXeRg
-#. placeholder {0}: counts.duplicateEmails
-#. placeholder {1}: formatNumber(counts.duplicateEmails)
-#. placeholder {2}: formatNumber(counts.duplicateEmails)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0, plural, one {{1} duplicate} other {{2} duplicates}}"
 msgstr "{0, plural, one {{1} yinelenen} other {{2} yinelenen}}"
 
 #. js-lingui-id: 5pucMh
-#. placeholder {0}: audiencePreview.sendable
-#. placeholder {1}: formatNumber(audiencePreview.sendable)
-#. placeholder {2}: formatNumber(audiencePreview.sendable)
 #: src/modules/side-panel/components/SidePanelSendCampaignInfo.tsx
 msgid "{0, plural, one {{1} recipient} other {{2} recipients}}"
 msgstr "{0, plural, one {{1} alıcı} other {{2} alıcı}}"
 
 #. js-lingui-id: +jAuMQ
-#. placeholder {0}: contentLink.itemCount
-#. placeholder {1}: formatNumber(contentLink.itemCount)
-#. placeholder {2}: formatNumber(contentLink.itemCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{0, plural, one {{1} resource} other {{2} resources}}"
 msgstr "{0, plural, one {{1} kaynak} other {{2} kaynak}}"
 
 #. js-lingui-id: 0LMb5P
-#. placeholder {0}: Math.abs(days)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{days} day} other {{days} days}}"
 msgstr "{0, plural, one {{days} gün} other {{days} gün}}"
 
 #. js-lingui-id: dXYycw
-#. placeholder {0}: Math.abs(years)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{years} year} other {{years} years}}"
 msgstr "{0, plural, one {{years} yıl} other {{years} yıl}}"
 
 #. js-lingui-id: rsUtpS
-#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat selected} other {# chats selected}}"
 msgstr "{0, plural, one {# sohbet seçildi} other {# sohbet seçildi}}"
 
 #. js-lingui-id: iwKytO
-#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat} other {# chats}}"
 msgstr "{0, plural, one {# sohbet} other {# sohbet}}"
 
 #. js-lingui-id: jitezQ
-#. placeholder {0}: emails.length
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailConfirmation.tsx
 msgid "{0, plural, one {# email selected · 0 emails skipped} other {# emails selected · 0 emails skipped}}"
 msgstr "{0, plural, one {# e-posta seçildi · 0 e-posta atlandı} other {# e-posta seçildi · 0 e-posta atlandı}}"
 
 #. js-lingui-id: MJt9SW
-#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/security/components/SettingsSecurityEditableProfileFields.tsx
 msgid "{0, plural, one {# Field} other {# Fields}}"
 msgstr "{0, plural, other {# Alan}}"
 
 #. js-lingui-id: XHO5F1
-#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useDeleteJobs.ts
 msgid "{0, plural, one {# job could not be deleted} other {# jobs could not be deleted}}"
 msgstr "{0, plural, one {# iş silinemedi} other {# iş silinemedi}}"
 
 #. js-lingui-id: AHhuJj
-#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useRetryJobs.ts
 msgid "{0, plural, one {# job could not be retried} other {# jobs could not be retried}}"
 msgstr "{0, plural, one {# iş yeniden denenemedi} other {# iş yeniden denenemedi}}"
 
 #. js-lingui-id: xSKnoG
-#. placeholder {0}: provider.modelCount
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "{0, plural, one {# model} other {# models}}"
 msgstr "{0, plural, one {# model} other {# model}}"
 
 #. js-lingui-id: 2JCHMt
-#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object record:} other {# object records:}}"
 msgstr "{0, plural, one {# nesne kaydı:} other {# nesne kaydı:}}"
 
 #. js-lingui-id: WIsYgg
-#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object} other {# objects}}"
 msgstr "{0, plural, one {# nesne} other {# nesne}}"
 
 #. js-lingui-id: Qvm3VE
-#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/components/SettingsMorphRelationMultiSelect.tsx
 msgid "{0, plural, one {# Object} other {# Objects}}"
 msgstr "{0, plural, one {# Nesne} other {# Nesneler}}"
 
 #. js-lingui-id: l3E3VM
-#. placeholder {0}: names.length - AI_CHAT_DRAFT_INTRO_MAX_LISTED_PARTICIPANTS
 #: src/modules/ai-chat/composer/utils/formatAiChatParticipantNames.ts
 msgid "{0, plural, one {# other} other {# others}}"
 msgstr "{0, plural, one {# diğer} other {# diğerleri}}"
 
 #. js-lingui-id: 9coNnw
-#. placeholder {0}: rules.length
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
 msgid "{0, plural, one {# record-level permission} other {# record-level permissions}}"
 msgstr "{0, plural, one {# kayıt düzeyinde izin} other {# kayıt düzeyinde izin}}"
 
 #. js-lingui-id: zHa4lw
-#. placeholder {0}: parts.length
 #: src/modules/ai-chat/thinking-steps/components/ThinkingStepsDisplay.tsx
 msgid "{0, plural, one {# step} other {# steps}}"
 msgstr "{0, plural, one {# adım} other {# adım}}"
 
 #. js-lingui-id: 8ob0vY
-#. placeholder {0}: failedCount + behindCount
 #: src/modules/settings/admin-panel/utils/getWorkspacesUpgradeHealthText.ts
 msgid "{0, plural, one {# workspace failed or behind} other {# workspaces failed or behind}}"
 msgstr ""
 
 #. js-lingui-id: fkfOKg
-#. placeholder {0}: agentIds.length
 #: src/modules/ai-chat/messages/components/AiChatMessageReactions.tsx
 msgid "{0, plural, one {an agent} other {# agents}}"
 msgstr "{0, plural, one {bir temsilci} other {# temsilci}}"
 
 #. js-lingui-id: EBaAnO
-#. placeholder {0}: otherFieldDiffs.length
 #: src/modules/log-console/components/LogConsoleChangesCell.tsx
 msgid "{0, plural, one {and # more} other {and # more}}"
 msgstr "{0, plural, one {ve # tane daha} other {ve # tane daha}}"
 
 #. js-lingui-id: V5p/Lu
-#. placeholder {0}: canceled.canceledMessageCount
-#. placeholder {1}: canceled.canceledMessageCount
-#. placeholder {2}: canceled.canceledMessageCount
 #: src/modules/activities/emails/hooks/useCancelMessageCampaign.ts
 msgid "{0, plural, one {Campaign canceled, {1} pending email stopped} other {Campaign canceled, {2} pending emails stopped}}"
 msgstr "{0, plural, one {Kampanya iptal edildi, {1} bekleyen e-posta durduruldu} other {Kampanya iptal edildi, {2} bekleyen e-posta durduruldu}}"
 
 #. js-lingui-id: C9lNed
-#. placeholder {0}: onboardingConfig.importContactsCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credit} other {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credits}}"
 msgstr "{0, plural, one {Ücretsiz {formattedImportContactsCreditsReward} kredi kazanmak için posta kutunuzu bağlayın} other {Ücretsiz {formattedImportContactsCreditsReward} kredi kazanmak için posta kutunuzu bağlayın}}"
 
 #. js-lingui-id: xEqptn
-#. placeholder {0}: item.includedCredits
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {credit/period} other {credits/period}}"
 msgstr "{0, plural, one {kredi/dönem} other {kredi/dönem}}"
 
 #. js-lingui-id: i/aCMO
-#. placeholder {0}: onboardingConfig.inviteTeamCreditsRewardPerUser
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Earn {formattedInviteTeamCreditsRewardPerUser} free credit per teammate who joins} other {Earn {formattedInviteTeamCreditsRewardPerUser} free credits per teammate who joins}}"
 msgstr "{0, plural, one {Katılan her ekip arkadaşı için ücretsiz {formattedInviteTeamCreditsRewardPerUser} kredi kazanın} other {Katılan her ekip arkadaşı için ücretsiz {formattedInviteTeamCreditsRewardPerUser} kredi kazanın}}"
 
 #. js-lingui-id: ywXd/t
-#. placeholder {0}: end.occurrenceCount
 #: src/modules/activities/calendar/components/CalendarEventComposerRecurrenceFields.tsx
 msgid "{0, plural, one {occurrence} other {occurrences}}"
 msgstr "{0, plural, one {olay} other {olay}}"
 
 #. js-lingui-id: AkeiJW
-#. placeholder {0}: item.quantity
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {seat} other {seats}}"
 msgstr "{0, plural, one {koltuk} other {koltuk}}"
 
 #. js-lingui-id: QaXvAD
-#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Send invite} other {Send # invites}}"
 msgstr "{0, plural, one {Davetiye gönder} other {# davetiye gönder}}"
 
 #. js-lingui-id: ZibzHZ
-#. placeholder {0}: records.length
 #: src/modules/ai-chat/messages/components/AiChatApplicationPromptRecordSentence.tsx
 msgid "{0, plural, one {Started when # record changed} other {Started when # records changed}}"
 msgstr "{0, plural, one {# kayıt değiştiğinde başlatıldı} other {# kayıt değiştiğinde başlatıldı}}"
 
 #. js-lingui-id: xpxT5R
-#. placeholder {0}: tools.length
 #: src/modules/settings/mcp-servers/hooks/useSyncMcpServerTools.ts
 msgid "{0, plural, one {Synced # tool} other {Synced # tools}}"
 msgstr "{0, plural, one {# araç senkronize edildi} other {# araç senkronize edildi}}"
 
 #. js-lingui-id: 4jHYiZ
-#. placeholder {0}: onboardingConfig.upgradeCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credit} other {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credits}}"
 msgstr "{0, plural, one {Ücretsiz {formattedUpgradeCreditsReward} kredi kazanmak için denemenizi yükseltin} other {Ücretsiz {formattedUpgradeCreditsReward} kredi kazanmak için denemenizi yükseltin}}"
 
 #. js-lingui-id: WTc9VY
-#. placeholder {0}: restriction.fieldNames.length
 #: src/modules/page-layout/widgets/components/PageLayoutWidgetForbiddenDisplay.tsx
 msgid "{0, plural, one {You do not have permission to access the {fieldsList} field} other {You do not have permission to access the {fieldsList} fields}}"
 msgstr "{0, plural, one {{fieldsList} alanına erişim izniniz yok} other {{fieldsList} alanlarına erişim izniniz yok}}"
 
 #. js-lingui-id: CTbd/n
-#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Your invite isn't sent yet} other {Your # invites aren't sent yet}}"
 msgstr "{0, plural, one {Davetiyeniz henüz gönderilmedi} other {# davetiyeniz henüz gönderilmedi}}"
 
 #. js-lingui-id: 2UOALe
-#. placeholder {0}: t(AI_CHAT_ASSISTANT_AVATAR_SHAPE_LABELS[preset.avatarShape])
-#. placeholder {1}: t(AI_CHAT_ASSISTANT_AVATAR_COLOR_LABELS[preset.avatarColor])
 #: src/pages/settings/ai/components/SettingsAiAssistantSection.tsx
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
+#. js-lingui-id: jCdXuE
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "{0} blocks selected"
+msgstr ""
+
 #. js-lingui-id: 6lE3tD
-#. placeholder {0}: formatNumber(counts.hardSuppressed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} bounced or complained"
 msgstr "{0} geri döndü veya şikayette bulundu"
 
 #. js-lingui-id: C+O9y6
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
 msgid "{0} created"
 msgstr "{0} oluşturuldu"
 
 #. js-lingui-id: dNIJYp
-#. placeholder {0}: formatNumber(nextCreditsByPeriod, { decimals: 2, })
 #: src/modules/settings/billing/components/SettingsBillingSubscriptionInfo.tsx
 msgid "{0} credits"
 msgstr "{0} kredi"
 
 #. js-lingui-id: QpgBEp
-#. placeholder {0}: withoutCreditCardTrialPeriod.duration
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "{0} days"
 msgstr "{0} gün"
 
 #. js-lingui-id: JDUS2f
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/page-layout/hooks/useCreatePendingFieldsWidgetViews.ts
 msgid "{0} Fields"
 msgstr "{0} Alan"
 
 #. js-lingui-id: l8kqMU
-#. placeholder {0}: loadBalanceObjectMetadataItem.labelPlural
 #: src/modules/workflow/workflow-steps/workflow-actions/pick-record-action/components/WorkflowEditActionPickRecord.tsx
 msgid "{0} have no relation to {loadBalancePoolObjectLabel}. Pick a different object to balance by."
 msgstr "{0}, {loadBalancePoolObjectLabel} ile ilişkili değil. Dengelemek için farklı bir nesne seçin."
 
 #. js-lingui-id: BaQ5Y3
-#. placeholder {0}: (size / 1024).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} KB"
 msgstr "{0} KB"
 
 #. js-lingui-id: Zo6POu
-#. placeholder {0}: recordPageLayoutObject.labelPlural
 #: src/modules/layout-customization/components/LayoutCustomizationBarTitle.tsx
 msgid "{0} layout edition"
 msgstr "{0} düzeni düzenleme"
 
 #. js-lingui-id: ZTysYT
-#. placeholder {0}: (size / (1024 * 1024)).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} MB"
 msgstr "{0} MB"
 
 #. js-lingui-id: gx/V/r
-#. placeholder {0}: formatNumber(objectCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects"
 msgstr "{0} nesne"
 
 #. js-lingui-id: Z70Dyr
-#. placeholder {0}: formatNumber(objectCount)
-#. placeholder {1}: formatNumber(recordCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects, {1} records"
 msgstr "{0} nesne, {1} kayıt"
 
 #. js-lingui-id: FGOUAP
-#. placeholder {0}: formatNumber(displayedRecords.length)
-#. placeholder {1}: formatNumber(totalCount + liveRecords.length)
 #: src/modules/settings/event-logs/components/SettingsLogs.tsx
 msgid "{0} of {1}"
 msgstr "{1} içinden {0}"
 
 #. js-lingui-id: iM5/Ny
-#. placeholder {0}: formatNumber(audiencePreview.trackingRefused)
 #: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
 msgid "{0} opted out of email tracking, their opens and clicks are not recorded."
 msgstr "{0} kişi e-posta takibini devre dışı bıraktı; açmaları ve tıklamaları kaydedilmez."
 
 #. js-lingui-id: BzvoVr
-#. placeholder {0}: formatNumber(counts.topicUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} opted out of this topic"
 msgstr "{0} bu konudan çıkış yaptı"
 
 #. js-lingui-id: 55frRG
-#. placeholder {0}: index + 1
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
 msgid "{0} retries"
 msgstr "{0} yeniden deneme"
 
 #. js-lingui-id: fvImQM
-#. placeholder {0}: formatNumber(numberOfSelectedRecords)
-#. placeholder {0}: formatNumber(selectedThreadCount)
-#. placeholder {0}: formatNumber(totalCount ?? 0)
 #: src/modules/inbox/components/InboxViewHeading.tsx
 #: src/modules/object-record/record-index/components/RecordIndexPageHeaderTitle.tsx
 #: src/modules/side-panel/components/SidePanelMultipleRecordsInfo.tsx
@@ -531,19 +483,12 @@ msgid "{0} selected"
 msgstr "{0} seçildi"
 
 #. js-lingui-id: MhL6rF
-#. placeholder {0}: activeCard.selectedCount
-#. placeholder {0}: card.selectedCount
-#. placeholder {1}: activeCard.skippedCount
-#. placeholder {1}: card.skippedCount
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalReviewDeck.tsx
 msgid "{0} selected · {1} skipped"
 msgstr "{0} seçildi · {1} atlandı"
 
 #. js-lingui-id: peiknr
-#. placeholder {0}: activeFilterLabels.length
-#. placeholder {0}: activeSortLabels.length
-#. placeholder {0}: activeVisibleFieldLabels.length
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
@@ -551,72 +496,57 @@ msgid "{0} shown"
 msgstr "{0} gösteriliyor"
 
 #. js-lingui-id: eGJhle
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/page-layout/widgets/record-table/utils/buildRecordTableWidgetViewSnapshot.ts
 msgid "{0} Table"
 msgstr "{0} Tablo"
 
 #. js-lingui-id: 1+rLw7
-#. placeholder {0}: formatNumber(model.contextWindowTokens, { abbreviate: true, decimals: 1, })
-#. placeholder {0}: formatNumber(model.maxOutputTokens, { abbreviate: true, decimals: 1, })
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 msgid "{0} tokens"
 msgstr "{0} belirteç"
 
 #. js-lingui-id: 0PXtku
-#. placeholder {0}: formatNumber(tier.model.outputTokensPerSecond, { decimals: 0 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "{0} tokens/s"
 msgstr "{0} belirteç/sn."
 
 #. js-lingui-id: nZUq+6
-#. placeholder {0}: formatNumber(counts.globallyUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} unsubscribed from everything"
 msgstr "{0} her şeyden aboneliğini iptal etti"
 
 #. js-lingui-id: r4l/MK
-#. placeholder {0}: formatUsageValue(totalCredits)
 #: src/pages/settings/billing/SettingsUsageUserDetail.tsx
 msgid "{0} used"
 msgstr "{0} kullanıldı"
 
 #. js-lingui-id: 0T6nHI
-#. placeholder {0}: item.name
-#. placeholder {1}: item.spenderName
 #: src/modules/settings/billing/components/SettingsBillingLimitsTable.tsx
 msgid "{0} used by {1}"
 msgstr "{0}, {1} tarafından kullanıldı"
 
 #. js-lingui-id: /ZFL82
-#. placeholder {0}: widgets.length
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "{0} widgets"
 msgstr "{0} widget"
 
 #. js-lingui-id: eehF34
-#. placeholder {0}: formatNumber(counts.withoutEmail)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} without an email address"
 msgstr "{0} e-posta adresi olmadan"
 
 #. js-lingui-id: 2UKfhY
-#. placeholder {0}: selectedItemNames.length
 #: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInput.tsx
 msgid "{0} workspace members"
 msgstr "{0} çalışma alanı üyesi"
 
 #. js-lingui-id: vZ4SMq
-#. placeholder {0}: entry.label
 #: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
 msgid "{0}, back"
 msgstr "{0}, geri"
 
 #. js-lingui-id: stF+5U
-#. placeholder {0}: fieldMetadataItem.label
-#. placeholder {0}: relationFieldMetadataItem.label
-#. placeholder {0}: selectedField.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterRelationTargetFieldSelectMenu.tsx
 #: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
@@ -628,8 +558,6 @@ msgid "{0}, back to fields"
 msgstr "{0}, alanlara dön"
 
 #. js-lingui-id: kofqAN
-#. placeholder {0}: selectedResolvedTier.label
-#. placeholder {1}: selectedResolvedTier.model.label
 #: src/modules/ai-chat/components/AiModelTierDropdown.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -771,6 +699,11 @@ msgstr "{cardCount, plural, one {# işlemi onayla?} other {# işlemi onayla?}}"
 #: src/modules/activities/emails/components/ChatThreadDisconnectedBanner.tsx
 msgid "{channelName} is disconnected."
 msgstr "{channelName} bağlantısı kesildi."
+
+#. js-lingui-id: 4NqJHU
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "{childCount} sub-pages"
+msgstr ""
 
 #. js-lingui-id: Y1n+1u
 #: src/modules/settings/applications/utils/getApplicationsWithConnectedMembersDescription.ts
@@ -1036,8 +969,6 @@ msgid "{importContactsCallRecordingHours, plural, one {{formattedImportContactsA
 msgstr "{importContactsCallRecordingHours, plural, one {{formattedImportContactsAiActions} Yapay Zeka eylemi, {formattedImportContactsEnrichments} zenginleştirme veya {formattedImportContactsCallRecordingHours} saat çağrı kaydı.} other {{formattedImportContactsAiActions} Yapay Zeka eylemi, {formattedImportContactsEnrichments} zenginleştirme veya {formattedImportContactsCallRecordingHours} saat çağrı kaydı.}}"
 
 #. js-lingui-id: m+qcrh
-#. placeholder {0}: formatNumber(installCount)
-#. placeholder {1}: formatNumber(installCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{installCount, plural, one {{0} install} other {{1} installs}}"
 msgstr "{installCount, plural, one {{0} yükleme} other {{1} yükleme}}"
@@ -1131,6 +1062,11 @@ msgstr "{minutes, plural, one {# dakika} other {# dakika}}"
 #: src/modules/settings/applications/components/SettingsApplicationContentItemCell.tsx
 msgid "{minutes} min"
 msgstr "{minutes} dk"
+
+#. js-lingui-id: uCdHKp
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "{minutes} minutes ago"
+msgstr ""
 
 #. js-lingui-id: ZOtn9F
 #: src/utils/format/formatRoundedDuration.ts
@@ -1279,8 +1215,6 @@ msgid "{quantity} members"
 msgstr "{quantity} üye"
 
 #. js-lingui-id: 2V2T+0
-#. placeholder {0}: formatNumber(queuedCount)
-#. placeholder {1}: formatNumber(queuedCount)
 #: src/modules/activities/emails/hooks/useSendMessageCampaign.ts
 msgid "{queuedCount, plural, one {Campaign queued to {0} recipient} other {Campaign queued to {1} recipients}}"
 msgstr "{queuedCount, plural, one {Kampanya {0} alıcı için kuyruğa alındı} other {Kampanya {1} alıcı için kuyruğa alındı}}"
@@ -1295,8 +1229,13 @@ msgstr "{queuedMessage}, {skipReasons} atlanıyor"
 msgid "{readOnlyFieldCount, plural, one {Can't edit # field} other {Can't edit # fields}}"
 msgstr "{readOnlyFieldCount, plural, one {# alan düzenlenemez} other {# alan düzenlenemez}}"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.recordCount.plural"
+msgstr ""
+
 #. js-lingui-id: HFkZ/O
-#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "{recordCount} records"
 msgstr "{recordCount} kayıt"
 
@@ -1658,8 +1597,6 @@ msgid "+{formattedCreditsReward} each"
 msgstr "+{formattedCreditsReward} her biri"
 
 #. js-lingui-id: SMgdEJ
-#. placeholder {0}: formatNumber( section.estimatedTokenCount, { abbreviate: true, decimals: 1, }, )
-#. placeholder {0}: formatNumber(preview.estimatedTokenCount, { abbreviate: true, decimals: 1, })
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 msgid "~ {0} tokens"
@@ -1692,7 +1629,6 @@ msgid "≈ 500 AI tasks/week"
 msgstr "≈ haftada 500 AI görevi"
 
 #. js-lingui-id: w++m8p
-#. placeholder {0}: formatNumber(tier.model.outputCostPerMillionTokens, { decimals: 2 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "${0} / 1M"
 msgstr "${0} / 1M"
@@ -1761,6 +1697,11 @@ msgstr "Ortalama olarak bunlardan biri için 1 kredi yeterlidir"
 msgid "1 credit/user/month"
 msgstr "Kullanıcı başına ayda 1 kredi"
 
+#. js-lingui-id: kMDavg
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "1 minute ago"
+msgstr ""
+
 #. js-lingui-id: 4pzLrc
 #: src/modules/settings/data-model/object-details/components/SettingsObjectRelationItemTableRow.tsx
 msgid "1 Object"
@@ -1771,8 +1712,13 @@ msgstr "1 Nesne"
 msgid "1 of 2 done"
 msgstr "2 öğenin 1'i tamamlandı"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.recordCount.singular"
+msgstr ""
+
 #. js-lingui-id: qarnor
-#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "1 record"
 msgstr "1 kayıt"
 
@@ -1780,6 +1726,11 @@ msgstr "1 kayıt"
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
 msgid "1 retry"
 msgstr "1 yeniden deneme"
+
+#. js-lingui-id: kM5gGe
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "1 sub-page"
+msgstr ""
 
 #. js-lingui-id: m60AP0
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
@@ -2120,8 +2071,13 @@ msgstr "Belirli özelliklere erişim"
 
 #. js-lingui-id: rkbqAv
 #: src/modules/settings/mcp/utils/mcpSetup.ts
-msgid "Access your Twenty workspace through MCP"
-msgstr "Twenty çalışma alanınıza MCP üzerinden erişin"
+#~ msgid "Access your Twenty workspace through MCP"
+#~ msgstr "Twenty çalışma alanınıza MCP üzerinden erişin"
+
+#. js-lingui-id: cfiaGQ
+#: src/modules/settings/mcp/utils/mcpSetup.ts
+msgid "Access your Wilenny workspace through MCP"
+msgstr ""
 
 #. js-lingui-id: CrjDqe
 #: src/modules/applications/constants/OAuthScopeLabels.ts
@@ -2578,6 +2534,11 @@ msgstr "Konferans ekle"
 msgid "Add connection"
 msgstr "Bağlantı Ekle"
 
+#. js-lingui-id: 3kS8Hp
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Add cover"
+msgstr ""
+
 #. js-lingui-id: 3AphJD
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/components/StartSubscriptionConfirmationModal.tsx
@@ -2677,6 +2638,11 @@ msgstr "Filtre kuralı ekle"
 #: src/modules/workflow/workflow-steps/filters/components/WorkflowStepFilterAddRootStepFilterButton.tsx
 msgid "Add first filter"
 msgstr "İlk filtreyi ekle"
+
+#. js-lingui-id: zFIUaq
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Add icon"
+msgstr ""
 
 #. js-lingui-id: 7K4Hxr
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionEmailBase.tsx
@@ -2907,6 +2873,11 @@ msgstr "Sıralama ekle"
 msgid "Add SSO Identity Provider"
 msgstr "SSO Kimlik Sağlayıcısı Ekle"
 
+#. js-lingui-id: i/JrHT
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Add sub-page"
+msgstr ""
+
 #. js-lingui-id: iC/d3X
 #: src/modules/object-record/record-column-scope/components/RecordTableScopedRelationColumnSelectMenu.tsx
 msgid "Add summary column"
@@ -2927,38 +2898,73 @@ msgstr "Ekip arkadaşları ekle"
 
 #. js-lingui-id: FKGcEL
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server as a remote context server in Zed."
-msgstr "Twenty MCP sunucusunu Zed'de uzak bağlam sunucusu olarak ekleyin."
+#~ msgid "Add the Twenty MCP server as a remote context server in Zed."
+#~ msgstr "Twenty MCP sunucusunu Zed'de uzak bağlam sunucusu olarak ekleyin."
 
 #. js-lingui-id: iA2nHX
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Augment Code settings."
-msgstr "Twenty MCP sunucusunu Augment Code ayarlarından ekleyin."
+#~ msgid "Add the Twenty MCP server from Augment Code settings."
+#~ msgstr "Twenty MCP sunucusunu Augment Code ayarlarından ekleyin."
 
 #. js-lingui-id: l+NzAk
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
-msgstr "Twenty MCP sunucusunu Raycast'in MCP komutları veya ayarlarından ekleyin."
+#~ msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
+#~ msgstr "Twenty MCP sunucusunu Raycast'in MCP komutları veya ayarlarından ekleyin."
 
 #. js-lingui-id: j6G/yI
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server in Gemini CLI settings."
-msgstr "Twenty MCP sunucusunu Gemini CLI ayarlarında ekleyin."
+#~ msgid "Add the Twenty MCP server in Gemini CLI settings."
+#~ msgstr "Twenty MCP sunucusunu Gemini CLI ayarlarında ekleyin."
 
 #. js-lingui-id: /OyhlM
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server to your LibreChat configuration file."
-msgstr "Twenty MCP sunucusunu LibreChat yapılandırma dosyanıza ekleyin."
+#~ msgid "Add the Twenty MCP server to your LibreChat configuration file."
+#~ msgstr "Twenty MCP sunucusunu LibreChat yapılandırma dosyanıza ekleyin."
 
 #. js-lingui-id: K0DXoj
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty remote server with LM Studio's install link."
-msgstr "Twenty uzak sunucusunu LM Studio'nun kurulum bağlantısıyla ekleyin."
+#~ msgid "Add the Twenty remote server with LM Studio's install link."
+#~ msgstr "Twenty uzak sunucusunu LM Studio'nun kurulum bağlantısıyla ekleyin."
+
+#. js-lingui-id: pJvNJf
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server as a remote context server in Zed."
+msgstr ""
+
+#. js-lingui-id: I8PPS2
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server from Augment Code settings."
+msgstr ""
+
+#. js-lingui-id: 8wzC16
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server from Raycast's MCP commands or settings."
+msgstr ""
+
+#. js-lingui-id: 95cPkp
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server in Gemini CLI settings."
+msgstr ""
+
+#. js-lingui-id: y8mEP2
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server to your LibreChat configuration file."
+msgstr ""
+
+#. js-lingui-id: jTYunJ
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny remote server with LM Studio's install link."
+msgstr ""
 
 #. js-lingui-id: BTFMKE
 #: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-msgid "Add these records at your DNS provider. Twenty checks them automatically."
-msgstr "Bu kayıtları DNS sağlayıcınıza ekleyin. Twenty bunları otomatik olarak kontrol eder."
+#~ msgid "Add these records at your DNS provider. Twenty checks them automatically."
+#~ msgstr "Bu kayıtları DNS sağlayıcınıza ekleyin. Twenty bunları otomatik olarak kontrol eder."
+
+#. js-lingui-id: cr+kUw
+#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
+msgid "Add these records at your DNS provider. Wilenny checks them automatically."
+msgstr ""
 
 #. js-lingui-id: Bc+ryO
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathPicker.tsx
@@ -2994,8 +3000,8 @@ msgstr "Tetikleyici ekle"
 
 #. js-lingui-id: 4D/zWv
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add Twenty as a Streamable HTTP extension in Goose."
-msgstr "Twenty'yi Goose içinde Streamable HTTP uzantısı olarak ekleyin."
+#~ msgid "Add Twenty as a Streamable HTTP extension in Goose."
+#~ msgstr "Twenty'yi Goose içinde Streamable HTTP uzantısı olarak ekleyin."
 
 #. js-lingui-id: XnwceV
 #: src/pages/settings/applications/components/SettingsApplicationRegistrationRedirectURIsInput.tsx
@@ -3031,7 +3037,6 @@ msgid "Add widget above"
 msgstr "Yukarıya widget ekle"
 
 #. js-lingui-id: kMd29S
-#. placeholder {0}: widget.title
 #: src/modules/page-layout/widgets/components/RecordPageWidgetInsertionSeparator.tsx
 msgid "Add widget above {0}"
 msgstr "{0} üstüne widget ekle"
@@ -3040,6 +3045,11 @@ msgstr "{0} üstüne widget ekle"
 #: src/modules/side-panel/pages/page-layout/components/WidgetSettingsPlacementSection.tsx
 msgid "Add widget below"
 msgstr "Aşağıya widget ekle"
+
+#. js-lingui-id: 94OMUp
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add Wilenny as a Streamable HTTP extension in Goose."
+msgstr ""
 
 #. js-lingui-id: ZEOklT
 #: src/modules/settings/billing/components/AddCreditCardModal.tsx
@@ -3219,6 +3229,7 @@ msgid "Administrators"
 msgstr "Yöneticiler"
 
 #. js-lingui-id: sxkWRg
+#: src/modules/pages/constants/pageBlockMenuItems.ts
 #: src/modules/settings/components/SettingsMorphRelationMultiSelect.tsx
 #: src/modules/settings/data-model/constants/SettingsFieldTypeCategoryLabels.ts
 #: src/modules/settings/data-model/object-details/constants/SettingsObjectDetailPageTabs.ts
@@ -3448,7 +3459,6 @@ msgid "AI credits"
 msgstr "Yapay zeka kredileri"
 
 #. js-lingui-id: leS03Y
-#. placeholder {0}: userCreditsUsage.daysUntilReset
 #: src/modules/ai-chat/messages/components/AiChatUserCreditsExhaustedMessage.tsx
 msgid "AI credits renew in {0, plural, one {# day} other {# days}}."
 msgstr "AI kredileri {0, plural, one {# gün} other {# gün}} içinde yenilenir."
@@ -4213,7 +4223,6 @@ msgid "Answers"
 msgstr "Yanıtlar"
 
 #. js-lingui-id: 9BhGWn
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 msgid "Any {0} field"
 msgstr "Herhangi bir {0} alanı"
@@ -4441,7 +4450,6 @@ msgid "Appearance"
 msgstr "Görünüm"
 
 #. js-lingui-id: YhZuwP
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/settings/data-model/object-details/components/SettingsObjectFieldItemTableRow.tsx
 msgid "Appears filled in fewer than 5% of {0}. Fields that stay empty can be deactivated."
 msgstr "{0}'in %5'inden daha azında doldurulmuş görünüyor. Boş kalan alanlar devre dışı bırakılabilir."
@@ -4533,8 +4541,13 @@ msgstr "Uygulamalar"
 
 #. js-lingui-id: q7rlQw
 #: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
-msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
-msgstr "Aşağıdaki uygulamalar Twenty tarafından incelenmemiştir. Kendi sorumluluğunuzda kullanın."
+#~ msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
+#~ msgstr "Aşağıdaki uygulamalar Twenty tarafından incelenmemiştir. Kendi sorumluluğunuzda kullanın."
+
+#. js-lingui-id: 9nyg1k
+#: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
+msgid "Applications below have not been reviewed by Wilenny. Use at your own risk."
+msgstr ""
 
 #. js-lingui-id: p98xmP
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitsSection.tsx
@@ -4549,6 +4562,7 @@ msgstr "Geçersiz kılmalardan önce tüm nesnelere uygulanır"
 
 #. js-lingui-id: DB8zMK
 #: src/modules/object-record/record-update-multiple/components/UpdateMultipleRecordsFooter.tsx
+#: src/modules/pages/components/PageCover.tsx
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
 msgid "Apply"
 msgstr "Uygula"
@@ -4720,13 +4734,11 @@ msgid "Are you sure you want to delete this tool? This action cannot be undone."
 msgstr "Bu aracı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
 
 #. js-lingui-id: EySr+c
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy these {0}? They won't be recoverable anymore."
 msgstr "Bu {0} öğelerini yok etmek istediğinizden emin misiniz? Artık kurtarılamayacaklar."
 
 #. js-lingui-id: GfgNgF
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy this {0}? It cannot be recovered anymore."
 msgstr "Bu {0} öğesini yok etmek istediğinizden emin misiniz? Artık kurtarılamayacak."
@@ -4737,13 +4749,11 @@ msgid "Are you sure you want to reset this variable?"
 msgstr "Bu değişkeni sıfırlamak istediğinizden emin misiniz?"
 
 #. js-lingui-id: RzJL8J
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore these {0}?"
 msgstr "Bu {0} öğelerini geri yüklemek istediğinizden emin misiniz?"
 
 #. js-lingui-id: XTKWxO
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore this {0}?"
 msgstr "Bu {0} öğesini geri yüklemek istediğinizden emin misiniz?"
@@ -5042,7 +5052,6 @@ msgid "at {minuteNumStr} minutes past the hour"
 msgstr "{minuteNumStr} dakika geçe"
 
 #. js-lingui-id: FNAAlz
-#. placeholder {0}: lastTime ?? ''
 #: src/utils/cron-to-human/descriptors/getHoursDescription.ts
 msgid "at {remainingTimes} and {0}"
 msgstr "{remainingTimes} ve {0} saatlerinde"
@@ -5099,7 +5108,6 @@ msgid "at minutes {firstValue} and {secondValue}"
 msgstr "dakika {firstValue} ve {secondValue} saatlerinde"
 
 #. js-lingui-id: VgeWVl
-#. placeholder {0}: lastValue ?? ''
 #: src/utils/cron-to-human/descriptors/getMinutesDescription.ts
 msgid "at minutes {remainingValues} and {0}"
 msgstr "{remainingValues} ve {0}. dakikalarda"
@@ -5349,8 +5357,13 @@ msgstr "Bu uygulamayı yeni oluşturulan her çalışma alanına otomatik olarak
 
 #. js-lingui-id: MHsVk5
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
-msgid "Automatically selected by Twenty for this mode."
-msgstr "Bu mod için Twenty tarafından otomatik olarak seçilir."
+#~ msgid "Automatically selected by Twenty for this mode."
+#~ msgstr "Bu mod için Twenty tarafından otomatik olarak seçilir."
+
+#. js-lingui-id: Fyhx0t
+#: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
+msgid "Automatically selected by Wilenny for this mode."
+msgstr ""
 
 #. js-lingui-id: XFGV21
 #: src/pages/settings/applications/tabs/SettingsApplicationAutoUpdateSection.tsx
@@ -5476,10 +5489,20 @@ msgstr "Gelen kutusuna dön"
 msgid "Back to operations"
 msgstr "İşlemlere geri dön"
 
+#. js-lingui-id: a4Nypm
+#: src/pages/pages/PagesPage.tsx
+msgid "Back to pages"
+msgstr ""
+
 #. js-lingui-id: 9aZHfH
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 msgid "Back to settings"
 msgstr "Ayarlar'a geri dön"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.backToTable"
+msgstr ""
 
 #. js-lingui-id: i8ZVQU
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
@@ -5679,8 +5702,13 @@ msgstr "Fatura dönemi"
 
 #. js-lingui-id: xF/NXI
 #: src/modules/settings/billing/hooks/useBillingPortalSession.ts
-msgid "Billing portal session error. Please retry or contact Twenty team"
-msgstr "Faturalandırma portalı oturum hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+#~ msgid "Billing portal session error. Please retry or contact Twenty team"
+#~ msgstr "Faturalandırma portalı oturum hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+
+#. js-lingui-id: 2rwsKK
+#: src/modules/settings/billing/hooks/useBillingPortalSession.ts
+msgid "Billing portal session error. Please retry or contact Wilenny team"
+msgstr ""
 
 #. js-lingui-id: H++SIW
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
@@ -5692,8 +5720,18 @@ msgstr "Faturalandırma {upcomingIntervalAdjective} olarak kalır. {selectedInte
 msgid "block"
 msgstr "blok"
 
+#. js-lingui-id: GtAPom
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Block actions"
+msgstr ""
+
+#. js-lingui-id: sLPUK1
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Block link copied"
+msgstr ""
+
 #. js-lingui-id: 0yXkwb
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Block of code"
 msgstr "Kod bloğu"
 
@@ -5704,7 +5742,6 @@ msgstr "Tutarı olmayan Kazanıldı olarak işaretlenmiş bir fırsat gibi kural
 
 #. js-lingui-id: 3Swn2q
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/side-panel/hooks/useOpenEmailBlockStyleInSidePanel.ts
 msgid "Block style"
 msgstr "Blok stili"
 
@@ -5745,6 +5782,11 @@ msgstr "blok alıntısı"
 msgid "Blue"
 msgstr "Mavi"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewBoard"
+msgstr ""
+
 #. js-lingui-id: bGQplw
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
@@ -5761,6 +5803,7 @@ msgstr "Gövde Girişi"
 
 #. js-lingui-id: KmydK6
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Bold"
 msgstr "Kalın"
 
@@ -5946,8 +5989,7 @@ msgid "Bullet list"
 msgstr "Madde işaretli liste"
 
 #. js-lingui-id: s1c0ja
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Bullet List"
 msgstr ""
 
@@ -5991,8 +6033,13 @@ msgstr "{trimmedAuthor} tarafından"
 
 #. js-lingui-id: gynnGv
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
-msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "Twenty'yi kullanarak <0>Hizmet Koşulları</0>'nı ve <1>Gizlilik Politikası</1>'nı kabul etmiş olursunuz."
+#~ msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+#~ msgstr "Twenty'yi kullanarak <0>Hizmet Koşulları</0>'nı ve <1>Gizlilik Politikası</1>'nı kabul etmiş olursunuz."
+
+#. js-lingui-id: xHdVwT
+#: src/modules/auth/sign-in-up/components/FooterNote.tsx
+msgid "By using Wilenny, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr ""
 
 #. js-lingui-id: 7l+dLC
 #: src/modules/marketplace/constants/PermissionFlagSummaryConfigs.ts
@@ -6283,35 +6330,13 @@ msgstr "Göremez"
 msgid "Canada"
 msgstr "Kanada"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmCancel"
+msgstr ""
+
 #. js-lingui-id: dEgA5A
-#: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
-#: src/modules/applications/components/AuthorizeActionButtons.tsx
-#: src/modules/media-access/components/MediaAccessSessionRow.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-record/record-update-multiple/components/UpdateMultipleRecordsFooter.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementModal.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantModal.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitModal.tsx
-#: src/modules/settings/billing/components/AddCreditCardModal.tsx
-#: src/modules/settings/billing/components/internal/ResourceCreditPackagePickerModal.tsx
-#: src/modules/settings/billing/components/UpdatePaymentMethodModal.tsx
-#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
-#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
-#: src/modules/settings/config-variables/components/ConfigVariableEdit.tsx
-#: src/modules/settings/profile/components/EmailField.tsx
-#: src/modules/side-panel/pages/add-to-message-list/components/SidePanelAddToMessageListPage.tsx
-#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnForm.tsx
-#: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
-#: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
-#: src/modules/spreadsheet-import/provider/components/SpreadsheetImport.tsx
-#: src/modules/spreadsheet-import/steps/components/ImportDataStep.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
-#: src/modules/spreadsheet-import/steps/components/ValidationStep/ValidationStep.tsx
-#: src/modules/ui/feedback/toast/components/__tests__/AppToaster.test.tsx
-#: src/modules/ui/feedback/toast/utils/getLocalizedToastProps.ts
-#: src/modules/ui/layout/dialog/components/ConfirmationDialog.tsx
-#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Cancel"
 msgstr "İptal"
 
@@ -6564,6 +6589,12 @@ msgstr "Avatarı değiştir"
 msgid "Change billing email"
 msgstr "Fatura e-postasını değiştir"
 
+#. js-lingui-id: isn2eh
+#: src/modules/pages/components/PageCover.tsx
+#: src/modules/pages/components/PageCover.tsx
+msgid "Change cover"
+msgstr ""
+
 #. js-lingui-id: feCRNv
 #: src/modules/auth/sign-in-up/components/EmailVerificationSent.tsx
 msgid "Change email"
@@ -6583,6 +6614,11 @@ msgstr "Düğüm türünü değiştir"
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemObjectColorEditor.tsx
 msgid "Change object color"
 msgstr "Nesne rengini değiştir"
+
+#. js-lingui-id: 3tOria
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Change page icon"
+msgstr ""
 
 #. js-lingui-id: GptGxg
 #: src/modules/settings/accounts/components/SettingsAccountsPasswordController.tsx
@@ -6620,6 +6656,11 @@ msgstr "Temayı sistem olarak değiştir"
 msgid "Change where AI providers process requests and what they keep"
 msgstr "Yapay zeka sağlayıcılarının istekleri nerede işlediğini ve neleri sakladığını değiştirin"
 
+#. js-lingui-id: fyzaWC
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Changed elsewhere"
+msgstr ""
+
 #. js-lingui-id: oOiOaL
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
@@ -6640,8 +6681,13 @@ msgstr "Değişiklikler"
 
 #. js-lingui-id: OhVo1W
 #: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
-msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
-msgstr "Değişiklikler kaydedildi. Güncellenen izinleri uygulamak için açık Twenty sekmelerini yeniden yükleyin. Yeniden yükleme, etkin aramaları ve kayıtları sonlandırır."
+#~ msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
+#~ msgstr "Değişiklikler kaydedildi. Güncellenen izinleri uygulamak için açık Twenty sekmelerini yeniden yükleyin. Yeniden yükleme, etkin aramaları ve kayıtları sonlandırır."
+
+#. js-lingui-id: kJlQ4o
+#: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
+msgid "Changes saved. Reload open Wilenny tabs to apply the updated permissions. Reloading ends active calls and recordings."
+msgstr ""
 
 #. js-lingui-id: oRH6Dq
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -6781,7 +6827,7 @@ msgid "Check again"
 msgstr "Tekrar kontrol et"
 
 #. js-lingui-id: 10GIoH
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Check List"
 msgstr "Kontrol listesi"
 
@@ -6848,8 +6894,19 @@ msgstr "Takvim uygunluğu kontrol ediliyor…"
 #. js-lingui-id: SxwQE8
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
-msgid "Checkout session error. Please retry or contact Twenty team"
-msgstr "Ödeme oturumu hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+#~ msgid "Checkout session error. Please retry or contact Twenty team"
+#~ msgstr "Ödeme oturumu hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+
+#. js-lingui-id: 5gUwic
+#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
+#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
+msgid "Checkout session error. Please retry or contact Wilenny team"
+msgstr ""
+
+#. js-lingui-id: B7pIQq
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "child"
+msgstr ""
 
 #. js-lingui-id: SviKkE
 #: src/modules/localization/hooks/useLocaleOptions.ts
@@ -6899,6 +6956,11 @@ msgstr "Korunacak kaynak kaydı seçin"
 #: src/modules/settings/billing/components/SettingsBillingLimitSpenderSelect.tsx
 msgid "Choose a spender"
 msgstr "Bir harcayıcı seçin"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.chooseObject"
+msgstr ""
 
 #. js-lingui-id: ZLmzD4
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingPreferences.tsx
@@ -7044,8 +7106,13 @@ msgstr "Bir e-posta adresine tıkladığınızda ne olacağını seçin"
 
 #. js-lingui-id: XDg9PA
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Choose what Twenty can access to support you and improve the product."
-msgstr "Size destek olmak ve ürünü geliştirmek için Twenty'nin neler erişebileceğini seçin."
+#~ msgid "Choose what Twenty can access to support you and improve the product."
+#~ msgstr "Size destek olmak ve ürünü geliştirmek için Twenty'nin neler erişebileceğini seçin."
+
+#. js-lingui-id: neKTpU
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Choose what Wilenny can access to support you and improve the product."
+msgstr ""
 
 #. js-lingui-id: Fi1ujk
 #: src/pages/settings/ai/components/SettingsAiBehaviorSection.tsx
@@ -7185,6 +7252,11 @@ msgstr "Filtreyi temizle"
 #: src/modules/settings/unsubscribers/components/filter-dropdown/SettingsUnsubscribersFilterMenuContent.tsx
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
+
+#. js-lingui-id: 6ELX9Y
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Clear formatting"
+msgstr ""
 
 #. js-lingui-id: Jl31c+
 #: src/modules/keyboard-shortcut-menu/constants/KeyboardShortcutsSidePanel.ts
@@ -7423,6 +7495,7 @@ msgstr "kod"
 #. js-lingui-id: EWPtMO
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
 #: src/modules/ai-chat/message-content/components/CodeExecutionDisplay.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 #: src/modules/workflow/workflow-steps/workflow-actions/code-action/components/WorkflowEditActionCode.tsx
 msgid "Code"
 msgstr "Kod"
@@ -7433,7 +7506,7 @@ msgid "Code - Logic Function"
 msgstr "Kod - Mantık Fonksiyonu"
 
 #. js-lingui-id: N2eHWq
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Code Block"
 msgstr "Kod bloğu"
 
@@ -7458,7 +7531,6 @@ msgid "Code Interpreter"
 msgstr "Kod Yorumlayıcı"
 
 #. js-lingui-id: IxHJmF
-#. placeholder {0}: beautifyExactDateTime(pendingRecoveryCodeExpiresAt)
 #: src/modules/settings/members/components/MemberTwoFactorAuthenticationRecoverySection.tsx
 msgid "Code pending until {0}"
 msgstr "Kod şu tarihe kadar beklemede: {0}"
@@ -7533,6 +7605,11 @@ msgstr "Ayrıntıları daralt"
 #: src/modules/settings/accounts/components/message-folders/SettingsMessageFoldersTreeItem.tsx
 msgid "Collapse folder"
 msgstr "Klasörü daralt"
+
+#. js-lingui-id: ndAyIv
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Collapse page"
+msgstr ""
 
 #. js-lingui-id: mkMLq4
 #: src/modules/ui/navigation/navigation-drawer/hooks/useNavigationDrawerTogglePresentation.ts
@@ -7620,7 +7697,6 @@ msgid "Command Menu"
 msgstr "Komut Menüsü"
 
 #. js-lingui-id: rCuQyC
-#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/side-panel/components/SidePanelToggleButton.tsx
 msgid "Command menu | {0}"
 msgstr "Komut menüsü | {0}"
@@ -7669,11 +7745,19 @@ msgid "Commas and dot"
 msgstr "Virgül ve nokta"
 
 #. js-lingui-id: NBdIgR
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementDetailsModal.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementModal.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitModal.tsx
 msgid "Comment"
 msgstr "Yorum"
+
+#. js-lingui-id: xCzvqK
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Comment added as a block marker. Comment threads are coming in a later step."
+msgstr ""
 
 #. js-lingui-id: As9mhp
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementsSection.tsx
@@ -7983,13 +8067,23 @@ msgstr "Uzak sunucuyu Amazon Q Developer'ın MCP ayarlarında yapılandırın."
 
 #. js-lingui-id: g1/8jH
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cascade."
-msgstr "Twenty MCP sunucusunu Cascade içinde manuel olarak yapılandırın."
+#~ msgid "Configure the Twenty MCP server manually in Cascade."
+#~ msgstr "Twenty MCP sunucusunu Cascade içinde manuel olarak yapılandırın."
 
 #. js-lingui-id: XiyvRh
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cline."
-msgstr "Twenty MCP sunucusunu Cline içinde manuel olarak yapılandırın."
+#~ msgid "Configure the Twenty MCP server manually in Cline."
+#~ msgstr "Twenty MCP sunucusunu Cline içinde manuel olarak yapılandırın."
+
+#. js-lingui-id: o3wYMf
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Wilenny MCP server manually in Cascade."
+msgstr ""
+
+#. js-lingui-id: viM7JR
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Wilenny MCP server manually in Cline."
+msgstr ""
 
 #. js-lingui-id: qA9AGQ
 #: src/modules/settings/domains/components/SettingsDomainRecords.tsx
@@ -8176,8 +8270,6 @@ msgid "Connect via IMAP/SMTP"
 msgstr "IMAP/SMTP ile Bağlan"
 
 #. js-lingui-id: LqKH42
-#. placeholder {0}: connectionProvider.displayName
-#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect with {0}"
@@ -8206,13 +8298,11 @@ msgid "Connect your email and calendar to see your entire network instantly. Tak
 msgstr "E-postanızı ve takviminizi bağlayarak tüm ağınızı anında görün. Yalnızca 30 saniye sürer."
 
 #. js-lingui-id: fF56Ez
-#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 msgid "Connect your own {0} account for this app to use on your behalf."
 msgstr "Bu uygulamanın sizin adınıza kullanması için kendi {0} hesabınızı bağlayın."
 
 #. js-lingui-id: Y1cA8P
-#. placeholder {0}: connectionProvider.displayName
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect your own {0} account for this server to use on your behalf."
 msgstr "Sizin adınıza kullanmak için bu sunucuya kendi {0} hesabınızı bağlayın."
@@ -8323,6 +8413,11 @@ msgstr "İçerir"
 #: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
 msgid "Content"
 msgstr "İçerik"
+
+#. js-lingui-id: ObtVQ6
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Content copied"
+msgstr ""
 
 #. js-lingui-id: SVyf2o
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
@@ -8493,10 +8588,21 @@ msgstr "Cook"
 msgid "Cookie"
 msgstr "Kurabiye"
 
+#. js-lingui-id: 6V3Ea3
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Copied"
+msgstr ""
+
 #. js-lingui-id: XQVCXB
 #: src/modules/ui/layout/details/components/JsonSection.tsx
 msgid "Copied as JSON"
 msgstr "JSON olarak kopyalandı"
+
+#. js-lingui-id: lv/Za5
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Copied as Markdown"
+msgstr ""
 
 #. js-lingui-id: FxVG/l
 #: src/hooks/useCopyToClipboard.tsx
@@ -8514,6 +8620,7 @@ msgstr "Yapay zekâ kodlama aracınız için bir Cloudflare kurulum istemini kop
 #. js-lingui-id: he3ygx
 #: src/modules/object-record/record-field/ui/hooks/useGetSecondaryFieldButton.ts
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 #: src/modules/settings/developers/components/ApiKeyInput.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
@@ -8531,10 +8638,21 @@ msgstr "Kopyala"
 msgid "Copy as JSON"
 msgstr "JSON olarak kopyala"
 
+#. js-lingui-id: D+jkjv
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Copy as Markdown"
+msgstr ""
+
 #. js-lingui-id: 6gAr5+
 #: src/modules/page-layout/widgets/call-recording-transcript/components/WidgetActionCallRecordingTranscript.tsx
 msgid "Copy audio download link"
 msgstr "Ses indirme bağlantısını kopyala"
+
+#. js-lingui-id: y2mt+T
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Copy block link"
+msgstr ""
 
 #. js-lingui-id: NmPNJJ
 #: src/modules/ai-chat/message-content/components/CodeExecutionDisplay.tsx
@@ -8555,6 +8673,11 @@ msgstr "Komutu kopyala"
 msgid "Copy commands"
 msgstr "Komutları kopyala"
 
+#. js-lingui-id: ZCHfNb
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Copy content"
+msgstr ""
+
 #. js-lingui-id: rz6LK0
 #: src/modules/activities/emails/recipients/components/EmailRecipientChipMenuContent.tsx
 msgid "Copy email"
@@ -8566,8 +8689,7 @@ msgid "Copy key ID"
 msgstr "Anahtar kimliğini kopyala"
 
 #. js-lingui-id: y1eoq1
-#: src/modules/side-panel/pages/share-record/components/SidePanelShareRecordContent.tsx
-#: src/modules/workspace/components/WorkspaceInviteLink.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
@@ -8911,10 +9033,30 @@ msgstr "İzleme yüklenemedi"
 msgid "Couldn't load pages"
 msgstr "Sayfalar yüklenemedi"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.error"
+msgstr ""
+
+#. js-lingui-id: C32n0M
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "Couldn’t load the database"
+msgstr ""
+
 #. js-lingui-id: kjbTwZ
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemEditController.ts
 msgid "Couldn't remove favorite"
 msgstr "Sık kullanılanlardan kaldırılamadı"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saveError"
+msgstr ""
+
+#. js-lingui-id: Dl1e2c
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Couldn’t save"
+msgstr ""
 
 #. js-lingui-id: WSmI/y
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemEditController.ts
@@ -8947,8 +9089,13 @@ msgstr "Sayım ölçütü"
 
 #. js-lingui-id: EEqRLn
 #: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
-msgid "Count clicks by routing campaign links through Twenty before the original page."
-msgstr "Kampanya bağlantılarını orijinal sayfadan önce Twenty üzerinden yönlendirerek tıklamaları sayın."
+#~ msgid "Count clicks by routing campaign links through Twenty before the original page."
+#~ msgstr "Kampanya bağlantılarını orijinal sayfadan önce Twenty üzerinden yönlendirerek tıklamaları sayın."
+
+#. js-lingui-id: 30dWYz
+#: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
+msgid "Count clicks by routing campaign links through Wilenny before the original page."
+msgstr ""
 
 #. js-lingui-id: vQJINq
 #: src/modules/object-record/record-board/record-board-column/utils/getAggregateOperationLabel.ts
@@ -9011,6 +9158,11 @@ msgstr "Ülkeler"
 msgid "Country"
 msgstr "Ülke"
 
+#. js-lingui-id: xHg3K9
+#: src/modules/pages/components/PageCover.tsx
+msgid "Cover image URL"
+msgstr ""
+
 #. js-lingui-id: gJdfqX
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
 msgid "create"
@@ -9027,7 +9179,6 @@ msgid "Create"
 msgstr "Oluştur"
 
 #. js-lingui-id: b9XOHo
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordCreationFormProvider.tsx
 #: src/modules/side-panel/hooks/useOpenRecordCreationFormSettingsInSidePanel.ts
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
@@ -9050,7 +9201,6 @@ msgid "Create {selectedCount}"
 msgstr "{selectedCount} oluştur"
 
 #. js-lingui-id: jmGqEp
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/validation-rules/components/SettingsValidationRulePreview.tsx
 msgid "Create a few {0} to preview this rule on real records."
 msgstr "Bu kuralı gerçek kayıtlarda önizlemek için birkaç {0} oluşturun."
@@ -9065,6 +9215,11 @@ msgstr "Yeni bir kişi oluşturun ve bir şirkete bağlayın. Ayrıntılar: "
 msgid "Create a new record in this view. Details: "
 msgstr "Bu görünümde yeni bir kayıt oluştur. Ayrıntılar: "
 
+#. js-lingui-id: a1O7xR
+#: src/pages/pages/PagesPage.tsx
+msgid "Create a page to get started"
+msgstr ""
+
 #. js-lingui-id: n1Nbbe
 #: src/modules/ai-chat/suggested-prompts/contextual-suggested-prompts.ts
 #: src/modules/ai-chat/suggested-prompts/default-suggested-prompts.ts
@@ -9075,6 +9230,12 @@ msgstr "Bir kayıt oluştur"
 #: src/modules/settings/data-model/constants/SettingsFieldTypeCategoryDescriptions.ts
 msgid "Create a relation with other objects"
 msgstr "Diğer nesnelerle ilişki oluştur"
+
+#. js-lingui-id: s6n4lf
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "Create a sub-page inside this page"
+msgstr ""
 
 #. js-lingui-id: OW4ZDC
 #: src/modules/ai-chat/suggested-prompts/contextual-suggested-prompts.ts
@@ -9243,6 +9404,11 @@ msgstr "Seçim alanı oluştur"
 msgid "Create Select..."
 msgstr "Seçim Oluştur..."
 
+#. js-lingui-id: tP1Rg/
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Create sub-page inside"
+msgstr ""
+
 #. js-lingui-id: Z+6PPA
 #: src/modules/activities/hooks/useCreateActivityRelatedRecordAction.ts
 msgid "Create task"
@@ -9325,7 +9491,6 @@ msgid "Created object <0>{subscriptionsLabel}</0>"
 msgstr "Oluşturulan nesne <0>{subscriptionsLabel}</0>"
 
 #. js-lingui-id: t3sqJR
-#. placeholder {0}: beautifyExactDateTime(signingKey.createdAt)
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
 msgid "Created on {0}"
 msgstr "{0} tarihinde oluşturuldu"
@@ -9803,21 +9968,16 @@ msgid "Custom Providers"
 msgstr "Özel Sağlayıcılar"
 
 #. js-lingui-id: 79QPp0
-#. placeholder {0}: access.seatThreshold
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. Above that, an Organization plan is required."
 msgstr "Özel sağlayıcılar, {0} koltuğa kadar olan kuruluşlar için ücretsizdir. Bunun üzerindeki sayılar için Kuruluş planı gerekir."
 
 #. js-lingui-id: dDp+uz
-#. placeholder {0}: access.seatThreshold
-#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. This instance has {1} seats, so an Organization plan is required."
 msgstr "Özel sağlayıcılar, {0} koltuğa kadar olan kuruluşlar için ücretsizdir. Bu örnekte {1} koltuk olduğundan Kuruluş planı gerekir."
 
 #. js-lingui-id: FjmF6O
-#. placeholder {0}: access.seatThreshold
-#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary up to {0} seats. This instance has {1}. Upgrade to add more."
 msgstr "Özel sağlayıcılar, {0} koltuğa kadar ücretsizdir. Bu örnekte {1} koltuk var. Daha fazlasını eklemek için yükseltin."
@@ -9925,6 +10085,11 @@ msgstr "Çalışma alanınızın görünümünü özelleştirin."
 #: src/pages/settings/layout/SettingsLayout.tsx
 msgid "Customize layout"
 msgstr "Düzeni özelleştir"
+
+#. js-lingui-id: hINN++
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Customize page"
+msgstr ""
 
 #. js-lingui-id: yZs2C9
 #: src/modules/marketplace/constants/PermissionFlagSummaryConfigs.ts
@@ -10166,8 +10331,19 @@ msgstr "Veri Yerleşimi"
 msgid "Data type"
 msgstr "Veri tipi"
 
+#. js-lingui-id: H8LVZq
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "database"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.title"
+msgstr ""
+
 #. js-lingui-id: JY5Oyv
-#: src/modules/settings/admin-panel/config-variables/constants/ConfigVariableSourceOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "Database"
 msgstr "Veritabanı"
 
@@ -10490,64 +10666,25 @@ msgid "delete"
 msgstr "sil"
 
 #. js-lingui-id: cnGeoo
-#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
-#: src/modules/activities/files/components/AttachmentDropdown.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterOptionsDropdown.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/constants/CoreAgentRecordAccessLevels.ts
-#: src/modules/object-record/record-field-list/record-detail-section/relation/components/RecordDetailRelationRecordsListItem.tsx
-#: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
-#: src/modules/page-layout/widgets/fields/components/FieldsConfigurationGroupDropdown.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminDeleteJobsConfirmationModal.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
-#: src/modules/settings/billing/components/SettingsBillingLimitEditForm.tsx
-#: src/modules/settings/data-model/object-details/components/SettingsObjectFieldDisabledActionDropdown.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectIndexesSection.tsx
-#: src/modules/settings/data-model/objects/components/SettingsObjectInactiveMenuDropDown.tsx
-#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
-#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
-#: src/modules/settings/domains/components/SettingPublicDomain.tsx
-#: src/modules/settings/domains/components/SettingPublicDomainRowDropdownMenu.tsx
-#: src/modules/settings/domains/components/SettingsCustomDomain.tsx
-#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
-#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
-#: src/modules/settings/roles/role-permissions/object-overrides/constants/SettingsRoleObjectPermissionIconConfig.ts
-#: src/modules/settings/security/components/approvedAccessDomains/SettingsSecurityApprovedAccessDomainRowDropdownMenu.tsx
-#: src/modules/settings/security/components/sso/SettingsSecuritySsoRowDropdownMenu.tsx
-#: src/modules/side-panel/pages/email-block-settings/components/SidePanelEmailBlockSettingsPage.tsx
-#: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableSettingsSortsContent.tsx
-#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
-#: src/modules/side-panel/pages/page-layout/components/SingleWidgetTabSettingsContent.tsx
-#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
-#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
-#: src/modules/views/view-picker/components/ViewPickerCreateButton.tsx
-#: src/modules/views/view-picker/components/ViewPickerEditButton.tsx
-#: src/modules/views/view-picker/components/ViewPickerOptionDropdown.tsx
-#: src/modules/workflow/workflow-steps/components/WorkflowStepFooter.tsx
-#: src/modules/workflow/workflow-steps/filters/components/WorkflowStepFilterOptionsDropdown.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowEditActionClassify.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/find-records-action/components/WorkflowFindRecordsSorts.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
-#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillInactiveMenuDropDown.tsx
-#: src/pages/settings/ai/SettingsToolDetail.tsx
-#: src/pages/settings/ai/SettingsToolDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
-#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
-#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
-#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
-#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 msgid "Delete"
 msgstr "Sil"
+
+#. js-lingui-id: 9XoYNI
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{0}” and its sub-pages?"
+msgstr ""
+
+#. js-lingui-id: ASTAv6
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{0}”?"
+msgstr ""
+
+#. js-lingui-id: hnMJWu
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{label}” and its sub-pages?"
+msgstr ""
 
 #. js-lingui-id: KocE4m
 #: src/modules/inbox/components/NavigationDrawerInboxChannelItem.tsx
@@ -10684,6 +10821,11 @@ msgstr "API anahtarını sil"
 msgid "Delete app"
 msgstr "Uygulamayı sil"
 
+#. js-lingui-id: PzfiUQ
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Delete block and its children?"
+msgstr ""
+
 #. js-lingui-id: hH3f+k
 #: src/modules/inbox/components/NavigationDrawerInboxChannelActionsDropdown.tsx
 #: src/modules/inbox/components/NavigationDrawerInboxChannelActionsDropdown.tsx
@@ -10779,6 +10921,13 @@ msgstr "Seçeneği sil"
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
 msgid "Delete or transfer this app registration"
 msgstr "Bu uygulama kaydını silin veya devredin"
+
+#. js-lingui-id: O1M1zi
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete page"
+msgstr ""
 
 #. js-lingui-id: LUsa0/
 #: src/modules/workflow/workflow-steps/workflow-actions/constants/actions/DeleteRecordAction.ts
@@ -11293,9 +11442,7 @@ msgid "Disabled"
 msgstr "Devre dışı"
 
 #. js-lingui-id: bzSI52
-#: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalEmailCard.tsx
-#: src/modules/side-panel/pages/compose-calendar-event/components/SidePanelComposeCalendarEventPage.tsx
-#: src/modules/side-panel/pages/compose-email/components/SidePanelComposeEmailPage.tsx
+#: src/modules/pages/components/PageRecoveryBanner.tsx
 msgid "Discard"
 msgstr "At"
 
@@ -11409,8 +11556,7 @@ msgid "divider"
 msgstr "bölücü"
 
 #. js-lingui-id: R8AthW
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Divider"
 msgstr "Bölücü"
 
@@ -11734,7 +11880,6 @@ msgstr "Herhangi bir araçtan CSV veya Excel dosyanızı sürükleyip bırakın"
 
 #. js-lingui-id: euc6Ns
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
 msgid "Duplicate"
 msgstr ""
 
@@ -11747,6 +11892,11 @@ msgstr "Yinelenen e-posta adresleri"
 #: src/modules/workflow/workflow-steps/components/WorkflowStepOptionsMenuItems.tsx
 msgid "Duplicate node"
 msgstr "Yinelenen düğüm"
+
+#. js-lingui-id: IVskn1
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Duplicate page"
+msgstr ""
 
 #. js-lingui-id: mMsEuG
 #: src/modules/side-panel/pages/page-layout/components/WidgetSettingsFooter.tsx
@@ -12057,7 +12207,6 @@ msgid "Edit payment method, see your invoices and more"
 msgstr "Ödeme yöntemini düzenleyin, faturalarınızı görün ve daha fazlası"
 
 #. js-lingui-id: bQBJjz
-#. placeholder {0}: pinnedTab.title
 #: src/modules/page-layout/components/PageLayoutRecordIdentifierBar.tsx
 msgid "Edit pinned tab: {0}"
 msgstr "Sabitlenmiş sekmeyi düzenle: {0}"
@@ -13040,13 +13189,11 @@ msgid "entityID is not a valid URL"
 msgstr "entityID geçerli bir URL değil"
 
 #. js-lingui-id: /qwiJU
-#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0}, latest iteration only)"
 msgstr "Kayıtlar ({0}, yalnızca en son yineleme)"
 
 #. js-lingui-id: 3aFckQ
-#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0})"
 msgstr "Kayıtlar ({0})"
@@ -13223,8 +13370,13 @@ msgstr "Plan değişikliği iptalinde hata oluştu."
 
 #. js-lingui-id: QmR+2U
 #: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
-msgid "Error while ending trial period. Please contact Twenty team."
-msgstr "Deneme süresi sona erdirilirken hata oluştu. Lütfen Twenty ekibiyle iletişime geçin."
+#~ msgid "Error while ending trial period. Please contact Twenty team."
+#~ msgstr "Deneme süresi sona erdirilirken hata oluştu. Lütfen Twenty ekibiyle iletişime geçin."
+
+#. js-lingui-id: h5Bphc
+#: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
+msgid "Error while ending trial period. Please contact Wilenny team."
+msgstr ""
 
 #. js-lingui-id: 5g78zo
 #: src/pages/settings/members/SettingsWorkspaceMember.tsx
@@ -13430,8 +13582,51 @@ msgstr "Her normal nesne, tüm nesnelere erişimi izler. Gelişmiş nesnelerin, 
 
 #. js-lingui-id: SpXUci
 #: src/modules/applications/utils/getStandardApplicationReadme.ts
+#~ msgid ""
+#~ "Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+#~ "\n"
+#~ "## ✨ What you get\n"
+#~ "\n"
+#~ "- **People & Companies**: your contacts and the accounts they belong to\n"
+#~ "- **Opportunities**: your sales pipeline, stage by stage\n"
+#~ "- **Notes & Tasks**: activity and follow-ups attached to any record\n"
+#~ "- **Emails & Calendar events**: synced from your connected accounts and linked to the right records\n"
+#~ "- **Workflows & Dashboards**: automation and reporting on top of your data\n"
+#~ "\n"
+#~ "## 📌 Good to know\n"
+#~ "\n"
+#~ "- Installed on every workspace and maintained by Twenty\n"
+#~ "- Cannot be uninstalled: the rest of the workspace is built on it\n"
+#~ "- Your own objects, fields and layouts live in the **Custom** app\n"
+#~ "\n"
+#~ "## 💳 Billing\n"
+#~ "\n"
+#~ "**Free**: no credits, no metering."
+#~ msgstr ""
+#~ "Her Twenty çalışma alanı bu uygulamayla başlar. CRM'inizin yapısını tanımlar: temel nesneleri, bunların birbirleriyle nasıl ilişkilendiğini ve ekibinizin çalıştığı görünümleri ve kayıt sayfalarını. Pazaryeri uygulamaları, yapay zeka aracıları ve kendi özelleştirmeleriniz bunun üzerine inşa edilir.\n"
+#~ "\n"
+#~ "## ✨ Elde ettikleriniz\n"
+#~ "\n"
+#~ "- **Kişiler ve Şirketler**: kişileriniz ve ait oldukları hesaplar\n"
+#~ "- **Fırsatlar**: aşama aşama satış hattınız\n"
+#~ "- **Notlar ve Görevler**: herhangi bir kayda eklenen etkinlikler ve takipler\n"
+#~ "- **E-postalar ve Takvim etkinlikleri**: bağlı hesaplarınızdan eşitlenen ve doğru kayıtlara bağlanan öğeler\n"
+#~ "- **İş Akışları ve Panolar**: verileriniz üzerinde otomasyon ve raporlama\n"
+#~ "\n"
+#~ "## 📌 Bilmeniz gerekenler\n"
+#~ "\n"
+#~ "- Her çalışma alanında yüklüdür ve Twenty tarafından sürdürülür\n"
+#~ "- Kaldırılamaz: çalışma alanının geri kalanı bunun üzerine kuruludur\n"
+#~ "- Kendi nesneleriniz, alanlarınız ve düzenleriniz **Custom** uygulamasında yer alır\n"
+#~ "\n"
+#~ "## 💳 Faturalandırma\n"
+#~ "\n"
+#~ "**Ücretsiz**: kredi yok, kullanım ölçümü yok."
+
+#. js-lingui-id: ZOgimd
+#: src/modules/applications/utils/getStandardApplicationReadme.ts
 msgid ""
-"Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+"Every Wilenny workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
 "\n"
 "## ✨ What you get\n"
 "\n"
@@ -13443,7 +13638,7 @@ msgid ""
 "\n"
 "## 📌 Good to know\n"
 "\n"
-"- Installed on every workspace and maintained by Twenty\n"
+"- Installed on every workspace and maintained by Wilenny\n"
 "- Cannot be uninstalled: the rest of the workspace is built on it\n"
 "- Your own objects, fields and layouts live in the **Custom** app\n"
 "\n"
@@ -13451,25 +13646,6 @@ msgid ""
 "\n"
 "**Free**: no credits, no metering."
 msgstr ""
-"Her Twenty çalışma alanı bu uygulamayla başlar. CRM'inizin yapısını tanımlar: temel nesneleri, bunların birbirleriyle nasıl ilişkilendiğini ve ekibinizin çalıştığı görünümleri ve kayıt sayfalarını. Pazaryeri uygulamaları, yapay zeka aracıları ve kendi özelleştirmeleriniz bunun üzerine inşa edilir.\n"
-"\n"
-"## ✨ Elde ettikleriniz\n"
-"\n"
-"- **Kişiler ve Şirketler**: kişileriniz ve ait oldukları hesaplar\n"
-"- **Fırsatlar**: aşama aşama satış hattınız\n"
-"- **Notlar ve Görevler**: herhangi bir kayda eklenen etkinlikler ve takipler\n"
-"- **E-postalar ve Takvim etkinlikleri**: bağlı hesaplarınızdan eşitlenen ve doğru kayıtlara bağlanan öğeler\n"
-"- **İş Akışları ve Panolar**: verileriniz üzerinde otomasyon ve raporlama\n"
-"\n"
-"## 📌 Bilmeniz gerekenler\n"
-"\n"
-"- Her çalışma alanında yüklüdür ve Twenty tarafından sürdürülür\n"
-"- Kaldırılamaz: çalışma alanının geri kalanı bunun üzerine kuruludur\n"
-"- Kendi nesneleriniz, alanlarınız ve düzenleriniz **Custom** uygulamasında yer alır\n"
-"\n"
-"## 💳 Faturalandırma\n"
-"\n"
-"**Ücretsiz**: kredi yok, kullanım ölçümü yok."
 
 #. js-lingui-id: PsQmAw
 #: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityVisibilitySettings.tsx
@@ -13495,6 +13671,45 @@ msgstr "Her şey"
 
 #. js-lingui-id: BnV3Mw
 #: src/modules/applications/utils/getCustomApplicationReadme.ts
+#~ msgid ""
+#~ "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
+#~ "\n"
+#~ "## ✨ What you get\n"
+#~ "\n"
+#~ "- **Custom objects and fields**: your own data model, next to the standard objects\n"
+#~ "- **Views, navigation items and record layouts**: the screens that shape how your team works\n"
+#~ "- **Logic functions, front components and agents**: automation and extensions specific to this workspace\n"
+#~ "\n"
+#~ "## 📌 Good to know\n"
+#~ "\n"
+#~ "- Created with your workspace and unique to it\n"
+#~ "- Cannot be uninstalled: it holds your workspace's customizations\n"
+#~ "- Customizations you make from the Twenty interface are saved here automatically\n"
+#~ "\n"
+#~ "## 💳 Billing\n"
+#~ "\n"
+#~ "**Free**: no credits, no metering."
+#~ msgstr ""
+#~ "Doğrudan bu çalışma alanında oluşturduğunuz her şey burada yer alır. Standart uygulamanın üzerine eklediğiniz her nesne, alan, görünüm veya otomasyon Özel altında gruplanır; böylece şema değişiklikleriniz, arayüz değişiklikleriniz ve çalışma alanına özgü mantığınız tek bir yerde kalır.\n"
+#~ "\n"
+#~ "## ✨ Elde ettikleriniz\n"
+#~ "\n"
+#~ "- **Özel nesneler ve alanlar**: standart nesnelerin yanında kendi veri modeliniz\n"
+#~ "- **Görünümler, gezinme öğeleri ve kayıt düzenleri**: ekibinizin çalışma şeklini belirleyen ekranlar\n"
+#~ "- **Mantık işlevleri, ön uç bileşenleri ve aracılar**: bu çalışma alanına özgü otomasyon ve uzantılar\n"
+#~ "\n"
+#~ "## 📌 Bilmeniz gerekenler\n"
+#~ "\n"
+#~ "- Çalışma alanınızla birlikte oluşturulur ve ona özeldir\n"
+#~ "- Kaldırılamaz: çalışma alanınızın özelleştirmelerini barındırır\n"
+#~ "- Twenty arayüzünden yaptığınız özelleştirmeler otomatik olarak buraya kaydedilir\n"
+#~ "\n"
+#~ "## 💳 Faturalandırma\n"
+#~ "\n"
+#~ "**Ücretsiz**: kredi yok, kullanım ölçümü yok."
+
+#. js-lingui-id: DMjYRW
+#: src/modules/applications/utils/getCustomApplicationReadme.ts
 msgid ""
 "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
 "\n"
@@ -13508,29 +13723,12 @@ msgid ""
 "\n"
 "- Created with your workspace and unique to it\n"
 "- Cannot be uninstalled: it holds your workspace's customizations\n"
-"- Customizations you make from the Twenty interface are saved here automatically\n"
+"- Customizations you make from the Wilenny interface are saved here automatically\n"
 "\n"
 "## 💳 Billing\n"
 "\n"
 "**Free**: no credits, no metering."
 msgstr ""
-"Doğrudan bu çalışma alanında oluşturduğunuz her şey burada yer alır. Standart uygulamanın üzerine eklediğiniz her nesne, alan, görünüm veya otomasyon Özel altında gruplanır; böylece şema değişiklikleriniz, arayüz değişiklikleriniz ve çalışma alanına özgü mantığınız tek bir yerde kalır.\n"
-"\n"
-"## ✨ Elde ettikleriniz\n"
-"\n"
-"- **Özel nesneler ve alanlar**: standart nesnelerin yanında kendi veri modeliniz\n"
-"- **Görünümler, gezinme öğeleri ve kayıt düzenleri**: ekibinizin çalışma şeklini belirleyen ekranlar\n"
-"- **Mantık işlevleri, ön uç bileşenleri ve aracılar**: bu çalışma alanına özgü otomasyon ve uzantılar\n"
-"\n"
-"## 📌 Bilmeniz gerekenler\n"
-"\n"
-"- Çalışma alanınızla birlikte oluşturulur ve ona özeldir\n"
-"- Kaldırılamaz: çalışma alanınızın özelleştirmelerini barındırır\n"
-"- Twenty arayüzünden yaptığınız özelleştirmeler otomatik olarak buraya kaydedilir\n"
-"\n"
-"## 💳 Faturalandırma\n"
-"\n"
-"**Ücretsiz**: kredi yok, kullanım ölçümü yok."
 
 #. js-lingui-id: LG6l5T
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UserTableColumn.tsx
@@ -13660,6 +13858,11 @@ msgstr "Ayrıntıları genişlet"
 msgid "Expand folder"
 msgstr "Klasörü genişlet"
 
+#. js-lingui-id: IQ/TMS
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Expand page"
+msgstr ""
+
 #. js-lingui-id: CM8OoE
 #: src/modules/side-panel/pages/rich-text-page/hooks/useExpandRichTextSidePanelPage.ts
 #: src/modules/side-panel/routing/hooks/useExpandRecordSidePanelPage.ts
@@ -13767,6 +13970,16 @@ msgstr "Bu iş akışının ne yaptığını adım adım açıkla."
 #: src/pages/settings/developers/tabs/SettingsDevelopersCliTab.tsx
 msgid "Explore your data"
 msgstr "Verilerinizi keşfedin"
+
+#. js-lingui-id: 4RiR6c
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Export as HTML"
+msgstr ""
+
+#. js-lingui-id: lIMtoX
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Export as Markdown"
+msgstr ""
 
 #. js-lingui-id: 2KAI4N
 #: src/modules/settings/roles/role-permissions/permission-flags/hooks/useActionRolePermissionFlagConfig.ts
@@ -14082,8 +14295,6 @@ msgid "Failed to fetch client config"
 msgstr "İstemci yapılandırması alınamadı"
 
 #. js-lingui-id: MkZ/9G
-#. placeholder {0}: response.status
-#. placeholder {1}: response.statusText
 #: src/modules/client-config/utils/getClientConfig.ts
 msgid "Failed to fetch client config: {0} {1}"
 msgstr "İstemci yapılandırması alınamadı: {0} {1}"
@@ -14117,7 +14328,6 @@ msgid "Failed to get response"
 msgstr "Yanıt alınamadı"
 
 #. js-lingui-id: HJd0J5
-#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/hooks/useHandleImpersonate.ts
 msgid "Failed to impersonate user. {0}"
 msgstr "Kullanıcı adına işlem yapılamadı. {0}"
@@ -14160,7 +14370,6 @@ msgid "Failed to load billing plans"
 msgstr "Faturalandırma planları yüklenemedi"
 
 #. js-lingui-id: mvgFp1
-#. placeholder {0}: error.message
 #: src/modules/front-components/components/FrontComponentRendererContent.tsx
 msgid "Failed to load front component: {0}"
 msgstr "Front bileşeni yüklenemedi: {0}"
@@ -14328,7 +14537,6 @@ msgid "Failed to set maintenance mode."
 msgstr "Bakım modu ayarlanamadı."
 
 #. js-lingui-id: dfZQdQ
-#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "Failed to start the export. {0}"
 msgstr "Dışa aktarma başlatılamadı. {0}"
@@ -14364,7 +14572,6 @@ msgid "Failed to update default model"
 msgstr "Varsayılan model güncellenemedi"
 
 #. js-lingui-id: 7BaAmr
-#. placeholder {0}: error.message
 #: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
 msgid "Failed to update feature flag. {0}"
 msgstr "Özellik bayrağı güncellenemedi. {0}"
@@ -14443,7 +14650,6 @@ msgid "Failed to upgrade the application."
 msgstr "Uygulama yükseltilemedi."
 
 #. js-lingui-id: cM8q3k
-#. placeholder {0}: file.name
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
 msgid "Failed to upload \"{0}\""
 msgstr "\"{0}\" yüklenemedi"
@@ -14581,7 +14787,6 @@ msgid "Field \"{fieldName}\" not found"
 msgstr "\"{fieldName}\" alanı bulunamadı"
 
 #. js-lingui-id: cdSPqd
-#. placeholder {0}: fieldMetadata.name
 #: src/modules/object-record/graphql/record-gql-fields/utils/generateDepthRecordGqlFieldsFromFields.ts
 msgid "Field {0} is missing, please refresh the page. If the problem persists, please contact support."
 msgstr "{0} alanı eksik, lütfen sayfayı yenileyin. Sorun devam ederse lütfen destek ekibiyle iletişime geçin."
@@ -14597,8 +14802,6 @@ msgid "Field deleted"
 msgstr "Alan silindi"
 
 #. js-lingui-id: 24y0Kh
-#. placeholder {0}: fieldValidationDefinition.value
-#. placeholder {1}: fieldValidationDefinition.flags ?? ''
 #: src/modules/spreadsheet-import/utils/dataMutations.ts
 msgid "Field did not match the regex /{0}/{1} "
 msgstr "Alan, /{0}/{1} regex'iyle eşleşmedi "
@@ -14789,8 +14992,7 @@ msgid "file"
 msgstr "dosya"
 
 #. js-lingui-id: J2eKUI
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
-#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "File"
 msgstr "Dosya"
 
@@ -14832,7 +15034,6 @@ msgid "File Storage"
 msgstr "Dosya Depolama"
 
 #. js-lingui-id: WPiFwT
-#. placeholder {0}: putResponse.status
 #: src/modules/file/utils/putFileToUploadTarget.ts
 msgid "File upload failed ({0})."
 msgstr "Dosya yükleme başarısız oldu ({0})."
@@ -15156,7 +15357,6 @@ msgid "Follow what happens in your workspace: record changes, app logs, webhook 
 msgstr "Çalışma alanınızda gerçekleşenleri takip edin: kayıt değişiklikleri, uygulama günlükleri, webhook çağrıları, güvenlik olayları ve kullanım."
 
 #. js-lingui-id: cG+zzj
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathsSection.tsx
 msgid "Follows {0}"
 msgstr "{0} izler"
@@ -15370,7 +15570,6 @@ msgid "From"
 msgstr "Kimden"
 
 #. js-lingui-id: DHlfWg
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "From {0}, you will be charged {priceLabel}."
 msgstr "{0} tarihinden itibaren sizden {priceLabel} ücret alınacak."
@@ -15688,8 +15887,13 @@ msgstr "Kuruluş Anahtarı Edinin"
 
 #. js-lingui-id: tSEBGq
 #: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
-msgid "Get push notifications on this device when you are not looking at Twenty"
-msgstr "Twenty'ye bakmadığınızda bu cihazda anlık bildirimler alın"
+#~ msgid "Get push notifications on this device when you are not looking at Twenty"
+#~ msgstr "Twenty'ye bakmadığınızda bu cihazda anlık bildirimler alın"
+
+#. js-lingui-id: YdHCSm
+#: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
+msgid "Get push notifications on this device when you are not looking at Wilenny"
+msgstr ""
 
 #. js-lingui-id: NXEW3h
 #: src/pages/onboarding/InviteTeam.tsx
@@ -15935,7 +16139,7 @@ msgid "grid"
 msgstr "ızgara"
 
 #. js-lingui-id: gWA5iK
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Grid of rows and columns"
 msgstr "Satır ve sütun ızgarası"
 
@@ -15946,6 +16150,11 @@ msgstr "Satır ve sütun ızgarası"
 #: src/modules/settings/admin-panel/config-variables/components/ConfigVariableOptionsDropdownContent.tsx
 msgid "Group"
 msgstr "Grup"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.groupBy"
+msgstr ""
 
 #. js-lingui-id: ALoP4W
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownRecordGroupFieldsContent.tsx
@@ -16137,26 +16346,17 @@ msgid "Heading"
 msgstr "Başlık"
 
 #. js-lingui-id: lXKZGw
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 1"
 msgstr ""
 
 #. js-lingui-id: El7NbA
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 2"
 msgstr ""
 
 #. js-lingui-id: SFN6dN
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 3"
 msgstr ""
 
@@ -16219,8 +16419,13 @@ msgstr "Yardım merkezi"
 
 #. js-lingui-id: GY8MUv
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Help improve Twenty"
-msgstr "Twenty'yi geliştirmeye yardımcı olun"
+#~ msgid "Help improve Twenty"
+#~ msgstr "Twenty'yi geliştirmeye yardımcı olun"
+
+#. js-lingui-id: h2SZ8A
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Help improve Wilenny"
+msgstr ""
 
 #. js-lingui-id: tIb8bD
 #: src/modules/ai-chat/constants/AiChatAssistantAvatarShapeLabels.ts
@@ -16265,7 +16470,6 @@ msgid "Hide"
 msgstr "Gizle"
 
 #. js-lingui-id: LqWHk1
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownVisibleFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Hide {0}"
@@ -16316,7 +16520,6 @@ msgid "Hide for good"
 msgstr "Kalıcı olarak gizle"
 
 #. js-lingui-id: CbeJV4
-#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Hide group {0}"
 msgstr "{0} grubunu gizle"
@@ -16351,15 +16554,25 @@ msgstr "Sistem dizinlerini gizle"
 msgid "High"
 msgstr "Yüksek"
 
+#. js-lingui-id: gtEbeW
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Highlight"
+msgstr ""
+
 #. js-lingui-id: xq2p7Z
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Highlighted quotation"
 msgstr "Vurgulanmış alıntı"
 
 #. js-lingui-id: 1ETc0T
 #: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Hire a partner to help you implement and customize Twenty."
-msgstr "Twenty’yi kurmanıza ve özelleştirmenize yardımcı olması için bir iş ortağı tutun."
+#~ msgid "Hire a partner to help you implement and customize Twenty."
+#~ msgstr "Twenty’yi kurmanıza ve özelleştirmenize yardımcı olması için bir iş ortağı tutun."
+
+#. js-lingui-id: 7R0HKj
+#: src/pages/settings/community/SettingsCommunity.tsx
+msgid "Hire a partner to help you implement and customize Wilenny."
+msgstr ""
 
 #. js-lingui-id: tzpoU2
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
@@ -16381,6 +16594,11 @@ msgstr "Ana Sayfa varsayılan adına, simgesine, bölümlerine ve öğelerine ge
 #: src/modules/page-layout/utils/getWidgetTitle.ts
 #: src/modules/side-panel/pages/page-layout/constants/GraphTypeInformation.ts
 msgid "Horizontal Bar Chart"
+msgstr ""
+
+#. js-lingui-id: ipm1Dq
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Horizontal rule"
 msgstr ""
 
 #. js-lingui-id: 8e0cQ8
@@ -16696,10 +16914,7 @@ msgid "image"
 msgstr "görsel"
 
 #. js-lingui-id: hG89Ed
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
-#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
-#: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Image"
 msgstr "Görsel"
 
@@ -16873,8 +17088,13 @@ msgstr "JetBrains ayarlarından MCP yapılandırmasını içe aktarın veya ekle
 
 #. js-lingui-id: LHHO6e
 #: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
-msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
-msgstr "Ekli dosyaları Twenty'ye içe aktarın. Hangi kayıtları içerdiklerini belirleyin ve çalışma alanını bunlara göre şekillendirin: uygun nesneleri ve alanları yeniden kullanın, eksik olanları ekleyin, ardından kayıtları oluşturun ve birbirine bağlayın."
+#~ msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+#~ msgstr "Ekli dosyaları Twenty'ye içe aktarın. Hangi kayıtları içerdiklerini belirleyin ve çalışma alanını bunlara göre şekillendirin: uygun nesneleri ve alanları yeniden kullanın, eksik olanları ekleyin, ardından kayıtları oluşturun ve birbirine bağlayın."
+
+#. js-lingui-id: ykbzFx
+#: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
+msgid "Import the attached files into Wilenny. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgstr ""
 
 #. js-lingui-id: vXTVX9
 #: src/pages/onboarding/ImportContacts.tsx
@@ -17154,6 +17374,26 @@ msgstr "Bir JSON girişi girin, ardından \"Fonksiyonu Çalıştır\"a basın."
 msgid "Insert action"
 msgstr "Eylem ekle"
 
+#. js-lingui-id: 3Lcj6W
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Insert an image"
+msgstr ""
+
+#. js-lingui-id: 1T6HI8
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Insert block"
+msgstr ""
+
+#. js-lingui-id: p4uoxP
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Insert block at end"
+msgstr ""
+
+#. js-lingui-id: +fH/Zw
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandle.tsx
+msgid "Insert block below"
+msgstr ""
+
 #. js-lingui-id: CoIXZj
 #: src/modules/activities/emails/components/CampaignVariablePicker.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdown.tsx
@@ -17401,7 +17641,6 @@ msgid "Invalid cron expression: {errorMessage}"
 msgstr "Geçersiz cron ifadesi: {errorMessage}"
 
 #. js-lingui-id: L/FNHX
-#. placeholder {0}: parts.length
 #: src/utils/cron-to-human/utils/parseCronExpression.ts
 msgid "Invalid cron expression. Expected 4-6 fields, got {0}"
 msgstr "Geçersiz cron ifadesi. 4-6 alan bekleniyordu, {0} alan alındı"
@@ -17471,7 +17710,6 @@ msgid "Invalid emails: {invalidEmailsList}"
 msgstr "Geçersiz e-postalar: {invalidEmailsList}"
 
 #. js-lingui-id: 4D6/HO
-#. placeholder {0}: samlMetadataParsed.reason
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
 msgid "Invalid file: {0}"
 msgstr "Geçersiz dosya: {0}"
@@ -17563,7 +17801,6 @@ msgid "Invite as"
 msgstr "Şu olarak davet et"
 
 #. js-lingui-id: n+SzcH
-#. placeholder {0}: getRecordShareAccessLevelLabel(value)
 #: src/modules/object-record/record-sharing/components/RecordSharingInvitationAccessPicker.tsx
 msgid "Invite as {0}"
 msgstr "{0} olarak davet et"
@@ -17764,6 +18001,7 @@ msgstr "İtalyanca"
 
 #. js-lingui-id: pzutoc
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Italic"
 msgstr "İtalik"
 
@@ -17945,6 +18183,11 @@ msgstr "Bu düğüm başarısız olsa bile sonraki düğümleri yürütmeye deva
 msgid "Keep it"
 msgstr "Sakla"
 
+#. js-lingui-id: 0NA4b3
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Keep my version"
+msgstr ""
+
 #. js-lingui-id: AHYRpC
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my clicks"
@@ -17963,8 +18206,14 @@ msgstr "E-posta açmalarımı ve tıklamalarımı izlemeye devam et"
 #. js-lingui-id: TOIQKe
 #: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
 #: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-msgid "Keep Twenty"
-msgstr "Twenty'yi Koru"
+#~ msgid "Keep Twenty"
+#~ msgstr "Twenty'yi Koru"
+
+#. js-lingui-id: PfKYv3
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+msgid "Keep Wilenny"
+msgstr ""
 
 #. js-lingui-id: PIXdFZ
 #: src/modules/settings-form-ai/components/SettingsFormAiKeptFieldEdit.tsx
@@ -18100,7 +18349,7 @@ msgid "Large heading that hides its content"
 msgstr "İçeriğini gizleyen büyük başlık"
 
 #. js-lingui-id: 59o/ag
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Large section heading"
 msgstr ""
 
@@ -18235,7 +18484,6 @@ msgid "Last active {lastActive}"
 msgstr "En son aktif {lastActive}"
 
 #. js-lingui-id: vmfZix
-#. placeholder {0}: details.join(' · ')
 #: src/modules/settings/profile/devices/components/SettingsProfileDevicesSection.tsx
 msgid "Last active {lastActive} · {0}"
 msgstr "En son aktif {lastActive} · {0}"
@@ -18322,7 +18570,6 @@ msgid "Last signed in"
 msgstr "Son oturum açma"
 
 #. js-lingui-id: ElUyt8
-#. placeholder {0}: mcpServer.toolsSyncError
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerToolsSection.tsx
 msgid "Last sync failed: {0}"
 msgstr "Son senkronizasyon başarısız oldu: {0}"
@@ -18346,7 +18593,6 @@ msgid "Last updated"
 msgstr "Son güncelleme"
 
 #. js-lingui-id: oIDTlg
-#. placeholder {0}: document.lastUpdatedLabel
 #: src/modules/settings/legal/components/DpaDocumentPreview.tsx
 msgid "Last Updated: {0}"
 msgstr "Son Güncelleme: {0}"
@@ -18440,7 +18686,6 @@ msgid "Layout customization menu"
 msgstr "Düzen özelleştirmesi menüsü"
 
 #. js-lingui-id: uQ0+Yc
-#. placeholder {0}: tab.layoutMode
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Layout mode: {0}"
 msgstr "Düzen modu: {0}"
@@ -18625,7 +18870,6 @@ msgid "Level"
 msgstr "Düzey"
 
 #. js-lingui-id: BCFc3b
-#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Level {0} name"
 msgstr "Düzey {0} adı"
@@ -18898,7 +19142,7 @@ msgid "List widget"
 msgstr "Liste bileşeni"
 
 #. js-lingui-id: PP59jq
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "List with checkboxes"
 msgstr "Onay kutulu liste"
 
@@ -18939,6 +19183,11 @@ msgstr ""
 #: src/modules/settings/data-model/objects/forms/components/SettingsDataModelObjectAboutForm.tsx
 msgid "Listings"
 msgstr "Listeler"
+
+#. js-lingui-id: h16FyT
+#: src/modules/pages/constants/pageBlockMenuItems.ts
+msgid "Lists"
+msgstr ""
 
 #. js-lingui-id: A/ArJw
 #: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
@@ -18983,6 +19232,11 @@ msgstr "Daha fazla sohbet yükle"
 msgid "Load more conversations"
 msgstr "Daha fazla sohbet yükle"
 
+#. js-lingui-id: dhkc7F
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Load server version"
+msgstr ""
+
 #. js-lingui-id: CZGQgK
 #: src/modules/ai/utils/tool-display/getToolDisplayMessage.ts
 msgid "Loaded {formattedNames}"
@@ -19022,6 +19276,16 @@ msgstr "Sohbet yükleniyor…"
 #: src/modules/activities/files/components/DocumentViewer.tsx
 msgid "Loading csv ... "
 msgstr "Veri dosyası (csv) yükleniyor ... "
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.loading"
+msgstr ""
+
+#. js-lingui-id: CBNqVS
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "Loading database"
+msgstr ""
 
 #. js-lingui-id: Zzca95
 #: src/modules/activities/files/components/AttachmentList.tsx
@@ -19072,6 +19336,16 @@ msgstr "Daha fazla sohbet yükleniyor..."
 #: src/modules/ui/input/components/IconPicker.tsx
 msgid "Loading more..."
 msgstr "Daha fazla yükleniyor..."
+
+#. js-lingui-id: NrRDQy
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Loading page…"
+msgstr ""
+
+#. js-lingui-id: qo/SNx
+#: src/pages/pages/PagesPage.tsx
+msgid "Loading pages…"
+msgstr ""
 
 #. js-lingui-id: nSgEqx
 #: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
@@ -19134,9 +19408,7 @@ msgid "Loading..."
 msgstr "Yükleniyor..."
 
 #. js-lingui-id: Pwqkdw
-#: src/modules/ai-chat/usage/utils/getAiChatUsageLabel.ts
-#: src/modules/page-layout/widgets/chat-threads/components/ChatThreadsCard.tsx
-#: src/modules/settings/billing/components/internal/SettingsBillingLimitSpenderOptionList.tsx
+#: src/modules/pages/components/PageEditor.tsx
 msgid "Loading…"
 msgstr "Yükleniyor…"
 
@@ -19171,6 +19443,11 @@ msgstr "Konum"
 #: src/modules/settings/data-model/graph-overview/components/SettingsDataModelOverview.tsx
 msgid "Lock diagram"
 msgstr "Diyagramı kilitle"
+
+#. js-lingui-id: QCUruS
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Lock page"
+msgstr ""
 
 #. js-lingui-id: B6ANJW
 #: src/modules/ai-chat/suggested-prompts/default-suggested-prompts.ts
@@ -19357,8 +19634,13 @@ msgstr "Mn"
 
 #. js-lingui-id: PcJKDa
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
-msgstr "{browserLabel}, Twenty izin verse bile bildirimleri engelleyebilir. Bildirimler'i açın, {settingsEntryLabel} seçeneğini belirleyin ve Bildirimlere izin ver'i açın. Odak açıksa kapatın. Ardından bir test gönderin."
+#~ msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+#~ msgstr "{browserLabel}, Twenty izin verse bile bildirimleri engelleyebilir. Bildirimler'i açın, {settingsEntryLabel} seçeneğini belirleyin ve Bildirimlere izin ver'i açın. Odak açıksa kapatın. Ardından bir test gönderin."
+
+#. js-lingui-id: ahyLGx
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "macOS can block notifications even when {browserLabel} allows Wilenny. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+msgstr ""
 
 #. js-lingui-id: MsaCqr
 #: src/modules/settings/accounts/components/SettingsAccountsConnectionForm.tsx
@@ -19430,7 +19712,6 @@ msgid "Manage blocklist"
 msgstr "Engelleme listesini yönet"
 
 #. js-lingui-id: GDz4fg
-#. placeholder {0}: provider.displayName
 #: src/pages/settings/applications/tabs/SettingsApplicationConnectionsSection.tsx
 msgid "Manage connections used by this app to call {0}."
 msgstr "Bu uygulamanın {0} çağırmak için kullandığı bağlantıları yönetin."
@@ -19625,7 +19906,6 @@ msgid "Marketplace catalog synchronization started."
 msgstr "Pazar yeri kataloğu eşitlemesi başlatıldı."
 
 #. js-lingui-id: 8r6vNs
-#. placeholder {0}: fieldLabel ?? ''
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UnmatchColumn.tsx
 msgid "Match {0} ({unmatchedCount} Unmatched)"
 msgstr "Eşleştir {0} ({unmatchedCount} Eşleşmeyen)"
@@ -19673,6 +19953,12 @@ msgstr "Maksimum çıktı pozitif bir tamsayı olmalıdır"
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Max range"
 msgstr "Maksimum aralık"
+
+#. js-lingui-id: y1IOr8
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Maximum depth of 6 levels reached"
+msgstr ""
 
 #. js-lingui-id: DBiUDH
 #: src/modules/settings/data-model/fields/forms/components/SettingsDataModelFieldMaxValuesForm.tsx
@@ -19796,6 +20082,11 @@ msgstr "Ben / {dynamicValueLabel}"
 msgid "Measure engagement on the campaigns this workspace sends"
 msgstr "Bu çalışma alanının gönderdiği kampanyalardaki etkileşimi ölçün"
 
+#. js-lingui-id: xYilR2
+#: src/modules/pages/constants/pageBlockMenuItems.ts
+msgid "Media"
+msgstr ""
+
 #. js-lingui-id: 62uGRa
 #: src/modules/media-access/components/MediaAccessIndicator.tsx
 msgid "Media access enabled"
@@ -19822,7 +20113,7 @@ msgid "Medium heading that hides its content"
 msgstr "İçeriğini gizleyen orta boy başlık"
 
 #. js-lingui-id: IAcjOi
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Medium section heading"
 msgstr ""
 
@@ -20213,13 +20504,11 @@ msgid "Model"
 msgstr "Model"
 
 #. js-lingui-id: bC/dq9
-#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
 msgid "Model \"{0}\" added"
 msgstr "Model \"{0}\" eklendi"
 
 #. js-lingui-id: dpLl7b
-#. placeholder {0}: modelToRemove.label
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Model \"{0}\" removed"
 msgstr "Model \"{0}\" kaldırıldı"
@@ -20257,8 +20546,13 @@ msgstr "Model katmanı · izin verilen bir modele geçer"
 
 #. js-lingui-id: iaurWj
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Model used when you chat with Twenty"
-msgstr "Twenty ile sohbet ettiğinizde kullanılan model"
+#~ msgid "Model used when you chat with Twenty"
+#~ msgstr "Twenty ile sohbet ettiğinizde kullanılan model"
+
+#. js-lingui-id: l+s9dC
+#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
+msgid "Model used when you chat with Wilenny"
+msgstr ""
 
 #. js-lingui-id: //nm2/
 #: src/modules/settings/ai/constants/SettingsAiPage.ts
@@ -20459,6 +20753,9 @@ msgstr "Çoğunlukla boş"
 #. js-lingui-id: 3Ib6FN
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuContainerReorderOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Move down"
 msgstr "Aşağı taşı"
 
@@ -20502,7 +20799,8 @@ msgid "Move through list items"
 msgstr "Liste öğeleri arasında gezin"
 
 #. js-lingui-id: mcfB2A
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Move to"
 msgstr "Şuraya taşı"
 
@@ -20540,6 +20838,9 @@ msgstr "Yeni {planLabel} planına geçilsin mi?"
 #. js-lingui-id: QyioBP
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuContainerReorderOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Move up"
 msgstr "Yukarı taşı"
 
@@ -20760,7 +21061,6 @@ msgid "Name should start with a letter."
 msgstr "İsim bir harfle başlamalıdır."
 
 #. js-lingui-id: UVRlfm
-#. placeholder {0}: record.key
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Name: {0}"
 msgstr "Ad: {0}"
@@ -20832,6 +21132,11 @@ msgstr "Girdi gerekiyor"
 msgid "Needs your attention"
 msgstr "Dikkatiniz gerekiyor"
 
+#. js-lingui-id: NYbsn7
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Nest"
+msgstr ""
+
 #. js-lingui-id: wW3b68
 #: src/modules/log-console/constants/LogConsoleSources.tsx
 #: src/modules/log-console/constants/LogConsoleWebhookStatusColumn.tsx
@@ -20869,8 +21174,13 @@ msgstr "Oturum açma sırasında asla gösterilmez. Üyeler çalışma alanı UR
 
 #. js-lingui-id: 3JnA+j
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Never, by Twenty or providers"
-msgstr "Twenty veya sağlayıcılar tarafından asla"
+#~ msgid "Never, by Twenty or providers"
+#~ msgstr "Twenty veya sağlayıcılar tarafından asla"
+
+#. js-lingui-id: jejANt
+#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
+msgid "Never, by Wilenny or providers"
+msgstr ""
 
 #. js-lingui-id: isRobC
 #: src/modules/ai-chat/messages/components/AiChatMessage.tsx
@@ -20885,7 +21195,6 @@ msgid "New"
 msgstr "Yeni"
 
 #. js-lingui-id: 6WSYbN
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/hooks/useOpenRecordInSidePanel.ts
 msgid "New {0}"
 msgstr "Yeni {0}"
@@ -21084,10 +21393,20 @@ msgstr "Yeni not"
 msgid "New Object"
 msgstr "Yeni Nesne"
 
+#. js-lingui-id: fos4db
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "New page"
+msgstr ""
+
 #. js-lingui-id: 7vhWI8
 #: src/pages/auth/PasswordReset.tsx
 msgid "New Password"
 msgstr "Yeni Parola"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.newRowPlaceholder"
+msgstr ""
 
 #. js-lingui-id: b7dIer
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideNewRuleButton.tsx
@@ -21132,6 +21451,11 @@ msgstr "Yeni SSO Yapılandırması"
 #: src/pages/settings/security/SettingsSecuritySsoIdentifyProvider.tsx
 msgid "New SSO provider"
 msgstr "Yeni SSO sağlayıcısı"
+
+#. js-lingui-id: /n7rj5
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "New sub-page"
+msgstr ""
 
 #. js-lingui-id: 3YvS+c
 #: src/modules/navigation/components/MainNavigationDrawerAddTabButton.tsx
@@ -21305,6 +21629,11 @@ msgstr "Hayır"
 #: src/modules/ui/input/components/SelectInput.tsx
 msgid "No {clearLabel}"
 msgstr "{clearLabel} yok"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.ungrouped"
+msgstr ""
 
 #. js-lingui-id: xUXmJM
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MorphRelationManyToOneFieldInput.tsx
@@ -21931,6 +22260,11 @@ msgstr "Seçenek bulunamadı"
 msgid "No options found"
 msgstr "Seçenek bulunamadı"
 
+#. js-lingui-id: giozNf
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "No other pages"
+msgstr ""
+
 #. js-lingui-id: XRc1G9
 #: src/modules/ai-chat/message-content/components/TerminalOutput.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminChatToolCallPart.tsx
@@ -21947,6 +22281,11 @@ msgstr "Çıktı yok"
 #: src/modules/workflow/workflow-steps/workflow-actions/mcp-tool-action/components/McpToolTestResult.tsx
 msgid "No output returned"
 msgstr "Çıktı döndürülmedi"
+
+#. js-lingui-id: TTM9lD
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "No pages yet"
+msgstr ""
 
 #. js-lingui-id: 20ONq7
 #: src/modules/settings/ai/components/SettingsToolParameterTable.tsx
@@ -22002,6 +22341,11 @@ msgstr "Bu iş akışını tetiklemek için bir kayda gerek yok"
 msgid "No record selected"
 msgstr "Kayıt Seçilmedi"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.emptyBoard"
+msgstr ""
+
 #. js-lingui-id: EqGTpW
 #: src/modules/ai-chat/composer/components/AiChatAddMenuRecordsPage.tsx
 #: src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx
@@ -22021,6 +22365,16 @@ msgstr "Filtre kriterleriyle eşleşen kayıt bulunamadı."
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "No records to review"
 msgstr "İncelenecek kayıt yok"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.empty"
+msgstr ""
+
+#. js-lingui-id: /7XRvQ
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "No records yet"
+msgstr ""
 
 #. js-lingui-id: AxHLth
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathsSection.tsx
@@ -22063,23 +22417,7 @@ msgid "No response from server"
 msgstr "Sunucudan yanıt yok"
 
 #. js-lingui-id: Ev2r9A
-#: src/modules/activities/emails/recipients/components/EmailRecipientSuggestionsDropdownContent.tsx
-#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterValueInput.tsx
-#: src/modules/log-console/components/LogConsoleToolbar.tsx
-#: src/modules/log-console/components/LogConsoleToolbar.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCountrySelect.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCurrencySelect.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownOptionSelect.tsx
-#: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
-#: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInputDropdownContent.tsx
-#: src/modules/object-record/record-table/record-table-header/components/RecordTableHeaderPlusButtonContent.tsx
-#: src/modules/object-record/select/components/MultipleSelectDropdown.tsx
-#: src/modules/page-layout/widgets/timeline/components/WidgetActionTimelineFilter.tsx
-#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
-#: src/modules/ui/input/components/internal/country/components/CountrySelect.tsx
-#: src/modules/ui/input/components/internal/currency/components/CurrencyPickerDropdownButton.tsx
-#: src/modules/ui/input/components/internal/phone/components/PhoneCountryPickerDropdownButton.tsx
-#: src/modules/views/components/ViewFieldsSearchDropdownSection.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "No results"
 msgstr "Sonuç Yok"
 
@@ -22751,8 +23089,7 @@ msgid "numbered"
 msgstr ""
 
 #. js-lingui-id: M3G9ZD
-#: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Numbered list"
 msgstr ""
 
@@ -22855,6 +23192,11 @@ msgstr "Nesne türü"
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionUpsertRecord.tsx
 msgid "Object unique fields"
 msgstr "Nesne benzersiz alanları"
+
+#. js-lingui-id: Oq4fl6
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "objects"
+msgstr ""
 
 #. js-lingui-id: B3toQF
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
@@ -22994,7 +23336,6 @@ msgid "on the {ordinalDay} of the month"
 msgstr "ayın {ordinalDay} günü"
 
 #. js-lingui-id: P5MEzQ
-#. placeholder {0}: lastDay ?? ''
 #: src/utils/cron-to-human/descriptors/getDayOfMonthDescription.ts
 msgid "on the {remainingDays} and {0} of the month"
 msgstr "ayın {remainingDays} ve {0} günlerinde"
@@ -23057,8 +23398,13 @@ msgstr "Her çalıştırma için bir tane"
 
 #. js-lingui-id: 1WZTTl
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
-msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
-msgstr "Tek bir abonelik, bir üretim örneğini ve olası bir hazırlık veya test örneğini çalıştıran bir Kuruluş anahtarı sağlar. Bir hazırlık veya test ortamı çalıştırmak için Twenty'yi ikinci bir sunucuya kurun, aynı Kuruluş anahtarıyla etkinleştirin ve ardından bu sunucuyu geliştirme örneği olarak kaydedin. Geliştirme örnekleri, ek faturalandırma olmadan premium özelliklerin kilidini açar ve üretim kullanıcı sayınıza dahil edilmez."
+#~ msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+#~ msgstr "Tek bir abonelik, bir üretim örneğini ve olası bir hazırlık veya test örneğini çalıştıran bir Kuruluş anahtarı sağlar. Bir hazırlık veya test ortamı çalıştırmak için Twenty'yi ikinci bir sunucuya kurun, aynı Kuruluş anahtarıyla etkinleştirin ve ardından bu sunucuyu geliştirme örneği olarak kaydedin. Geliştirme örnekleri, ek faturalandırma olmadan premium özelliklerin kilidini açar ve üretim kullanıcı sayınıza dahil edilmez."
+
+#. js-lingui-id: jMJJhN
+#: src/pages/settings/enterprise/SettingsEnterprise.tsx
+msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Wilenny on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+msgstr ""
 
 #. js-lingui-id: YO4da4
 #: src/modules/settings/admin-panel/constants/BillingArrangementStatusTags.ts
@@ -23128,8 +23474,13 @@ msgstr "Yalnızca kendi kaydını okuyan bir formül için"
 
 #. js-lingui-id: KsHGCA
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
-msgstr "Yalnızca bir Twenty iş ortağı sizi yönlendirdiyse. Uygulandıktan sonra değiştirilemez."
+#~ msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
+#~ msgstr "Yalnızca bir Twenty iş ortağı sizi yönlendirdiyse. Uygulandıktan sonra değiştirilemez."
+
+#. js-lingui-id: Rg37s4
+#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
+msgid "Only if a Wilenny partner referred you. Once applied, it can't be changed."
+msgstr ""
 
 #. js-lingui-id: aluwJP
 #: src/modules/settings/data-model/object-details/components/SettingsUpdateDataModelObjectAboutForm.tsx
@@ -23148,7 +23499,6 @@ msgid "only in {monthName}"
 msgstr "sadece {monthName} aylarında"
 
 #. js-lingui-id: VKB4PB
-#. placeholder {0}: lastMonth ?? ''
 #: src/utils/cron-to-human/descriptors/getMonthsDescription.ts
 msgid "only in {remainingMonths} and {0}"
 msgstr "sadece {remainingMonths} ve {0} aylarında"
@@ -23231,7 +23581,6 @@ msgid "Open"
 msgstr "Aç"
 
 #. js-lingui-id: awIyH2
-#. placeholder {0}: account.handle
 #: src/modules/getting-started/components/GettingStartedConnectedAccountSettingsButton.tsx
 msgid "Open {0} settings"
 msgstr "{0} ayarlarını aç"
@@ -23281,8 +23630,13 @@ msgstr "Sohbetleri şurada aç"
 
 #. js-lingui-id: n0vVgf
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
-msgstr "Twenty bağlayıcı adı ve MCP URL'si önceden doldurulmuş olarak Claude'u açın."
+#~ msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
+#~ msgstr "Twenty bağlayıcı adı ve MCP URL'si önceden doldurulmuş olarak Claude'u açın."
+
+#. js-lingui-id: RH/4Vm
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Claude with the Wilenny connector name and MCP URL prefilled."
+msgstr ""
 
 #. js-lingui-id: N4OQXf
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23296,8 +23650,13 @@ msgstr "Sohbeti aç"
 
 #. js-lingui-id: +n2jpB
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Cursor's MCP installer with the Twenty remote server config."
-msgstr "Twenty uzak sunucu yapılandırmasıyla Cursor'un MCP yükleyicisini açın."
+#~ msgid "Open Cursor's MCP installer with the Twenty remote server config."
+#~ msgstr "Twenty uzak sunucu yapılandırmasıyla Cursor'un MCP yükleyicisini açın."
+
+#. js-lingui-id: cmQ5je
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Cursor's MCP installer with the Wilenny remote server config."
+msgstr ""
 
 #. js-lingui-id: JvSHIq
 #: src/modules/getting-started/components/GettingStartedSidebarCard.tsx
@@ -23384,8 +23743,13 @@ msgstr "Kayıtları özel bir sayfada aç"
 
 #. js-lingui-id: q170S2
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Replit with the Twenty remote server config."
-msgstr "Twenty uzak sunucu yapılandırmasıyla Replit'i açın."
+#~ msgid "Open Replit with the Twenty remote server config."
+#~ msgstr "Twenty uzak sunucu yapılandırmasıyla Replit'i açın."
+
+#. js-lingui-id: Sakhg0
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Replit with the Wilenny remote server config."
+msgstr ""
 
 #. js-lingui-id: iMBVhp
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23419,13 +23783,18 @@ msgstr "Sistem ayarlarını açın"
 
 #. js-lingui-id: sBd/cl
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Twenty's official ChatGPT integration for your workspace."
-msgstr "Çalışma alanınız için Twenty'nin resmi ChatGPT entegrasyonunu açın."
+#~ msgid "Open Twenty's official ChatGPT integration for your workspace."
+#~ msgstr "Çalışma alanınız için Twenty'nin resmi ChatGPT entegrasyonunu açın."
 
 #. js-lingui-id: tirDue
 #: src/modules/log-console/constants/LogConsoleSources.tsx
 msgid "Open webhook settings"
 msgstr "Webhook ayarlarını aç"
+
+#. js-lingui-id: OCdDy1
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Wilenny's official ChatGPT integration for your workspace."
+msgstr ""
 
 #. js-lingui-id: oL8AXI
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesGeneralTab.tsx
@@ -23514,13 +23883,11 @@ msgid "Option"
 msgstr "Seçenek"
 
 #. js-lingui-id: liCRBs
-#. placeholder {0}: values.length + iteration
 #: src/modules/settings/data-model/fields/forms/select/utils/generateNewSelectOptionLabel.ts
 msgid "Option {0}"
 msgstr "Seçenek {0}"
 
 #. js-lingui-id: fgY76O
-#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Option {0} name"
 msgstr "Seçenek {0} adı"
@@ -23629,8 +23996,7 @@ msgid "ordered"
 msgstr ""
 
 #. js-lingui-id: Uci+Ph
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Ordered List"
 msgstr ""
 
@@ -23933,21 +24299,32 @@ msgstr "Paketleme"
 msgid "Padding"
 msgstr "İç boşluk"
 
+#. js-lingui-id: MnbH31
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "page"
+msgstr ""
+
 #. js-lingui-id: 6WdDG7
-#: src/modules/log-console/constants/LogConsolePageViewColumns.tsx
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemTypeTooltip.tsx
-#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemAddOptions.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobsTable.tsx
-#: src/modules/side-panel/pages/email-block-settings/components/EmailPageStyleSection.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "Page"
 msgstr "Sayfa"
 
 #. js-lingui-id: 9PPBpT
-#. placeholder {0}: page + 1
 #: src/modules/settings/components/SettingsPaginationControls.tsx
 msgid "Page {0} of {pageCount}"
 msgstr "Sayfa {0} / {pageCount}"
+
+#. js-lingui-id: /qoMyY
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Page actions"
+msgstr ""
+
+#. js-lingui-id: SioV/9
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Page icons"
+msgstr ""
 
 #. js-lingui-id: SZgFyi
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -23996,10 +24373,30 @@ msgstr "Sayfa düzenleri"
 msgid "Page name"
 msgstr "Sayfa adı"
 
+#. js-lingui-id: 8F1i42
+#: src/pages/pages/PagesPage.tsx
+msgid "Page not found"
+msgstr ""
+
 #. js-lingui-id: NRvxzv
 #: src/pages/not-found/NotFound.tsx
-msgid "Page Not Found | Twenty"
-msgstr "Sayfa Bulunamadı | Twenty"
+#~ msgid "Page Not Found | Twenty"
+#~ msgstr "Sayfa Bulunamadı | Twenty"
+
+#. js-lingui-id: 70F69T
+#: src/pages/not-found/NotFound.tsx
+msgid "Page Not Found | Wilenny"
+msgstr ""
+
+#. js-lingui-id: 3P95vV
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Page path"
+msgstr ""
+
+#. js-lingui-id: ZfAT4u
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Page title"
+msgstr ""
 
 #. js-lingui-id: QbrUIo
 #: src/modules/log-console/constants/LogConsoleSources.tsx
@@ -24012,8 +24409,7 @@ msgid "Page Views"
 msgstr "Sayfa Görüntülemeleri"
 
 #. js-lingui-id: wRR604
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
-#: src/modules/settings/layout/components/SettingsLayoutItemsStats.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Pages"
 msgstr "Sayfalar"
 
@@ -24126,6 +24522,11 @@ msgstr "{connectionProviderDisplayName} ayarlarınızdan bir anahtar yapıştır
 msgid "Paste expected call response here to use its keys later in the workflow"
 msgstr "Anahtarlarını daha sonra iş akışında kullanmak için beklenen çağrı yanıtını buraya yapıştırın"
 
+#. js-lingui-id: Xc4+xw
+#: src/modules/pages/components/PageCover.tsx
+msgid "Paste image URL…"
+msgstr ""
+
 #. js-lingui-id: YrKalV
 #: src/modules/advanced-text-editor/extensions/blocks/HtmlNodeInlineEditor.tsx
 msgid "Paste or write your HTML here"
@@ -24214,9 +24615,7 @@ msgid "Pending"
 msgstr "Beklemede"
 
 #. js-lingui-id: 1wdjme
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "People"
 msgstr "Kişiler"
 
@@ -24412,8 +24811,6 @@ msgid "Phones"
 msgstr "Telefonlar"
 
 #. js-lingui-id: DLlQEh
-#. placeholder {0}: displayedSubStepObjectDisplay?.label
-#. placeholder {0}: subStepObjectDisplay?.label
 #: src/modules/workflow/workflow-steps/components/WorkflowDropdownStepOutputItems.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdownStepItems.tsx
 msgid "Pick a {0} record"
@@ -24566,7 +24963,7 @@ msgid "Placements"
 msgstr "Yerleşimler"
 
 #. js-lingui-id: fQtTho
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Plain text paragraph"
 msgstr ""
 
@@ -24978,7 +25375,6 @@ msgid "Priority support"
 msgstr "Öncelikli destek"
 
 #. js-lingui-id: +3Qbcm
-#. placeholder {0}: record.priority
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Priority: {0}"
 msgstr "Öncelik: {0}"
@@ -25128,13 +25524,11 @@ msgid "Provider"
 msgstr "Sağlayıcı"
 
 #. js-lingui-id: d7tyJ/
-#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "Provider \"{0}\" added"
 msgstr "Sağlayıcı \"{0}\" eklendi"
 
 #. js-lingui-id: Bkg47g
-#. placeholder {0}: provider?.label ?? providerName
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Provider \"{0}\" removed"
 msgstr "Sağlayıcı \"{0}\" kaldırıldı"
@@ -25351,11 +25745,7 @@ msgid "quote"
 msgstr "alıntı"
 
 #. js-lingui-id: ZhhOwV
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Quote"
 msgstr "Alıntı"
 
@@ -25520,7 +25910,6 @@ msgid "Read the system prompts to understand how the AI works"
 msgstr "Yapay zekânın nasıl çalıştığını anlamak için sistem istemlerini okuyun"
 
 #. js-lingui-id: 0URVx8
-#. placeholder {0}: formatNumber( systemPromptTokenCount, { abbreviate: true, decimals: 1 }, )
 #: src/pages/settings/ai/components/SettingsAiSystemPromptsSection.tsx
 msgid "Read the system prompts to understand how the AI works (~{0} tokens)"
 msgstr "Yapay zekânın nasıl çalıştığını anlamak için sistem istemlerini okuyun (~{0} token)"
@@ -25576,7 +25965,6 @@ msgid "Reasoning"
 msgstr "Muhakeme"
 
 #. js-lingui-id: PG5XPp
-#. placeholder {0}: getAiModelEffortLabel(availableEffort)
 #: src/modules/ai/components/AiModelPinSelect.tsx
 msgid "Reasoning: {0}"
 msgstr "Muhakeme: {0}"
@@ -25905,8 +26293,7 @@ msgid "Recording Scheduled"
 msgstr "Kayıt Planlandı"
 
 #. js-lingui-id: ECgtG5
-#: src/modules/settings/billing/constants/UsageLimitUnitLabels.ts
-#: src/modules/views/utils/computeRelationFilterDisplayValue.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "records"
 msgstr "kayıtlar"
 
@@ -25938,6 +26325,12 @@ msgstr "Tarihe göre kayıtlar"
 msgid "Records selected"
 msgstr "Kayıt Seçildi"
 
+#. js-lingui-id: 3Ei5fd
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "Records table"
+msgstr ""
+
 #. js-lingui-id: TZIC1Z
 #: src/modules/object-core/agents/components/CoreAgentDataAccessSection.tsx
 msgid "Records this agent can see and change"
@@ -25947,6 +26340,11 @@ msgstr "Bu temsilcinin görebileceği ve değiştirebileceği kayıtlar"
 #: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
 msgid "Records will no longer be checked against it. Existing records are not changed."
 msgstr "Kayıtlar artık buna göre kontrol edilmeyecek. Mevcut kayıtlar değiştirilmez."
+
+#. js-lingui-id: OkofjH
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "Recover"
+msgstr ""
 
 #. js-lingui-id: FFbqii
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeDisplay.tsx
@@ -25985,6 +26383,12 @@ msgstr "Yönlendirme URL'si panoya kopyalandı"
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 msgid "Redirection URI"
 msgstr "Yönlendirme URI'si"
+
+#. js-lingui-id: H3oH0g
+#: src/modules/pages/components/PageBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Redo"
+msgstr ""
 
 #. js-lingui-id: lCF0wC
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
@@ -26060,8 +26464,13 @@ msgstr "Geliştirme örneği olarak kaydedildi. Bu örnek için fatura kesilmeye
 
 #. js-lingui-id: 5k0oOn
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "Registered with Twenty as the official {appName}"
-msgstr "Resmî {appName} olarak Twenty'ye kaydedildi"
+#~ msgid "Registered with Twenty as the official {appName}"
+#~ msgstr "Resmî {appName} olarak Twenty'ye kaydedildi"
+
+#. js-lingui-id: pv2x7S
+#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
+msgid "Registered with Wilenny as the official {appName}"
+msgstr ""
 
 #. js-lingui-id: 1t/NnN
 #: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalArgumentsCard.tsx
@@ -26184,9 +26593,15 @@ msgstr "Kalan krediler"
 msgid "Remote"
 msgstr "Uzaktan"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmAction"
+msgstr ""
+
 #. js-lingui-id: t/YqKh
 #: src/modules/activities/emails/recipients/components/EmailRecipientChipMenuContent.tsx
 #: src/modules/object-record/record-group/components/RecordGroupReorderConfirmationModal.tsx
+#: src/modules/pages/components/PageCover.tsx
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionRowDropdownMenu.tsx
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesRemoveConnectionDialog.tsx
 #: src/modules/settings/components/SettingsImageInput.tsx
@@ -26200,9 +26615,6 @@ msgid "Remove"
 msgstr "Kaldır"
 
 #. js-lingui-id: w61W3L
-#. placeholder {0}: aiChatChannel.name
-#. placeholder {0}: file.name
-#. placeholder {0}: recipient.address
 #: src/modules/activities/emails/recipients/components/EmailRecipientChip.tsx
 #: src/modules/ai-chat/composer/components/AiChatNewThreadRecipientField.tsx
 #: src/modules/file/components/AttachmentChip.tsx
@@ -26210,13 +26622,11 @@ msgid "Remove {0}"
 msgstr "{0} öğesini kaldır"
 
 #. js-lingui-id: UG0bdD
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu item?"
 msgstr "{0} gezinti menüsü öğesi kaldırılsın mı?"
 
 #. js-lingui-id: XABoh4
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu items?"
 msgstr "{0} gezinti menüsü öğesi kaldırılsın mı?"
@@ -26283,6 +26693,11 @@ msgstr "Varsayılan olarak kaldır"
 msgid "Remove connection?"
 msgstr "Bağlantı kaldırılsın mı?"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.remove"
+msgstr ""
+
 #. js-lingui-id: 2HpFUd
 #: src/modules/object-record/record-index/components/RecordIndexEmptyState.tsx
 msgid "Remove Deleted filter"
@@ -26320,6 +26735,11 @@ msgstr "Favorilerden çıkar"
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 msgid "Remove from sidebar"
 msgstr "Kenar çubuğundan kaldır"
+
+#. js-lingui-id: +4mjS6
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Remove icon"
+msgstr ""
 
 #. js-lingui-id: np3jVO
 #: src/pages/settings/members/tabs/SettingsWorkspaceMembersInviteTab.tsx
@@ -26362,7 +26782,6 @@ msgid "Remove model"
 msgstr "Modeli kaldır"
 
 #. js-lingui-id: FeQ/sf
-#. placeholder {0}: modelToRemove?.label ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove model \"{0}\""
 msgstr "Model \"{0}\" öğesini kaldır"
@@ -26394,7 +26813,6 @@ msgid "Remove provider"
 msgstr "Sağlayıcıyı kaldır"
 
 #. js-lingui-id: hJ4+Zq
-#. placeholder {0}: provider?.label ?? providerName ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove provider \"{0}\""
 msgstr "Sağlayıcı \"{0}\" öğesini kaldır"
@@ -26453,6 +26871,11 @@ msgstr "Sıralamayı kaldır?"
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
 msgid "Remove the message and calendar access of API keys on roles assignable to users. While off, those API keys read them as a member who doesn't own the channel would, and keep their role's write access to them."
 msgstr "Kullanıcılara atanabilir rollerdeki API anahtarlarının mesaj ve takvim erişimini kaldırın. Kapalıyken bu API anahtarları, kanala sahip olmayan bir üyenin okuyacağı şekilde okur ve bunlara yönelik rollerinin yazma erişimini korur."
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmTitle"
+msgstr ""
 
 #. js-lingui-id: yBC05U
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
@@ -26531,7 +26954,6 @@ msgid "Reopen"
 msgstr "Yeniden aç"
 
 #. js-lingui-id: co4jwi
-#. placeholder {0}: tab.title
 #: src/modules/page-layout/components/PageLayoutTabMenuItemSelectAvatar.tsx
 msgid "Reorder {0} tab"
 msgstr "{0} sekmesini yeniden sırala"
@@ -26609,6 +27031,11 @@ msgstr "Bir sorunu bildir"
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
 msgid "Reports"
 msgstr "Raporlar"
+
+#. js-lingui-id: egpsdu
+#: src/modules/pages/components/PageCover.tsx
+#~ msgid "Reposition"
+#~ msgstr ""
 
 #. js-lingui-id: OlFf9i
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowRunStepLogsHttpRequestDetail.tsx
@@ -26910,20 +27337,13 @@ msgstr "Devam"
 msgid "Retention"
 msgstr "Saklama süresi"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.retry"
+msgstr ""
+
 #. js-lingui-id: 6gRgw8
-#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
-#: src/modules/ai-chat/components/AiChatErrorMessage.tsx
-#: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
-#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingAudioPlayer.tsx
-#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingVideoPlayer.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminRetryJobsConfirmationModal.tsx
-#: src/modules/settings/applications/components/SettingsApplicationLoadErrorBanner.tsx
-#: src/modules/settings/security/components/SettingsSecurityIframeOrigins.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/onboarding/PaymentSuccess.tsx
-#: src/pages/onboarding/WorkspaceActivation.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
 msgid "Retry"
 msgstr "Tekrar dene"
 
@@ -27493,6 +27913,33 @@ msgstr "Bu kodları parola yöneticisi gibi güvenli bir yere kaydedin. Her kod 
 msgid "Save your changes first"
 msgstr "Önce değişikliklerinizi kaydedin"
 
+#. js-lingui-id: idD8Ev
+#: src/modules/pages/components/PageSaveStatus.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved"
+msgstr ""
+
+#. js-lingui-id: mq9t0h
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved {count} h ago"
+msgstr ""
+
+#. js-lingui-id: Cg76U+
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved {count} min ago"
+msgstr ""
+
+#. js-lingui-id: XlLvJ5
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved 1 h ago"
+msgstr ""
+
+#. js-lingui-id: lTSDGG
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved 1 min ago"
+msgstr ""
+
 #. js-lingui-id: MMr22t
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
 msgid "Saved tables, boards and calendars"
@@ -27512,6 +27959,16 @@ msgstr "Kayıtla birlikte kaydedilir, böylece otomasyonlar, web kancaları ve d
 #: src/pages/settings/ai/components/SettingsAiAssistantSection.tsx
 msgid "Saving assistant settings..."
 msgstr "Yardımcı ayarları kaydediliyor..."
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saving"
+msgstr ""
+
+#. js-lingui-id: K/F6pa
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saving…"
+msgstr ""
 
 #. js-lingui-id: w9O5DJ
 #: src/pages/settings/developers/tabs/SettingsDevelopersCliTab.tsx
@@ -27702,6 +28159,11 @@ msgstr "Bir rol ara..."
 msgid "Search a skill..."
 msgstr "Bir beceri arayın..."
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.searchObject"
+msgstr ""
+
 #. js-lingui-id: xdl79x
 #: src/pages/settings/members/tabs/SettingsWorkspaceMembersTeamTab.tsx
 msgid "Search a team member..."
@@ -27777,6 +28239,16 @@ msgstr "API Anahtarları Ara"
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingPreferences.tsx
 msgid "Search availability calendars"
 msgstr "Uygunluk takvimlerinde ara"
+
+#. js-lingui-id: 9TbgkO
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Search block types"
+msgstr ""
+
+#. js-lingui-id: LoykdF
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Search block types…"
+msgstr ""
 
 #. js-lingui-id: 3mGNuB
 #: src/modules/settings/unsubscribers/components/SettingsUnsubscribersList.tsx
@@ -27960,6 +28432,21 @@ msgstr "Seçenekleri ara"
 #: src/modules/navigation/components/MainNavigationDrawerSearchField.tsx
 msgid "Search or ask..."
 msgstr "Ara veya sor..."
+
+#. js-lingui-id: MKIM3K
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages"
+msgstr ""
+
+#. js-lingui-id: S8nps9
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages by name"
+msgstr ""
+
+#. js-lingui-id: pI2MWS
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages…"
+msgstr ""
 
 #. js-lingui-id: IMeaSJ
 #: src/modules/ai-chat/composer/components/AiChatAddMenuRecordsPage.tsx
@@ -28350,7 +28837,6 @@ msgid "Select"
 msgstr "Seç"
 
 #. js-lingui-id: 02ePaq
-#. placeholder {0}: record.label
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "Select {0}"
 msgstr "{0} seçin"
@@ -28747,6 +29233,11 @@ msgstr "Dilinizi seçin ve arayüzün boyutunu ayarlayın"
 msgid "Selected"
 msgstr "Seçildi"
 
+#. js-lingui-id: YI1Vx7
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Selected blocks actions"
+msgstr ""
+
 #. js-lingui-id: AM0pWl
 #: src/modules/settings/components/__stories__/SettingsRadioCards.stories.tsx
 msgid "Selected folders"
@@ -29006,6 +29497,11 @@ msgstr "Sunucu Değişkenleri"
 msgid "Server variables are applied to all workspace installations."
 msgstr "Sunucu değişkenleri tüm çalışma alanı kurulumlarına uygulanır."
 
+#. js-lingui-id: 81pXhi
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Server version"
+msgstr ""
+
 #. js-lingui-id: LUc0oL
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
 msgid "Service Provider Details"
@@ -29249,8 +29745,13 @@ msgstr "Kaydı paylaş"
 
 #. js-lingui-id: S1jlER
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Share session replays and AI conversations to help us improve Twenty"
-msgstr "Twenty'yi geliştirmemize yardımcı olmak için oturum tekrarlarını ve yapay zeka konuşmalarını paylaşın"
+#~ msgid "Share session replays and AI conversations to help us improve Twenty"
+#~ msgstr "Twenty'yi geliştirmemize yardımcı olmak için oturum tekrarlarını ve yapay zeka konuşmalarını paylaşın"
+
+#. js-lingui-id: Ec+qyr
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Share session replays and AI conversations to help us improve Wilenny"
+msgstr ""
 
 #. js-lingui-id: w+9mVo
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeDisplay.tsx
@@ -29309,8 +29810,13 @@ msgstr "Paylaşım ayarları yüklenemedi."
 
 #. js-lingui-id: K8Q+iX
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Sharing with Twenty"
-msgstr "Twenty ile paylaşım"
+#~ msgid "Sharing with Twenty"
+#~ msgstr "Twenty ile paylaşım"
+
+#. js-lingui-id: JTGBfL
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Sharing with Wilenny"
+msgstr ""
 
 #. js-lingui-id: PGetcZ
 #: src/modules/ui/navigation/hooks/useShortcutAccessibleKeyLabels.ts
@@ -29357,7 +29863,6 @@ msgid "Show"
 msgstr "Göster"
 
 #. js-lingui-id: h8lzfw
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownHiddenFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Show {0}"
@@ -29438,7 +29943,6 @@ msgid "Show front components inside AI clients that support MCP Apps, such as Cl
 msgstr "Bir araç ön bileşen görüntülediğinde, Claude ve ChatGPT gibi MCP Uygulamalarını destekleyen yapay zeka istemcilerinde gösterin."
 
 #. js-lingui-id: JObkI8
-#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Show group {0}"
 msgstr "{0} grubunu göster"
@@ -29483,6 +29987,11 @@ msgstr "Mesaj önizlemesini göster"
 msgid "Show more"
 msgstr "Daha fazla göster"
 
+#. js-lingui-id: CEtEIN
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Show more pages in the path"
+msgstr ""
+
 #. js-lingui-id: wdogIE
 #: src/modules/validation-rules/components/SettingsValidationRuleForm.tsx
 #: src/modules/validation-rules/utils/buildValidationRuleSettingsFormAiIntegration.ts
@@ -29511,7 +30020,6 @@ msgid "Show this activity type in record timelines"
 msgstr "Bu aktivite türünü kayıt zaman çizelgelerinde göster"
 
 #. js-lingui-id: IzcYIg
-#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectSearchSection.tsx
 msgid "Show this object's records in the command menu ({0})."
 msgstr "Bu nesnenin kayıtlarını komut menüsünde ({0}) göster."
@@ -29524,6 +30032,11 @@ msgstr "Listelenmemiş uygulamaları göster"
 #. js-lingui-id: TJ4tz9
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Show value in center"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.showing"
 msgstr ""
 
 #. js-lingui-id: nMqpRn
@@ -29781,7 +30294,7 @@ msgid "Small heading that hides its content"
 msgstr "İçeriğini gizleyen küçük başlık"
 
 #. js-lingui-id: Ik7fz5
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Small section heading"
 msgstr ""
 
@@ -29895,8 +30408,6 @@ msgid "Some layout changes could not be saved"
 msgstr "Bazı yerleşim değişiklikleri kaydedilemedi"
 
 #. js-lingui-id: VOOhW/
-#. placeholder {0}: stepLog.truncated.droppedEntries
-#. placeholder {1}: stepLog.truncated.droppedBytes
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsDetail.tsx
 msgid "Some log data was dropped to fit the size limit ({0} entries, {1} bytes)."
 msgstr "Boyut sınırına uyması için bazı günlük verileri çıkarıldı ({0} kayıt, {1} bayt)."
@@ -30215,6 +30726,11 @@ msgstr "Sıfırdan başlayın"
 msgid "Start with your whole network"
 msgstr "Tüm ağınızla başlayın"
 
+#. js-lingui-id: EFoxCO
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Start writing, or press /"
+msgstr ""
+
 #. js-lingui-id: 75gEoC
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "Start your subscription"
@@ -30470,6 +30986,7 @@ msgstr "Sokak adresi 2"
 
 #. js-lingui-id: WhOsNE
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Strikethrough"
 msgstr "Üstü çizili"
 
@@ -30479,13 +30996,11 @@ msgid "String is not a valid currencyCode"
 msgstr "String geçerli bir currencyCode değil"
 
 #. js-lingui-id: Z49rkP
-#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/multiSelectFieldDefaultValueSchema.ts
 msgid "String is not a valid multi-select option, available options are: {0}"
 msgstr "String geçerli bir çoklu seçim seçeneği değil, kullanılabilir seçenekler: {0}"
 
 #. js-lingui-id: 8/uzZY
-#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/selectFieldDefaultValueSchema.ts
 msgid "String is not a valid select option, available options are: {0}"
 msgstr "String geçerli bir seçim seçeneği değil, kullanılabilir seçenekler: {0}"
@@ -30531,6 +31046,16 @@ msgstr "Belge içeriği için biçimlendirilmiş kapsayıcı"
 msgid "Sub-Fields"
 msgstr "Alt-Alanlar"
 
+#. js-lingui-id: BK9Y9D
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "sub-page"
+msgstr ""
+
+#. js-lingui-id: AJB+Ub
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "Sub-page"
+msgstr ""
+
 #. js-lingui-id: ku9TbG
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
 #: src/modules/settings/domains/components/SettingsSubdomain.tsx
@@ -30542,8 +31067,13 @@ msgstr "Alt alan adı"
 
 #. js-lingui-id: Sv4BSp
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
-msgid "Subdomain (yourco.twenty.com)"
-msgstr "Alt alan adı (yourco.twenty.com)"
+#~ msgid "Subdomain (yourco.twenty.com)"
+#~ msgstr "Alt alan adı (yourco.twenty.com)"
+
+#. js-lingui-id: p41dSQ
+#: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
+msgid "Subdomain (yourco.wilenny.com)"
+msgstr ""
 
 #. js-lingui-id: mGO3xy
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
@@ -30619,6 +31149,11 @@ msgstr "Konu, gövde ve ekler ekibinizle paylaşılacak."
 msgid "Submit"
 msgstr "Gönder"
 
+#. js-lingui-id: ODlKN7
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "subpage"
+msgstr ""
+
 #. js-lingui-id: amVqRj
 #: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
 msgid "Subprocessors"
@@ -30652,8 +31187,16 @@ msgstr "Abonelik etkinleştirildi."
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
-msgid "Subscription error. Please retry or contact Twenty team"
-msgstr "Abonelik hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+#~ msgid "Subscription error. Please retry or contact Twenty team"
+#~ msgstr "Abonelik hatası. Lütfen tekrar deneyin veya Twenty ekibi ile iletişime geçin"
+
+#. js-lingui-id: BdKqRs
+#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
+#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
+#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
+#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
+msgid "Subscription error. Please retry or contact Wilenny team"
+msgstr ""
 
 #. js-lingui-id: kSY/ji
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
@@ -30676,13 +31219,11 @@ msgid "Subscription has been switched to monthly billing."
 msgstr "Abonelik aylık faturalandırmaya geçirildi."
 
 #. js-lingui-id: q2Qf76
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to {planLabel} Plan the {0}."
 msgstr "Abonelik, {0} tarihinde {planLabel} Planına geçirilecek."
 
 #. js-lingui-id: jV9sB2
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to monthly billing the {0}."
 msgstr "Abonelik, {0} tarihinde aylık faturalandırmaya geçirilecek."
@@ -31045,13 +31586,11 @@ msgid "Tab"
 msgstr "Sekme"
 
 #. js-lingui-id: 6kUFOP
-#. placeholder {0}: tabsLength + 1
 #: src/modules/page-layout/hooks/useCreatePageLayoutTab.ts
 msgid "Tab {0}"
 msgstr "Sekme {0}"
 
 #. js-lingui-id: eDW3Jm
-#. placeholder {0}: tab.title
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Tab {tabNumber}: {0}"
 msgstr "Sekme {tabNumber}: {0}"
@@ -31079,18 +31618,17 @@ msgid "Tab Settings"
 msgstr "Sekme Ayarları"
 
 #. js-lingui-id: cFGrCP
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "table"
 msgstr "table"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewTable"
+msgstr ""
+
 #. js-lingui-id: 4hJhzz
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
-#: src/modules/keyboard-shortcut-menu/components/KeyboardShortcutMenuOpenContent.tsx
-#: src/modules/page-layout/widgets/record-table/types/RecordTableWidgetLayoutViewType.ts
-#: src/modules/settings/event-logs/components/EventLogTableSelector.tsx
-#: src/modules/side-panel/pages/page-layout/components/record-page/SidePanelRecordPageFieldSettings.tsx
-#: src/modules/views/types/ViewType.ts
-#: src/pages/settings/layout/SettingsLayoutViewDetail.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Table"
 msgstr "Tablo"
 
@@ -31180,7 +31718,6 @@ msgid "Teammate email {emailNumber}"
 msgstr "Ekip arkadaşı e-postası {emailNumber}"
 
 #. js-lingui-id: GEkQWt
-#. placeholder {0}: index + 1
 #: src/pages/onboarding/InviteTeam.tsx
 msgid "Teammate's email {0}"
 msgstr "Ekip arkadaşının e-posta adresi {0}"
@@ -31240,7 +31777,6 @@ msgid "Test Agent"
 msgstr "Test Ajanı"
 
 #. js-lingui-id: 1QHjf8
-#. placeholder {0}: params.toAddress
 #: src/modules/activities/emails/hooks/useSendMessageCampaignTest.ts
 msgid "Test email sent to {0}"
 msgstr "Test e-postası {0} adresine gönderildi"
@@ -31271,17 +31807,11 @@ msgid "text"
 msgstr "metin"
 
 #. js-lingui-id: xeiujy
-#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
-#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
-#: src/modules/side-panel/pages/email-block-settings/constants/EmailBodyThemeFields.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/constants/OutputFieldTypeOptions.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormFieldDefaultTexts.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormSelectFieldTypeOptions.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/BodyInput.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Text"
 msgstr "Metin"
 
@@ -31318,6 +31848,11 @@ msgstr "Metin panoya kopyalandı"
 #: src/modules/advanced-text-editor/components/FormAdvancedTextFieldInput.tsx
 msgid "Text Editor"
 msgstr "Metin Düzenleyici"
+
+#. js-lingui-id: maNyuq
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Text formatting"
+msgstr ""
 
 #. js-lingui-id: kv9l5H
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
@@ -31383,8 +31918,18 @@ msgstr "Bedrock için AWS bölgesi"
 
 #. js-lingui-id: bEyeZg
 #: src/modules/applications/utils/getStandardApplicationDescription.ts
-msgid "The base data model every Twenty workspace runs on."
-msgstr "Her Twenty çalışma alanının çalıştığı temel veri modeli."
+#~ msgid "The base data model every Twenty workspace runs on."
+#~ msgstr "Her Twenty çalışma alanının çalıştığı temel veri modeli."
+
+#. js-lingui-id: E/Dg/C
+#: src/modules/applications/utils/getStandardApplicationDescription.ts
+msgid "The base data model every Wilenny workspace runs on."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmBody"
+msgstr ""
 
 #. js-lingui-id: 832YJ9
 #: src/modules/validation-rules/constants/ValidationRuleKeywords.ts
@@ -31413,8 +31958,13 @@ msgstr "Bu kod, {memberName} adlı kişinin kimlik doğrulayıcı uygulaması ol
 
 #. js-lingui-id: G3XY+D
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "The code of the Twenty partner who referred you"
-msgstr "Sizi yönlendiren Twenty iş ortağının kodu"
+#~ msgid "The code of the Twenty partner who referred you"
+#~ msgstr "Sizi yönlendiren Twenty iş ortağının kodu"
+
+#. js-lingui-id: NKRBAr
+#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
+msgid "The code of the Wilenny partner who referred you"
+msgstr ""
 
 #. js-lingui-id: h7Af0y
 #: src/modules/validation-rules/utils/getValidationRuleErrorMessage.ts
@@ -31645,8 +32195,13 @@ msgstr "Aradığınız sayfa ya kaybolmuş ya da hiç olmamış. Sizi tekrar do�
 
 #. js-lingui-id: Ya1wb4
 #: src/pages/settings/legal/SettingsLegalDpaNew.tsx
-msgid "The PDF is pre-signed by Twenty and executed with your legal entity and authorized signatory."
-msgstr "PDF, Twenty tarafından önceden imzalanmıştır ve tüzel kişiliğiniz ve yetkili imza sahibiniz ile yürürlüğe konur."
+#~ msgid "The PDF is pre-signed by Twenty and executed with your legal entity and authorized signatory."
+#~ msgstr "PDF, Twenty tarafından önceden imzalanmıştır ve tüzel kişiliğiniz ve yetkili imza sahibiniz ile yürürlüğe konur."
+
+#. js-lingui-id: jR7kS3
+#: src/pages/settings/legal/SettingsLegalDpaNew.tsx
+msgid "The PDF is pre-signed by Wilenny and executed with your legal entity and authorized signatory."
+msgstr ""
 
 #. js-lingui-id: iz994T
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalMergeReview.tsx
@@ -31983,7 +32538,6 @@ msgid "This action no longer takes this argument. Clear it to remove it."
 msgstr "Bu eylem artık bu bağımsız değişkeni almıyor. Kaldırmak için temizleyin."
 
 #. js-lingui-id: muD0kr
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "This action will delete this folder and all {0} navigation menu items inside. Do you want to continue?"
 msgstr "Bu işlem bu klasörü ve içindeki tüm {0} gezinti menüsü öğesini silecek. Devam etmek istiyor musunuz?"
@@ -32050,8 +32604,13 @@ msgstr "Bu temsilci rolünü diğer üyeler veya temsilcilerle paylaşıyor. Ara
 
 #. js-lingui-id: Debhph
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
-msgstr "Bu uygulama kendisini {appName} olarak tanıtıyor, ancak Twenty bunu doğrulayamadı. Yalnızca bu bağlantıyı {appName} üzerinden başlattıysanız devam edin."
+#~ msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
+#~ msgstr "Bu uygulama kendisini {appName} olarak tanıtıyor, ancak Twenty bunu doğrulayamadı. Yalnızca bu bağlantıyı {appName} üzerinden başlattıysanız devam edin."
+
+#. js-lingui-id: YIJcm/
+#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
+msgid "This app calls itself {appName}, but Wilenny could not confirm it is. Only continue if you started this connection from {appName}."
+msgstr ""
 
 #. js-lingui-id: 3jroCi
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationMonitoring.tsx
@@ -32107,8 +32666,14 @@ msgstr "Bu uygulama bu çalışma alanında yüklü değil. Kaldırılmış olab
 #. js-lingui-id: +EhakQ
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
-msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
-msgstr "Bu uygulama pazaryerinde listelenmiyor ve Twenty tarafından incelenmedi. Kullanım riski size aittir."
+#~ msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
+#~ msgstr "Bu uygulama pazaryerinde listelenmiyor ve Twenty tarafından incelenmedi. Kullanım riski size aittir."
+
+#. js-lingui-id: 7urOU+
+#: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
+#: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
+msgid "This application is not listed on the marketplace and has not been reviewed by Wilenny. Use at your own risk."
+msgstr ""
 
 #. js-lingui-id: X7w5n6
 #: src/pages/settings/applications/tabs/SettingsApplicationRegistrationDistributionTab.tsx
@@ -32119,6 +32684,11 @@ msgstr "Bu uygulamanın kaydı çalışma alanınız tarafından sahiplenilmiş"
 #: src/modules/settings/billing/constants/UsageLimitPeriodSpanLabels.ts
 msgid "This billing period"
 msgstr "Bu fatura dönemi"
+
+#. js-lingui-id: 8IimgT
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "This block has nested blocks inside it. Deleting it will also delete all of them."
+msgstr ""
 
 #. js-lingui-id: W3qsam
 #: src/modules/settings/experience/components/BrowserNotificationPermissionCardContent.tsx
@@ -32136,13 +32706,11 @@ msgid "This call is being recorded…"
 msgstr "Bu çağrı kaydediliyor…"
 
 #. js-lingui-id: C7AzHv
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingIntervalAdjective} billing on {0}."
 msgstr "{0} tarihinde {upcomingIntervalAdjective} faturalandırmaya planlanan geçiş iptal edilir."
 
 #. js-lingui-id: +iT8xP
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingPlanLabel} on {0}."
 msgstr "{0} tarihinde {upcomingPlanLabel} planına planlanan geçiş iptal edilir."
@@ -32299,6 +32867,11 @@ msgstr "Bu ad zaten kullanılıyor."
 msgid "This object"
 msgstr "Bu nesne"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.noGroupField"
+msgstr ""
+
 #. js-lingui-id: ThVMIW
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "This Organization key is already bound to a different server instance. Releasing it here will transfer the license to this server and stop counting seats on the previous one."
@@ -32314,10 +32887,30 @@ msgstr "Bu Kuruluş anahtarı şu anda farklı bir sunucu örneğine bağlı. Bu
 msgid "This override no longer exists. Reload to see the current limit."
 msgstr "Bu geçersiz kılma artık mevcut değil. Geçerli sınırı görmek için yeniden yükleyin."
 
+#. js-lingui-id: WPV/4g
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "This page changed elsewhere"
+msgstr ""
+
+#. js-lingui-id: Q/o0O6
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "This page changed in another tab or on another device."
+msgstr ""
+
+#. js-lingui-id: StovX6
+#: src/pages/pages/PagesPage.tsx
+msgid "This page does not exist."
+msgstr ""
+
 #. js-lingui-id: NCA55L
 #: src/modules/page-layout/widgets/components/StandaloneWidgetPlaceholder.tsx
 msgid "This page has no content"
 msgstr "Bu sayfada içerik yok"
+
+#. js-lingui-id: HxN1bw
+#: src/modules/pages/components/PageEditor.tsx
+msgid "This page is locked and read-only."
+msgstr ""
 
 #. js-lingui-id: 45fXTY
 #: src/modules/ui/layout/page/components/WorkspaceRouteUnavailable.tsx
@@ -32446,7 +33039,6 @@ msgid "This subdomain is reserved"
 msgstr "Bu alt alan adı ayrılmıştır."
 
 #. js-lingui-id: ddMLFL
-#. placeholder {0}: formatCredits(grantPendingRevocation.amount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 msgid "This takes {0} credits back off this workspace straight away. Revoking cannot be undone."
 msgstr "Bu işlem, {0} krediyi bu çalışma alanından hemen geri alır. İptal işlemi geri alınamaz."
@@ -32467,14 +33059,11 @@ msgid "This video could not be loaded. Please download the file to view it."
 msgstr "Bu video yüklenemedi. Görüntülemek için lütfen dosyayı indirin."
 
 #. js-lingui-id: esVnxk
-#. placeholder {0}: nonReadableViewFieldInfo.fieldLabel
-#. placeholder {1}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on field \"{0}\" on \"{1}\" which is not accessible."
 msgstr "Bu görünüm, erişilemeyen \"{1}\" üzerindeki \"{0}\" alanında {usageLabel} kullanıyor."
 
 #. js-lingui-id: IbwUNd
-#. placeholder {0}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on object \"{0}\" which is not accessible."
 msgstr "Bu görünüm, erişilemeyen \"{0}\" nesnesi üzerinde {usageLabel} kullanıyor."
@@ -32528,7 +33117,6 @@ msgid "This will disconnect all models from this provider. Models will no longer
 msgstr "Bu işlem, bu sağlayıcıdaki tüm modellerin bağlantısını kesecek. Yeni bir sağlayıcı yapılandırılana kadar modeller kullanılamayacak."
 
 #. js-lingui-id: XZWXeK
-#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will grant {0} to {userLabel}."
 msgstr "Bu işlem, {userLabel} için {0} verecek."
@@ -32554,7 +33142,6 @@ msgid "This will permanently delete your two factor authentication method.<0/>Si
 msgstr "Bu, iki faktörlü kimlik doğrulama yöntemini kalıcı olarak silecektir.<0/>Çalışma alanınızda 2FA zorunlu olduğundan, silmeden sonra oturumunuz kapatılacak ve girişte yeniden yapılandırmanız istenecektir. <1/>Onaylamak için lütfen e-postanızı yazın."
 
 #. js-lingui-id: Dg+3bR
-#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will revoke {0} for {userLabel}."
 msgstr "Bu işlem, {userLabel} için {0} yetkisini geri alacak."
@@ -32746,7 +33333,6 @@ msgid "Toggle"
 msgstr "Toggle"
 
 #. js-lingui-id: L3b7Bm
-#. placeholder {0}: recordGroupDefinition.title
 #: src/modules/object-record/record-group/components/RecordGroupSectionHeader.tsx
 msgid "Toggle {0} group"
 msgstr "{0} grubunu aç/kapat"
@@ -32826,8 +33412,6 @@ msgid "Too many guests"
 msgstr "Çok fazla konuk"
 
 #. js-lingui-id: x+3/CM
-#. placeholder {0}: composerState.recipientCount
-#. placeholder {1}: composerState.maxRecipients
 #: src/modules/activities/emails/components/EmailComposerFields.tsx
 msgid "Too many recipients ({0}/{1})."
 msgstr "Çok fazla alıcı ({0}/{1})."
@@ -32858,7 +33442,6 @@ msgid "Tool calls"
 msgstr "Araç çağrıları"
 
 #. js-lingui-id: XfXfry
-#. placeholder {0}: toolCalls.length
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowRunStepLogsAiAgentDetail.tsx
 msgid "Tool calls ({0})"
 msgstr "Araç çağrıları ({0})"
@@ -32907,6 +33490,11 @@ msgstr "Kullanıcı sayısına göre ilk 10 iş alanı"
 #: src/modules/settings/application-monitoring/components/ApplicationMonitoring.tsx
 msgid "Top errors and warnings"
 msgstr "Başlıca hatalar ve uyarılar"
+
+#. js-lingui-id: 45pL0a
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Top level"
+msgstr ""
 
 #. js-lingui-id: A4dnvW
 #: src/modules/settings/admin-panel/constants/SettingsAdminPage.ts
@@ -33275,9 +33863,13 @@ msgstr "Türkçe"
 #. js-lingui-id: M4zYAl
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
 msgid "Turn into"
 msgstr "Dönüştür"
+
+#. js-lingui-id: zQG6xr
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Turn into page"
+msgstr ""
 
 #. js-lingui-id: rjkNOe
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
@@ -33317,34 +33909,34 @@ msgstr "Turkuaz"
 
 #. js-lingui-id: 8pmRvi
 #: src/pages/onboarding/SyncEmails.tsx
-msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-msgstr "Twenty, e-posta gönderdiğiniz ve görüştüğünüz kişileri ekler ve manuel veri girişi olmadan güncel tutar."
+#~ msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
+#~ msgstr "Twenty, e-posta gönderdiğiniz ve görüştüğünüz kişileri ekler ve manuel veri girişi olmadan güncel tutar."
 
 #. js-lingui-id: UXtQTZ
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Twenty Cloud"
-msgstr "Twenty Bulut"
+#~ msgid "Twenty Cloud"
+#~ msgstr "Twenty Bulut"
 
 #. js-lingui-id: JnaRPe
 #: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
-msgid "Twenty fields"
-msgstr "Twenty alanları"
+#~ msgid "Twenty fields"
+#~ msgstr "Twenty alanları"
 
 #. js-lingui-id: pNo8xt
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Twenty fills each level with the best model that meets your requirements"
-msgstr "Twenty, her düzeyi gereksinimlerinizi karşılayan en iyi modelle doldurur"
+#~ msgid "Twenty fills each level with the best model that meets your requirements"
+#~ msgstr "Twenty, her düzeyi gereksinimlerinizi karşılayan en iyi modelle doldurur"
 
 #. js-lingui-id: WGKXUo
 #: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "Twenty team"
-msgstr "Twenty ekibi"
+#~ msgid "Twenty team"
+#~ msgstr "Twenty ekibi"
 
 #. js-lingui-id: qUadjH
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
-msgid "Twenty works better with your team"
-msgstr "Twenty, ekibinizle daha iyi çalışır"
+#~ msgid "Twenty works better with your team"
+#~ msgstr "Twenty, ekibinizle daha iyi çalışır"
 
 #. js-lingui-id: 0F2sI+
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -33428,6 +34020,11 @@ msgstr "Bu çalışma alanı için iki faktörlü kimlik doğrulaması sıfırla
 msgid "Type"
 msgstr "Tür"
 
+#. js-lingui-id: 3W8n10
+#: src/modules/pages/components/PageEditor.tsx
+#~ msgid "Type '/' for blocks"
+#~ msgstr ""
+
 #. js-lingui-id: SKD2e4
 #: src/modules/object-record/record-field/ui/form-types/components/FormRecordRichTextFieldInput.tsx
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
@@ -33456,7 +34053,6 @@ msgid "Type anything..."
 msgstr "Bir şeyler yazın..."
 
 #. js-lingui-id: CzFF8d
-#. placeholder {0}: record.type
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Type: {0}"
 msgstr "Tür: {0}"
@@ -33543,6 +34139,7 @@ msgstr "Tanımsız"
 
 #. js-lingui-id: YyXtnN
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Underline"
 msgstr "Altı çizili"
 
@@ -33568,6 +34165,8 @@ msgstr ""
 
 #. js-lingui-id: 9uI/rE
 #: src/modules/ai-chat/composer/components/AiChatParticipantMentionBar.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Undo"
 msgstr "Geri al"
 
@@ -33819,6 +34418,11 @@ msgstr "Sınırsız"
 msgid "Unlisted"
 msgstr "Liste dışı"
 
+#. js-lingui-id: LlR0pl
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Unlock page"
+msgstr ""
+
 #. js-lingui-id: 8vc1Dy
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "Unlock premium features like SSO, row-level security, and audit logs."
@@ -33836,13 +34440,18 @@ msgstr "Adsız API Anahtarı"
 msgid "Unnamed product"
 msgstr "Adsız ürün"
 
+#. js-lingui-id: 5tODz8
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Unnest"
+msgstr ""
+
 #. js-lingui-id: eQMhFX
 #: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 msgid "unordered"
 msgstr ""
 
 #. js-lingui-id: 9dX/SD
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Unordered list with bullets"
 msgstr ""
 
@@ -33940,28 +34549,20 @@ msgid "Until {snoozedUntilDay}"
 msgstr "{snoozedUntilDay} tarihine kadar"
 
 #. js-lingui-id: wja8aL
-#: src/modules/ai-chat/threads/components/AiChatThreadTitle.tsx
-#: src/modules/inbox/components/InboxThreadListItem.tsx
-#: src/modules/log-console/components/LogConsoleDetailPanel.tsx
-#: src/modules/log-console/components/LogConsoleRecordCell.tsx
-#: src/modules/navigation-menu-item/display/automation/hooks/useAutomationNavigationMenuItemTarget.ts
-#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemWorkflowOptions.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/components/CoreAgentNameCell.tsx
-#: src/modules/object-core/commands/hooks/useCoreAgentSectionContexts.tsx
-#: src/modules/object-core/components/cells/CoreObjectNameCell.tsx
-#: src/modules/object-record/record-title-cell/components/RecordTitleCellTextFieldDisplay.tsx
-#: src/modules/object-record/record-title-cell/components/RecordTitleFullNameFieldDisplay.tsx
-#: src/modules/page-layout/hooks/usePageLayoutAddTabStrategy.ts
-#: src/modules/ui/field/display/components/GlobalFilePreviewModal.tsx
-#: src/modules/ui/field/display/utils/getChipLabel.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/settings/admin-panel/SettingsAdminWorkspaceChatThread.tsx
-#: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
 msgid "Untitled"
 msgstr "İsimsiz"
+
+#. js-lingui-id: 3KAif8
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Untitled (copy)"
+msgstr ""
 
 #. js-lingui-id: RNLIa9
 #: src/modules/object-record/record-picker/multiple-record-picker/components/MultipleRecordPickerMenuItemContent.tsx
@@ -34057,7 +34658,6 @@ msgid "Update"
 msgstr "Güncelle"
 
 #. js-lingui-id: L/gNNk
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordUpdateFormProvider.tsx
 #: src/modules/side-panel/pages/record-update-form/components/SidePanelRecordUpdateFormPage.tsx
 msgid "Update {0}"
@@ -34231,15 +34831,11 @@ msgid "Upgrade status refreshed"
 msgstr "Yükseltme durumu yenilendi"
 
 #. js-lingui-id: doMiaH
-#. placeholder {0}: latestAvailableVersion ?? ''
 #: src/pages/settings/applications/tabs/SettingsApplicationDetailGeneralTab.tsx
 msgid "Upgrade to {0}"
 msgstr "{0} sürümüne yükselt"
 
 #. js-lingui-id: nCRRVY
-#. placeholder {0}: nextResourceCreditsAmount ?? ''
-#. placeholder {1}: nextResourceCreditPrice ?? ''
-#. placeholder {2}: nextTierInterval ?? ''
 #: src/modules/ai-chat/usage/components/AiChatWorkspaceCreditsExhaustedBanner.tsx
 #: src/modules/information-banner/components/billing/InformationBannerNoMoreCredits.tsx
 msgid "Upgrade to {0} credits for ${1}/{2}."
@@ -34358,7 +34954,7 @@ msgid "Upload .xlsx, .xls or .csv file"
 msgstr ".xlsx, .xls veya .csv dosyası yükleyin"
 
 #. js-lingui-id: RWfTPd
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Upload a file or an image"
 msgstr "Dosya veya görsel yükle"
 
@@ -34649,6 +35245,11 @@ msgstr "Tüm öğeyi kullan"
 msgid "Use the whole list"
 msgstr "Tüm listeyi kullan"
 
+#. js-lingui-id: sHUeL0
+#: src/modules/pages/components/PageCover.tsx
+msgid "Use this cover image"
+msgstr ""
+
 #. js-lingui-id: fyA3o0
 #: src/modules/activities/emails/recipients/hooks/useEmailRecipientSuggestions.ts
 msgid "Use this email"
@@ -34881,7 +35482,6 @@ msgid "Value is set in the server environment, it may be a different value on th
 msgstr "Değer sunucu ortamında ayarlanmış, işleyicide farklı bir değer olabilir."
 
 #. js-lingui-id: bY9j31
-#. placeholder {0}: record.value
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Value: {0}"
 msgstr "Değer: {0}"
@@ -35460,10 +36060,14 @@ msgid "We just sent one. It shows up in a corner of your screen."
 msgstr "Az önce bir tane gönderdik. Ekranınızın bir köşesinde görünür."
 
 #. js-lingui-id: 4x3zRh
-#. placeholder {0}: objectLabelSingular ?? ''
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionUpsertRecord.tsx
 msgid "We match on these fields. If a {0} already exists, we update it. Otherwise, we create a new one."
 msgstr "Bu alanlarda eşleşme yaparız. Zaten bir {0} varsa, onu güncelleriz. Aksi takdirde, yenisini oluştururuz."
+
+#. js-lingui-id: O9M6hO
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "We recovered unsaved changes from {agoLabel}"
+msgstr ""
 
 #. js-lingui-id: InKpMt
 #: src/modules/getting-started/components/step-preview/GettingStartedDataModelPreview.tsx
@@ -35654,8 +36258,13 @@ msgstr ""
 
 #. js-lingui-id: nTuObL
 #: src/pages/auth/SignInUp.tsx
-msgid "Welcome to Twenty"
-msgstr "Twenty'e Hoş Geldiniz"
+#~ msgid "Welcome to Twenty"
+#~ msgstr "Twenty'e Hoş Geldiniz"
+
+#. js-lingui-id: kQpGSc
+#: src/pages/auth/SignInUp.tsx
+msgid "Welcome to Wilenny"
+msgstr ""
 
 #. js-lingui-id: t8ZvkC
 #: src/modules/ai-chat/workspace-setup/components/WorkspaceSetupChatPreamble.tsx
@@ -35901,6 +36510,37 @@ msgstr "Widget'lar, paneller ve diğer arayüz bileşenleri"
 msgid "Width"
 msgstr "Genişlik"
 
+#. js-lingui-id: L9Kkva
+#: src/pages/onboarding/SyncEmails.tsx
+msgid "Wilenny adds the people you email and meet, and keeps them up to date without manual data entry."
+msgstr ""
+
+#. js-lingui-id: yYHCpN
+#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
+msgid "Wilenny Cloud"
+msgstr ""
+
+#. js-lingui-id: eQZLui
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
+msgid "Wilenny fields"
+msgstr ""
+
+#. js-lingui-id: L6Qvfa
+#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
+msgid "Wilenny fills each level with the best model that meets your requirements"
+msgstr ""
+
+#. js-lingui-id: 7LJHYb
+#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
+msgid "Wilenny team"
+msgstr ""
+
+#. js-lingui-id: 1/KG2K
+#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
+msgid "Wilenny works better with your team"
+msgstr ""
+
 #. js-lingui-id: j6ncOZ
 #: src/modules/workflow/workflow-steps/workflow-actions/iterator-action/components/WorkflowEditActionIterator.tsx
 msgid "Will continue to the next iteration even if the current one fails"
@@ -35918,8 +36558,13 @@ msgstr "Bu e-postayı alacak"
 
 #. js-lingui-id: BQiUZ6
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
-msgstr "Twenty'ye izin verilmiş olsa bile Windows, {browserLabel} öğesini engelleyebilir. Bildirimler'i açın, {settingsEntryLabel} seçeneğini açın ve Rahatsız etmeyin'i kapatın. Ardından bir test gönderin."
+#~ msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+#~ msgstr "Twenty'ye izin verilmiş olsa bile Windows, {browserLabel} öğesini engelleyebilir. Bildirimler'i açın, {settingsEntryLabel} seçeneğini açın ve Rahatsız etmeyin'i kapatın. Ardından bir test gönderin."
+
+#. js-lingui-id: EW8yan
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Windows can block {browserLabel} even when Wilenny is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+msgstr ""
 
 #. js-lingui-id: UcBL9G
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
@@ -36381,6 +37026,11 @@ msgstr "{target} yaz ve sil"
 msgid "Write some instructions"
 msgstr "Talimatlar yazın"
 
+#. js-lingui-id: XiDZTC
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Write something, or press \"/\" for commands"
+msgstr ""
+
 #. js-lingui-id: P28Nzv
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
 msgid "Write the email"
@@ -36691,7 +37341,6 @@ msgid "Your billing switches to annual immediately. A new annual period starts t
 msgstr "Faturalandırmanız hemen yıllık faturalandırmaya geçer. Yeni bir yıllık dönem bugün başlar ve mevcut döneminizin kullanılmayan kısmı hesabınıza alacak olarak yansıtılır."
 
 #. js-lingui-id: aeKOPV
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your billing switches to monthly on {0}, at the end of your current billing period."
 msgstr "Faturalandırmanız, mevcut faturalandırma döneminizin sonunda {0} tarihinde aylık faturalandırmaya geçer."
@@ -36708,8 +37357,13 @@ msgstr "Tarayıcınız isteği kapattı veya adres çubuğunda simge olarak gös
 
 #. js-lingui-id: o3PWYJ
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
-msgstr "Tarayıcınız, Twenty'den bildirim gösterme izni isteyecek. İzin ver'i seçin."
+#~ msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
+#~ msgstr "Tarayıcınız, Twenty'den bildirim gösterme izni isteyecek. İzin ver'i seçin."
+
+#. js-lingui-id: E9LUia
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Your browser will ask to show notifications from Wilenny. Choose Allow."
+msgstr ""
 
 #. js-lingui-id: u1O1GV
 #: src/modules/settings/billing/hooks/useWaitForPaymentRecovery.tsx
@@ -36831,7 +37485,6 @@ msgid "Your plan switches to {planLabel} immediately, with a prorated charge for
 msgstr "Planınız hemen {planLabel} planına geçer; mevcut faturalandırma döneminizin geri kalanı için orantılı bir ücret uygulanır."
 
 #. js-lingui-id: /9gM4u
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your plan switches to {planLabel} on {0}, at the end of your current billing period."
 msgstr "Planınız, mevcut faturalandırma döneminizin sonunda {0} tarihinde {planLabel} planına geçer."
@@ -36862,13 +37515,11 @@ msgid "Your provider API key for authentication"
 msgstr "Kimlik doğrulama için sağlayıcınızın API anahtarı"
 
 #. js-lingui-id: H0ItDq
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingIntervalAdjective} billing on {0} is kept."
 msgstr "{0} tarihinde {upcomingIntervalAdjective} faturalandırmaya planlanan geçişiniz korunur."
 
 #. js-lingui-id: NOJYn4
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingPlanLabel} on {0} is kept."
 msgstr "{0} tarihinde {upcomingPlanLabel} planına planlanan geçişiniz korunur."
@@ -36900,8 +37551,18 @@ msgstr "Abonelik durumunuz: {statusLabel}"
 
 #. js-lingui-id: nH1nrf
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
-msgstr "Twenty'ye izin verilmiş olsa bile sisteminiz {browserLabel} öğesini engelleyebilir. Sistem ayarlarınızda {browserLabel} için bildirimlere izin verin, ardından bir test gönderin."
+#~ msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+#~ msgstr "Twenty'ye izin verilmiş olsa bile sisteminiz {browserLabel} öğesini engelleyebilir. Sistem ayarlarınızda {browserLabel} için bildirimlere izin verin, ardından bir test gönderin."
+
+#. js-lingui-id: IvNdv0
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Your system can block {browserLabel} even when Wilenny is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+msgstr ""
+
+#. js-lingui-id: jxHp4g
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Your text is kept on this device."
+msgstr ""
 
 #. js-lingui-id: RMyx+h
 #: src/modules/getting-started/utils/getGettingStartedKeepPlanDescription.ts
@@ -36912,6 +37573,11 @@ msgstr "Deneme süreniz {formattedTrialEnd} tarihinde sona eriyor. Sonrasında p
 #: src/modules/getting-started/utils/getGettingStartedKeepPlanDescription.ts
 msgid "Your trial ends on {formattedTrialEnd}. Add a card now to stay on the {planLabel} plan after that. You won't be charged before then."
 msgstr "Deneme süreniz {formattedTrialEnd} tarihinde sona eriyor. Sonrasında {planLabel} planında kalmak için şimdi bir kart ekleyin. O zamana kadar sizden ücret alınmayacak."
+
+#. js-lingui-id: hNZFjP
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Your version"
+msgstr ""
 
 #. js-lingui-id: oC6WBs
 #: src/modules/information-banner/components/billing/InformationBannerNoBillingSubscription.tsx

@@ -15,7 +15,7 @@ export const SettingsExperienceNotificationsTab = () => {
       <Section.Root>
         <Section.Header
           title={t`Push notifications`}
-          description={t`Get push notifications on this device when you are not looking at Twenty`}
+          description={t`Get push notifications on this device when you are not looking at Wilenny`}
         />
         <Card.Root fullWidth>
           <BrowserNotificationPermissionCardContent />

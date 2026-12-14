@@ -38,6 +38,13 @@ const getLoggingConfig = (): LogLevel[] => {
 
 const isJest = process.argv.some((arg) => arg.includes('jest'));
 
+// Entities outside engine/** (for example src/modules/mcp-connectors) are
+// registered explicitly here: TypeOrmModule.forFeature only works when the
+// core connection already knows the entity metadata.
+const EXTRA_CORE_ENTITIES = [
+  `${isJest ? 'src/' : 'dist/'}modules/mcp-connectors/**/*.entity.{ts,js}`,
+];
+
 export const typeORMCoreModuleOptions: TypeOrmModuleOptions = {
   url: process.env.PG_DATABASE_URL,
   type: 'postgres',
@@ -48,10 +55,12 @@ export const typeORMCoreModuleOptions: TypeOrmModuleOptions = {
       ? [
           `${isJest ? 'src/' : 'dist/'}engine/core-modules/**/*.entity{.ts,.js}`,
           `${isJest ? 'src/' : 'dist/'}engine/metadata-modules/**/*.entity{.ts,.js}`,
+          ...EXTRA_CORE_ENTITIES,
         ]
       : [
           `${isJest ? 'src/' : 'dist/'}engine/core-modules/**/!(billing-*).entity.{ts,js}`,
           `${isJest ? 'src/' : 'dist/'}engine/metadata-modules/**/*.entity{.ts,.js}`,
+          ...EXTRA_CORE_ENTITIES,
         ],
   synchronize: false,
   migrationsRun: false,

@@ -55,6 +55,12 @@ const markSchema = z.discriminatedUnion('type', [
       backgroundColor: colorAttributeSchema,
     }),
   }),
+  z.looseObject({
+    type: z.literal(TIPTAP_MARK_TYPES.COMMENT),
+    attrs: z.looseObject({
+      id: z.string().nullable().optional(),
+    }),
+  }),
 ]);
 
 const textNodeSchema = z.looseObject({
@@ -150,6 +156,7 @@ const toggleNodeSchema = z.looseObject({
   attrs: z
     .looseObject({
       id: z.string().nullable().optional(),
+      open: z.boolean().nullable().optional(),
       indent: indentAttributeSchema,
     })
     .optional(),
@@ -179,6 +186,40 @@ const codeBlockNodeSchema = z.looseObject({
 
 const dividerNodeSchema = z.looseObject({
   type: z.literal(TIPTAP_NODE_TYPES.DIVIDER),
+});
+
+
+const columnNodeSchema = z.looseObject({
+  type: z.literal(TIPTAP_NODE_TYPES.COLUMN),
+  content: blockContentSchema.min(1),
+});
+
+const columnsNodeSchema = z.looseObject({
+  type: z.literal(TIPTAP_NODE_TYPES.COLUMNS),
+  content: z.array(columnNodeSchema).min(2).max(4),
+});
+
+const tableOfContentsNodeSchema = z.looseObject({
+  type: z.literal(TIPTAP_NODE_TYPES.TABLE_OF_CONTENTS),
+});
+
+const subPageNodeSchema = z.looseObject({
+  type: z.literal(TIPTAP_NODE_TYPES.SUB_PAGE),
+  attrs: z
+    .looseObject({
+      pageId: z.string().nullable().optional(),
+    })
+    .optional(),
+});
+
+const databaseNodeSchema = z.looseObject({
+  type: z.literal(TIPTAP_NODE_TYPES.DATABASE),
+  attrs: z
+    .looseObject({
+      objectMetadataId: z.string().nullable().optional(),
+      viewId: z.string().nullable().optional(),
+    })
+    .optional(),
 });
 
 const imageNodeSchema = z.looseObject({
@@ -253,8 +294,12 @@ const blockNodeSchema = z.discriminatedUnion('type', [
   taskListNodeSchema,
   blockquoteNodeSchema,
   toggleNodeSchema,
+  columnsNodeSchema,
+  tableOfContentsNodeSchema,
   codeBlockNodeSchema,
   dividerNodeSchema,
+  subPageNodeSchema,
+  databaseNodeSchema,
   imageNodeSchema,
   fileNodeSchema,
   tableNodeSchema,

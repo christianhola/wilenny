@@ -1289,6 +1289,27 @@ export const STANDARD_OBJECT_FIELDS = {
       }),
     },
   },
+  page: {
+    ...buildStandardObjectSystemFields(
+      STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.page,
+    ),
+    title: { universalIdentifier: '8e7b4511-d17e-439e-967c-5437ae27fd8c' },
+    icon: { universalIdentifier: '159811af-7068-4f97-9131-1fe723a4db3d' },
+    coverImageUrl: { universalIdentifier: '35f96b60-74cd-4d40-964e-5a2414e0475f' },
+    coverPosition: { universalIdentifier: '1988afe0-7932-43be-83ea-4218654b56ba' },
+    isLocked: { universalIdentifier: 'be2fb954-80dc-478f-9fe4-98d6d8db1fca' },
+    parentPage: { universalIdentifier: '8789c863-1a7e-47fb-ba4e-88358b9e3369' },
+    subPages: { universalIdentifier: '6c18cd32-57f6-40dc-b570-152c2278d9f9' },
+    blocks: { universalIdentifier: '360b13ad-ca0a-40e7-a3ee-fc80ad43b6a8' },
+  },
+  block: {
+    ...buildStandardObjectSystemFields(
+      STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.block,
+    ),
+    page: { universalIdentifier: '1975e427-287a-4fd8-aac5-3de38c836815' },
+    type: { universalIdentifier: '8bedec6c-3246-4b4e-b672-3277dab1ad12' },
+    content: { universalIdentifier: '66074097-0c44-488e-8ef0-4e268f0374f6' },
+  },
   noteTarget: {
     target: { universalIdentifier: '20202020-f635-435d-ab8d-e1168b375c70' },
     ...buildStandardObjectSystemFields(

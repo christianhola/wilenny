@@ -41,7 +41,20 @@ export const useCommandMenuHotKeys = () => {
 
   useGlobalHotkeys({
     keys: ['/'],
-    callback: () => {
+        callback: (keyboardEvent: KeyboardEvent) => {
+      const target = keyboardEvent.target;
+      const targetElement =
+        target instanceof Element
+          ? target
+          : target instanceof Node
+            ? target.parentElement
+            : null;
+      const isInPageEditor =
+        targetElement?.closest?.('[data-page-editor]') ??
+        targetElement?.closest?.('.tiptap');
+      if (isInPageEditor) {
+        return;
+      }
       openRecordsSearchPage();
     },
     containsModifier: false,

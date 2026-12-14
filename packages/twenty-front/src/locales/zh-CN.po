@@ -18,8 +18,18 @@ msgstr ""
 "X-Crowdin-File: /packages/twenty-front/src/locales/en.po\n"
 "X-Crowdin-File-ID: 29\n"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "database.saveFailed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "database.description"
+msgstr ""
+
 #. js-lingui-id: SEVGQb
-#. placeholder {0}: httpRequestTestData.output.duration
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/HttpRequestExecutionResult.tsx
 msgid " - {0}ms"
 msgstr " - {0}毫秒"
@@ -216,314 +226,256 @@ msgid "[empty string]"
 msgstr "[空字符串]"
 
 #. js-lingui-id: gJXeRg
-#. placeholder {0}: counts.duplicateEmails
-#. placeholder {1}: formatNumber(counts.duplicateEmails)
-#. placeholder {2}: formatNumber(counts.duplicateEmails)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0, plural, one {{1} duplicate} other {{2} duplicates}}"
 msgstr ""
 
 #. js-lingui-id: 5pucMh
-#. placeholder {0}: audiencePreview.sendable
-#. placeholder {1}: formatNumber(audiencePreview.sendable)
-#. placeholder {2}: formatNumber(audiencePreview.sendable)
 #: src/modules/side-panel/components/SidePanelSendCampaignInfo.tsx
 msgid "{0, plural, one {{1} recipient} other {{2} recipients}}"
 msgstr "{0, plural, other {{2} 位收件人}}"
 
 #. js-lingui-id: +jAuMQ
-#. placeholder {0}: contentLink.itemCount
-#. placeholder {1}: formatNumber(contentLink.itemCount)
-#. placeholder {2}: formatNumber(contentLink.itemCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{0, plural, one {{1} resource} other {{2} resources}}"
 msgstr "{0, plural, other {{2} 个资源}}"
 
 #. js-lingui-id: 0LMb5P
-#. placeholder {0}: Math.abs(days)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{days} day} other {{days} days}}"
 msgstr "{0, plural, one {{days} 天} other {{days} 天}}"
 
 #. js-lingui-id: dXYycw
-#. placeholder {0}: Math.abs(years)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{years} year} other {{years} years}}"
 msgstr "{0, plural, one {{years} 年} other {{years} 年}}"
 
 #. js-lingui-id: rsUtpS
-#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat selected} other {# chats selected}}"
 msgstr "{0, plural, other {已选择 # 个聊天}}"
 
 #. js-lingui-id: iwKytO
-#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat} other {# chats}}"
 msgstr "{0, plural, other {# 个聊天}}"
 
 #. js-lingui-id: jitezQ
-#. placeholder {0}: emails.length
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailConfirmation.tsx
 msgid "{0, plural, one {# email selected · 0 emails skipped} other {# emails selected · 0 emails skipped}}"
 msgstr "{0, plural, other {已选择 # 封电子邮件 · 已跳过 0 封电子邮件}}"
 
 #. js-lingui-id: MJt9SW
-#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/security/components/SettingsSecurityEditableProfileFields.tsx
 msgid "{0, plural, one {# Field} other {# Fields}}"
 msgstr "{0, plural, other {# 个字段}}"
 
 #. js-lingui-id: XHO5F1
-#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useDeleteJobs.ts
 msgid "{0, plural, one {# job could not be deleted} other {# jobs could not be deleted}}"
 msgstr "{0, plural, other {# 个任务无法删除}}"
 
 #. js-lingui-id: AHhuJj
-#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useRetryJobs.ts
 msgid "{0, plural, one {# job could not be retried} other {# jobs could not be retried}}"
 msgstr "{0, plural, other {# 个任务无法重试}}"
 
 #. js-lingui-id: xSKnoG
-#. placeholder {0}: provider.modelCount
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "{0, plural, one {# model} other {# models}}"
 msgstr "{0, plural, other {# 个模型}}"
 
 #. js-lingui-id: 2JCHMt
-#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object record:} other {# object records:}}"
 msgstr "{0, plural, other {# 条对象记录：}}"
 
 #. js-lingui-id: WIsYgg
-#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object} other {# objects}}"
 msgstr "{0, plural, other {# 个对象}}"
 
 #. js-lingui-id: Qvm3VE
-#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/components/SettingsMorphRelationMultiSelect.tsx
 msgid "{0, plural, one {# Object} other {# Objects}}"
 msgstr "{0, plural, other {# 个对象}}"
 
 #. js-lingui-id: l3E3VM
-#. placeholder {0}: names.length - AI_CHAT_DRAFT_INTRO_MAX_LISTED_PARTICIPANTS
 #: src/modules/ai-chat/composer/utils/formatAiChatParticipantNames.ts
 msgid "{0, plural, one {# other} other {# others}}"
 msgstr "{0, plural, other {另外 # 人}}"
 
 #. js-lingui-id: 9coNnw
-#. placeholder {0}: rules.length
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
 msgid "{0, plural, one {# record-level permission} other {# record-level permissions}}"
 msgstr "{0, plural, other {# 条记录级权限}}"
 
 #. js-lingui-id: zHa4lw
-#. placeholder {0}: parts.length
 #: src/modules/ai-chat/thinking-steps/components/ThinkingStepsDisplay.tsx
 msgid "{0, plural, one {# step} other {# steps}}"
 msgstr "{0, plural, one {# 步} other {# 步}}"
 
 #. js-lingui-id: 8ob0vY
-#. placeholder {0}: failedCount + behindCount
 #: src/modules/settings/admin-panel/utils/getWorkspacesUpgradeHealthText.ts
 msgid "{0, plural, one {# workspace failed or behind} other {# workspaces failed or behind}}"
 msgstr "{0, plural, one {# 个工作区失败或落后} other {# 个工作区失败或落后}}"
 
 #. js-lingui-id: fkfOKg
-#. placeholder {0}: agentIds.length
 #: src/modules/ai-chat/messages/components/AiChatMessageReactions.tsx
 msgid "{0, plural, one {an agent} other {# agents}}"
 msgstr "{0, plural, other {# 个智能体}}"
 
 #. js-lingui-id: EBaAnO
-#. placeholder {0}: otherFieldDiffs.length
 #: src/modules/log-console/components/LogConsoleChangesCell.tsx
 msgid "{0, plural, one {and # more} other {and # more}}"
 msgstr "{0, plural, other {以及另外 # 项}}"
 
 #. js-lingui-id: V5p/Lu
-#. placeholder {0}: canceled.canceledMessageCount
-#. placeholder {1}: canceled.canceledMessageCount
-#. placeholder {2}: canceled.canceledMessageCount
 #: src/modules/activities/emails/hooks/useCancelMessageCampaign.ts
 msgid "{0, plural, one {Campaign canceled, {1} pending email stopped} other {Campaign canceled, {2} pending emails stopped}}"
 msgstr "{0, plural, other {营销活动已取消，已停止 {2} 封待发送电子邮件}}"
 
 #. js-lingui-id: C9lNed
-#. placeholder {0}: onboardingConfig.importContactsCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credit} other {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credits}}"
 msgstr "{0, plural, other {连接您的邮箱即可获得 {formattedImportContactsCreditsReward} 免费积分}}"
 
 #. js-lingui-id: xEqptn
-#. placeholder {0}: item.includedCredits
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {credit/period} other {credits/period}}"
 msgstr "{0, plural, other {积分/周期}}"
 
 #. js-lingui-id: i/aCMO
-#. placeholder {0}: onboardingConfig.inviteTeamCreditsRewardPerUser
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Earn {formattedInviteTeamCreditsRewardPerUser} free credit per teammate who joins} other {Earn {formattedInviteTeamCreditsRewardPerUser} free credits per teammate who joins}}"
 msgstr "{0, plural, other {每有一位队友加入，即可获得 {formattedInviteTeamCreditsRewardPerUser} 免费积分}}"
 
 #. js-lingui-id: ywXd/t
-#. placeholder {0}: end.occurrenceCount
 #: src/modules/activities/calendar/components/CalendarEventComposerRecurrenceFields.tsx
 msgid "{0, plural, one {occurrence} other {occurrences}}"
 msgstr "{0, plural, other {次}}"
 
 #. js-lingui-id: AkeiJW
-#. placeholder {0}: item.quantity
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {seat} other {seats}}"
 msgstr ""
 
 #. js-lingui-id: QaXvAD
-#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Send invite} other {Send # invites}}"
 msgstr "{0, plural, other {发送 # 个邀请}}"
 
 #. js-lingui-id: ZibzHZ
-#. placeholder {0}: records.length
 #: src/modules/ai-chat/messages/components/AiChatApplicationPromptRecordSentence.tsx
 msgid "{0, plural, one {Started when # record changed} other {Started when # records changed}}"
 msgstr "{0, plural, other {在 # 条记录更改时启动}}"
 
 #. js-lingui-id: xpxT5R
-#. placeholder {0}: tools.length
 #: src/modules/settings/mcp-servers/hooks/useSyncMcpServerTools.ts
 msgid "{0, plural, one {Synced # tool} other {Synced # tools}}"
 msgstr "{0, plural, other {已同步 # 个工具}}"
 
 #. js-lingui-id: 4jHYiZ
-#. placeholder {0}: onboardingConfig.upgradeCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credit} other {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credits}}"
 msgstr "{0, plural, other {升级您的试用即可获得 {formattedUpgradeCreditsReward} 免费积分}}"
 
 #. js-lingui-id: WTc9VY
-#. placeholder {0}: restriction.fieldNames.length
 #: src/modules/page-layout/widgets/components/PageLayoutWidgetForbiddenDisplay.tsx
 msgid "{0, plural, one {You do not have permission to access the {fieldsList} field} other {You do not have permission to access the {fieldsList} fields}}"
 msgstr "{0, plural, other {您无权访问 {fieldsList} 字段}}"
 
 #. js-lingui-id: CTbd/n
-#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Your invite isn't sent yet} other {Your # invites aren't sent yet}}"
 msgstr "{0, plural, other {您的 # 个邀请尚未发送}}"
 
 #. js-lingui-id: 2UOALe
-#. placeholder {0}: t(AI_CHAT_ASSISTANT_AVATAR_SHAPE_LABELS[preset.avatarShape])
-#. placeholder {1}: t(AI_CHAT_ASSISTANT_AVATAR_COLOR_LABELS[preset.avatarColor])
 #: src/pages/settings/ai/components/SettingsAiAssistantSection.tsx
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
+#. js-lingui-id: jCdXuE
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "{0} blocks selected"
+msgstr ""
+
 #. js-lingui-id: 6lE3tD
-#. placeholder {0}: formatNumber(counts.hardSuppressed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} bounced or complained"
 msgstr "{0} 个退信或投诉的收件人被跳过了。￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼￼􏿿"
 
 #. js-lingui-id: C+O9y6
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
 msgid "{0} created"
 msgstr "已创建 {0}"
 
 #. js-lingui-id: dNIJYp
-#. placeholder {0}: formatNumber(nextCreditsByPeriod, { decimals: 2, })
 #: src/modules/settings/billing/components/SettingsBillingSubscriptionInfo.tsx
 msgid "{0} credits"
 msgstr "{0} 积分"
 
 #. js-lingui-id: QpgBEp
-#. placeholder {0}: withoutCreditCardTrialPeriod.duration
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "{0} days"
 msgstr "{0} 天"
 
 #. js-lingui-id: JDUS2f
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/page-layout/hooks/useCreatePendingFieldsWidgetViews.ts
 msgid "{0} Fields"
 msgstr "{0}个字段"
 
 #. js-lingui-id: l8kqMU
-#. placeholder {0}: loadBalanceObjectMetadataItem.labelPlural
 #: src/modules/workflow/workflow-steps/workflow-actions/pick-record-action/components/WorkflowEditActionPickRecord.tsx
 msgid "{0} have no relation to {loadBalancePoolObjectLabel}. Pick a different object to balance by."
 msgstr "{0} 与 {loadBalancePoolObjectLabel} 无关联。请选择另一个对象进行负载均衡。"
 
 #. js-lingui-id: BaQ5Y3
-#. placeholder {0}: (size / 1024).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} KB"
 msgstr "{0} KB"
 
 #. js-lingui-id: Zo6POu
-#. placeholder {0}: recordPageLayoutObject.labelPlural
 #: src/modules/layout-customization/components/LayoutCustomizationBarTitle.tsx
 msgid "{0} layout edition"
 msgstr "{0} 布局编辑"
 
 #. js-lingui-id: ZTysYT
-#. placeholder {0}: (size / (1024 * 1024)).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} MB"
 msgstr "{0} MB"
 
 #. js-lingui-id: gx/V/r
-#. placeholder {0}: formatNumber(objectCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects"
 msgstr "{0} 个对象"
 
 #. js-lingui-id: Z70Dyr
-#. placeholder {0}: formatNumber(objectCount)
-#. placeholder {1}: formatNumber(recordCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects, {1} records"
 msgstr "{0} 个对象，{1} 条记录"
 
 #. js-lingui-id: FGOUAP
-#. placeholder {0}: formatNumber(displayedRecords.length)
-#. placeholder {1}: formatNumber(totalCount + liveRecords.length)
 #: src/modules/settings/event-logs/components/SettingsLogs.tsx
 msgid "{0} of {1}"
 msgstr "{0}/{1}"
 
 #. js-lingui-id: iM5/Ny
-#. placeholder {0}: formatNumber(audiencePreview.trackingRefused)
 #: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
 msgid "{0} opted out of email tracking, their opens and clicks are not recorded."
 msgstr "{0} 人已选择退出电子邮件跟踪，其打开和点击不会被记录。"
 
 #. js-lingui-id: BzvoVr
-#. placeholder {0}: formatNumber(counts.topicUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} opted out of this topic"
 msgstr "{0} 个已退出此主题订阅"
 
 #. js-lingui-id: 55frRG
-#. placeholder {0}: index + 1
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
 msgid "{0} retries"
 msgstr "{0} 次重试"
 
 #. js-lingui-id: fvImQM
-#. placeholder {0}: formatNumber(numberOfSelectedRecords)
-#. placeholder {0}: formatNumber(selectedThreadCount)
-#. placeholder {0}: formatNumber(totalCount ?? 0)
 #: src/modules/inbox/components/InboxViewHeading.tsx
 #: src/modules/object-record/record-index/components/RecordIndexPageHeaderTitle.tsx
 #: src/modules/side-panel/components/SidePanelMultipleRecordsInfo.tsx
@@ -531,19 +483,12 @@ msgid "{0} selected"
 msgstr "{0} 已选择"
 
 #. js-lingui-id: MhL6rF
-#. placeholder {0}: activeCard.selectedCount
-#. placeholder {0}: card.selectedCount
-#. placeholder {1}: activeCard.skippedCount
-#. placeholder {1}: card.skippedCount
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalReviewDeck.tsx
 msgid "{0} selected · {1} skipped"
 msgstr "已选择 {0} 项 · 已跳过 {1} 项"
 
 #. js-lingui-id: peiknr
-#. placeholder {0}: activeFilterLabels.length
-#. placeholder {0}: activeSortLabels.length
-#. placeholder {0}: activeVisibleFieldLabels.length
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
@@ -551,72 +496,57 @@ msgid "{0} shown"
 msgstr "已显示 {0} 项"
 
 #. js-lingui-id: eGJhle
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/page-layout/widgets/record-table/utils/buildRecordTableWidgetViewSnapshot.ts
 msgid "{0} Table"
 msgstr "{0} 个表格"
 
 #. js-lingui-id: 1+rLw7
-#. placeholder {0}: formatNumber(model.contextWindowTokens, { abbreviate: true, decimals: 1, })
-#. placeholder {0}: formatNumber(model.maxOutputTokens, { abbreviate: true, decimals: 1, })
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 msgid "{0} tokens"
 msgstr "{0} 个标记"
 
 #. js-lingui-id: 0PXtku
-#. placeholder {0}: formatNumber(tier.model.outputTokensPerSecond, { decimals: 0 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "{0} tokens/s"
 msgstr "{0} 个标记/秒"
 
 #. js-lingui-id: nZUq+6
-#. placeholder {0}: formatNumber(counts.globallyUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} unsubscribed from everything"
 msgstr "{0} 个已全部退订"
 
 #. js-lingui-id: r4l/MK
-#. placeholder {0}: formatUsageValue(totalCredits)
 #: src/pages/settings/billing/SettingsUsageUserDetail.tsx
 msgid "{0} used"
 msgstr "已使用{0}"
 
 #. js-lingui-id: 0T6nHI
-#. placeholder {0}: item.name
-#. placeholder {1}: item.spenderName
 #: src/modules/settings/billing/components/SettingsBillingLimitsTable.tsx
 msgid "{0} used by {1}"
 msgstr "{0}，由 {1} 使用"
 
 #. js-lingui-id: /ZFL82
-#. placeholder {0}: widgets.length
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "{0} widgets"
 msgstr "{0} 个小部件"
 
 #. js-lingui-id: eehF34
-#. placeholder {0}: formatNumber(counts.withoutEmail)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} without an email address"
 msgstr "没有电子邮件地址的 {0} 位"
 
 #. js-lingui-id: 2UKfhY
-#. placeholder {0}: selectedItemNames.length
 #: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInput.tsx
 msgid "{0} workspace members"
 msgstr "{0} 位工作区成员"
 
 #. js-lingui-id: vZ4SMq
-#. placeholder {0}: entry.label
 #: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
 msgid "{0}, back"
 msgstr "{0}，返回"
 
 #. js-lingui-id: stF+5U
-#. placeholder {0}: fieldMetadataItem.label
-#. placeholder {0}: relationFieldMetadataItem.label
-#. placeholder {0}: selectedField.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterRelationTargetFieldSelectMenu.tsx
 #: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
@@ -628,8 +558,6 @@ msgid "{0}, back to fields"
 msgstr "{0}，返回字段"
 
 #. js-lingui-id: kofqAN
-#. placeholder {0}: selectedResolvedTier.label
-#. placeholder {1}: selectedResolvedTier.model.label
 #: src/modules/ai-chat/components/AiModelTierDropdown.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -771,6 +699,11 @@ msgstr "{cardCount, plural, other {批准 # 个操作？}}"
 #: src/modules/activities/emails/components/ChatThreadDisconnectedBanner.tsx
 msgid "{channelName} is disconnected."
 msgstr "{channelName} 已断开连接。"
+
+#. js-lingui-id: 4NqJHU
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "{childCount} sub-pages"
+msgstr ""
 
 #. js-lingui-id: Y1n+1u
 #: src/modules/settings/applications/utils/getApplicationsWithConnectedMembersDescription.ts
@@ -1036,8 +969,6 @@ msgid "{importContactsCallRecordingHours, plural, one {{formattedImportContactsA
 msgstr "{importContactsCallRecordingHours, plural, other {{formattedImportContactsAiActions} 次 AI 操作、{formattedImportContactsEnrichments} 次数据充实或 {formattedImportContactsCallRecordingHours} 小时通话录音。}}"
 
 #. js-lingui-id: m+qcrh
-#. placeholder {0}: formatNumber(installCount)
-#. placeholder {1}: formatNumber(installCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{installCount, plural, one {{0} install} other {{1} installs}}"
 msgstr "{installCount, plural, other {{0} 次安装}}"
@@ -1131,6 +1062,11 @@ msgstr "{minutes, plural, other {# 分钟}}"
 #: src/modules/settings/applications/components/SettingsApplicationContentItemCell.tsx
 msgid "{minutes} min"
 msgstr "{minutes} 分钟"
+
+#. js-lingui-id: uCdHKp
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "{minutes} minutes ago"
+msgstr ""
 
 #. js-lingui-id: ZOtn9F
 #: src/utils/format/formatRoundedDuration.ts
@@ -1279,8 +1215,6 @@ msgid "{quantity} members"
 msgstr "{quantity} 名成员"
 
 #. js-lingui-id: 2V2T+0
-#. placeholder {0}: formatNumber(queuedCount)
-#. placeholder {1}: formatNumber(queuedCount)
 #: src/modules/activities/emails/hooks/useSendMessageCampaign.ts
 msgid "{queuedCount, plural, one {Campaign queued to {0} recipient} other {Campaign queued to {1} recipients}}"
 msgstr "{queuedCount, plural, other {营销活动已加入队列，将发送给 {1} 位收件人}}"
@@ -1295,8 +1229,13 @@ msgstr "{queuedMessage}，跳过 {skipReasons}"
 msgid "{readOnlyFieldCount, plural, one {Can't edit # field} other {Can't edit # fields}}"
 msgstr "{readOnlyFieldCount, plural, other {无法编辑 # 个字段}}"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.recordCount.plural"
+msgstr ""
+
 #. js-lingui-id: HFkZ/O
-#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "{recordCount} records"
 msgstr "{recordCount} 条记录"
 
@@ -1658,8 +1597,6 @@ msgid "+{formattedCreditsReward} each"
 msgstr "每项 +{formattedCreditsReward}"
 
 #. js-lingui-id: SMgdEJ
-#. placeholder {0}: formatNumber( section.estimatedTokenCount, { abbreviate: true, decimals: 1, }, )
-#. placeholder {0}: formatNumber(preview.estimatedTokenCount, { abbreviate: true, decimals: 1, })
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 msgid "~ {0} tokens"
@@ -1692,7 +1629,6 @@ msgid "≈ 500 AI tasks/week"
 msgstr "≈ 每周 500 个 AI 任务"
 
 #. js-lingui-id: w++m8p
-#. placeholder {0}: formatNumber(tier.model.outputCostPerMillionTokens, { decimals: 2 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "${0} / 1M"
 msgstr "${0} / 1M"
@@ -1761,6 +1697,11 @@ msgstr "平均而言，1 积分足够用于其中一项"
 msgid "1 credit/user/month"
 msgstr "每用户每月 1 积分"
 
+#. js-lingui-id: kMDavg
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "1 minute ago"
+msgstr ""
+
 #. js-lingui-id: 4pzLrc
 #: src/modules/settings/data-model/object-details/components/SettingsObjectRelationItemTableRow.tsx
 msgid "1 Object"
@@ -1771,8 +1712,13 @@ msgstr "1 个对象"
 msgid "1 of 2 done"
 msgstr "已完成 1/2"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.recordCount.singular"
+msgstr ""
+
 #. js-lingui-id: qarnor
-#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "1 record"
 msgstr "1 条记录"
 
@@ -1780,6 +1726,11 @@ msgstr "1 条记录"
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
 msgid "1 retry"
 msgstr "1 次重试"
+
+#. js-lingui-id: kM5gGe
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "1 sub-page"
+msgstr ""
 
 #. js-lingui-id: m60AP0
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
@@ -2120,8 +2071,13 @@ msgstr "访问特定功能"
 
 #. js-lingui-id: rkbqAv
 #: src/modules/settings/mcp/utils/mcpSetup.ts
-msgid "Access your Twenty workspace through MCP"
-msgstr "通过 MCP 访问您的 Twenty 工作区"
+#~ msgid "Access your Twenty workspace through MCP"
+#~ msgstr "通过 MCP 访问您的 Twenty 工作区"
+
+#. js-lingui-id: cfiaGQ
+#: src/modules/settings/mcp/utils/mcpSetup.ts
+msgid "Access your Wilenny workspace through MCP"
+msgstr ""
 
 #. js-lingui-id: CrjDqe
 #: src/modules/applications/constants/OAuthScopeLabels.ts
@@ -2578,6 +2534,11 @@ msgstr "添加会议链接"
 msgid "Add connection"
 msgstr "添加连接"
 
+#. js-lingui-id: 3kS8Hp
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Add cover"
+msgstr ""
+
 #. js-lingui-id: 3AphJD
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/components/StartSubscriptionConfirmationModal.tsx
@@ -2677,6 +2638,11 @@ msgstr "添加筛选规则"
 #: src/modules/workflow/workflow-steps/filters/components/WorkflowStepFilterAddRootStepFilterButton.tsx
 msgid "Add first filter"
 msgstr "添加第一个过滤器"
+
+#. js-lingui-id: zFIUaq
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Add icon"
+msgstr ""
 
 #. js-lingui-id: 7K4Hxr
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionEmailBase.tsx
@@ -2907,6 +2873,11 @@ msgstr "添加排序"
 msgid "Add SSO Identity Provider"
 msgstr "添加 SSO 身份提供商"
 
+#. js-lingui-id: i/JrHT
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Add sub-page"
+msgstr ""
+
 #. js-lingui-id: iC/d3X
 #: src/modules/object-record/record-column-scope/components/RecordTableScopedRelationColumnSelectMenu.tsx
 msgid "Add summary column"
@@ -2927,38 +2898,73 @@ msgstr "添加队友"
 
 #. js-lingui-id: FKGcEL
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server as a remote context server in Zed."
-msgstr "在 Zed 中将 Twenty MCP 服务器添加为远程上下文服务器。"
+#~ msgid "Add the Twenty MCP server as a remote context server in Zed."
+#~ msgstr "在 Zed 中将 Twenty MCP 服务器添加为远程上下文服务器。"
 
 #. js-lingui-id: iA2nHX
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Augment Code settings."
-msgstr "在 Augment Code 设置中添加 Twenty MCP 服务器。"
+#~ msgid "Add the Twenty MCP server from Augment Code settings."
+#~ msgstr "在 Augment Code 设置中添加 Twenty MCP 服务器。"
 
 #. js-lingui-id: l+NzAk
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
-msgstr "通过 Raycast 的 MCP 命令或设置添加 Twenty MCP 服务器。"
+#~ msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
+#~ msgstr "通过 Raycast 的 MCP 命令或设置添加 Twenty MCP 服务器。"
 
 #. js-lingui-id: j6G/yI
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server in Gemini CLI settings."
-msgstr "在 Gemini CLI 设置中添加 Twenty MCP 服务器。"
+#~ msgid "Add the Twenty MCP server in Gemini CLI settings."
+#~ msgstr "在 Gemini CLI 设置中添加 Twenty MCP 服务器。"
 
 #. js-lingui-id: /OyhlM
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty MCP server to your LibreChat configuration file."
-msgstr "在 LibreChat 配置文件中添加 Twenty MCP 服务器。"
+#~ msgid "Add the Twenty MCP server to your LibreChat configuration file."
+#~ msgstr "在 LibreChat 配置文件中添加 Twenty MCP 服务器。"
 
 #. js-lingui-id: K0DXoj
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add the Twenty remote server with LM Studio's install link."
-msgstr "使用 LM Studio 的安装链接添加 Twenty 远程服务器。"
+#~ msgid "Add the Twenty remote server with LM Studio's install link."
+#~ msgstr "使用 LM Studio 的安装链接添加 Twenty 远程服务器。"
+
+#. js-lingui-id: pJvNJf
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server as a remote context server in Zed."
+msgstr ""
+
+#. js-lingui-id: I8PPS2
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server from Augment Code settings."
+msgstr ""
+
+#. js-lingui-id: 8wzC16
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server from Raycast's MCP commands or settings."
+msgstr ""
+
+#. js-lingui-id: 95cPkp
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server in Gemini CLI settings."
+msgstr ""
+
+#. js-lingui-id: y8mEP2
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny MCP server to your LibreChat configuration file."
+msgstr ""
+
+#. js-lingui-id: jTYunJ
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add the Wilenny remote server with LM Studio's install link."
+msgstr ""
 
 #. js-lingui-id: BTFMKE
 #: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-msgid "Add these records at your DNS provider. Twenty checks them automatically."
-msgstr "在您的 DNS 提供商处添加这些记录。Twenty 会自动检查它们。"
+#~ msgid "Add these records at your DNS provider. Twenty checks them automatically."
+#~ msgstr "在您的 DNS 提供商处添加这些记录。Twenty 会自动检查它们。"
+
+#. js-lingui-id: cr+kUw
+#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
+msgid "Add these records at your DNS provider. Wilenny checks them automatically."
+msgstr ""
 
 #. js-lingui-id: Bc+ryO
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathPicker.tsx
@@ -2994,8 +3000,8 @@ msgstr "添加触发器"
 
 #. js-lingui-id: 4D/zWv
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Add Twenty as a Streamable HTTP extension in Goose."
-msgstr "在 Goose 中将 Twenty 添加为可流式传输的 HTTP 扩展。"
+#~ msgid "Add Twenty as a Streamable HTTP extension in Goose."
+#~ msgstr "在 Goose 中将 Twenty 添加为可流式传输的 HTTP 扩展。"
 
 #. js-lingui-id: XnwceV
 #: src/pages/settings/applications/components/SettingsApplicationRegistrationRedirectURIsInput.tsx
@@ -3031,7 +3037,6 @@ msgid "Add widget above"
 msgstr "在上方添加小部件"
 
 #. js-lingui-id: kMd29S
-#. placeholder {0}: widget.title
 #: src/modules/page-layout/widgets/components/RecordPageWidgetInsertionSeparator.tsx
 msgid "Add widget above {0}"
 msgstr "在 {0} 上方添加小部件"
@@ -3040,6 +3045,11 @@ msgstr "在 {0} 上方添加小部件"
 #: src/modules/side-panel/pages/page-layout/components/WidgetSettingsPlacementSection.tsx
 msgid "Add widget below"
 msgstr "在下方添加小部件"
+
+#. js-lingui-id: 94OMUp
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Add Wilenny as a Streamable HTTP extension in Goose."
+msgstr ""
 
 #. js-lingui-id: ZEOklT
 #: src/modules/settings/billing/components/AddCreditCardModal.tsx
@@ -3219,6 +3229,7 @@ msgid "Administrators"
 msgstr "管理员"
 
 #. js-lingui-id: sxkWRg
+#: src/modules/pages/constants/pageBlockMenuItems.ts
 #: src/modules/settings/components/SettingsMorphRelationMultiSelect.tsx
 #: src/modules/settings/data-model/constants/SettingsFieldTypeCategoryLabels.ts
 #: src/modules/settings/data-model/object-details/constants/SettingsObjectDetailPageTabs.ts
@@ -3448,7 +3459,6 @@ msgid "AI credits"
 msgstr "AI 积分"
 
 #. js-lingui-id: leS03Y
-#. placeholder {0}: userCreditsUsage.daysUntilReset
 #: src/modules/ai-chat/messages/components/AiChatUserCreditsExhaustedMessage.tsx
 msgid "AI credits renew in {0, plural, one {# day} other {# days}}."
 msgstr "AI 积分将在 {0, plural, other {# 天}}后续期。"
@@ -4213,7 +4223,6 @@ msgid "Answers"
 msgstr "回答"
 
 #. js-lingui-id: 9BhGWn
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 msgid "Any {0} field"
 msgstr "任意 {0} 字段"
@@ -4441,7 +4450,6 @@ msgid "Appearance"
 msgstr "外观"
 
 #. js-lingui-id: YhZuwP
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/settings/data-model/object-details/components/SettingsObjectFieldItemTableRow.tsx
 msgid "Appears filled in fewer than 5% of {0}. Fields that stay empty can be deactivated."
 msgstr "在 {0} 中的填写率低于 5%。持续为空的字段可以停用。"
@@ -4533,8 +4541,13 @@ msgstr "应用程序"
 
 #. js-lingui-id: q7rlQw
 #: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
-msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
-msgstr "以下应用尚未经过 Twenty 审核。请自行承担使用风险。"
+#~ msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
+#~ msgstr "以下应用尚未经过 Twenty 审核。请自行承担使用风险。"
+
+#. js-lingui-id: 9nyg1k
+#: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
+msgid "Applications below have not been reviewed by Wilenny. Use at your own risk."
+msgstr ""
 
 #. js-lingui-id: p98xmP
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitsSection.tsx
@@ -4549,6 +4562,7 @@ msgstr "在覆盖之前应用于所有对象"
 
 #. js-lingui-id: DB8zMK
 #: src/modules/object-record/record-update-multiple/components/UpdateMultipleRecordsFooter.tsx
+#: src/modules/pages/components/PageCover.tsx
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
 msgid "Apply"
 msgstr "应用"
@@ -4720,13 +4734,11 @@ msgid "Are you sure you want to delete this tool? This action cannot be undone."
 msgstr "确定要删除此工具吗？此操作无法撤销。"
 
 #. js-lingui-id: EySr+c
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy these {0}? They won't be recoverable anymore."
 msgstr "您确定要销毁这些{0}吗？它们将无法恢复。"
 
 #. js-lingui-id: GfgNgF
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy this {0}? It cannot be recovered anymore."
 msgstr "您确定要销毁此{0}吗？它将无法恢复。"
@@ -4737,13 +4749,11 @@ msgid "Are you sure you want to reset this variable?"
 msgstr "你确定要重置此变量吗？"
 
 #. js-lingui-id: RzJL8J
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore these {0}?"
 msgstr "您确定要恢复这些{0}吗？"
 
 #. js-lingui-id: XTKWxO
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore this {0}?"
 msgstr "您确定要恢复此{0}吗？"
@@ -5042,7 +5052,6 @@ msgid "at {minuteNumStr} minutes past the hour"
 msgstr "在每小时的第 {minuteNumStr} 分钟"
 
 #. js-lingui-id: FNAAlz
-#. placeholder {0}: lastTime ?? ''
 #: src/utils/cron-to-human/descriptors/getHoursDescription.ts
 msgid "at {remainingTimes} and {0}"
 msgstr "在 {remainingTimes} 和 {0}"
@@ -5099,7 +5108,6 @@ msgid "at minutes {firstValue} and {secondValue}"
 msgstr "在 {firstValue} 和 {secondValue}"
 
 #. js-lingui-id: VgeWVl
-#. placeholder {0}: lastValue ?? ''
 #: src/utils/cron-to-human/descriptors/getMinutesDescription.ts
 msgid "at minutes {remainingValues} and {0}"
 msgstr "在第 {remainingValues} 分钟和 {0} 分钟"
@@ -5349,8 +5357,13 @@ msgstr "在每个新建的工作区中自动安装此应用"
 
 #. js-lingui-id: MHsVk5
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
-msgid "Automatically selected by Twenty for this mode."
-msgstr "Twenty 会自动为此模式选择。"
+#~ msgid "Automatically selected by Twenty for this mode."
+#~ msgstr "Twenty 会自动为此模式选择。"
+
+#. js-lingui-id: Fyhx0t
+#: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
+msgid "Automatically selected by Wilenny for this mode."
+msgstr ""
 
 #. js-lingui-id: XFGV21
 #: src/pages/settings/applications/tabs/SettingsApplicationAutoUpdateSection.tsx
@@ -5476,10 +5489,20 @@ msgstr "返回收件箱"
 msgid "Back to operations"
 msgstr "返回操作"
 
+#. js-lingui-id: a4Nypm
+#: src/pages/pages/PagesPage.tsx
+msgid "Back to pages"
+msgstr ""
+
 #. js-lingui-id: 9aZHfH
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 msgid "Back to settings"
 msgstr "返回设置"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.backToTable"
+msgstr ""
 
 #. js-lingui-id: i8ZVQU
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
@@ -5679,8 +5702,13 @@ msgstr "计费周期"
 
 #. js-lingui-id: xF/NXI
 #: src/modules/settings/billing/hooks/useBillingPortalSession.ts
-msgid "Billing portal session error. Please retry or contact Twenty team"
-msgstr "计费门户会话错误。请重试或联系 Twenty 团队"
+#~ msgid "Billing portal session error. Please retry or contact Twenty team"
+#~ msgstr "计费门户会话错误。请重试或联系 Twenty 团队"
+
+#. js-lingui-id: 2rwsKK
+#: src/modules/settings/billing/hooks/useBillingPortalSession.ts
+msgid "Billing portal session error. Please retry or contact Wilenny team"
+msgstr ""
 
 #. js-lingui-id: H++SIW
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
@@ -5692,8 +5720,18 @@ msgstr "账单将保持按 {upcomingIntervalAdjective} 计费。要切换为按 
 msgid "block"
 msgstr "区块"
 
+#. js-lingui-id: GtAPom
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Block actions"
+msgstr ""
+
+#. js-lingui-id: sLPUK1
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Block link copied"
+msgstr ""
+
 #. js-lingui-id: 0yXkwb
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Block of code"
 msgstr "代码块"
 
@@ -5704,7 +5742,6 @@ msgstr "阻止违反规则的记录，例如标记为“已赢单”但没有金
 
 #. js-lingui-id: 3Swn2q
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/side-panel/hooks/useOpenEmailBlockStyleInSidePanel.ts
 msgid "Block style"
 msgstr "块样式"
 
@@ -5745,6 +5782,11 @@ msgstr "引用块"
 msgid "Blue"
 msgstr "蓝色"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewBoard"
+msgstr ""
+
 #. js-lingui-id: bGQplw
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
@@ -5761,6 +5803,7 @@ msgstr "正文输入"
 
 #. js-lingui-id: KmydK6
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Bold"
 msgstr "粗体"
 
@@ -5946,8 +5989,7 @@ msgid "Bullet list"
 msgstr "项目符号列表"
 
 #. js-lingui-id: s1c0ja
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Bullet List"
 msgstr ""
 
@@ -5991,8 +6033,13 @@ msgstr "由 {trimmedAuthor} 提供"
 
 #. js-lingui-id: gynnGv
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
-msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "使用 Twenty 即表示您同意<0>服务条款</0>和<1>隐私政策</1>。"
+#~ msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+#~ msgstr "使用 Twenty 即表示您同意<0>服务条款</0>和<1>隐私政策</1>。"
+
+#. js-lingui-id: xHdVwT
+#: src/modules/auth/sign-in-up/components/FooterNote.tsx
+msgid "By using Wilenny, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr ""
 
 #. js-lingui-id: 7l+dLC
 #: src/modules/marketplace/constants/PermissionFlagSummaryConfigs.ts
@@ -6283,35 +6330,13 @@ msgstr "无法查看"
 msgid "Canada"
 msgstr "加拿大"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmCancel"
+msgstr ""
+
 #. js-lingui-id: dEgA5A
-#: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
-#: src/modules/applications/components/AuthorizeActionButtons.tsx
-#: src/modules/media-access/components/MediaAccessSessionRow.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-record/record-update-multiple/components/UpdateMultipleRecordsFooter.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementModal.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantModal.tsx
-#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitModal.tsx
-#: src/modules/settings/billing/components/AddCreditCardModal.tsx
-#: src/modules/settings/billing/components/internal/ResourceCreditPackagePickerModal.tsx
-#: src/modules/settings/billing/components/UpdatePaymentMethodModal.tsx
-#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
-#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
-#: src/modules/settings/config-variables/components/ConfigVariableEdit.tsx
-#: src/modules/settings/profile/components/EmailField.tsx
-#: src/modules/side-panel/pages/add-to-message-list/components/SidePanelAddToMessageListPage.tsx
-#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnForm.tsx
-#: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
-#: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
-#: src/modules/spreadsheet-import/provider/components/SpreadsheetImport.tsx
-#: src/modules/spreadsheet-import/steps/components/ImportDataStep.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
-#: src/modules/spreadsheet-import/steps/components/ValidationStep/ValidationStep.tsx
-#: src/modules/ui/feedback/toast/components/__tests__/AppToaster.test.tsx
-#: src/modules/ui/feedback/toast/utils/getLocalizedToastProps.ts
-#: src/modules/ui/layout/dialog/components/ConfirmationDialog.tsx
-#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Cancel"
 msgstr "取消"
 
@@ -6564,6 +6589,12 @@ msgstr "更改头像"
 msgid "Change billing email"
 msgstr "更改账单邮箱"
 
+#. js-lingui-id: isn2eh
+#: src/modules/pages/components/PageCover.tsx
+#: src/modules/pages/components/PageCover.tsx
+msgid "Change cover"
+msgstr ""
+
 #. js-lingui-id: feCRNv
 #: src/modules/auth/sign-in-up/components/EmailVerificationSent.tsx
 msgid "Change email"
@@ -6583,6 +6614,11 @@ msgstr "更改节点类型"
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemObjectColorEditor.tsx
 msgid "Change object color"
 msgstr "更改对象颜色"
+
+#. js-lingui-id: 3tOria
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Change page icon"
+msgstr ""
 
 #. js-lingui-id: GptGxg
 #: src/modules/settings/accounts/components/SettingsAccountsPasswordController.tsx
@@ -6620,6 +6656,11 @@ msgstr "将主题更改为系统"
 msgid "Change where AI providers process requests and what they keep"
 msgstr "更改 AI 提供商处理请求的位置及其保留的内容"
 
+#. js-lingui-id: fyzaWC
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Changed elsewhere"
+msgstr ""
+
 #. js-lingui-id: oOiOaL
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
@@ -6640,8 +6681,13 @@ msgstr "更改"
 
 #. js-lingui-id: OhVo1W
 #: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
-msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
-msgstr "更改已保存。请重新加载已打开的 Twenty 标签页以应用更新后的权限。重新加载会结束正在进行的通话和录制。"
+#~ msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
+#~ msgstr "更改已保存。请重新加载已打开的 Twenty 标签页以应用更新后的权限。重新加载会结束正在进行的通话和录制。"
+
+#. js-lingui-id: kJlQ4o
+#: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
+msgid "Changes saved. Reload open Wilenny tabs to apply the updated permissions. Reloading ends active calls and recordings."
+msgstr ""
 
 #. js-lingui-id: oRH6Dq
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -6781,7 +6827,7 @@ msgid "Check again"
 msgstr "再次检查"
 
 #. js-lingui-id: 10GIoH
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Check List"
 msgstr "检查清单"
 
@@ -6848,8 +6894,19 @@ msgstr "正在检查日历空闲情况……"
 #. js-lingui-id: SxwQE8
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
-msgid "Checkout session error. Please retry or contact Twenty team"
-msgstr "结账会话错误。请重试或联系 Twenty 团队"
+#~ msgid "Checkout session error. Please retry or contact Twenty team"
+#~ msgstr "结账会话错误。请重试或联系 Twenty 团队"
+
+#. js-lingui-id: 5gUwic
+#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
+#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
+msgid "Checkout session error. Please retry or contact Wilenny team"
+msgstr ""
+
+#. js-lingui-id: B7pIQq
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "child"
+msgstr ""
 
 #. js-lingui-id: SviKkE
 #: src/modules/localization/hooks/useLocaleOptions.ts
@@ -6899,6 +6956,11 @@ msgstr "选择要保留的源记录"
 #: src/modules/settings/billing/components/SettingsBillingLimitSpenderSelect.tsx
 msgid "Choose a spender"
 msgstr "选择支出方"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.chooseObject"
+msgstr ""
 
 #. js-lingui-id: ZLmzD4
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingPreferences.tsx
@@ -7044,8 +7106,13 @@ msgstr "选择点击电子邮件地址时的操作"
 
 #. js-lingui-id: XDg9PA
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Choose what Twenty can access to support you and improve the product."
-msgstr "选择允许 Twenty 访问哪些内容，以便为您提供支持并改进产品。"
+#~ msgid "Choose what Twenty can access to support you and improve the product."
+#~ msgstr "选择允许 Twenty 访问哪些内容，以便为您提供支持并改进产品。"
+
+#. js-lingui-id: neKTpU
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Choose what Wilenny can access to support you and improve the product."
+msgstr ""
 
 #. js-lingui-id: Fi1ujk
 #: src/pages/settings/ai/components/SettingsAiBehaviorSection.tsx
@@ -7185,6 +7252,11 @@ msgstr "清除筛选条件"
 #: src/modules/settings/unsubscribers/components/filter-dropdown/SettingsUnsubscribersFilterMenuContent.tsx
 msgid "Clear filters"
 msgstr "清除筛选条件"
+
+#. js-lingui-id: 6ELX9Y
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Clear formatting"
+msgstr ""
 
 #. js-lingui-id: Jl31c+
 #: src/modules/keyboard-shortcut-menu/constants/KeyboardShortcutsSidePanel.ts
@@ -7423,6 +7495,7 @@ msgstr "代码"
 #. js-lingui-id: EWPtMO
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
 #: src/modules/ai-chat/message-content/components/CodeExecutionDisplay.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 #: src/modules/workflow/workflow-steps/workflow-actions/code-action/components/WorkflowEditActionCode.tsx
 msgid "Code"
 msgstr "代码"
@@ -7433,7 +7506,7 @@ msgid "Code - Logic Function"
 msgstr "代码 - 逻辑函数"
 
 #. js-lingui-id: N2eHWq
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Code Block"
 msgstr "代码块"
 
@@ -7458,7 +7531,6 @@ msgid "Code Interpreter"
 msgstr "代码解释器"
 
 #. js-lingui-id: IxHJmF
-#. placeholder {0}: beautifyExactDateTime(pendingRecoveryCodeExpiresAt)
 #: src/modules/settings/members/components/MemberTwoFactorAuthenticationRecoverySection.tsx
 msgid "Code pending until {0}"
 msgstr "代码待定至 {0}"
@@ -7533,6 +7605,11 @@ msgstr "收起详情"
 #: src/modules/settings/accounts/components/message-folders/SettingsMessageFoldersTreeItem.tsx
 msgid "Collapse folder"
 msgstr "折叠文件夹"
+
+#. js-lingui-id: ndAyIv
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Collapse page"
+msgstr ""
 
 #. js-lingui-id: mkMLq4
 #: src/modules/ui/navigation/navigation-drawer/hooks/useNavigationDrawerTogglePresentation.ts
@@ -7620,7 +7697,6 @@ msgid "Command Menu"
 msgstr "命令菜单"
 
 #. js-lingui-id: rCuQyC
-#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/side-panel/components/SidePanelToggleButton.tsx
 msgid "Command menu | {0}"
 msgstr "命令菜单 | {0}"
@@ -7669,11 +7745,19 @@ msgid "Commas and dot"
 msgstr "逗号和点"
 
 #. js-lingui-id: NBdIgR
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementDetailsModal.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementModal.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitModal.tsx
 msgid "Comment"
 msgstr "评论"
+
+#. js-lingui-id: xCzvqK
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Comment added as a block marker. Comment threads are coming in a later step."
+msgstr ""
 
 #. js-lingui-id: As9mhp
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementsSection.tsx
@@ -7983,13 +8067,23 @@ msgstr "在 Amazon Q Developer 的 MCP 设置中配置远程服务器。"
 
 #. js-lingui-id: g1/8jH
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cascade."
-msgstr "在 Cascade 中手动配置 Twenty MCP 服务器。"
+#~ msgid "Configure the Twenty MCP server manually in Cascade."
+#~ msgstr "在 Cascade 中手动配置 Twenty MCP 服务器。"
 
 #. js-lingui-id: XiyvRh
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Configure the Twenty MCP server manually in Cline."
-msgstr "在 Cline 中手动配置 Twenty MCP 服务器。"
+#~ msgid "Configure the Twenty MCP server manually in Cline."
+#~ msgstr "在 Cline 中手动配置 Twenty MCP 服务器。"
+
+#. js-lingui-id: o3wYMf
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Wilenny MCP server manually in Cascade."
+msgstr ""
+
+#. js-lingui-id: viM7JR
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Configure the Wilenny MCP server manually in Cline."
+msgstr ""
 
 #. js-lingui-id: qA9AGQ
 #: src/modules/settings/domains/components/SettingsDomainRecords.tsx
@@ -8176,8 +8270,6 @@ msgid "Connect via IMAP/SMTP"
 msgstr "通过 IMAP/SMTP 连接"
 
 #. js-lingui-id: LqKH42
-#. placeholder {0}: connectionProvider.displayName
-#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect with {0}"
@@ -8206,13 +8298,11 @@ msgid "Connect your email and calendar to see your entire network instantly. Tak
 msgstr "连接您的电子邮件与日历，即刻查看整个关系网络，只需 30 秒。"
 
 #. js-lingui-id: fF56Ez
-#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 msgid "Connect your own {0} account for this app to use on your behalf."
 msgstr "连接您自己的 {0} 帐户，以便此应用代表您使用。"
 
 #. js-lingui-id: Y1cA8P
-#. placeholder {0}: connectionProvider.displayName
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect your own {0} account for this server to use on your behalf."
 msgstr "连接您自己的 {0} 账户，以便代表您用于此服务器。"
@@ -8323,6 +8413,11 @@ msgstr "包含"
 #: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
 msgid "Content"
 msgstr "内容"
+
+#. js-lingui-id: ObtVQ6
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Content copied"
+msgstr ""
 
 #. js-lingui-id: SVyf2o
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
@@ -8493,10 +8588,21 @@ msgstr "Cook"
 msgid "Cookie"
 msgstr "饼干"
 
+#. js-lingui-id: 6V3Ea3
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Copied"
+msgstr ""
+
 #. js-lingui-id: XQVCXB
 #: src/modules/ui/layout/details/components/JsonSection.tsx
 msgid "Copied as JSON"
 msgstr "已复制为 JSON"
+
+#. js-lingui-id: lv/Za5
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Copied as Markdown"
+msgstr ""
 
 #. js-lingui-id: FxVG/l
 #: src/hooks/useCopyToClipboard.tsx
@@ -8514,6 +8620,7 @@ msgstr "为您的 AI 编码工具复制 Cloudflare 设置提示"
 #. js-lingui-id: he3ygx
 #: src/modules/object-record/record-field/ui/hooks/useGetSecondaryFieldButton.ts
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 #: src/modules/settings/developers/components/ApiKeyInput.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
@@ -8531,10 +8638,21 @@ msgstr "复制"
 msgid "Copy as JSON"
 msgstr "复制为 JSON"
 
+#. js-lingui-id: D+jkjv
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Copy as Markdown"
+msgstr ""
+
 #. js-lingui-id: 6gAr5+
 #: src/modules/page-layout/widgets/call-recording-transcript/components/WidgetActionCallRecordingTranscript.tsx
 msgid "Copy audio download link"
 msgstr "复制音频下载链接"
+
+#. js-lingui-id: y2mt+T
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Copy block link"
+msgstr ""
 
 #. js-lingui-id: NmPNJJ
 #: src/modules/ai-chat/message-content/components/CodeExecutionDisplay.tsx
@@ -8555,6 +8673,11 @@ msgstr "复制命令"
 msgid "Copy commands"
 msgstr "复制命令"
 
+#. js-lingui-id: ZCHfNb
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Copy content"
+msgstr ""
+
 #. js-lingui-id: rz6LK0
 #: src/modules/activities/emails/recipients/components/EmailRecipientChipMenuContent.tsx
 msgid "Copy email"
@@ -8566,8 +8689,7 @@ msgid "Copy key ID"
 msgstr "复制密钥 ID"
 
 #. js-lingui-id: y1eoq1
-#: src/modules/side-panel/pages/share-record/components/SidePanelShareRecordContent.tsx
-#: src/modules/workspace/components/WorkspaceInviteLink.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Copy link"
 msgstr "复制链接"
 
@@ -8911,10 +9033,30 @@ msgstr "无法加载监控"
 msgid "Couldn't load pages"
 msgstr "无法加载页面"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.error"
+msgstr ""
+
+#. js-lingui-id: C32n0M
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "Couldn’t load the database"
+msgstr ""
+
 #. js-lingui-id: kjbTwZ
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemEditController.ts
 msgid "Couldn't remove favorite"
 msgstr "无法取消收藏"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saveError"
+msgstr ""
+
+#. js-lingui-id: Dl1e2c
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Couldn’t save"
+msgstr ""
 
 #. js-lingui-id: WSmI/y
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemEditController.ts
@@ -8947,8 +9089,13 @@ msgstr "按以下内容计数"
 
 #. js-lingui-id: EEqRLn
 #: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
-msgid "Count clicks by routing campaign links through Twenty before the original page."
-msgstr "在访问原始页面前，通过 Twenty 路由营销活动链接以统计点击次数。"
+#~ msgid "Count clicks by routing campaign links through Twenty before the original page."
+#~ msgstr "在访问原始页面前，通过 Twenty 路由营销活动链接以统计点击次数。"
+
+#. js-lingui-id: 30dWYz
+#: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
+msgid "Count clicks by routing campaign links through Wilenny before the original page."
+msgstr ""
 
 #. js-lingui-id: vQJINq
 #: src/modules/object-record/record-board/record-board-column/utils/getAggregateOperationLabel.ts
@@ -9011,6 +9158,11 @@ msgstr "国家"
 msgid "Country"
 msgstr "国家"
 
+#. js-lingui-id: xHg3K9
+#: src/modules/pages/components/PageCover.tsx
+msgid "Cover image URL"
+msgstr ""
+
 #. js-lingui-id: gJdfqX
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
 msgid "create"
@@ -9027,7 +9179,6 @@ msgid "Create"
 msgstr "创建"
 
 #. js-lingui-id: b9XOHo
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordCreationFormProvider.tsx
 #: src/modules/side-panel/hooks/useOpenRecordCreationFormSettingsInSidePanel.ts
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
@@ -9050,7 +9201,6 @@ msgid "Create {selectedCount}"
 msgstr "创建{selectedCount}"
 
 #. js-lingui-id: jmGqEp
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/validation-rules/components/SettingsValidationRulePreview.tsx
 msgid "Create a few {0} to preview this rule on real records."
 msgstr "创建几个 {0}，以便在真实记录上预览此规则。"
@@ -9065,6 +9215,11 @@ msgstr "创建一个新联系人并将其关联到一家公司。详细信息：
 msgid "Create a new record in this view. Details: "
 msgstr "在此视图中创建新记录。详细信息： "
 
+#. js-lingui-id: a1O7xR
+#: src/pages/pages/PagesPage.tsx
+msgid "Create a page to get started"
+msgstr ""
+
 #. js-lingui-id: n1Nbbe
 #: src/modules/ai-chat/suggested-prompts/contextual-suggested-prompts.ts
 #: src/modules/ai-chat/suggested-prompts/default-suggested-prompts.ts
@@ -9075,6 +9230,12 @@ msgstr "创建记录"
 #: src/modules/settings/data-model/constants/SettingsFieldTypeCategoryDescriptions.ts
 msgid "Create a relation with other objects"
 msgstr "与其他对象创建关系"
+
+#. js-lingui-id: s6n4lf
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "Create a sub-page inside this page"
+msgstr ""
 
 #. js-lingui-id: OW4ZDC
 #: src/modules/ai-chat/suggested-prompts/contextual-suggested-prompts.ts
@@ -9243,6 +9404,11 @@ msgstr "创建选择字段"
 msgid "Create Select..."
 msgstr "创建选择……"
 
+#. js-lingui-id: tP1Rg/
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Create sub-page inside"
+msgstr ""
+
 #. js-lingui-id: Z+6PPA
 #: src/modules/activities/hooks/useCreateActivityRelatedRecordAction.ts
 msgid "Create task"
@@ -9325,7 +9491,6 @@ msgid "Created object <0>{subscriptionsLabel}</0>"
 msgstr "已创建对象 <0>{subscriptionsLabel}</0>"
 
 #. js-lingui-id: t3sqJR
-#. placeholder {0}: beautifyExactDateTime(signingKey.createdAt)
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
 msgid "Created on {0}"
 msgstr "创建于 {0}"
@@ -9803,21 +9968,16 @@ msgid "Custom Providers"
 msgstr "自定义提供商"
 
 #. js-lingui-id: 79QPp0
-#. placeholder {0}: access.seatThreshold
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. Above that, an Organization plan is required."
 msgstr "对于最多 {0} 个席位的组织，自定义提供商免费提供。超过此数量则需要 Organization 方案。"
 
 #. js-lingui-id: dDp+uz
-#. placeholder {0}: access.seatThreshold
-#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. This instance has {1} seats, so an Organization plan is required."
 msgstr "对于最多 {0} 个席位的组织，自定义提供商免费提供。此实例有 {1} 个席位，因此需要 Organization 方案。"
 
 #. js-lingui-id: FjmF6O
-#. placeholder {0}: access.seatThreshold
-#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary up to {0} seats. This instance has {1}. Upgrade to add more."
 msgstr "最多 {0} 个席位可免费使用自定义提供商。此实例有 {1} 个席位。升级以添加更多席位。"
@@ -9925,6 +10085,11 @@ msgstr "自定义工作区的外观。"
 #: src/pages/settings/layout/SettingsLayout.tsx
 msgid "Customize layout"
 msgstr "自定义布局"
+
+#. js-lingui-id: hINN++
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Customize page"
+msgstr ""
 
 #. js-lingui-id: yZs2C9
 #: src/modules/marketplace/constants/PermissionFlagSummaryConfigs.ts
@@ -10166,8 +10331,19 @@ msgstr "数据驻留"
 msgid "Data type"
 msgstr "数据类型"
 
+#. js-lingui-id: H8LVZq
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "database"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.title"
+msgstr ""
+
 #. js-lingui-id: JY5Oyv
-#: src/modules/settings/admin-panel/config-variables/constants/ConfigVariableSourceOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "Database"
 msgstr "数据库"
 
@@ -10490,64 +10666,25 @@ msgid "delete"
 msgstr "删除"
 
 #. js-lingui-id: cnGeoo
-#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
-#: src/modules/activities/files/components/AttachmentDropdown.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterOptionsDropdown.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/constants/CoreAgentRecordAccessLevels.ts
-#: src/modules/object-record/record-field-list/record-detail-section/relation/components/RecordDetailRelationRecordsListItem.tsx
-#: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
-#: src/modules/page-layout/widgets/fields/components/FieldsConfigurationGroupDropdown.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminDeleteJobsConfirmationModal.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
-#: src/modules/settings/billing/components/SettingsBillingLimitEditForm.tsx
-#: src/modules/settings/data-model/object-details/components/SettingsObjectFieldDisabledActionDropdown.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
-#: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectIndexesSection.tsx
-#: src/modules/settings/data-model/objects/components/SettingsObjectInactiveMenuDropDown.tsx
-#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
-#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
-#: src/modules/settings/domains/components/SettingPublicDomain.tsx
-#: src/modules/settings/domains/components/SettingPublicDomainRowDropdownMenu.tsx
-#: src/modules/settings/domains/components/SettingsCustomDomain.tsx
-#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
-#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
-#: src/modules/settings/roles/role-permissions/object-overrides/constants/SettingsRoleObjectPermissionIconConfig.ts
-#: src/modules/settings/security/components/approvedAccessDomains/SettingsSecurityApprovedAccessDomainRowDropdownMenu.tsx
-#: src/modules/settings/security/components/sso/SettingsSecuritySsoRowDropdownMenu.tsx
-#: src/modules/side-panel/pages/email-block-settings/components/SidePanelEmailBlockSettingsPage.tsx
-#: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableSettingsSortsContent.tsx
-#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
-#: src/modules/side-panel/pages/page-layout/components/SingleWidgetTabSettingsContent.tsx
-#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
-#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
-#: src/modules/views/view-picker/components/ViewPickerCreateButton.tsx
-#: src/modules/views/view-picker/components/ViewPickerEditButton.tsx
-#: src/modules/views/view-picker/components/ViewPickerOptionDropdown.tsx
-#: src/modules/workflow/workflow-steps/components/WorkflowStepFooter.tsx
-#: src/modules/workflow/workflow-steps/filters/components/WorkflowStepFilterOptionsDropdown.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowEditActionClassify.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/find-records-action/components/WorkflowFindRecordsSorts.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
-#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
-#: src/pages/settings/ai/components/SettingsSkillInactiveMenuDropDown.tsx
-#: src/pages/settings/ai/SettingsToolDetail.tsx
-#: src/pages/settings/ai/SettingsToolDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
-#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
-#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
-#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
-#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
-#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 msgid "Delete"
 msgstr "删除"
+
+#. js-lingui-id: 9XoYNI
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{0}” and its sub-pages?"
+msgstr ""
+
+#. js-lingui-id: ASTAv6
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{0}”?"
+msgstr ""
+
+#. js-lingui-id: hnMJWu
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete “{label}” and its sub-pages?"
+msgstr ""
 
 #. js-lingui-id: KocE4m
 #: src/modules/inbox/components/NavigationDrawerInboxChannelItem.tsx
@@ -10684,6 +10821,11 @@ msgstr "删除 API 密钥"
 msgid "Delete app"
 msgstr "删除应用"
 
+#. js-lingui-id: PzfiUQ
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Delete block and its children?"
+msgstr ""
+
 #. js-lingui-id: hH3f+k
 #: src/modules/inbox/components/NavigationDrawerInboxChannelActionsDropdown.tsx
 #: src/modules/inbox/components/NavigationDrawerInboxChannelActionsDropdown.tsx
@@ -10779,6 +10921,13 @@ msgstr "删除选项"
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
 msgid "Delete or transfer this app registration"
 msgstr "删除或转移此应用注册"
+
+#. js-lingui-id: O1M1zi
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Delete page"
+msgstr ""
 
 #. js-lingui-id: LUsa0/
 #: src/modules/workflow/workflow-steps/workflow-actions/constants/actions/DeleteRecordAction.ts
@@ -11293,9 +11442,7 @@ msgid "Disabled"
 msgstr "禁用"
 
 #. js-lingui-id: bzSI52
-#: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalEmailCard.tsx
-#: src/modules/side-panel/pages/compose-calendar-event/components/SidePanelComposeCalendarEventPage.tsx
-#: src/modules/side-panel/pages/compose-email/components/SidePanelComposeEmailPage.tsx
+#: src/modules/pages/components/PageRecoveryBanner.tsx
 msgid "Discard"
 msgstr "丢弃"
 
@@ -11409,8 +11556,7 @@ msgid "divider"
 msgstr "分隔线"
 
 #. js-lingui-id: R8AthW
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Divider"
 msgstr "分隔线"
 
@@ -11734,7 +11880,6 @@ msgstr "从任何工具拖放您的 CSV 或 Excel 文件"
 
 #. js-lingui-id: euc6Ns
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
 msgid "Duplicate"
 msgstr ""
 
@@ -11747,6 +11892,11 @@ msgstr "重复的电子邮件地址"
 #: src/modules/workflow/workflow-steps/components/WorkflowStepOptionsMenuItems.tsx
 msgid "Duplicate node"
 msgstr "复制节点"
+
+#. js-lingui-id: IVskn1
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Duplicate page"
+msgstr ""
 
 #. js-lingui-id: mMsEuG
 #: src/modules/side-panel/pages/page-layout/components/WidgetSettingsFooter.tsx
@@ -12057,7 +12207,6 @@ msgid "Edit payment method, see your invoices and more"
 msgstr "编辑付款方式、查看发票等"
 
 #. js-lingui-id: bQBJjz
-#. placeholder {0}: pinnedTab.title
 #: src/modules/page-layout/components/PageLayoutRecordIdentifierBar.tsx
 msgid "Edit pinned tab: {0}"
 msgstr "编辑固定选项卡：{0}"
@@ -13040,13 +13189,11 @@ msgid "entityID is not a valid URL"
 msgstr "entityID 不是有效的 URL"
 
 #. js-lingui-id: /qwiJU
-#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0}, latest iteration only)"
 msgstr "条目（{0}，仅最新一次迭代）"
 
 #. js-lingui-id: 3aFckQ
-#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0})"
 msgstr "条目（{0}）"
@@ -13223,8 +13370,13 @@ msgstr "取消计划切换时出错。"
 
 #. js-lingui-id: QmR+2U
 #: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
-msgid "Error while ending trial period. Please contact Twenty team."
-msgstr "结束试用期时发生错误。请联系Twenty团队。"
+#~ msgid "Error while ending trial period. Please contact Twenty team."
+#~ msgstr "结束试用期时发生错误。请联系Twenty团队。"
+
+#. js-lingui-id: h5Bphc
+#: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
+msgid "Error while ending trial period. Please contact Wilenny team."
+msgstr ""
 
 #. js-lingui-id: 5g78zo
 #: src/pages/settings/members/SettingsWorkspaceMember.tsx
@@ -13430,8 +13582,51 @@ msgstr "每个常规对象均遵循“所有对象”访问权限。高级对象
 
 #. js-lingui-id: SpXUci
 #: src/modules/applications/utils/getStandardApplicationReadme.ts
+#~ msgid ""
+#~ "Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+#~ "\n"
+#~ "## ✨ What you get\n"
+#~ "\n"
+#~ "- **People & Companies**: your contacts and the accounts they belong to\n"
+#~ "- **Opportunities**: your sales pipeline, stage by stage\n"
+#~ "- **Notes & Tasks**: activity and follow-ups attached to any record\n"
+#~ "- **Emails & Calendar events**: synced from your connected accounts and linked to the right records\n"
+#~ "- **Workflows & Dashboards**: automation and reporting on top of your data\n"
+#~ "\n"
+#~ "## 📌 Good to know\n"
+#~ "\n"
+#~ "- Installed on every workspace and maintained by Twenty\n"
+#~ "- Cannot be uninstalled: the rest of the workspace is built on it\n"
+#~ "- Your own objects, fields and layouts live in the **Custom** app\n"
+#~ "\n"
+#~ "## 💳 Billing\n"
+#~ "\n"
+#~ "**Free**: no credits, no metering."
+#~ msgstr ""
+#~ "每个 Twenty 工作区都以此应用为基础。它定义了 CRM 的结构：核心对象、它们之间的关联方式，以及您的团队使用的视图和记录页面。Marketplace 应用、AI 智能体以及您自己的自定义内容都构建于此之上。\n"
+#~ "\n"
+#~ "## ✨ 您将获得\n"
+#~ "\n"
+#~ "- **人员和公司**：您的联系人及其所属的客户\n"
+#~ "- **商机**：您的销售管道，逐阶段推进\n"
+#~ "- **备注和任务**：附加到任何记录的活动和后续跟进\n"
+#~ "- **电子邮件和日历事件**：从您已连接的账户同步，并关联到正确的记录\n"
+#~ "- **工作流和仪表板**：基于您的数据进行自动化和报告\n"
+#~ "\n"
+#~ "## 📌 须知\n"
+#~ "\n"
+#~ "- 安装在每个工作区中，并由 Twenty 维护\n"
+#~ "- 无法卸载：工作区的其余部分均构建于此之上\n"
+#~ "- 您自己的对象、字段和布局位于 **自定义** 应用中\n"
+#~ "\n"
+#~ "## 💳 计费\n"
+#~ "\n"
+#~ "**免费**：无额度，无计量。"
+
+#. js-lingui-id: ZOgimd
+#: src/modules/applications/utils/getStandardApplicationReadme.ts
 msgid ""
-"Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
+"Every Wilenny workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
 "\n"
 "## ✨ What you get\n"
 "\n"
@@ -13443,7 +13638,7 @@ msgid ""
 "\n"
 "## 📌 Good to know\n"
 "\n"
-"- Installed on every workspace and maintained by Twenty\n"
+"- Installed on every workspace and maintained by Wilenny\n"
 "- Cannot be uninstalled: the rest of the workspace is built on it\n"
 "- Your own objects, fields and layouts live in the **Custom** app\n"
 "\n"
@@ -13451,25 +13646,6 @@ msgid ""
 "\n"
 "**Free**: no credits, no metering."
 msgstr ""
-"每个 Twenty 工作区都以此应用为基础。它定义了 CRM 的结构：核心对象、它们之间的关联方式，以及您的团队使用的视图和记录页面。Marketplace 应用、AI 智能体以及您自己的自定义内容都构建于此之上。\n"
-"\n"
-"## ✨ 您将获得\n"
-"\n"
-"- **人员和公司**：您的联系人及其所属的客户\n"
-"- **商机**：您的销售管道，逐阶段推进\n"
-"- **备注和任务**：附加到任何记录的活动和后续跟进\n"
-"- **电子邮件和日历事件**：从您已连接的账户同步，并关联到正确的记录\n"
-"- **工作流和仪表板**：基于您的数据进行自动化和报告\n"
-"\n"
-"## 📌 须知\n"
-"\n"
-"- 安装在每个工作区中，并由 Twenty 维护\n"
-"- 无法卸载：工作区的其余部分均构建于此之上\n"
-"- 您自己的对象、字段和布局位于 **自定义** 应用中\n"
-"\n"
-"## 💳 计费\n"
-"\n"
-"**免费**：无额度，无计量。"
 
 #. js-lingui-id: PsQmAw
 #: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityVisibilitySettings.tsx
@@ -13495,6 +13671,45 @@ msgstr "一切"
 
 #. js-lingui-id: BnV3Mw
 #: src/modules/applications/utils/getCustomApplicationReadme.ts
+#~ msgid ""
+#~ "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
+#~ "\n"
+#~ "## ✨ What you get\n"
+#~ "\n"
+#~ "- **Custom objects and fields**: your own data model, next to the standard objects\n"
+#~ "- **Views, navigation items and record layouts**: the screens that shape how your team works\n"
+#~ "- **Logic functions, front components and agents**: automation and extensions specific to this workspace\n"
+#~ "\n"
+#~ "## 📌 Good to know\n"
+#~ "\n"
+#~ "- Created with your workspace and unique to it\n"
+#~ "- Cannot be uninstalled: it holds your workspace's customizations\n"
+#~ "- Customizations you make from the Twenty interface are saved here automatically\n"
+#~ "\n"
+#~ "## 💳 Billing\n"
+#~ "\n"
+#~ "**Free**: no credits, no metering."
+#~ msgstr ""
+#~ "您直接在此工作区中构建的所有内容都位于此处。您在标准应用之上添加的每个对象、字段、视图或自动化功能都会归入“自定义”，因此您的架构更改、界面更改和工作区特定逻辑都集中在一处。\n"
+#~ "\n"
+#~ "## ✨ 您将获得什么\n"
+#~ "\n"
+#~ "- **自定义对象和字段**：您自己的数据模型，与标准对象并列\n"
+#~ "- **视图、导航项和记录布局**：塑造团队工作方式的界面\n"
+#~ "- **逻辑函数、前端组件和代理**：此工作区特定的自动化和扩展\n"
+#~ "\n"
+#~ "## 📌 须知\n"
+#~ "\n"
+#~ "- 与您的工作区一同创建，且仅属于该工作区\n"
+#~ "- 无法卸载：它包含您工作区的自定义内容\n"
+#~ "- 您通过 Twenty 界面进行的自定义会自动保存在此处\n"
+#~ "\n"
+#~ "## 💳 计费\n"
+#~ "\n"
+#~ "**免费**：无需积分，不计量。"
+
+#. js-lingui-id: DMjYRW
+#: src/modules/applications/utils/getCustomApplicationReadme.ts
 msgid ""
 "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
 "\n"
@@ -13508,29 +13723,12 @@ msgid ""
 "\n"
 "- Created with your workspace and unique to it\n"
 "- Cannot be uninstalled: it holds your workspace's customizations\n"
-"- Customizations you make from the Twenty interface are saved here automatically\n"
+"- Customizations you make from the Wilenny interface are saved here automatically\n"
 "\n"
 "## 💳 Billing\n"
 "\n"
 "**Free**: no credits, no metering."
 msgstr ""
-"您直接在此工作区中构建的所有内容都位于此处。您在标准应用之上添加的每个对象、字段、视图或自动化功能都会归入“自定义”，因此您的架构更改、界面更改和工作区特定逻辑都集中在一处。\n"
-"\n"
-"## ✨ 您将获得什么\n"
-"\n"
-"- **自定义对象和字段**：您自己的数据模型，与标准对象并列\n"
-"- **视图、导航项和记录布局**：塑造团队工作方式的界面\n"
-"- **逻辑函数、前端组件和代理**：此工作区特定的自动化和扩展\n"
-"\n"
-"## 📌 须知\n"
-"\n"
-"- 与您的工作区一同创建，且仅属于该工作区\n"
-"- 无法卸载：它包含您工作区的自定义内容\n"
-"- 您通过 Twenty 界面进行的自定义会自动保存在此处\n"
-"\n"
-"## 💳 计费\n"
-"\n"
-"**免费**：无需积分，不计量。"
 
 #. js-lingui-id: LG6l5T
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UserTableColumn.tsx
@@ -13660,6 +13858,11 @@ msgstr "展开详情"
 msgid "Expand folder"
 msgstr "展开文件夹"
 
+#. js-lingui-id: IQ/TMS
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Expand page"
+msgstr ""
+
 #. js-lingui-id: CM8OoE
 #: src/modules/side-panel/pages/rich-text-page/hooks/useExpandRichTextSidePanelPage.ts
 #: src/modules/side-panel/routing/hooks/useExpandRecordSidePanelPage.ts
@@ -13767,6 +13970,16 @@ msgstr "逐步解释此工作流的作用。"
 #: src/pages/settings/developers/tabs/SettingsDevelopersCliTab.tsx
 msgid "Explore your data"
 msgstr "浏览您的数据"
+
+#. js-lingui-id: 4RiR6c
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Export as HTML"
+msgstr ""
+
+#. js-lingui-id: lIMtoX
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Export as Markdown"
+msgstr ""
 
 #. js-lingui-id: 2KAI4N
 #: src/modules/settings/roles/role-permissions/permission-flags/hooks/useActionRolePermissionFlagConfig.ts
@@ -14082,8 +14295,6 @@ msgid "Failed to fetch client config"
 msgstr "获取客户端配置失败"
 
 #. js-lingui-id: MkZ/9G
-#. placeholder {0}: response.status
-#. placeholder {1}: response.statusText
 #: src/modules/client-config/utils/getClientConfig.ts
 msgid "Failed to fetch client config: {0} {1}"
 msgstr "获取客户端配置失败：{0} {1}"
@@ -14117,7 +14328,6 @@ msgid "Failed to get response"
 msgstr "未能获得响应"
 
 #. js-lingui-id: HJd0J5
-#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/hooks/useHandleImpersonate.ts
 msgid "Failed to impersonate user. {0}"
 msgstr "模拟用户失败。{0}"
@@ -14160,7 +14370,6 @@ msgid "Failed to load billing plans"
 msgstr "加载计费方案失败"
 
 #. js-lingui-id: mvgFp1
-#. placeholder {0}: error.message
 #: src/modules/front-components/components/FrontComponentRendererContent.tsx
 msgid "Failed to load front component: {0}"
 msgstr "加载 Front 组件失败：{0}"
@@ -14328,7 +14537,6 @@ msgid "Failed to set maintenance mode."
 msgstr "设置维护模式失败。"
 
 #. js-lingui-id: dfZQdQ
-#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "Failed to start the export. {0}"
 msgstr "无法启动导出。{0}"
@@ -14364,7 +14572,6 @@ msgid "Failed to update default model"
 msgstr "更新默认模型失败"
 
 #. js-lingui-id: 7BaAmr
-#. placeholder {0}: error.message
 #: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
 msgid "Failed to update feature flag. {0}"
 msgstr "更新功能开关失败。{0}"
@@ -14443,7 +14650,6 @@ msgid "Failed to upgrade the application."
 msgstr "升级应用失败。"
 
 #. js-lingui-id: cM8q3k
-#. placeholder {0}: file.name
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
 msgid "Failed to upload \"{0}\""
 msgstr "上传“{0}”失败"
@@ -14581,7 +14787,6 @@ msgid "Field \"{fieldName}\" not found"
 msgstr "未找到字段“{fieldName}”"
 
 #. js-lingui-id: cdSPqd
-#. placeholder {0}: fieldMetadata.name
 #: src/modules/object-record/graphql/record-gql-fields/utils/generateDepthRecordGqlFieldsFromFields.ts
 msgid "Field {0} is missing, please refresh the page. If the problem persists, please contact support."
 msgstr "字段 {0} 缺失，请刷新页面。如果问题仍然存在，请联系支持团队。"
@@ -14597,8 +14802,6 @@ msgid "Field deleted"
 msgstr "字段已删除"
 
 #. js-lingui-id: 24y0Kh
-#. placeholder {0}: fieldValidationDefinition.value
-#. placeholder {1}: fieldValidationDefinition.flags ?? ''
 #: src/modules/spreadsheet-import/utils/dataMutations.ts
 msgid "Field did not match the regex /{0}/{1} "
 msgstr "字段不匹配正则表达式 /{0}/{1} "
@@ -14789,8 +14992,7 @@ msgid "file"
 msgstr "文件"
 
 #. js-lingui-id: J2eKUI
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
-#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "File"
 msgstr "文件"
 
@@ -14832,7 +15034,6 @@ msgid "File Storage"
 msgstr "文件存储"
 
 #. js-lingui-id: WPiFwT
-#. placeholder {0}: putResponse.status
 #: src/modules/file/utils/putFileToUploadTarget.ts
 msgid "File upload failed ({0})."
 msgstr "文件上传失败（{0}）。"
@@ -15156,7 +15357,6 @@ msgid "Follow what happens in your workspace: record changes, app logs, webhook 
 msgstr "了解工作区中发生的情况：记录更改、应用日志、Webhook 调用、安全事件和使用情况。"
 
 #. js-lingui-id: cG+zzj
-#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathsSection.tsx
 msgid "Follows {0}"
 msgstr "遵循 {0}"
@@ -15370,7 +15570,6 @@ msgid "From"
 msgstr "发件人"
 
 #. js-lingui-id: DHlfWg
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "From {0}, you will be charged {priceLabel}."
 msgstr "从 {0} 起，您将被收取 {priceLabel}。"
@@ -15688,8 +15887,13 @@ msgstr "获取组织密钥"
 
 #. js-lingui-id: tSEBGq
 #: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
-msgid "Get push notifications on this device when you are not looking at Twenty"
-msgstr "当您未查看 Twenty 时，在此设备上接收推送通知"
+#~ msgid "Get push notifications on this device when you are not looking at Twenty"
+#~ msgstr "当您未查看 Twenty 时，在此设备上接收推送通知"
+
+#. js-lingui-id: YdHCSm
+#: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
+msgid "Get push notifications on this device when you are not looking at Wilenny"
+msgstr ""
 
 #. js-lingui-id: NXEW3h
 #: src/pages/onboarding/InviteTeam.tsx
@@ -15935,7 +16139,7 @@ msgid "grid"
 msgstr "网格"
 
 #. js-lingui-id: gWA5iK
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Grid of rows and columns"
 msgstr "行列网格"
 
@@ -15946,6 +16150,11 @@ msgstr "行列网格"
 #: src/modules/settings/admin-panel/config-variables/components/ConfigVariableOptionsDropdownContent.tsx
 msgid "Group"
 msgstr "分组"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.groupBy"
+msgstr ""
 
 #. js-lingui-id: ALoP4W
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownRecordGroupFieldsContent.tsx
@@ -16137,26 +16346,17 @@ msgid "Heading"
 msgstr "标题"
 
 #. js-lingui-id: lXKZGw
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 1"
 msgstr ""
 
 #. js-lingui-id: El7NbA
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 2"
 msgstr ""
 
 #. js-lingui-id: SFN6dN
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Heading 3"
 msgstr ""
 
@@ -16219,8 +16419,13 @@ msgstr "帮助中心"
 
 #. js-lingui-id: GY8MUv
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Help improve Twenty"
-msgstr "帮助改进 Twenty"
+#~ msgid "Help improve Twenty"
+#~ msgstr "帮助改进 Twenty"
+
+#. js-lingui-id: h2SZ8A
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Help improve Wilenny"
+msgstr ""
 
 #. js-lingui-id: tIb8bD
 #: src/modules/ai-chat/constants/AiChatAssistantAvatarShapeLabels.ts
@@ -16265,7 +16470,6 @@ msgid "Hide"
 msgstr "隐藏"
 
 #. js-lingui-id: LqWHk1
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownVisibleFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Hide {0}"
@@ -16316,7 +16520,6 @@ msgid "Hide for good"
 msgstr "永久隐藏"
 
 #. js-lingui-id: CbeJV4
-#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Hide group {0}"
 msgstr "隐藏组 {0}"
@@ -16351,15 +16554,25 @@ msgstr "隐藏系统索引"
 msgid "High"
 msgstr "高"
 
+#. js-lingui-id: gtEbeW
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Highlight"
+msgstr ""
+
 #. js-lingui-id: xq2p7Z
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Highlighted quotation"
 msgstr "突出显示的引用"
 
 #. js-lingui-id: 1ETc0T
 #: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Hire a partner to help you implement and customize Twenty."
-msgstr "聘请合作伙伴帮助你实施并自定义 Twenty。"
+#~ msgid "Hire a partner to help you implement and customize Twenty."
+#~ msgstr "聘请合作伙伴帮助你实施并自定义 Twenty。"
+
+#. js-lingui-id: 7R0HKj
+#: src/pages/settings/community/SettingsCommunity.tsx
+msgid "Hire a partner to help you implement and customize Wilenny."
+msgstr ""
 
 #. js-lingui-id: tzpoU2
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
@@ -16381,6 +16594,11 @@ msgstr "Home 将恢复其默认名称、图标、分区和项目。您添加到 
 #: src/modules/page-layout/utils/getWidgetTitle.ts
 #: src/modules/side-panel/pages/page-layout/constants/GraphTypeInformation.ts
 msgid "Horizontal Bar Chart"
+msgstr ""
+
+#. js-lingui-id: ipm1Dq
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Horizontal rule"
 msgstr ""
 
 #. js-lingui-id: 8e0cQ8
@@ -16696,10 +16914,7 @@ msgid "image"
 msgstr "图片"
 
 #. js-lingui-id: hG89Ed
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
-#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
-#: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Image"
 msgstr "图片"
 
@@ -16873,8 +17088,13 @@ msgstr "从 JetBrains 设置中导入或添加 MCP 配置。"
 
 #. js-lingui-id: LHHO6e
 #: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
-msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
-msgstr "将附加文件导入 Twenty。分析其中包含哪些记录，并据此塑造工作区：复用适合的对象和字段，添加缺失的对象和字段，然后创建记录并将它们关联起来。"
+#~ msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+#~ msgstr "将附加文件导入 Twenty。分析其中包含哪些记录，并据此塑造工作区：复用适合的对象和字段，添加缺失的对象和字段，然后创建记录并将它们关联起来。"
+
+#. js-lingui-id: ykbzFx
+#: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
+msgid "Import the attached files into Wilenny. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
+msgstr ""
 
 #. js-lingui-id: vXTVX9
 #: src/pages/onboarding/ImportContacts.tsx
@@ -17154,6 +17374,26 @@ msgstr "插入一个 JSON 输入，然后按“运行函数”。"
 msgid "Insert action"
 msgstr "插入操作"
 
+#. js-lingui-id: 3Lcj6W
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Insert an image"
+msgstr ""
+
+#. js-lingui-id: 1T6HI8
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Insert block"
+msgstr ""
+
+#. js-lingui-id: p4uoxP
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Insert block at end"
+msgstr ""
+
+#. js-lingui-id: +fH/Zw
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandle.tsx
+msgid "Insert block below"
+msgstr ""
+
 #. js-lingui-id: CoIXZj
 #: src/modules/activities/emails/components/CampaignVariablePicker.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdown.tsx
@@ -17401,7 +17641,6 @@ msgid "Invalid cron expression: {errorMessage}"
 msgstr "无效的 Cron 表达式：{errorMessage}"
 
 #. js-lingui-id: L/FNHX
-#. placeholder {0}: parts.length
 #: src/utils/cron-to-human/utils/parseCronExpression.ts
 msgid "Invalid cron expression. Expected 4-6 fields, got {0}"
 msgstr "无效的 Cron 表达式。应为 4-6 个字段，实际为 {0} 个"
@@ -17471,7 +17710,6 @@ msgid "Invalid emails: {invalidEmailsList}"
 msgstr "无效的电子邮件地址：{invalidEmailsList}"
 
 #. js-lingui-id: 4D6/HO
-#. placeholder {0}: samlMetadataParsed.reason
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
 msgid "Invalid file: {0}"
 msgstr "无效的文件：{0}"
@@ -17563,7 +17801,6 @@ msgid "Invite as"
 msgstr "以...身份邀请"
 
 #. js-lingui-id: n+SzcH
-#. placeholder {0}: getRecordShareAccessLevelLabel(value)
 #: src/modules/object-record/record-sharing/components/RecordSharingInvitationAccessPicker.tsx
 msgid "Invite as {0}"
 msgstr "以 {0} 身份邀请"
@@ -17764,6 +18001,7 @@ msgstr "意大利语"
 
 #. js-lingui-id: pzutoc
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Italic"
 msgstr "斜体"
 
@@ -17945,6 +18183,11 @@ msgstr "即使此节点失败，也继续执行后续节点"
 msgid "Keep it"
 msgstr "保留它"
 
+#. js-lingui-id: 0NA4b3
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Keep my version"
+msgstr ""
+
 #. js-lingui-id: AHYRpC
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my clicks"
@@ -17963,8 +18206,14 @@ msgstr "继续跟踪我的打开记录和点击记录"
 #. js-lingui-id: TOIQKe
 #: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
 #: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-msgid "Keep Twenty"
-msgstr "保留 Twenty"
+#~ msgid "Keep Twenty"
+#~ msgstr "保留 Twenty"
+
+#. js-lingui-id: PfKYv3
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
+msgid "Keep Wilenny"
+msgstr ""
 
 #. js-lingui-id: PIXdFZ
 #: src/modules/settings-form-ai/components/SettingsFormAiKeptFieldEdit.tsx
@@ -18100,7 +18349,7 @@ msgid "Large heading that hides its content"
 msgstr "隐藏其内容的大标题"
 
 #. js-lingui-id: 59o/ag
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Large section heading"
 msgstr ""
 
@@ -18235,7 +18484,6 @@ msgid "Last active {lastActive}"
 msgstr "上次活跃 {lastActive}"
 
 #. js-lingui-id: vmfZix
-#. placeholder {0}: details.join(' · ')
 #: src/modules/settings/profile/devices/components/SettingsProfileDevicesSection.tsx
 msgid "Last active {lastActive} · {0}"
 msgstr "上次活跃 {lastActive} · {0}"
@@ -18322,7 +18570,6 @@ msgid "Last signed in"
 msgstr "上次登录时间"
 
 #. js-lingui-id: ElUyt8
-#. placeholder {0}: mcpServer.toolsSyncError
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerToolsSection.tsx
 msgid "Last sync failed: {0}"
 msgstr "上次同步失败：{0}"
@@ -18346,7 +18593,6 @@ msgid "Last updated"
 msgstr "最后更新"
 
 #. js-lingui-id: oIDTlg
-#. placeholder {0}: document.lastUpdatedLabel
 #: src/modules/settings/legal/components/DpaDocumentPreview.tsx
 msgid "Last Updated: {0}"
 msgstr "最后更新：{0}"
@@ -18440,7 +18686,6 @@ msgid "Layout customization menu"
 msgstr "自定义布局菜单"
 
 #. js-lingui-id: uQ0+Yc
-#. placeholder {0}: tab.layoutMode
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Layout mode: {0}"
 msgstr "布局模式：{0}"
@@ -18625,7 +18870,6 @@ msgid "Level"
 msgstr "级别"
 
 #. js-lingui-id: BCFc3b
-#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Level {0} name"
 msgstr "级别 {0} 名称"
@@ -18898,7 +19142,7 @@ msgid "List widget"
 msgstr "列表小部件"
 
 #. js-lingui-id: PP59jq
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "List with checkboxes"
 msgstr "带复选框的列表"
 
@@ -18939,6 +19183,11 @@ msgstr ""
 #: src/modules/settings/data-model/objects/forms/components/SettingsDataModelObjectAboutForm.tsx
 msgid "Listings"
 msgstr "列表"
+
+#. js-lingui-id: h16FyT
+#: src/modules/pages/constants/pageBlockMenuItems.ts
+msgid "Lists"
+msgstr ""
 
 #. js-lingui-id: A/ArJw
 #: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
@@ -18983,6 +19232,11 @@ msgstr "加载更多对话"
 msgid "Load more conversations"
 msgstr "加载更多聊天会话"
 
+#. js-lingui-id: dhkc7F
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Load server version"
+msgstr ""
+
 #. js-lingui-id: CZGQgK
 #: src/modules/ai/utils/tool-display/getToolDisplayMessage.ts
 msgid "Loaded {formattedNames}"
@@ -19022,6 +19276,16 @@ msgstr "正在加载会话…"
 #: src/modules/activities/files/components/DocumentViewer.tsx
 msgid "Loading csv ... "
 msgstr "加载 csv ... "
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.loading"
+msgstr ""
+
+#. js-lingui-id: CBNqVS
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "Loading database"
+msgstr ""
 
 #. js-lingui-id: Zzca95
 #: src/modules/activities/files/components/AttachmentList.tsx
@@ -19072,6 +19336,16 @@ msgstr "正在加载更多对话……"
 #: src/modules/ui/input/components/IconPicker.tsx
 msgid "Loading more..."
 msgstr "正在加载更多…"
+
+#. js-lingui-id: NrRDQy
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Loading page…"
+msgstr ""
+
+#. js-lingui-id: qo/SNx
+#: src/pages/pages/PagesPage.tsx
+msgid "Loading pages…"
+msgstr ""
 
 #. js-lingui-id: nSgEqx
 #: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
@@ -19134,9 +19408,7 @@ msgid "Loading..."
 msgstr "加载中……"
 
 #. js-lingui-id: Pwqkdw
-#: src/modules/ai-chat/usage/utils/getAiChatUsageLabel.ts
-#: src/modules/page-layout/widgets/chat-threads/components/ChatThreadsCard.tsx
-#: src/modules/settings/billing/components/internal/SettingsBillingLimitSpenderOptionList.tsx
+#: src/modules/pages/components/PageEditor.tsx
 msgid "Loading…"
 msgstr "正在加载…"
 
@@ -19171,6 +19443,11 @@ msgstr "位置"
 #: src/modules/settings/data-model/graph-overview/components/SettingsDataModelOverview.tsx
 msgid "Lock diagram"
 msgstr "锁定图表"
+
+#. js-lingui-id: QCUruS
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Lock page"
+msgstr ""
 
 #. js-lingui-id: B6ANJW
 #: src/modules/ai-chat/suggested-prompts/default-suggested-prompts.ts
@@ -19357,8 +19634,13 @@ msgstr "百万"
 
 #. js-lingui-id: PcJKDa
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
-msgstr "即使 {browserLabel} 允许 Twenty，macOS 仍可能会阻止通知。打开“通知”，选择 {settingsEntryLabel}，然后开启“允许通知”。如果“专注模式”已开启，请将其关闭。然后发送测试通知。"
+#~ msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+#~ msgstr "即使 {browserLabel} 允许 Twenty，macOS 仍可能会阻止通知。打开“通知”，选择 {settingsEntryLabel}，然后开启“允许通知”。如果“专注模式”已开启，请将其关闭。然后发送测试通知。"
+
+#. js-lingui-id: ahyLGx
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "macOS can block notifications even when {browserLabel} allows Wilenny. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
+msgstr ""
 
 #. js-lingui-id: MsaCqr
 #: src/modules/settings/accounts/components/SettingsAccountsConnectionForm.tsx
@@ -19430,7 +19712,6 @@ msgid "Manage blocklist"
 msgstr "管理屏蔽名单"
 
 #. js-lingui-id: GDz4fg
-#. placeholder {0}: provider.displayName
 #: src/pages/settings/applications/tabs/SettingsApplicationConnectionsSection.tsx
 msgid "Manage connections used by this app to call {0}."
 msgstr "管理此应用用于调用 {0} 的连接。"
@@ -19625,7 +19906,6 @@ msgid "Marketplace catalog synchronization started."
 msgstr "应用市场目录同步已开始。"
 
 #. js-lingui-id: 8r6vNs
-#. placeholder {0}: fieldLabel ?? ''
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UnmatchColumn.tsx
 msgid "Match {0} ({unmatchedCount} Unmatched)"
 msgstr "匹配 {0}（未匹配 {unmatchedCount} 个）"
@@ -19673,6 +19953,12 @@ msgstr "最大输出必须为正整数"
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Max range"
 msgstr "最大范围"
+
+#. js-lingui-id: y1IOr8
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Maximum depth of 6 levels reached"
+msgstr ""
 
 #. js-lingui-id: DBiUDH
 #: src/modules/settings/data-model/fields/forms/components/SettingsDataModelFieldMaxValuesForm.tsx
@@ -19796,6 +20082,11 @@ msgstr "我 / {dynamicValueLabel}"
 msgid "Measure engagement on the campaigns this workspace sends"
 msgstr "衡量此工作区发送的营销活动的参与度"
 
+#. js-lingui-id: xYilR2
+#: src/modules/pages/constants/pageBlockMenuItems.ts
+msgid "Media"
+msgstr ""
+
 #. js-lingui-id: 62uGRa
 #: src/modules/media-access/components/MediaAccessIndicator.tsx
 msgid "Media access enabled"
@@ -19822,7 +20113,7 @@ msgid "Medium heading that hides its content"
 msgstr "隐藏其内容的中标题"
 
 #. js-lingui-id: IAcjOi
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Medium section heading"
 msgstr ""
 
@@ -20213,13 +20504,11 @@ msgid "Model"
 msgstr "模型"
 
 #. js-lingui-id: bC/dq9
-#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
 msgid "Model \"{0}\" added"
 msgstr "已添加模型 \"{0}\""
 
 #. js-lingui-id: dpLl7b
-#. placeholder {0}: modelToRemove.label
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Model \"{0}\" removed"
 msgstr "已移除模型 \"{0}\""
@@ -20257,8 +20546,13 @@ msgstr "模型层级 · 切换到允许的模型"
 
 #. js-lingui-id: iaurWj
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Model used when you chat with Twenty"
-msgstr "与 Twenty 聊天时使用的模型"
+#~ msgid "Model used when you chat with Twenty"
+#~ msgstr "与 Twenty 聊天时使用的模型"
+
+#. js-lingui-id: l+s9dC
+#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
+msgid "Model used when you chat with Wilenny"
+msgstr ""
 
 #. js-lingui-id: //nm2/
 #: src/modules/settings/ai/constants/SettingsAiPage.ts
@@ -20459,6 +20753,9 @@ msgstr "大多为空"
 #. js-lingui-id: 3Ib6FN
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuContainerReorderOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Move down"
 msgstr "下移"
 
@@ -20502,7 +20799,8 @@ msgid "Move through list items"
 msgstr "在列表项中移动"
 
 #. js-lingui-id: mcfB2A
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Move to"
 msgstr "移动到"
 
@@ -20540,6 +20838,9 @@ msgstr "要切换到新的 {planLabel} 套餐吗？"
 #. js-lingui-id: QyioBP
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuContainerReorderOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Move up"
 msgstr "上移"
 
@@ -20760,7 +21061,6 @@ msgid "Name should start with a letter."
 msgstr "名称应以字母开头。"
 
 #. js-lingui-id: UVRlfm
-#. placeholder {0}: record.key
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Name: {0}"
 msgstr "名称：{0}"
@@ -20832,6 +21132,11 @@ msgstr "需要输入"
 msgid "Needs your attention"
 msgstr "需要您关注"
 
+#. js-lingui-id: NYbsn7
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Nest"
+msgstr ""
+
 #. js-lingui-id: wW3b68
 #: src/modules/log-console/constants/LogConsoleSources.tsx
 #: src/modules/log-console/constants/LogConsoleWebhookStatusColumn.tsx
@@ -20869,8 +21174,13 @@ msgstr "登录时从不显示。成员使用工作区 URL。"
 
 #. js-lingui-id: 3JnA+j
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Never, by Twenty or providers"
-msgstr "绝不由 Twenty 或提供商使用"
+#~ msgid "Never, by Twenty or providers"
+#~ msgstr "绝不由 Twenty 或提供商使用"
+
+#. js-lingui-id: jejANt
+#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
+msgid "Never, by Wilenny or providers"
+msgstr ""
 
 #. js-lingui-id: isRobC
 #: src/modules/ai-chat/messages/components/AiChatMessage.tsx
@@ -20885,7 +21195,6 @@ msgid "New"
 msgstr "新"
 
 #. js-lingui-id: 6WSYbN
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/hooks/useOpenRecordInSidePanel.ts
 msgid "New {0}"
 msgstr "新建 {0}"
@@ -21084,10 +21393,20 @@ msgstr "新笔记"
 msgid "New Object"
 msgstr "新对象"
 
+#. js-lingui-id: fos4db
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "New page"
+msgstr ""
+
 #. js-lingui-id: 7vhWI8
 #: src/pages/auth/PasswordReset.tsx
 msgid "New Password"
 msgstr "新密码"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.newRowPlaceholder"
+msgstr ""
 
 #. js-lingui-id: b7dIer
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideNewRuleButton.tsx
@@ -21132,6 +21451,11 @@ msgstr "新 SSO 配置"
 #: src/pages/settings/security/SettingsSecuritySsoIdentifyProvider.tsx
 msgid "New SSO provider"
 msgstr "新 SSO 提供商"
+
+#. js-lingui-id: /n7rj5
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "New sub-page"
+msgstr ""
 
 #. js-lingui-id: 3YvS+c
 #: src/modules/navigation/components/MainNavigationDrawerAddTabButton.tsx
@@ -21305,6 +21629,11 @@ msgstr "不"
 #: src/modules/ui/input/components/SelectInput.tsx
 msgid "No {clearLabel}"
 msgstr "无 {clearLabel}"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.ungrouped"
+msgstr ""
 
 #. js-lingui-id: xUXmJM
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MorphRelationManyToOneFieldInput.tsx
@@ -21931,6 +22260,11 @@ msgstr "未找到选项"
 msgid "No options found"
 msgstr "未找到选项"
 
+#. js-lingui-id: giozNf
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "No other pages"
+msgstr ""
+
 #. js-lingui-id: XRc1G9
 #: src/modules/ai-chat/message-content/components/TerminalOutput.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminChatToolCallPart.tsx
@@ -21947,6 +22281,11 @@ msgstr "没有可用的输出"
 #: src/modules/workflow/workflow-steps/workflow-actions/mcp-tool-action/components/McpToolTestResult.tsx
 msgid "No output returned"
 msgstr "未返回输出"
+
+#. js-lingui-id: TTM9lD
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "No pages yet"
+msgstr ""
 
 #. js-lingui-id: 20ONq7
 #: src/modules/settings/ai/components/SettingsToolParameterTable.tsx
@@ -22002,6 +22341,11 @@ msgstr "不需要记录即可触发此工作流"
 msgid "No record selected"
 msgstr "未选择记录"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.emptyBoard"
+msgstr ""
+
 #. js-lingui-id: EqGTpW
 #: src/modules/ai-chat/composer/components/AiChatAddMenuRecordsPage.tsx
 #: src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx
@@ -22021,6 +22365,16 @@ msgstr "未找到符合筛选条件的记录。"
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "No records to review"
 msgstr "没有待审核的记录"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.empty"
+msgstr ""
+
+#. js-lingui-id: /7XRvQ
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "No records yet"
+msgstr ""
 
 #. js-lingui-id: AxHLth
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathsSection.tsx
@@ -22063,23 +22417,7 @@ msgid "No response from server"
 msgstr "服务器未响应"
 
 #. js-lingui-id: Ev2r9A
-#: src/modules/activities/emails/recipients/components/EmailRecipientSuggestionsDropdownContent.tsx
-#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterValueInput.tsx
-#: src/modules/log-console/components/LogConsoleToolbar.tsx
-#: src/modules/log-console/components/LogConsoleToolbar.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCountrySelect.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCurrencySelect.tsx
-#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownOptionSelect.tsx
-#: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
-#: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInputDropdownContent.tsx
-#: src/modules/object-record/record-table/record-table-header/components/RecordTableHeaderPlusButtonContent.tsx
-#: src/modules/object-record/select/components/MultipleSelectDropdown.tsx
-#: src/modules/page-layout/widgets/timeline/components/WidgetActionTimelineFilter.tsx
-#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
-#: src/modules/ui/input/components/internal/country/components/CountrySelect.tsx
-#: src/modules/ui/input/components/internal/currency/components/CurrencyPickerDropdownButton.tsx
-#: src/modules/ui/input/components/internal/phone/components/PhoneCountryPickerDropdownButton.tsx
-#: src/modules/views/components/ViewFieldsSearchDropdownSection.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "No results"
 msgstr "无结果"
 
@@ -22751,8 +23089,7 @@ msgid "numbered"
 msgstr ""
 
 #. js-lingui-id: M3G9ZD
-#: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Numbered list"
 msgstr ""
 
@@ -22855,6 +23192,11 @@ msgstr "对象类型"
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionUpsertRecord.tsx
 msgid "Object unique fields"
 msgstr "对象唯一字段"
+
+#. js-lingui-id: Oq4fl6
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "objects"
+msgstr ""
 
 #. js-lingui-id: B3toQF
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
@@ -22994,7 +23336,6 @@ msgid "on the {ordinalDay} of the month"
 msgstr "在每月的第 {ordinalDay} "
 
 #. js-lingui-id: P5MEzQ
-#. placeholder {0}: lastDay ?? ''
 #: src/utils/cron-to-human/descriptors/getDayOfMonthDescription.ts
 msgid "on the {remainingDays} and {0} of the month"
 msgstr "在每月的 {remainingDays} 和 {0}"
@@ -23057,8 +23398,13 @@ msgstr "每次运行一个"
 
 #. js-lingui-id: 1WZTTl
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
-msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
-msgstr "一个订阅提供一个组织密钥，该密钥可支持一个生产实例以及一个预备环境或测试实例。要运行预备或测试环境，请在第二台服务器上安装 Twenty，使用同一个组织密钥激活它，然后将该服务器注册为开发实例。开发实例可以在无需额外计费的情况下解锁高级功能，并且不计入您的生产席位数。"
+#~ msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+#~ msgstr "一个订阅提供一个组织密钥，该密钥可支持一个生产实例以及一个预备环境或测试实例。要运行预备或测试环境，请在第二台服务器上安装 Twenty，使用同一个组织密钥激活它，然后将该服务器注册为开发实例。开发实例可以在无需额外计费的情况下解锁高级功能，并且不计入您的生产席位数。"
+
+#. js-lingui-id: jMJJhN
+#: src/pages/settings/enterprise/SettingsEnterprise.tsx
+msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Wilenny on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
+msgstr ""
 
 #. js-lingui-id: YO4da4
 #: src/modules/settings/admin-panel/constants/BillingArrangementStatusTags.ts
@@ -23128,8 +23474,13 @@ msgstr "仅适用于读取其自身记录的公式"
 
 #. js-lingui-id: KsHGCA
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
-msgstr "仅当由 Twenty 合作伙伴推荐您时才可填写。提交后无法更改。"
+#~ msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
+#~ msgstr "仅当由 Twenty 合作伙伴推荐您时才可填写。提交后无法更改。"
+
+#. js-lingui-id: Rg37s4
+#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
+msgid "Only if a Wilenny partner referred you. Once applied, it can't be changed."
+msgstr ""
 
 #. js-lingui-id: aluwJP
 #: src/modules/settings/data-model/object-details/components/SettingsUpdateDataModelObjectAboutForm.tsx
@@ -23148,7 +23499,6 @@ msgid "only in {monthName}"
 msgstr "仅在 {monthName}"
 
 #. js-lingui-id: VKB4PB
-#. placeholder {0}: lastMonth ?? ''
 #: src/utils/cron-to-human/descriptors/getMonthsDescription.ts
 msgid "only in {remainingMonths} and {0}"
 msgstr "仅在 {remainingMonths} 和 {0}"
@@ -23231,7 +23581,6 @@ msgid "Open"
 msgstr "打开"
 
 #. js-lingui-id: awIyH2
-#. placeholder {0}: account.handle
 #: src/modules/getting-started/components/GettingStartedConnectedAccountSettingsButton.tsx
 msgid "Open {0} settings"
 msgstr "打开 {0} 设置"
@@ -23281,8 +23630,13 @@ msgstr "在其中打开聊天"
 
 #. js-lingui-id: n0vVgf
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
-msgstr "打开 Claude，并预填 Twenty 连接器名称和 MCP URL。"
+#~ msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
+#~ msgstr "打开 Claude，并预填 Twenty 连接器名称和 MCP URL。"
+
+#. js-lingui-id: RH/4Vm
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Claude with the Wilenny connector name and MCP URL prefilled."
+msgstr ""
 
 #. js-lingui-id: N4OQXf
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23296,8 +23650,13 @@ msgstr "打开会话"
 
 #. js-lingui-id: +n2jpB
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Cursor's MCP installer with the Twenty remote server config."
-msgstr "打开 Cursor 的 MCP 安装程序，并使用 Twenty 远程服务器配置。"
+#~ msgid "Open Cursor's MCP installer with the Twenty remote server config."
+#~ msgstr "打开 Cursor 的 MCP 安装程序，并使用 Twenty 远程服务器配置。"
+
+#. js-lingui-id: cmQ5je
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Cursor's MCP installer with the Wilenny remote server config."
+msgstr ""
 
 #. js-lingui-id: JvSHIq
 #: src/modules/getting-started/components/GettingStartedSidebarCard.tsx
@@ -23384,8 +23743,13 @@ msgstr "在专用页面中打开记录"
 
 #. js-lingui-id: q170S2
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Replit with the Twenty remote server config."
-msgstr "打开 Replit，并使用 Twenty 远程服务器配置。"
+#~ msgid "Open Replit with the Twenty remote server config."
+#~ msgstr "打开 Replit，并使用 Twenty 远程服务器配置。"
+
+#. js-lingui-id: Sakhg0
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Replit with the Wilenny remote server config."
+msgstr ""
 
 #. js-lingui-id: iMBVhp
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorTableHandleMenu.tsx
@@ -23419,13 +23783,18 @@ msgstr "打开系统设置"
 
 #. js-lingui-id: sBd/cl
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-msgid "Open Twenty's official ChatGPT integration for your workspace."
-msgstr "打开适用于你工作区的 Twenty 官方 ChatGPT 集成。"
+#~ msgid "Open Twenty's official ChatGPT integration for your workspace."
+#~ msgstr "打开适用于你工作区的 Twenty 官方 ChatGPT 集成。"
 
 #. js-lingui-id: tirDue
 #: src/modules/log-console/constants/LogConsoleSources.tsx
 msgid "Open webhook settings"
 msgstr "打开 Webhook 设置"
+
+#. js-lingui-id: OCdDy1
+#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
+msgid "Open Wilenny's official ChatGPT integration for your workspace."
+msgstr ""
 
 #. js-lingui-id: oL8AXI
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesGeneralTab.tsx
@@ -23514,13 +23883,11 @@ msgid "Option"
 msgstr "选项"
 
 #. js-lingui-id: liCRBs
-#. placeholder {0}: values.length + iteration
 #: src/modules/settings/data-model/fields/forms/select/utils/generateNewSelectOptionLabel.ts
 msgid "Option {0}"
 msgstr "选项 {0}"
 
 #. js-lingui-id: fgY76O
-#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Option {0} name"
 msgstr "选项 {0} 名称"
@@ -23629,8 +23996,7 @@ msgid "ordered"
 msgstr ""
 
 #. js-lingui-id: Uci+Ph
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Ordered List"
 msgstr ""
 
@@ -23933,21 +24299,32 @@ msgstr "打包"
 msgid "Padding"
 msgstr "内边距"
 
+#. js-lingui-id: MnbH31
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "page"
+msgstr ""
+
 #. js-lingui-id: 6WdDG7
-#: src/modules/log-console/constants/LogConsolePageViewColumns.tsx
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemTypeTooltip.tsx
-#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemAddOptions.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobsTable.tsx
-#: src/modules/side-panel/pages/email-block-settings/components/EmailPageStyleSection.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "Page"
 msgstr "页面"
 
 #. js-lingui-id: 9PPBpT
-#. placeholder {0}: page + 1
 #: src/modules/settings/components/SettingsPaginationControls.tsx
 msgid "Page {0} of {pageCount}"
 msgstr "第 {0} 页，共 {pageCount} 页"
+
+#. js-lingui-id: /qoMyY
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Page actions"
+msgstr ""
+
+#. js-lingui-id: SioV/9
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Page icons"
+msgstr ""
 
 #. js-lingui-id: SZgFyi
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
@@ -23996,10 +24373,30 @@ msgstr "页面布局"
 msgid "Page name"
 msgstr "页面名称"
 
+#. js-lingui-id: 8F1i42
+#: src/pages/pages/PagesPage.tsx
+msgid "Page not found"
+msgstr ""
+
 #. js-lingui-id: NRvxzv
 #: src/pages/not-found/NotFound.tsx
-msgid "Page Not Found | Twenty"
-msgstr "页面未找到 | Twenty"
+#~ msgid "Page Not Found | Twenty"
+#~ msgstr "页面未找到 | Twenty"
+
+#. js-lingui-id: 70F69T
+#: src/pages/not-found/NotFound.tsx
+msgid "Page Not Found | Wilenny"
+msgstr ""
+
+#. js-lingui-id: 3P95vV
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Page path"
+msgstr ""
+
+#. js-lingui-id: ZfAT4u
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Page title"
+msgstr ""
 
 #. js-lingui-id: QbrUIo
 #: src/modules/log-console/constants/LogConsoleSources.tsx
@@ -24012,8 +24409,7 @@ msgid "Page Views"
 msgstr "页面浏览量"
 
 #. js-lingui-id: wRR604
-#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
-#: src/modules/settings/layout/components/SettingsLayoutItemsStats.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Pages"
 msgstr "页面"
 
@@ -24126,6 +24522,11 @@ msgstr "粘贴 {connectionProviderDisplayName} 设置中的密钥。该密钥以
 msgid "Paste expected call response here to use its keys later in the workflow"
 msgstr "在此粘贴预期的调用响应，以便稍后在工作流中使用其键"
 
+#. js-lingui-id: Xc4+xw
+#: src/modules/pages/components/PageCover.tsx
+msgid "Paste image URL…"
+msgstr ""
+
 #. js-lingui-id: YrKalV
 #: src/modules/advanced-text-editor/extensions/blocks/HtmlNodeInlineEditor.tsx
 msgid "Paste or write your HTML here"
@@ -24214,9 +24615,7 @@ msgid "Pending"
 msgstr "待处理"
 
 #. js-lingui-id: 1wdjme
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "People"
 msgstr "人员"
 
@@ -24412,8 +24811,6 @@ msgid "Phones"
 msgstr "电话"
 
 #. js-lingui-id: DLlQEh
-#. placeholder {0}: displayedSubStepObjectDisplay?.label
-#. placeholder {0}: subStepObjectDisplay?.label
 #: src/modules/workflow/workflow-steps/components/WorkflowDropdownStepOutputItems.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdownStepItems.tsx
 msgid "Pick a {0} record"
@@ -24566,7 +24963,7 @@ msgid "Placements"
 msgstr "位置"
 
 #. js-lingui-id: fQtTho
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Plain text paragraph"
 msgstr ""
 
@@ -24978,7 +25375,6 @@ msgid "Priority support"
 msgstr "优先支持"
 
 #. js-lingui-id: +3Qbcm
-#. placeholder {0}: record.priority
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Priority: {0}"
 msgstr "优先级：{0}"
@@ -25128,13 +25524,11 @@ msgid "Provider"
 msgstr "提供商"
 
 #. js-lingui-id: d7tyJ/
-#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "Provider \"{0}\" added"
 msgstr "已添加提供商 \"{0}\""
 
 #. js-lingui-id: Bkg47g
-#. placeholder {0}: provider?.label ?? providerName
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Provider \"{0}\" removed"
 msgstr "已移除提供商 \"{0}\""
@@ -25351,11 +25745,7 @@ msgid "quote"
 msgstr "引用"
 
 #. js-lingui-id: ZhhOwV
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Quote"
 msgstr "引用"
 
@@ -25520,7 +25910,6 @@ msgid "Read the system prompts to understand how the AI works"
 msgstr "阅读系统提示词以了解 AI 的工作方式"
 
 #. js-lingui-id: 0URVx8
-#. placeholder {0}: formatNumber( systemPromptTokenCount, { abbreviate: true, decimals: 1 }, )
 #: src/pages/settings/ai/components/SettingsAiSystemPromptsSection.tsx
 msgid "Read the system prompts to understand how the AI works (~{0} tokens)"
 msgstr "阅读系统提示词以了解 AI 的工作方式 (~{0} 个标记)"
@@ -25576,7 +25965,6 @@ msgid "Reasoning"
 msgstr "推理过程"
 
 #. js-lingui-id: PG5XPp
-#. placeholder {0}: getAiModelEffortLabel(availableEffort)
 #: src/modules/ai/components/AiModelPinSelect.tsx
 msgid "Reasoning: {0}"
 msgstr "推理：{0}"
@@ -25905,8 +26293,7 @@ msgid "Recording Scheduled"
 msgstr "已安排录制"
 
 #. js-lingui-id: ECgtG5
-#: src/modules/settings/billing/constants/UsageLimitUnitLabels.ts
-#: src/modules/views/utils/computeRelationFilterDisplayValue.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "records"
 msgstr "记录"
 
@@ -25938,6 +26325,12 @@ msgstr "按日期排列的记录"
 msgid "Records selected"
 msgstr "已选择的记录"
 
+#. js-lingui-id: 3Ei5fd
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "Records table"
+msgstr ""
+
 #. js-lingui-id: TZIC1Z
 #: src/modules/object-core/agents/components/CoreAgentDataAccessSection.tsx
 msgid "Records this agent can see and change"
@@ -25947,6 +26340,11 @@ msgstr "此代理可以查看和更改的记录"
 #: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
 msgid "Records will no longer be checked against it. Existing records are not changed."
 msgstr "将不再根据此规则检查记录。现有记录不会更改。"
+
+#. js-lingui-id: OkofjH
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "Recover"
+msgstr ""
 
 #. js-lingui-id: FFbqii
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeDisplay.tsx
@@ -25985,6 +26383,12 @@ msgstr "重定向 URL 已复制到剪贴板"
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 msgid "Redirection URI"
 msgstr "重定向 URI"
+
+#. js-lingui-id: H3oH0g
+#: src/modules/pages/components/PageBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Redo"
+msgstr ""
 
 #. js-lingui-id: lCF0wC
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
@@ -26060,8 +26464,13 @@ msgstr "已注册为开发实例。此实例不会产生计费。"
 
 #. js-lingui-id: 5k0oOn
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "Registered with Twenty as the official {appName}"
-msgstr "已在 Twenty 中注册为官方 {appName}"
+#~ msgid "Registered with Twenty as the official {appName}"
+#~ msgstr "已在 Twenty 中注册为官方 {appName}"
+
+#. js-lingui-id: pv2x7S
+#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
+msgid "Registered with Wilenny as the official {appName}"
+msgstr ""
 
 #. js-lingui-id: 1t/NnN
 #: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalArgumentsCard.tsx
@@ -26184,9 +26593,15 @@ msgstr "剩余积分"
 msgid "Remote"
 msgstr "远程"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmAction"
+msgstr ""
+
 #. js-lingui-id: t/YqKh
 #: src/modules/activities/emails/recipients/components/EmailRecipientChipMenuContent.tsx
 #: src/modules/object-record/record-group/components/RecordGroupReorderConfirmationModal.tsx
+#: src/modules/pages/components/PageCover.tsx
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionRowDropdownMenu.tsx
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesRemoveConnectionDialog.tsx
 #: src/modules/settings/components/SettingsImageInput.tsx
@@ -26200,9 +26615,6 @@ msgid "Remove"
 msgstr "移除"
 
 #. js-lingui-id: w61W3L
-#. placeholder {0}: aiChatChannel.name
-#. placeholder {0}: file.name
-#. placeholder {0}: recipient.address
 #: src/modules/activities/emails/recipients/components/EmailRecipientChip.tsx
 #: src/modules/ai-chat/composer/components/AiChatNewThreadRecipientField.tsx
 #: src/modules/file/components/AttachmentChip.tsx
@@ -26210,13 +26622,11 @@ msgid "Remove {0}"
 msgstr "移除 {0}"
 
 #. js-lingui-id: UG0bdD
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu item?"
 msgstr "移除 {0} 个导航菜单项？"
 
 #. js-lingui-id: XABoh4
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu items?"
 msgstr "移除 {0} 个导航菜单项？"
@@ -26283,6 +26693,11 @@ msgstr "移除默认设置"
 msgid "Remove connection?"
 msgstr "移除连接？"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.remove"
+msgstr ""
+
 #. js-lingui-id: 2HpFUd
 #: src/modules/object-record/record-index/components/RecordIndexEmptyState.tsx
 msgid "Remove Deleted filter"
@@ -26320,6 +26735,11 @@ msgstr "从收藏中移除"
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 msgid "Remove from sidebar"
 msgstr "从侧边栏移除"
+
+#. js-lingui-id: +4mjS6
+#: src/modules/pages/components/PageIconPicker.tsx
+msgid "Remove icon"
+msgstr ""
 
 #. js-lingui-id: np3jVO
 #: src/pages/settings/members/tabs/SettingsWorkspaceMembersInviteTab.tsx
@@ -26362,7 +26782,6 @@ msgid "Remove model"
 msgstr "移除模型"
 
 #. js-lingui-id: FeQ/sf
-#. placeholder {0}: modelToRemove?.label ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove model \"{0}\""
 msgstr "移除模型 \"{0}\""
@@ -26394,7 +26813,6 @@ msgid "Remove provider"
 msgstr "移除提供商"
 
 #. js-lingui-id: hJ4+Zq
-#. placeholder {0}: provider?.label ?? providerName ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove provider \"{0}\""
 msgstr "移除提供商 \"{0}\""
@@ -26453,6 +26871,11 @@ msgstr "移除排序？"
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
 msgid "Remove the message and calendar access of API keys on roles assignable to users. While off, those API keys read them as a member who doesn't own the channel would, and keep their role's write access to them."
 msgstr "移除可分配给用户的角色上 API 密钥对消息和日历的访问权限。关闭时，这些 API 密钥会像不拥有该频道的成员一样读取它们，并保留其角色对它们的写入权限。"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmTitle"
+msgstr ""
 
 #. js-lingui-id: yBC05U
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
@@ -26531,7 +26954,6 @@ msgid "Reopen"
 msgstr "重新打开"
 
 #. js-lingui-id: co4jwi
-#. placeholder {0}: tab.title
 #: src/modules/page-layout/components/PageLayoutTabMenuItemSelectAvatar.tsx
 msgid "Reorder {0} tab"
 msgstr "重新排序 {0} 选项卡"
@@ -26609,6 +27031,11 @@ msgstr "报告问题"
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
 msgid "Reports"
 msgstr "报告"
+
+#. js-lingui-id: egpsdu
+#: src/modules/pages/components/PageCover.tsx
+#~ msgid "Reposition"
+#~ msgstr ""
 
 #. js-lingui-id: OlFf9i
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowRunStepLogsHttpRequestDetail.tsx
@@ -26910,20 +27337,13 @@ msgstr "恢复"
 msgid "Retention"
 msgstr "保留期"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.retry"
+msgstr ""
+
 #. js-lingui-id: 6gRgw8
-#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
-#: src/modules/ai-chat/components/AiChatErrorMessage.tsx
-#: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
-#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingAudioPlayer.tsx
-#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingVideoPlayer.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
-#: src/modules/settings/admin-panel/health-status/components/SettingsAdminRetryJobsConfirmationModal.tsx
-#: src/modules/settings/applications/components/SettingsApplicationLoadErrorBanner.tsx
-#: src/modules/settings/security/components/SettingsSecurityIframeOrigins.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/onboarding/PaymentSuccess.tsx
-#: src/pages/onboarding/WorkspaceActivation.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
 msgid "Retry"
 msgstr "重试"
 
@@ -27493,6 +27913,33 @@ msgstr "请将这些代码保存在安全的地方，例如密码管理器中。
 msgid "Save your changes first"
 msgstr "请先保存更改"
 
+#. js-lingui-id: idD8Ev
+#: src/modules/pages/components/PageSaveStatus.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved"
+msgstr ""
+
+#. js-lingui-id: mq9t0h
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved {count} h ago"
+msgstr ""
+
+#. js-lingui-id: Cg76U+
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved {count} min ago"
+msgstr ""
+
+#. js-lingui-id: XlLvJ5
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved 1 h ago"
+msgstr ""
+
+#. js-lingui-id: lTSDGG
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saved 1 min ago"
+msgstr ""
+
 #. js-lingui-id: MMr22t
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
 msgid "Saved tables, boards and calendars"
@@ -27512,6 +27959,16 @@ msgstr "与记录一同保存，因此自动化、Webhook 和其他公式可立�
 #: src/pages/settings/ai/components/SettingsAiAssistantSection.tsx
 msgid "Saving assistant settings..."
 msgstr "正在保存助手设置……"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saving"
+msgstr ""
+
+#. js-lingui-id: K/F6pa
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "Saving…"
+msgstr ""
 
 #. js-lingui-id: w9O5DJ
 #: src/pages/settings/developers/tabs/SettingsDevelopersCliTab.tsx
@@ -27702,6 +28159,11 @@ msgstr "搜索角色..."
 msgid "Search a skill..."
 msgstr "搜索技能..."
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.searchObject"
+msgstr ""
+
 #. js-lingui-id: xdl79x
 #: src/pages/settings/members/tabs/SettingsWorkspaceMembersTeamTab.tsx
 msgid "Search a team member..."
@@ -27777,6 +28239,16 @@ msgstr "搜索 API 密钥"
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingPreferences.tsx
 msgid "Search availability calendars"
 msgstr "搜索可用日历"
+
+#. js-lingui-id: 9TbgkO
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Search block types"
+msgstr ""
+
+#. js-lingui-id: LoykdF
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+msgid "Search block types…"
+msgstr ""
 
 #. js-lingui-id: 3mGNuB
 #: src/modules/settings/unsubscribers/components/SettingsUnsubscribersList.tsx
@@ -27960,6 +28432,21 @@ msgstr "搜索选项"
 #: src/modules/navigation/components/MainNavigationDrawerSearchField.tsx
 msgid "Search or ask..."
 msgstr "搜索或提问……"
+
+#. js-lingui-id: MKIM3K
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages"
+msgstr ""
+
+#. js-lingui-id: S8nps9
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages by name"
+msgstr ""
+
+#. js-lingui-id: pI2MWS
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Search pages…"
+msgstr ""
 
 #. js-lingui-id: IMeaSJ
 #: src/modules/ai-chat/composer/components/AiChatAddMenuRecordsPage.tsx
@@ -28350,7 +28837,6 @@ msgid "Select"
 msgstr "选择"
 
 #. js-lingui-id: 02ePaq
-#. placeholder {0}: record.label
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "Select {0}"
 msgstr "选择 {0}"
@@ -28747,6 +29233,11 @@ msgstr "选择你的语言并调整界面大小"
 msgid "Selected"
 msgstr "已选择"
 
+#. js-lingui-id: YI1Vx7
+#: src/modules/pages/components/PageSelectionBar.tsx
+msgid "Selected blocks actions"
+msgstr ""
+
 #. js-lingui-id: AM0pWl
 #: src/modules/settings/components/__stories__/SettingsRadioCards.stories.tsx
 msgid "Selected folders"
@@ -29006,6 +29497,11 @@ msgstr "服务器变量"
 msgid "Server variables are applied to all workspace installations."
 msgstr "服务器变量将应用于所有工作区的安装。"
 
+#. js-lingui-id: 81pXhi
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Server version"
+msgstr ""
+
 #. js-lingui-id: LUc0oL
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
 msgid "Service Provider Details"
@@ -29249,8 +29745,13 @@ msgstr "共享记录"
 
 #. js-lingui-id: S1jlER
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Share session replays and AI conversations to help us improve Twenty"
-msgstr "分享会话回放和 AI 对话，帮助我们改进 Twenty"
+#~ msgid "Share session replays and AI conversations to help us improve Twenty"
+#~ msgstr "分享会话回放和 AI 对话，帮助我们改进 Twenty"
+
+#. js-lingui-id: Ec+qyr
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Share session replays and AI conversations to help us improve Wilenny"
+msgstr ""
 
 #. js-lingui-id: w+9mVo
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeDisplay.tsx
@@ -29309,8 +29810,13 @@ msgstr "无法加载共享设置。"
 
 #. js-lingui-id: K8Q+iX
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-msgid "Sharing with Twenty"
-msgstr "与 Twenty 共享"
+#~ msgid "Sharing with Twenty"
+#~ msgstr "与 Twenty 共享"
+
+#. js-lingui-id: JTGBfL
+#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
+msgid "Sharing with Wilenny"
+msgstr ""
 
 #. js-lingui-id: PGetcZ
 #: src/modules/ui/navigation/hooks/useShortcutAccessibleKeyLabels.ts
@@ -29357,7 +29863,6 @@ msgid "Show"
 msgstr "显示"
 
 #. js-lingui-id: h8lzfw
-#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownHiddenFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Show {0}"
@@ -29438,7 +29943,6 @@ msgid "Show front components inside AI clients that support MCP Apps, such as Cl
 msgstr "当工具显示前端组件时，在支持 MCP Apps 的 AI 客户端（如 Claude 和 ChatGPT）中显示这些组件。"
 
 #. js-lingui-id: JObkI8
-#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Show group {0}"
 msgstr "显示组 {0}"
@@ -29483,6 +29987,11 @@ msgstr "显示消息预览"
 msgid "Show more"
 msgstr "显示更多"
 
+#. js-lingui-id: CEtEIN
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Show more pages in the path"
+msgstr ""
+
 #. js-lingui-id: wdogIE
 #: src/modules/validation-rules/components/SettingsValidationRuleForm.tsx
 #: src/modules/validation-rules/utils/buildValidationRuleSettingsFormAiIntegration.ts
@@ -29511,7 +30020,6 @@ msgid "Show this activity type in record timelines"
 msgstr "在记录时间线中显示此活动类型"
 
 #. js-lingui-id: IzcYIg
-#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectSearchSection.tsx
 msgid "Show this object's records in the command menu ({0})."
 msgstr "在命令菜单（{0}）中显示此对象的记录。"
@@ -29524,6 +30032,11 @@ msgstr "显示未上架的应用"
 #. js-lingui-id: TJ4tz9
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Show value in center"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.showing"
 msgstr ""
 
 #. js-lingui-id: nMqpRn
@@ -29781,7 +30294,7 @@ msgid "Small heading that hides its content"
 msgstr "隐藏其内容的小标题"
 
 #. js-lingui-id: Ik7fz5
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Small section heading"
 msgstr ""
 
@@ -29895,8 +30408,6 @@ msgid "Some layout changes could not be saved"
 msgstr "某些布局更改无法保存"
 
 #. js-lingui-id: VOOhW/
-#. placeholder {0}: stepLog.truncated.droppedEntries
-#. placeholder {1}: stepLog.truncated.droppedBytes
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsDetail.tsx
 msgid "Some log data was dropped to fit the size limit ({0} entries, {1} bytes)."
 msgstr "为满足大小限制，部分日志数据已被丢弃（{0} 条目，{1} 字节）。"
@@ -30215,6 +30726,11 @@ msgstr "从头开始"
 msgid "Start with your whole network"
 msgstr "从您的整个网络开始"
 
+#. js-lingui-id: EFoxCO
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Start writing, or press /"
+msgstr ""
+
 #. js-lingui-id: 75gEoC
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "Start your subscription"
@@ -30470,6 +30986,7 @@ msgstr "街道地址 2"
 
 #. js-lingui-id: WhOsNE
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Strikethrough"
 msgstr "删除线"
 
@@ -30479,13 +30996,11 @@ msgid "String is not a valid currencyCode"
 msgstr "字符串不是有效的 currencyCode"
 
 #. js-lingui-id: Z49rkP
-#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/multiSelectFieldDefaultValueSchema.ts
 msgid "String is not a valid multi-select option, available options are: {0}"
 msgstr "字符串不是有效的多选选项，可用选项为：{0}"
 
 #. js-lingui-id: 8/uzZY
-#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/selectFieldDefaultValueSchema.ts
 msgid "String is not a valid select option, available options are: {0}"
 msgstr "字符串不是有效的选择选项，可用选项为：{0}"
@@ -30531,6 +31046,16 @@ msgstr "用于文档内容的样式化容器"
 msgid "Sub-Fields"
 msgstr "子字段"
 
+#. js-lingui-id: BK9Y9D
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "sub-page"
+msgstr ""
+
+#. js-lingui-id: AJB+Ub
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+msgid "Sub-page"
+msgstr ""
+
 #. js-lingui-id: ku9TbG
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
 #: src/modules/settings/domains/components/SettingsSubdomain.tsx
@@ -30542,8 +31067,13 @@ msgstr "子域名"
 
 #. js-lingui-id: Sv4BSp
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
-msgid "Subdomain (yourco.twenty.com)"
-msgstr "子域名 (yourco.twenty.com)"
+#~ msgid "Subdomain (yourco.twenty.com)"
+#~ msgstr "子域名 (yourco.twenty.com)"
+
+#. js-lingui-id: p41dSQ
+#: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
+msgid "Subdomain (yourco.wilenny.com)"
+msgstr ""
 
 #. js-lingui-id: mGO3xy
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
@@ -30619,6 +31149,11 @@ msgstr "主题、正文和附件将与您的团队分享。"
 msgid "Submit"
 msgstr "提交"
 
+#. js-lingui-id: ODlKN7
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "subpage"
+msgstr ""
+
 #. js-lingui-id: amVqRj
 #: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
 msgid "Subprocessors"
@@ -30652,8 +31187,16 @@ msgstr "订阅已激活。"
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
 #: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
-msgid "Subscription error. Please retry or contact Twenty team"
-msgstr "订阅错误。请重试或联系 Twenty 团队"
+#~ msgid "Subscription error. Please retry or contact Twenty team"
+#~ msgstr "订阅错误。请重试或联系 Twenty 团队"
+
+#. js-lingui-id: BdKqRs
+#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
+#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
+#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
+#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
+msgid "Subscription error. Please retry or contact Wilenny team"
+msgstr ""
 
 #. js-lingui-id: kSY/ji
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
@@ -30676,13 +31219,11 @@ msgid "Subscription has been switched to monthly billing."
 msgstr "订阅已切换为按月计费。"
 
 #. js-lingui-id: q2Qf76
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to {planLabel} Plan the {0}."
 msgstr "订阅将于 {0} 切换至 {planLabel} 方案。"
 
 #. js-lingui-id: jV9sB2
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to monthly billing the {0}."
 msgstr "订阅将于 {0} 切换为按月计费。"
@@ -31045,13 +31586,11 @@ msgid "Tab"
 msgstr "标签"
 
 #. js-lingui-id: 6kUFOP
-#. placeholder {0}: tabsLength + 1
 #: src/modules/page-layout/hooks/useCreatePageLayoutTab.ts
 msgid "Tab {0}"
 msgstr "标签 {0}"
 
 #. js-lingui-id: eDW3Jm
-#. placeholder {0}: tab.title
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Tab {tabNumber}: {0}"
 msgstr "选项卡 {tabNumber}：{0}"
@@ -31079,18 +31618,17 @@ msgid "Tab Settings"
 msgstr "标签设置"
 
 #. js-lingui-id: cFGrCP
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "table"
 msgstr "表格"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewTable"
+msgstr ""
+
 #. js-lingui-id: 4hJhzz
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
-#: src/modules/keyboard-shortcut-menu/components/KeyboardShortcutMenuOpenContent.tsx
-#: src/modules/page-layout/widgets/record-table/types/RecordTableWidgetLayoutViewType.ts
-#: src/modules/settings/event-logs/components/EventLogTableSelector.tsx
-#: src/modules/side-panel/pages/page-layout/components/record-page/SidePanelRecordPageFieldSettings.tsx
-#: src/modules/views/types/ViewType.ts
-#: src/pages/settings/layout/SettingsLayoutViewDetail.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Table"
 msgstr "表格"
 
@@ -31180,7 +31718,6 @@ msgid "Teammate email {emailNumber}"
 msgstr "队友电子邮件 {emailNumber}"
 
 #. js-lingui-id: GEkQWt
-#. placeholder {0}: index + 1
 #: src/pages/onboarding/InviteTeam.tsx
 msgid "Teammate's email {0}"
 msgstr "队友的电子邮件 {0}"
@@ -31240,7 +31777,6 @@ msgid "Test Agent"
 msgstr "测试代理"
 
 #. js-lingui-id: 1QHjf8
-#. placeholder {0}: params.toAddress
 #: src/modules/activities/emails/hooks/useSendMessageCampaignTest.ts
 msgid "Test email sent to {0}"
 msgstr "测试邮件已发送至 {0}"
@@ -31271,17 +31807,11 @@ msgid "text"
 msgstr "文本"
 
 #. js-lingui-id: xeiujy
-#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
-#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
-#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
-#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
-#: src/modules/side-panel/pages/email-block-settings/constants/EmailBodyThemeFields.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/constants/OutputFieldTypeOptions.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormFieldDefaultTexts.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormSelectFieldTypeOptions.ts
-#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/BodyInput.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Text"
 msgstr "文本"
 
@@ -31318,6 +31848,11 @@ msgstr "文本已复制到剪贴板"
 #: src/modules/advanced-text-editor/components/FormAdvancedTextFieldInput.tsx
 msgid "Text Editor"
 msgstr "文本编辑器"
+
+#. js-lingui-id: maNyuq
+#: src/modules/pages/components/PageBubbleMenu.tsx
+msgid "Text formatting"
+msgstr ""
 
 #. js-lingui-id: kv9l5H
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
@@ -31383,8 +31918,18 @@ msgstr "用于 Bedrock 的 AWS 区域"
 
 #. js-lingui-id: bEyeZg
 #: src/modules/applications/utils/getStandardApplicationDescription.ts
-msgid "The base data model every Twenty workspace runs on."
-msgstr "每个 Twenty 工作区运行所基于的基础数据模型。"
+#~ msgid "The base data model every Twenty workspace runs on."
+#~ msgstr "每个 Twenty 工作区运行所基于的基础数据模型。"
+
+#. js-lingui-id: E/Dg/C
+#: src/modules/applications/utils/getStandardApplicationDescription.ts
+msgid "The base data model every Wilenny workspace runs on."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmBody"
+msgstr ""
 
 #. js-lingui-id: 832YJ9
 #: src/modules/validation-rules/constants/ValidationRuleKeywords.ts
@@ -31413,8 +31958,13 @@ msgstr "该代码允许 {memberName} 在不使用身份验证器应用的情况�
 
 #. js-lingui-id: G3XY+D
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-msgid "The code of the Twenty partner who referred you"
-msgstr "推荐您的 Twenty 合作伙伴的代码"
+#~ msgid "The code of the Twenty partner who referred you"
+#~ msgstr "推荐您的 Twenty 合作伙伴的代码"
+
+#. js-lingui-id: NKRBAr
+#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
+msgid "The code of the Wilenny partner who referred you"
+msgstr ""
 
 #. js-lingui-id: h7Af0y
 #: src/modules/validation-rules/utils/getValidationRuleErrorMessage.ts
@@ -31645,8 +32195,13 @@ msgstr "您要找的页面已不存在或从未存在。让我们帮您回到正
 
 #. js-lingui-id: Ya1wb4
 #: src/pages/settings/legal/SettingsLegalDpaNew.tsx
-msgid "The PDF is pre-signed by Twenty and executed with your legal entity and authorized signatory."
-msgstr "该 PDF 已由 Twenty 预先签署，并与您的法律实体和授权签署人共同生效。"
+#~ msgid "The PDF is pre-signed by Twenty and executed with your legal entity and authorized signatory."
+#~ msgstr "该 PDF 已由 Twenty 预先签署，并与您的法律实体和授权签署人共同生效。"
+
+#. js-lingui-id: jR7kS3
+#: src/pages/settings/legal/SettingsLegalDpaNew.tsx
+msgid "The PDF is pre-signed by Wilenny and executed with your legal entity and authorized signatory."
+msgstr ""
 
 #. js-lingui-id: iz994T
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalMergeReview.tsx
@@ -31983,7 +32538,6 @@ msgid "This action no longer takes this argument. Clear it to remove it."
 msgstr "此操作不再接受此参数。请清除它以将其移除。"
 
 #. js-lingui-id: muD0kr
-#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "This action will delete this folder and all {0} navigation menu items inside. Do you want to continue?"
 msgstr "此操作将删除此文件夹及其中的 {0} 个导航菜单项。是否继续？"
@@ -32050,8 +32604,13 @@ msgstr "此代理与其他成员或代理共享其角色。请在设置 > 角色
 
 #. js-lingui-id: Debhph
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
-msgstr "此应用自称为 {appName}，但 Twenty 无法确认其身份。仅当您是从 {appName} 发起此连接时才继续。"
+#~ msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
+#~ msgstr "此应用自称为 {appName}，但 Twenty 无法确认其身份。仅当您是从 {appName} 发起此连接时才继续。"
+
+#. js-lingui-id: YIJcm/
+#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
+msgid "This app calls itself {appName}, but Wilenny could not confirm it is. Only continue if you started this connection from {appName}."
+msgstr ""
 
 #. js-lingui-id: 3jroCi
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationMonitoring.tsx
@@ -32107,8 +32666,14 @@ msgstr "此应用未安装在此工作区中。它可能已被卸载，或者链
 #. js-lingui-id: +EhakQ
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
-msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
-msgstr "此应用未在应用市场上架，且尚未经过 Twenty 审核。使用风险自负。"
+#~ msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
+#~ msgstr "此应用未在应用市场上架，且尚未经过 Twenty 审核。使用风险自负。"
+
+#. js-lingui-id: 7urOU+
+#: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
+#: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
+msgid "This application is not listed on the marketplace and has not been reviewed by Wilenny. Use at your own risk."
+msgstr ""
 
 #. js-lingui-id: X7w5n6
 #: src/pages/settings/applications/tabs/SettingsApplicationRegistrationDistributionTab.tsx
@@ -32119,6 +32684,11 @@ msgstr "此应用的注册已由你的工作区认领"
 #: src/modules/settings/billing/constants/UsageLimitPeriodSpanLabels.ts
 msgid "This billing period"
 msgstr "此计费周期"
+
+#. js-lingui-id: 8IimgT
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "This block has nested blocks inside it. Deleting it will also delete all of them."
+msgstr ""
 
 #. js-lingui-id: W3qsam
 #: src/modules/settings/experience/components/BrowserNotificationPermissionCardContent.tsx
@@ -32136,13 +32706,11 @@ msgid "This call is being recorded…"
 msgstr "此通话正在录制…"
 
 #. js-lingui-id: C7AzHv
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingIntervalAdjective} billing on {0}."
 msgstr "这将取消原定于 {0} 切换为按 {upcomingIntervalAdjective} 计费的安排。"
 
 #. js-lingui-id: +iT8xP
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingPlanLabel} on {0}."
 msgstr "这将取消原定于 {0} 切换为 {upcomingPlanLabel} 的安排。"
@@ -32299,6 +32867,11 @@ msgstr "此名称已被使用。"
 msgid "This object"
 msgstr "此对象"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.noGroupField"
+msgstr ""
+
 #. js-lingui-id: ThVMIW
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "This Organization key is already bound to a different server instance. Releasing it here will transfer the license to this server and stop counting seats on the previous one."
@@ -32314,10 +32887,30 @@ msgstr "此组织密钥当前绑定到其他服务器实例。在此处转移后
 msgid "This override no longer exists. Reload to see the current limit."
 msgstr "此覆盖已不存在。请重新加载以查看当前限制。"
 
+#. js-lingui-id: WPV/4g
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "This page changed elsewhere"
+msgstr ""
+
+#. js-lingui-id: Q/o0O6
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "This page changed in another tab or on another device."
+msgstr ""
+
+#. js-lingui-id: StovX6
+#: src/pages/pages/PagesPage.tsx
+msgid "This page does not exist."
+msgstr ""
+
 #. js-lingui-id: NCA55L
 #: src/modules/page-layout/widgets/components/StandaloneWidgetPlaceholder.tsx
 msgid "This page has no content"
 msgstr "此页面没有内容"
+
+#. js-lingui-id: HxN1bw
+#: src/modules/pages/components/PageEditor.tsx
+msgid "This page is locked and read-only."
+msgstr ""
 
 #. js-lingui-id: 45fXTY
 #: src/modules/ui/layout/page/components/WorkspaceRouteUnavailable.tsx
@@ -32446,7 +33039,6 @@ msgid "This subdomain is reserved"
 msgstr "该子域名已被保留"
 
 #. js-lingui-id: ddMLFL
-#. placeholder {0}: formatCredits(grantPendingRevocation.amount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 msgid "This takes {0} credits back off this workspace straight away. Revoking cannot be undone."
 msgstr "这会立即从此工作区收回 {0} 积分。撤销操作无法恢复。"
@@ -32467,14 +33059,11 @@ msgid "This video could not be loaded. Please download the file to view it."
 msgstr "无法加载此视频。请下载该文件进行查看。"
 
 #. js-lingui-id: esVnxk
-#. placeholder {0}: nonReadableViewFieldInfo.fieldLabel
-#. placeholder {1}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on field \"{0}\" on \"{1}\" which is not accessible."
 msgstr "此视图在 \"{1}\" 的字段 \"{0}\" 上使用了 {usageLabel}，但不可访问。"
 
 #. js-lingui-id: IbwUNd
-#. placeholder {0}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on object \"{0}\" which is not accessible."
 msgstr "此视图在对象 \"{0}\" 上使用了 {usageLabel}，但不可访问。"
@@ -32528,7 +33117,6 @@ msgid "This will disconnect all models from this provider. Models will no longer
 msgstr "这将断开此提供商的所有模型连接。在配置新的提供商之前，这些模型将不可用。"
 
 #. js-lingui-id: XZWXeK
-#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will grant {0} to {userLabel}."
 msgstr "这将为 {userLabel} 授予 {0}。"
@@ -32554,7 +33142,6 @@ msgid "This will permanently delete your two factor authentication method.<0/>Si
 msgstr "这将永久删除您的双重身份验证方法。<0/>由于您的工作区强制启用 2FA，删除后您将被登出，并在下次登录时需要重新进行配置。<1/>请输入您的电子邮件以确认。"
 
 #. js-lingui-id: Dg+3bR
-#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will revoke {0} for {userLabel}."
 msgstr "这将收回 {userLabel} 的 {0}。"
@@ -32746,7 +33333,6 @@ msgid "Toggle"
 msgstr "切换"
 
 #. js-lingui-id: L3b7Bm
-#. placeholder {0}: recordGroupDefinition.title
 #: src/modules/object-record/record-group/components/RecordGroupSectionHeader.tsx
 msgid "Toggle {0} group"
 msgstr "切换{0}组"
@@ -32826,8 +33412,6 @@ msgid "Too many guests"
 msgstr "宾客过多"
 
 #. js-lingui-id: x+3/CM
-#. placeholder {0}: composerState.recipientCount
-#. placeholder {1}: composerState.maxRecipients
 #: src/modules/activities/emails/components/EmailComposerFields.tsx
 msgid "Too many recipients ({0}/{1})."
 msgstr "收件人过多（{0}/{1}）。"
@@ -32858,7 +33442,6 @@ msgid "Tool calls"
 msgstr "工具调用"
 
 #. js-lingui-id: XfXfry
-#. placeholder {0}: toolCalls.length
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowRunStepLogsAiAgentDetail.tsx
 msgid "Tool calls ({0})"
 msgstr "工具调用（{0}）"
@@ -32907,6 +33490,11 @@ msgstr "按用户数量排名的前 10 个工作区"
 #: src/modules/settings/application-monitoring/components/ApplicationMonitoring.tsx
 msgid "Top errors and warnings"
 msgstr "主要错误和警告"
+
+#. js-lingui-id: 45pL0a
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Top level"
+msgstr ""
 
 #. js-lingui-id: A4dnvW
 #: src/modules/settings/admin-panel/constants/SettingsAdminPage.ts
@@ -33275,9 +33863,13 @@ msgstr "土耳其语"
 #. js-lingui-id: M4zYAl
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
-#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
 msgid "Turn into"
 msgstr "转换为"
+
+#. js-lingui-id: zQG6xr
+#: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+msgid "Turn into page"
+msgstr ""
 
 #. js-lingui-id: rjkNOe
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
@@ -33317,34 +33909,34 @@ msgstr "绿松石色"
 
 #. js-lingui-id: 8pmRvi
 #: src/pages/onboarding/SyncEmails.tsx
-msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-msgstr "Twenty 会添加您通过电子邮件联系和会面的人，并无需手动输入数据即可使其信息保持最新。"
+#~ msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
+#~ msgstr "Twenty 会添加您通过电子邮件联系和会面的人，并无需手动输入数据即可使其信息保持最新。"
 
 #. js-lingui-id: UXtQTZ
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Twenty Cloud"
-msgstr "Twenty 云"
+#~ msgid "Twenty Cloud"
+#~ msgstr "Twenty 云"
 
 #. js-lingui-id: JnaRPe
 #: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
-msgid "Twenty fields"
-msgstr "Twenty 字段"
+#~ msgid "Twenty fields"
+#~ msgstr "Twenty 字段"
 
 #. js-lingui-id: pNo8xt
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-msgid "Twenty fills each level with the best model that meets your requirements"
-msgstr "Twenty 会为每个级别配置满足您要求的最佳模型"
+#~ msgid "Twenty fills each level with the best model that meets your requirements"
+#~ msgstr "Twenty 会为每个级别配置满足您要求的最佳模型"
 
 #. js-lingui-id: WGKXUo
 #: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-msgid "Twenty team"
-msgstr "Twenty 团队"
+#~ msgid "Twenty team"
+#~ msgstr "Twenty 团队"
 
 #. js-lingui-id: qUadjH
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
-msgid "Twenty works better with your team"
-msgstr "Twenty 与您的团队配合使用效果更佳"
+#~ msgid "Twenty works better with your team"
+#~ msgstr "Twenty 与您的团队配合使用效果更佳"
 
 #. js-lingui-id: 0F2sI+
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -33428,6 +34020,11 @@ msgstr "此工作区的双重身份验证已重置。请从“设置”中的“
 msgid "Type"
 msgstr "类型"
 
+#. js-lingui-id: 3W8n10
+#: src/modules/pages/components/PageEditor.tsx
+#~ msgid "Type '/' for blocks"
+#~ msgstr ""
+
 #. js-lingui-id: SKD2e4
 #: src/modules/object-record/record-field/ui/form-types/components/FormRecordRichTextFieldInput.tsx
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
@@ -33456,7 +34053,6 @@ msgid "Type anything..."
 msgstr "输入任何内容..."
 
 #. js-lingui-id: CzFF8d
-#. placeholder {0}: record.type
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Type: {0}"
 msgstr "类型：{0}"
@@ -33543,6 +34139,7 @@ msgstr "未定义"
 
 #. js-lingui-id: YyXtnN
 #: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Underline"
 msgstr "下划线"
 
@@ -33568,6 +34165,8 @@ msgstr ""
 
 #. js-lingui-id: 9uI/rE
 #: src/modules/ai-chat/composer/components/AiChatParticipantMentionBar.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
+#: src/modules/pages/components/PageBubbleMenu.tsx
 msgid "Undo"
 msgstr "撤销"
 
@@ -33819,6 +34418,11 @@ msgstr "无限制"
 msgid "Unlisted"
 msgstr "未列出"
 
+#. js-lingui-id: LlR0pl
+#: src/modules/pages/components/PageHeaderMenu.tsx
+msgid "Unlock page"
+msgstr ""
+
 #. js-lingui-id: 8vc1Dy
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "Unlock premium features like SSO, row-level security, and audit logs."
@@ -33836,13 +34440,18 @@ msgstr "未命名的 API 密钥"
 msgid "Unnamed product"
 msgstr "未命名的产品"
 
+#. js-lingui-id: 5tODz8
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+msgid "Unnest"
+msgstr ""
+
 #. js-lingui-id: eQMhFX
 #: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 msgid "unordered"
 msgstr ""
 
 #. js-lingui-id: 9dX/SD
-#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Unordered list with bullets"
 msgstr ""
 
@@ -33940,28 +34549,20 @@ msgid "Until {snoozedUntilDay}"
 msgstr "至 {snoozedUntilDay}"
 
 #. js-lingui-id: wja8aL
-#: src/modules/ai-chat/threads/components/AiChatThreadTitle.tsx
-#: src/modules/inbox/components/InboxThreadListItem.tsx
-#: src/modules/log-console/components/LogConsoleDetailPanel.tsx
-#: src/modules/log-console/components/LogConsoleRecordCell.tsx
-#: src/modules/navigation-menu-item/display/automation/hooks/useAutomationNavigationMenuItemTarget.ts
-#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemWorkflowOptions.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
-#: src/modules/object-core/agents/components/CoreAgentNameCell.tsx
-#: src/modules/object-core/commands/hooks/useCoreAgentSectionContexts.tsx
-#: src/modules/object-core/components/cells/CoreObjectNameCell.tsx
-#: src/modules/object-record/record-title-cell/components/RecordTitleCellTextFieldDisplay.tsx
-#: src/modules/object-record/record-title-cell/components/RecordTitleFullNameFieldDisplay.tsx
-#: src/modules/page-layout/hooks/usePageLayoutAddTabStrategy.ts
-#: src/modules/ui/field/display/components/GlobalFilePreviewModal.tsx
-#: src/modules/ui/field/display/utils/getChipLabel.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/object-core/WorkflowCoreShowPage.tsx
-#: src/pages/settings/admin-panel/SettingsAdminWorkspaceChatThread.tsx
-#: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageEditor.tsx
 msgid "Untitled"
 msgstr "未命名"
+
+#. js-lingui-id: 3KAif8
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Untitled (copy)"
+msgstr ""
 
 #. js-lingui-id: RNLIa9
 #: src/modules/object-record/record-picker/multiple-record-picker/components/MultipleRecordPickerMenuItemContent.tsx
@@ -34057,7 +34658,6 @@ msgid "Update"
 msgstr "更新"
 
 #. js-lingui-id: L/gNNk
-#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordUpdateFormProvider.tsx
 #: src/modules/side-panel/pages/record-update-form/components/SidePanelRecordUpdateFormPage.tsx
 msgid "Update {0}"
@@ -34231,15 +34831,11 @@ msgid "Upgrade status refreshed"
 msgstr "升级状态已刷新"
 
 #. js-lingui-id: doMiaH
-#. placeholder {0}: latestAvailableVersion ?? ''
 #: src/pages/settings/applications/tabs/SettingsApplicationDetailGeneralTab.tsx
 msgid "Upgrade to {0}"
 msgstr "升级到 {0}"
 
 #. js-lingui-id: nCRRVY
-#. placeholder {0}: nextResourceCreditsAmount ?? ''
-#. placeholder {1}: nextResourceCreditPrice ?? ''
-#. placeholder {2}: nextTierInterval ?? ''
 #: src/modules/ai-chat/usage/components/AiChatWorkspaceCreditsExhaustedBanner.tsx
 #: src/modules/information-banner/components/billing/InformationBannerNoMoreCredits.tsx
 msgid "Upgrade to {0} credits for ${1}/{2}."
@@ -34358,7 +34954,7 @@ msgid "Upload .xlsx, .xls or .csv file"
 msgstr "上传 .xlsx，.xls 或 .csv 文件"
 
 #. js-lingui-id: RWfTPd
-#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Upload a file or an image"
 msgstr "上传文件或图像"
 
@@ -34649,6 +35245,11 @@ msgstr "使用整个条目"
 msgid "Use the whole list"
 msgstr "使用整个列表"
 
+#. js-lingui-id: sHUeL0
+#: src/modules/pages/components/PageCover.tsx
+msgid "Use this cover image"
+msgstr ""
+
 #. js-lingui-id: fyA3o0
 #: src/modules/activities/emails/recipients/hooks/useEmailRecipientSuggestions.ts
 msgid "Use this email"
@@ -34881,7 +35482,6 @@ msgid "Value is set in the server environment, it may be a different value on th
 msgstr "值设置在服务器环境中，在工作者中可能是不同的值。"
 
 #. js-lingui-id: bY9j31
-#. placeholder {0}: record.value
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Value: {0}"
 msgstr "值：{0}"
@@ -35460,10 +36060,14 @@ msgid "We just sent one. It shows up in a corner of your screen."
 msgstr "我们刚刚发送了一条测试通知。它会显示在屏幕角落。"
 
 #. js-lingui-id: 4x3zRh
-#. placeholder {0}: objectLabelSingular ?? ''
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionUpsertRecord.tsx
 msgid "We match on these fields. If a {0} already exists, we update it. Otherwise, we create a new one."
 msgstr "我们匹配这些字段。如果一个{0}已经存在，则更新它。否则，我们创建一个新的。"
+
+#. js-lingui-id: O9M6hO
+#: src/modules/pages/components/PageRecoveryBanner.tsx
+msgid "We recovered unsaved changes from {agoLabel}"
+msgstr ""
 
 #. js-lingui-id: InKpMt
 #: src/modules/getting-started/components/step-preview/GettingStartedDataModelPreview.tsx
@@ -35654,8 +36258,13 @@ msgstr ""
 
 #. js-lingui-id: nTuObL
 #: src/pages/auth/SignInUp.tsx
-msgid "Welcome to Twenty"
-msgstr "欢迎来到 Twenty"
+#~ msgid "Welcome to Twenty"
+#~ msgstr "欢迎来到 Twenty"
+
+#. js-lingui-id: kQpGSc
+#: src/pages/auth/SignInUp.tsx
+msgid "Welcome to Wilenny"
+msgstr ""
 
 #. js-lingui-id: t8ZvkC
 #: src/modules/ai-chat/workspace-setup/components/WorkspaceSetupChatPreamble.tsx
@@ -35901,6 +36510,37 @@ msgstr "小组件、面板及其他界面组件"
 msgid "Width"
 msgstr "宽度"
 
+#. js-lingui-id: L9Kkva
+#: src/pages/onboarding/SyncEmails.tsx
+msgid "Wilenny adds the people you email and meet, and keeps them up to date without manual data entry."
+msgstr ""
+
+#. js-lingui-id: yYHCpN
+#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
+msgid "Wilenny Cloud"
+msgstr ""
+
+#. js-lingui-id: eQZLui
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
+msgid "Wilenny fields"
+msgstr ""
+
+#. js-lingui-id: L6Qvfa
+#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
+msgid "Wilenny fills each level with the best model that meets your requirements"
+msgstr ""
+
+#. js-lingui-id: 7LJHYb
+#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
+msgid "Wilenny team"
+msgstr ""
+
+#. js-lingui-id: 1/KG2K
+#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
+msgid "Wilenny works better with your team"
+msgstr ""
+
 #. js-lingui-id: j6ncOZ
 #: src/modules/workflow/workflow-steps/workflow-actions/iterator-action/components/WorkflowEditActionIterator.tsx
 msgid "Will continue to the next iteration even if the current one fails"
@@ -35918,8 +36558,13 @@ msgstr "将收到此电子邮件"
 
 #. js-lingui-id: BQiUZ6
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
-msgstr "即使已允许 Twenty，Windows 仍可能阻止 {browserLabel}。打开“通知”，开启 {settingsEntryLabel}，并关闭“勿扰模式”。然后发送测试通知。"
+#~ msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+#~ msgstr "即使已允许 Twenty，Windows 仍可能阻止 {browserLabel}。打开“通知”，开启 {settingsEntryLabel}，并关闭“勿扰模式”。然后发送测试通知。"
+
+#. js-lingui-id: EW8yan
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Windows can block {browserLabel} even when Wilenny is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
+msgstr ""
 
 #. js-lingui-id: UcBL9G
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
@@ -36381,6 +37026,11 @@ msgstr "写入和删除 {target}"
 msgid "Write some instructions"
 msgstr "编写一些说明"
 
+#. js-lingui-id: XiDZTC
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Write something, or press \"/\" for commands"
+msgstr ""
+
 #. js-lingui-id: P28Nzv
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailReview.tsx
 msgid "Write the email"
@@ -36691,7 +37341,6 @@ msgid "Your billing switches to annual immediately. A new annual period starts t
 msgstr "您的计费方式将立即切换为按年计费。新的年度周期从今天开始，当前周期中未使用的部分将获得抵扣。"
 
 #. js-lingui-id: aeKOPV
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your billing switches to monthly on {0}, at the end of your current billing period."
 msgstr "您的计费方式将于 {0}（当前计费周期结束时）切换为按月计费。"
@@ -36708,8 +37357,13 @@ msgstr "您的浏览器关闭了请求，或将其显示为地址栏中的图标
 
 #. js-lingui-id: o3PWYJ
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
-msgstr "您的浏览器将请求显示来自 Twenty 的通知。请选择“允许”。"
+#~ msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
+#~ msgstr "您的浏览器将请求显示来自 Twenty 的通知。请选择“允许”。"
+
+#. js-lingui-id: E9LUia
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Your browser will ask to show notifications from Wilenny. Choose Allow."
+msgstr ""
 
 #. js-lingui-id: u1O1GV
 #: src/modules/settings/billing/hooks/useWaitForPaymentRecovery.tsx
@@ -36831,7 +37485,6 @@ msgid "Your plan switches to {planLabel} immediately, with a prorated charge for
 msgstr "您的方案将立即切换至 {planLabel}，并按比例收取当前计费周期剩余时间的费用。"
 
 #. js-lingui-id: /9gM4u
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your plan switches to {planLabel} on {0}, at the end of your current billing period."
 msgstr "您的方案将在当前计费周期结束时的 {0} 切换为 {planLabel}。"
@@ -36862,13 +37515,11 @@ msgid "Your provider API key for authentication"
 msgstr "用于身份验证的提供商 API 密钥"
 
 #. js-lingui-id: H0ItDq
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingIntervalAdjective} billing on {0} is kept."
 msgstr "您原定于 {0} 切换为按 {upcomingIntervalAdjective} 计费的安排将保留。"
 
 #. js-lingui-id: NOJYn4
-#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingPlanLabel} on {0} is kept."
 msgstr "您原定于 {0} 切换为 {upcomingPlanLabel} 的安排将保留。"
@@ -36900,8 +37551,18 @@ msgstr "您的订阅状态为：{statusLabel}"
 
 #. js-lingui-id: nH1nrf
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
-msgstr "即使已允许 Twenty，您的系统仍可能阻止 {browserLabel}。请在系统设置中允许 {browserLabel} 发送通知，然后发送测试通知。"
+#~ msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+#~ msgstr "即使已允许 Twenty，您的系统仍可能阻止 {browserLabel}。请在系统设置中允许 {browserLabel} 发送通知，然后发送测试通知。"
+
+#. js-lingui-id: IvNdv0
+#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
+msgid "Your system can block {browserLabel} even when Wilenny is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
+msgstr ""
+
+#. js-lingui-id: jxHp4g
+#: src/modules/pages/components/PageEditor.tsx
+msgid "Your text is kept on this device."
+msgstr ""
 
 #. js-lingui-id: RMyx+h
 #: src/modules/getting-started/utils/getGettingStartedKeepPlanDescription.ts
@@ -36912,6 +37573,11 @@ msgstr "您的试用将在 {formattedTrialEnd} 结束。现在添加银行卡，
 #: src/modules/getting-started/utils/getGettingStartedKeepPlanDescription.ts
 msgid "Your trial ends on {formattedTrialEnd}. Add a card now to stay on the {planLabel} plan after that. You won't be charged before then."
 msgstr "您的试用将在 {formattedTrialEnd} 结束。现在添加银行卡，以便在此之后继续使用 {planLabel} 套餐。在此之前不会向您收费。"
+
+#. js-lingui-id: hNZFjP
+#: src/modules/pages/components/PageConflictDialog.tsx
+msgid "Your version"
+msgstr ""
 
 #. js-lingui-id: oC6WBs
 #: src/modules/information-banner/components/billing/InformationBannerNoBillingSubscription.tsx

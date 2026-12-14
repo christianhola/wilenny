@@ -114,10 +114,13 @@ export default defineConfig(({ mode }) => {
     : 'http://localhost:3000';
 
   const apiProxy = Object.fromEntries(
-    API_PROXY_PATHS.map((apiPath) => [
-      buildApiProxyMatcher(apiPath),
-      { target: apiProxyTarget },
-    ]),
+    [
+      ...API_PROXY_PATHS.map((apiPath) => buildApiProxyMatcher(apiPath)),
+      // Per-user MCP connector routes (src/modules/mcp-connectors on the
+      // server) are not part of ApiPath; proxy them explicitly so the
+      // dev/preview origin keeps the session cookie same-origin.
+      buildApiProxyMatcher('mcp-connectors' as never),
+    ].map((matcher) => [matcher, { target: apiProxyTarget }]),
   );
 
   const CHUNK_SIZE_WARNING_LIMIT = 1024 * 1024; // 1MB
@@ -139,6 +142,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: port,
       proxy: apiProxy,
+      preview: { proxy: apiProxy },
       ...(VITE_HOST ? { host: VITE_HOST } : {}),
       ...(SSL_KEY_PATH && SSL_CERT_PATH
         ? {

@@ -133,7 +133,7 @@ export const SettingsCommunity = () => {
                 COMMUNITY_SECTIONS[SETTINGS_COMMUNITY_SECTION_IDS.PARTNERS]
                   .label,
               )}
-              description={t`Hire a partner to help you implement and customize Twenty.`}
+              description={t`Hire a partner to help you implement and customize Wilenny.`}
             />
             <SettingsCard
               href="https://twenty.com/partners/list"

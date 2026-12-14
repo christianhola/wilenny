@@ -22,6 +22,7 @@ import { ConnectedAccountModule } from 'src/modules/connected-account/connected-
 import { MessagingModule } from 'src/modules/messaging/messaging.module';
 import { OnboardingInviteSuggestionsModule } from 'src/modules/onboarding-invite-suggestions/onboarding-invite-suggestions.module';
 import { WorkflowModule } from 'src/modules/workflow/workflow.module';
+import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
 import { WorkspaceMemberModule } from 'src/modules/workspace-member/workspace-member.module';
 import { RecordReadCustomPermissionHandlersModule } from 'src/engine/permissions/record-read-custom-permissions/handlers/record-read-custom-permission-handlers.module';
 
@@ -51,6 +52,7 @@ import { RecordReadCustomPermissionHandlersModule } from 'src/engine/permissions
     TaskQueryHookModule,
     TimelineQueryHookModule,
     RecordReadCustomPermissionHandlersModule,
+    McpConnectorsModule,
   ],
 })
 export class ModulesModule {}

@@ -28,6 +28,18 @@ const PasswordReset = lazy(() =>
   })),
 );
 
+const PrivacyPolicyPage = lazy(() =>
+  import('~/pages/public/PrivacyPolicyPage').then((module) => ({
+    default: module.PrivacyPolicyPage,
+  })),
+);
+
+const TermsOfServicePage = lazy(() =>
+  import('~/pages/public/TermsOfServicePage').then((module) => ({
+    default: module.TermsOfServicePage,
+  })),
+);
+
 const createRootAppRouter = () =>
   createBrowserRouter(
     createRoutesFromElements(
@@ -67,6 +79,22 @@ const createRootAppRouter = () =>
             }
           />
         </Route>
+        <Route
+          path={AppPath.PrivacyPolicy}
+          element={
+            <LazyRoute fallback={null}>
+              <PrivacyPolicyPage />
+            </LazyRoute>
+          }
+        />
+        <Route
+          path={AppPath.Terms}
+          element={
+            <LazyRoute fallback={null}>
+              <TermsOfServicePage />
+            </LazyRoute>
+          }
+        />
         <Route
           path={AppPath.NotFoundWildcard}
           element={<RootDeepLinkRedirect />}

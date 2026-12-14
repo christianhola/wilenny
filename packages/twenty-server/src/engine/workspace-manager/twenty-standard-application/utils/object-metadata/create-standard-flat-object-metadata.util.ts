@@ -1317,6 +1317,73 @@ export const STANDARD_FLAT_OBJECT_METADATA_BUILDERS_BY_OBJECT_NAME = {
       twentyStandardApplicationId,
       now,
     }),
+  page: ({
+    now,
+    workspaceId,
+    standardObjectMetadataRelatedEntityIds,
+    twentyStandardApplicationId,
+    dependencyFlatEntityMaps,
+  }: Omit<CreateStandardObjectArgs<'page'>, 'context' | 'objectName'>) =>
+    createStandardObjectFlatMetadata({
+      objectName: 'page',
+      dependencyFlatEntityMaps,
+      context: {
+        universalIdentifier: STANDARD_OBJECTS.page.universalIdentifier,
+        nameSingular: 'page',
+        namePlural: 'pages',
+        labelSingular: i18nLabel(
+          msg({ message: `Page`, context: 'objectMetadata.labelSingular' }),
+        ),
+        labelPlural: i18nLabel(
+          msg({ message: `Pages`, context: 'objectMetadata.labelPlural' }),
+        ),
+        description: i18nLabel(
+          msg({ message: `A page`, context: 'objectMetadata.description' }),
+        ),
+        icon: 'IconNotes',
+        isSearchable: true,
+        labelIdentifierFieldMetadataName: 'title',
+      },
+      workspaceId,
+      standardObjectMetadataRelatedEntityIds,
+      twentyStandardApplicationId,
+      now,
+    }),
+  block: ({
+    now,
+    workspaceId,
+    standardObjectMetadataRelatedEntityIds,
+    twentyStandardApplicationId,
+    dependencyFlatEntityMaps,
+  }: Omit<CreateStandardObjectArgs<'block'>, 'context' | 'objectName'>) =>
+    createStandardObjectFlatMetadata({
+      objectName: 'block',
+      dependencyFlatEntityMaps,
+      context: {
+        universalIdentifier: STANDARD_OBJECTS.block.universalIdentifier,
+        nameSingular: 'block',
+        namePlural: 'blocks',
+        labelSingular: i18nLabel(
+          msg({ message: `Block`, context: 'objectMetadata.labelSingular' }),
+        ),
+        labelPlural: i18nLabel(
+          msg({ message: `Blocks`, context: 'objectMetadata.labelPlural' }),
+        ),
+        description: i18nLabel(
+          msg({
+            message: `A page block`,
+            context: 'objectMetadata.description',
+          }),
+        ),
+        icon: 'IconList',
+        isSearchable: false,
+        labelIdentifierFieldMetadataName: 'type',
+      },
+      workspaceId,
+      standardObjectMetadataRelatedEntityIds,
+      twentyStandardApplicationId,
+      now,
+    }),
   note: ({
     now,
     workspaceId,

@@ -56,11 +56,13 @@ const StyledRightSide = styled(StyledSide)`
 `;
 
 const StyledLogo = styled.div`
-  background-image: url('/images/integrations/twenty-logo.svg');
-  background-size: cover;
-  height: ${themeCssVariables.spacing[6]};
+  background-image: url('/images/branding/wilenny-creature.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: ${themeCssVariables.spacing[8]};
   opacity: 0.4;
-  width: ${themeCssVariables.spacing[6]};
+  width: ${themeCssVariables.spacing[8]};
 `;
 
 type OnboardingHeaderProps = {

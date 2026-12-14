@@ -4,6 +4,7 @@ import { Title } from '@/auth/components/Title';
 import { AnimatedEaseIn } from '@/auth/components/internal/AnimatedEaseIn/AnimatedEaseIn';
 import { FooterNote } from '@/auth/sign-in-up/components/FooterNote';
 import { WorkspaceSelectionFooter } from '@/auth/sign-in-up/components/WorkspaceSelectionFooter';
+import { SignInUpSocialIconRow } from '@/auth/sign-in-up/components/internal/SignInUpSocialIconRow';
 import { SignInUpStep } from '@/auth/states/signInUpStepState';
 import { styled } from '@linaria/react';
 import { type JSX } from 'react';
@@ -25,6 +26,17 @@ const StyledFormContainer = styled.div`
   min-width: 0;
   width: 100%;
 `;
+
+const STEPS_HIDING_SOCIAL_ICON_ROW = [
+  SignInUpStep.Password,
+  SignInUpStep.TwoFactorAuthenticationProvision,
+  SignInUpStep.TwoFactorAuthenticationVerification,
+  SignInUpStep.TwoFactorAuthenticationRecovery,
+  SignInUpStep.WorkspaceSelection,
+  SignInUpStep.WorkspaceCreation,
+  SignInUpStep.EmailVerification,
+  SignInUpStep.SsoIdentityProviderSelection,
+];
 
 type SignInUpStandardContentProps = {
   workspacePublicData: PublicWorkspaceData | null;
@@ -55,6 +67,9 @@ export const SignInUpStandardContent = ({
         <Title animate>{title}</Title>
       </StyledTitleContainer>
       <StyledFormContainer>{signInUpForm}</StyledFormContainer>
+      {!STEPS_HIDING_SOCIAL_ICON_ROW.includes(signInUpStep) && (
+        <SignInUpSocialIconRow />
+      )}
       {signInUpStep === SignInUpStep.WorkspaceSelection && (
         <WorkspaceSelectionFooter />
       )}

@@ -83,9 +83,9 @@ export const GettingStartedBookCallSummary = () => {
   return (
     <StyledSummary>
       <StyledHost>
-        <StyledTwentyLogo src="/images/integrations/twenty-logo.svg" alt="" />
+        <StyledTwentyLogo src="/images/branding/wilenny-creature-512.png" alt="" />
         <Text size="sm" weight="medium" color="secondary">
-          {t`Twenty team`}
+          {t`Wilenny team`}
         </Text>
       </StyledHost>
       <StyledList>

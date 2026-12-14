@@ -6,4 +6,5 @@ export type AdvancedTextEditorComponentProps = {
   editor: Editor;
   minHeight: number;
   variant: AdvancedTextEditorVariant;
+  hideBubbleMenus?: boolean;
 };

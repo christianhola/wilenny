@@ -1,4 +1,6 @@
 import { t } from '@lingui/core/macro';
+import { i18n } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
 import { type NodeViewRendererProps } from '@tiptap/core';
 import { type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { type NodeView, type ViewMutationRecord } from '@tiptap/pm/view';
@@ -19,6 +21,13 @@ const createButton = (className: string) => {
   return button;
 };
 
+const TOGGLE_LABEL = msg({ id: 'page.toggle', message: 'Toggle' });
+const TOGGLE_OPEN_LABEL = msg({ id: 'page.toggleOpen', message: 'Toggle, open' });
+const TOGGLE_CLOSED_LABEL = msg({
+  id: 'page.toggleClosed',
+  message: 'Toggle, closed',
+});
+
 export const createToggleNodeView = ({
   node: initialNode,
   editor,
@@ -26,15 +35,29 @@ export const createToggleNodeView = ({
 }: NodeViewRendererProps): NodeView => {
   let node = initialNode;
   const initialStorageKey = getOpenStateStorageKey(node);
+  // El estado guardado en el nodo (`attrs.open`, viaja en el JSON del bloque
+  // y en el autoguardado) es la fuente de verdad. Sólo si el nodo no lo
+  // trae (bloques antiguos) se conserva el respaldo histórico de
+  // localStorage por id.
   let isOpen =
-    isDefined(initialStorageKey) &&
-    window.localStorage.getItem(initialStorageKey) === 'true';
+    typeof node.attrs.open === 'boolean'
+      ? node.attrs.open
+      : isDefined(initialStorageKey) &&
+        window.localStorage.getItem(initialStorageKey) === 'true';
 
   const dom = document.createElement('div');
   dom.className = 'toggle-block';
 
   const toggleButton = createButton('toggle-block-button');
-  toggleButton.setAttribute('aria-label', t`Toggle`);
+  toggleButton.setAttribute('aria-label', i18n._(TOGGLE_LABEL));
+  // Teclado: Enter/Espacio sobre la flecha abren y cierran (además del
+  // comportamiento nativo de <button> al recibir foco).
+  toggleButton.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setIsOpen(!isOpen);
+    }
+  });
 
   const contentDOM = document.createElement('div');
   contentDOM.className = 'toggle-block-content';
@@ -49,6 +72,15 @@ export const createToggleNodeView = ({
 
     dom.dataset.open = String(isOpen);
     toggleButton.setAttribute('aria-expanded', String(isOpen));
+    // Nombre accesible que anuncia abierto/cerrado al lector de pantalla.
+    const summaryText = node.firstChild?.textContent.trim() ?? '';
+    const stateLabel = isOpen
+      ? i18n._(TOGGLE_OPEN_LABEL)
+      : i18n._(TOGGLE_CLOSED_LABEL);
+    toggleButton.setAttribute(
+      'aria-label',
+      summaryText ? `${summaryText} — ${stateLabel}` : stateLabel,
+    );
     dom.style.marginLeft =
       indent > 0 ? `calc(${indent} * var(--editor-list-indent))` : '';
 
@@ -69,6 +101,19 @@ export const createToggleNodeView = ({
     }
 
     render();
+
+    // Persiste el estado en el nodo: viaja en el JSON del bloque, lo cubre
+    // el autoguardado de 800 ms y sobrevive a recargar la página.
+    const position = getPos();
+    if (isDefined(position)) {
+      editor
+        .chain()
+        .command(({ tr }) => {
+          tr.setNodeAttribute(position, 'open', nextIsOpen);
+          return true;
+        })
+        .run();
+    }
   };
 
   toggleButton.addEventListener('click', () => setIsOpen(!isOpen));

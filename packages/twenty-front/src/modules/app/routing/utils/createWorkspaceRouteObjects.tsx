@@ -72,6 +72,12 @@ const InboxPage = lazy(() =>
   })),
 );
 
+const PagesPage = lazy(() =>
+  import('~/pages/pages/PagesPage').then((module) => ({
+    default: module.PagesPage,
+  })),
+);
+
 const MobileHomePage = lazy(() =>
   import('~/pages/mobile-home/MobileHomePage').then((module) => ({
     default: module.MobileHomePage,
@@ -206,6 +212,15 @@ export const createWorkspaceRouteObjects = ({
           <InboxPage />
         </LazyRoute>
       ),
+    },
+    {
+      path: AppPath.Pages,
+      element: (
+        <LazyRoute fallback={<RecordIndexSkeletonLoader />}>
+          <PagesPage />
+        </LazyRoute>
+      ),
+      handle: { workspaceSurfaces: MAIN_AND_SIDE_PANEL },
     },
     {
       path: AppPath.Home,

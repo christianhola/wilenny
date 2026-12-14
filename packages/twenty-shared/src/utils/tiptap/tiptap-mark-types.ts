@@ -6,6 +6,7 @@ export const TIPTAP_MARK_TYPES = {
   LINK: 'link',
   CODE: 'code',
   TEXT_STYLE: 'textStyle',
+  COMMENT: 'comment',
 } as const;
 
 export type TipTapMarkType =

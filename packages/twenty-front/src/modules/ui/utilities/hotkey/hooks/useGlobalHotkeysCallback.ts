@@ -85,6 +85,26 @@ export const useGlobalHotkeysCallback = (
         return;
       }
 
+      // «/» con el foco dentro de un editor contentEditable de página
+      // pertenece al editor (menú de inserción), nunca al buscador global.
+      // Ojo: el target puede no ser un Element (p. ej. el propio editor),
+      // así que nunca asumir que tiene .closest.
+      if (keyboardEvent.key === '/') {
+        const target = keyboardEvent.target;
+        const targetElement =
+          target instanceof Element
+            ? target
+            : target instanceof Node
+              ? target.parentElement
+              : null;
+        const isInPageEditor =
+          targetElement?.closest?.('[data-page-editor]') ??
+          targetElement?.closest?.('.tiptap');
+        if (isInPageEditor) {
+          return;
+        }
+      }
+
       if (preventDefault === true) {
         if (DEBUG_FOCUS_STACK) {
           logDebug(
