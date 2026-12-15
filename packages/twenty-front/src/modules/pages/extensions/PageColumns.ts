@@ -18,6 +18,17 @@ import { isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
 export const PAGE_COLUMNS_MAX = 4;
 export const PAGE_COLUMNS_MIN = 2;
 
+export const createPageColumnsNode = (schema: import('@tiptap/pm/model').Schema) => {
+  const paragraphType = schema.nodes[TIPTAP_NODE_TYPES.PARAGRAPH];
+  const columnType = schema.nodes[TIPTAP_NODE_TYPES.COLUMN];
+  const columnsType = schema.nodes[TIPTAP_NODE_TYPES.COLUMNS];
+  if (!paragraphType || !columnType || !columnsType) return null;
+  return columnsType.create(null, [
+    columnType.create(null, paragraphType.create()),
+    columnType.create(null, paragraphType.create()),
+  ]);
+};
+
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     pageColumns: {
@@ -52,17 +63,11 @@ export const ColumnsNode = Node.create({
 
   addCommands() {
     return {
-      insertPageColumns:
+            insertPageColumns:
         () =>
         ({ editor, chain }) => {
-          const paragraphType = editor.schema.nodes[TIPTAP_NODE_TYPES.PARAGRAPH];
-          const columnType = editor.schema.nodes[TIPTAP_NODE_TYPES.COLUMN];
-          const columnsType = editor.schema.nodes[TIPTAP_NODE_TYPES.COLUMNS];
-          if (!paragraphType || !columnType || !columnsType) return false;
-          const node = columnsType.create(null, [
-            columnType.create(null, paragraphType.create()),
-            columnType.create(null, paragraphType.create()),
-          ]);
+          const node = createPageColumnsNode(editor.state.schema);
+          if (!node) return false;
           return chain().insertContent(node as never).run();
         },
       insertColumnAfter:
@@ -129,8 +134,9 @@ export const ColumnsNode = Node.create({
   },
 });
 
-const createColumnToolbar = ({ editor, getColumnPosition }: {
+const createColumnToolbar = ({ editor, getColumnDom, getColumnPosition }: {
   editor: import('@tiptap/core').Editor;
+  getColumnDom: () => HTMLElement;
   getColumnPosition: () => number | undefined;
 }) => {
   const toolbar = document.createElement('div');
@@ -152,8 +158,27 @@ const createColumnToolbar = ({ editor, getColumnPosition }: {
   removeButton.className = 'page-column-toolbar-button page-column-toolbar-remove';
   removeButton.addEventListener('mousedown', (event) => event.preventDefault());
   removeButton.addEventListener('click', () => {
-    const position = getColumnPosition();
+    let position = getColumnPosition();
     if (!isDefined(position)) return;
+    // La vista puede devolver la posición del nodo padre tras añadir/quitar:
+    // si no cae en una columna, se busca la columna real más cercana.
+    const isColumnAt = (pos: number) => {
+      try {
+        const node = editor.state.doc.nodeAt(pos);
+        return node?.type.name === TIPTAP_NODE_TYPES.COLUMN;
+      } catch {
+        return false;
+      }
+    };
+    if (!isColumnAt(position)) {
+      const domPos = editor.view.posAtDOM(getColumnDom(), 0);
+      for (let candidate = domPos - 4; candidate <= domPos + 4; candidate++) {
+        if (candidate >= 0 && isColumnAt(candidate)) {
+          position = candidate;
+          break;
+        }
+      }
+    }
     editor.commands.removeColumnAt(position);
   });
 
@@ -212,6 +237,7 @@ export const ColumnNode = Node.create({
 
       const { toolbar, addButton, removeButton } = createColumnToolbar({
         editor,
+        getColumnDom: () => dom,
         getColumnPosition: () => {
           const position = getPos();
           return isDefined(position) ? position : undefined;

@@ -388,6 +388,9 @@ const personLikeFieldTypes = new Set<string>([
 const StyledShell = styled.div`
   border: 1px solid ${themeCssVariables.border.color.light};
   border-radius: ${themeCssVariables.border.radius.md};
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
   overflow: visible;
   position: relative;
   width: 100%;
@@ -605,6 +608,7 @@ const StyledCount = styled.span`
 `;
 
 const StyledScroll = styled.div`
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;

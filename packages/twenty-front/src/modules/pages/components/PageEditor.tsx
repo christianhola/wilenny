@@ -62,7 +62,7 @@ const StyledPageShell = styled.div`
 `;
 
 const StyledPage = styled.div`
-  box-sizing: border-box;
+  box-sizing: content-box;
   margin: 0 auto;
   max-width: 720px;
   padding: 0 ${themeCssVariables.spacing[12]} calc(${themeCssVariables.spacing[24]} * 2);
@@ -70,12 +70,16 @@ const StyledPage = styled.div`
   width: 100%;
 
   @media (max-width: 767px) {
-    padding: 0 ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[16]};
+    padding: 0 ${themeCssVariables.spacing[6]} ${themeCssVariables.spacing[16]};
   }
 `;
 
 const StyledTopSpace = styled.div`
-  height: ${themeCssVariables.spacing[8]};
+  height: ${themeCssVariables.spacing[12]};
+
+  @media (max-width: 767px) {
+    height: ${themeCssVariables.spacing[8]};
+  }
 `;
 
 const StyledBreadcrumbs = styled.nav`
@@ -84,9 +88,9 @@ const StyledBreadcrumbs = styled.nav`
   display: flex;
   flex-wrap: nowrap;
   font-family: ${themeCssVariables.font.family};
-  font-size: 12px;
-  height: 20px;
-  line-height: 20px;
+  font-size: ${themeCssVariables.font.size.xs};
+  height: ${themeCssVariables.spacing[5]};
+  line-height: ${themeCssVariables.spacing[5]};
   margin-bottom: ${themeCssVariables.spacing[3]};
   overflow-x: auto;
   scrollbar-width: none;
@@ -108,7 +112,7 @@ const StyledCrumb = styled.button`
   flex-shrink: 0;
   font: inherit;
   gap: ${themeCssVariables.spacing[1]};
-  height: 20px;
+  height: ${themeCssVariables.spacing[5]};
   padding: 0;
   text-decoration: none;
   transition:
@@ -126,17 +130,17 @@ const StyledCrumbCurrent = styled.span`
   color: ${themeCssVariables.font.color.primary};
   display: inline-flex;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: ${themeCssVariables.font.size.xs};
   font-weight: ${themeCssVariables.font.weight.medium};
   gap: ${themeCssVariables.spacing[1]};
-  height: 20px;
+  height: ${themeCssVariables.spacing[5]};
   padding: 0;
 `;
 
 const StyledCrumbSeparator = styled.span`
   color: ${themeCssVariables.font.color.tertiary};
   flex-shrink: 0;
-  margin: 0 4px;
+  margin: 0 ${themeCssVariables.spacing[1]};
 `;
 
 const StyledCrumbEllipsis = styled.button`
@@ -149,7 +153,7 @@ const StyledCrumbEllipsis = styled.button`
   display: inline-flex;
   flex-shrink: 0;
   font: inherit;
-  height: 20px;
+  height: ${themeCssVariables.spacing[5]};
   padding: 0 ${themeCssVariables.spacing[1]};
   transition: background-color 140ms ease;
 
@@ -201,7 +205,7 @@ const StyledCrumbMenuItem = styled.button`
   cursor: pointer;
   display: flex;
   font-family: ${themeCssVariables.font.family};
-  font-size: 12px;
+  font-size: ${themeCssVariables.font.size.xs};
   gap: ${themeCssVariables.spacing[2]};
   padding: ${themeCssVariables.spacing[1]} ${themeCssVariables.spacing[2]};
   text-align: left;
@@ -271,7 +275,7 @@ const StyledTitleInput = styled.input`
   }
 
   @media (max-width: 767px) {
-    font-size: 32px;
+    font-size: var(--editor-heading-1-font-size);
   }
 `;
 
@@ -360,6 +364,7 @@ const StyledEditorContainer = styled.div`
 
     .node-image,
     .node-file {
+      box-sizing: border-box;
       max-width: 100%;
 
       img {
@@ -377,7 +382,9 @@ const StyledEditorContainer = styled.div`
     }
 
     table {
+      box-sizing: border-box;
       font-size: 13px;
+      max-width: 100%;
 
       td,
       th {
@@ -389,12 +396,23 @@ const StyledEditorContainer = styled.div`
       margin: ${themeCssVariables.spacing[6]} 0;
     }
 
-    /* Columnas (pieza 9a): barra fina al pasar el ratón, tokens Twenty */
+    /* Columnas (pieza 9a): barra fina al pasar el ratón, tokens Twenty.
+       La barra va fuera del flujo (absolute) para que al aparecer no
+       empuje el texto hacia abajo. */
+    .block-columns {
+      box-sizing: border-box;
+      align-items: flex-start;
+      gap: ${themeCssVariables.spacing[3]};
+      max-width: 100%;
+    }
+
     .page-column {
       display: flex;
       flex: 1 1 auto;
       flex-direction: column;
       min-width: 0;
+      padding-top: ${themeCssVariables.spacing[5]};
+      position: relative;
     }
 
     .page-column-toolbar {
@@ -404,7 +422,11 @@ const StyledEditorContainer = styled.div`
       height: ${themeCssVariables.spacing[5]};
       justify-content: flex-end;
       opacity: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
       transition: opacity 140ms ease;
+      z-index: 3;
     }
 
     .page-column:hover .page-column-toolbar,
@@ -447,9 +469,16 @@ const StyledEditorContainer = styled.div`
       }
     }
 
-    .page-column-content { min-width: 0; }
+    .page-column-content {
+      min-width: 0;
+      width: 100%;
+    }
 
-    @media (max-width: 767px) {
+    .page-column-content :is(img, table, .node-image, .node-file) {
+      max-width: 100%;
+    }
+
+    @media (max-width: 520px) {
       .block-columns { flex-direction: column; }
       .page-column { width: 100%; }
       .page-column-toolbar { opacity: 1; }
