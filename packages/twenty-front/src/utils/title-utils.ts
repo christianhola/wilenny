@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import { doNotTranslate } from 'twenty-shared/i18n';
 import { AppBasePath, AppPath, SettingsPath } from 'twenty-shared/types';
 
 enum SettingsPathPrefixes {
@@ -44,8 +45,6 @@ export const getPageTitleFromPath = (pathname: string): string => {
       return t`Apps preferences - Settings`;
     case SettingsPathPrefixes.Billing:
       return t`Billing - Settings`;
-    case SettingsPathPrefixes.Partner:
-      return t`Partner - Settings`;
     case SettingsPathPrefixes.Profile:
       return t`Profile - Settings`;
     case SettingsPathPrefixes.Members:
@@ -63,6 +62,6 @@ export const getPageTitleFromPath = (pathname: string): string => {
     case SettingsPathPrefixes.Community:
       return t`Community - Settings`;
     default:
-      return 'Wilenny';
+      return doNotTranslate('Wilenny');
   }
 };
