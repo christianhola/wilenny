@@ -45,7 +45,8 @@ COPY packages/twenty-companion/package.json ./packages/twenty-companion/package.
 
 # Install the whole workspace. Projects whose source was not copied
 # cannot be built or run, but their dependencies install normally.
-RUN --mount=type=cache,target=/root/.yarn/berry/cache \
+# Railway requires an explicit cache id that includes the service id.
+RUN --mount=type=cache,id=s/5b569025-dbfd-4f2a-86da-635d97d3038d-/root/.yarn/berry/cache,target=/root/.yarn/berry/cache \
   node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
 
 # Copy the full sources of the server and of the workspace packages it
