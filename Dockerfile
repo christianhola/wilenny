@@ -42,6 +42,8 @@ COPY packages/twenty-agent-skills/package.json ./packages/twenty-agent-skills/pa
 COPY packages/twenty-oxlint-rules/package.json ./packages/twenty-oxlint-rules/package.json
 COPY packages/twenty-claude-skills/package.json ./packages/twenty-claude-skills/package.json
 COPY packages/twenty-companion/package.json ./packages/twenty-companion/package.json
+# twenty-server pins a local Yarn patch; its patch file must exist at install time.
+COPY packages/twenty-server/patches ./packages/twenty-server/patches
 
 # Install the whole workspace. Projects whose source was not copied
 # cannot be built or run, but their dependencies install normally.
