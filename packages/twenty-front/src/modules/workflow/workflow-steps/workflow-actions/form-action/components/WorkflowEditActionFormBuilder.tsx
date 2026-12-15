@@ -24,7 +24,7 @@ import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useEffect, useState } from 'react';
-import { FieldMetadataType } from 'twenty-shared/types';
+import { AppPath, FieldMetadataType } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
 import { Callout } from 'twenty-ui/components/feedback';
 import { LightIconButton } from 'twenty-ui/components/input';
@@ -39,7 +39,7 @@ import { useTheme, themeCssVariables } from 'twenty-ui/theme';
 import { useDebouncedCallback } from 'use-debounce';
 import { v4 } from 'uuid';
 import { FeatureFlagKey } from '~/generated-metadata/graphql';
-import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
+import { useNavigate } from 'react-router-dom';
 
 export type WorkflowEditActionFormBuilderProps = {
   triggerType: WorkflowTriggerType | undefined;
@@ -167,6 +167,7 @@ export const WorkflowEditActionFormBuilder = ({
   action,
   actionOptions,
 }: WorkflowEditActionFormBuilderProps) => {
+  const navigate = useNavigate();
   const { t } = useLingui();
   const theme = useTheme();
 
@@ -291,9 +292,7 @@ export const WorkflowEditActionFormBuilder = ({
                 <Callout.Action
                   type="button"
                   onClick={() =>
-                    openUrlInNewTab(
-                      'https://docs.twenty.com/user-guide/workflows/capabilities/workflow-actions#form',
-                    )
+                    navigate(AppPath.Help)
                   }
                 >{t`Learn more`}</Callout.Action>
               }

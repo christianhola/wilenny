@@ -2,7 +2,6 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import { IconSparkle2 } from 'twenty-ui/icon';
 
 import { SettingsDiscoveryHeroCard } from '@/settings/components/SettingsDiscoveryHeroCard';
 import { SettingsPageContainer } from '@/settings/components/SettingsPageContainer';
@@ -75,16 +74,7 @@ export const SettingsWorkspaceMembers = () => {
             lightSrc={coverLight}
             darkSrc={coverDark}
             instanceIdPrefix={SETTINGS_MEMBERS_HERO_INSTANCE_ID_PREFIX}
-            tabs={[
-              {
-                id: 'members_walkthrough',
-                title: t`Walkthrough`,
-                Icon: IconSparkle2,
-                vimeoId: '1217964364',
-                hasSound: true,
-              },
-            ]}
-            playButtonAriaLabel={t`Watch members demo`}
+            tabs={[]}
           />
         </Section.Root>
         {renderActiveTabContent()}

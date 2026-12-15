@@ -1,8 +1,7 @@
-import { DOCUMENTATION_BASE_URL } from 'twenty-shared/constants';
 import { ApiPath } from 'twenty-shared/types';
 
-const API_DOCS_URL = `${DOCUMENTATION_BASE_URL}/developers/extend/api`;
-const MCP_DOCS_URL = `${DOCUMENTATION_BASE_URL}/user-guide/ai/capabilities/mcp`;
+// Wilenny has no external docs site yet: service-doc points at each host's
+// own live OpenAPI / server card instead of the upstream documentation.
 
 // Points at each host's live OpenAPI, generated per workspace with its custom objects.
 export const buildApiCatalog = (baseUrl: string) => ({
@@ -15,7 +14,9 @@ export const buildApiCatalog = (baseUrl: string) => ({
           type: 'application/json',
         },
       ],
-      'service-doc': [{ href: API_DOCS_URL, type: 'text/html' }],
+      'service-doc': [
+        { href: `${baseUrl}/${ApiPath.Rest}/open-api/core`, type: 'text/html' },
+      ],
       'service-meta': [
         {
           href: `${baseUrl}/${ApiPath.WellKnown}/oauth-protected-resource`,
@@ -31,11 +32,18 @@ export const buildApiCatalog = (baseUrl: string) => ({
           type: 'application/json',
         },
       ],
-      'service-doc': [{ href: API_DOCS_URL, type: 'text/html' }],
+      'service-doc': [
+        {
+          href: `${baseUrl}/${ApiPath.Rest}/open-api/metadata`,
+          type: 'text/html',
+        },
+      ],
     },
     {
       anchor: `${baseUrl}/${ApiPath.GraphQL}`,
-      'service-doc': [{ href: API_DOCS_URL, type: 'text/html' }],
+      'service-doc': [
+        { href: `${baseUrl}/${ApiPath.Rest}/open-api/core`, type: 'text/html' },
+      ],
     },
     {
       anchor: `${baseUrl}/${ApiPath.Mcp}`,
@@ -45,7 +53,12 @@ export const buildApiCatalog = (baseUrl: string) => ({
           type: 'application/json',
         },
       ],
-      'service-doc': [{ href: MCP_DOCS_URL, type: 'text/html' }],
+      'service-doc': [
+        {
+          href: `${baseUrl}/${ApiPath.WellKnown}/mcp/server-card.json`,
+          type: 'text/html',
+        },
+      ],
     },
   ],
 });

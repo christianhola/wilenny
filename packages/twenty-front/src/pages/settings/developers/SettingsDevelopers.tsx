@@ -20,7 +20,7 @@ import { useLingui } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import { IconPlus, IconSparkle2 } from 'twenty-ui/icon';
+import { IconPlus } from 'twenty-ui/icon';
 import { themeCssVariables } from 'twenty-ui/theme';
 import { useIsMobile } from 'twenty-ui/utilities';
 import AppsCoverDark from '~/pages/settings/applications/assets/cover-dark.png';
@@ -100,20 +100,7 @@ export const SettingsDevelopers = () => {
             lightSrc={isAppsTab ? AppsCoverLight : PlaygroundCoverLight}
             darkSrc={isAppsTab ? AppsCoverDark : PlaygroundCoverDark}
             instanceIdPrefix={SETTINGS_DEVELOPERS_HERO_INSTANCE_ID_PREFIX}
-            tabs={
-              isAppsTab || isCliTab
-                ? []
-                : [
-                    {
-                      id: 'api_webhook_walkthrough',
-                      title: t`Walkthrough`,
-                      Icon: IconSparkle2,
-                      vimeoId: '1217967646',
-                      hasSound: true,
-                    },
-                  ]
-            }
-            playButtonAriaLabel={t`Watch API demo`}
+            tabs={[]}
           />
         </Section.Root>
 

@@ -3,7 +3,6 @@ import { useLingui } from '@lingui/react/macro';
 import { Section } from 'twenty-ui/components/layout';
 import {
   IconBell,
-  IconBrandGithub,
   IconCloud,
   IconCpu,
   IconDatabase,
@@ -25,8 +24,6 @@ import {
 } from '@/settings/billing/components/internal/SettingsBillingCard';
 import { DetailFieldRow } from '@/ui/layout/details/components/DetailFieldRow';
 import { SettingsPrivacyCompliance } from '@/settings/privacy/components/SettingsPrivacyCompliance';
-import { TWENTY_REPOSITORY_URL } from '@/settings/privacy/constants/TwentyRepositoryUrl';
-import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
 
 const StyledContent = styled.div`
   display: flex;
@@ -55,14 +52,6 @@ export const SettingsPrivacySafeguards = () => {
               />
               <StyledSettingsBillingCardTitleLabel>{t`Wilenny Cloud`}</StyledSettingsBillingCardTitleLabel>
             </StyledSettingsBillingCardTitle>
-            <Button
-              size="sm"
-              variant="outline"
-              startIcon={<IconBrandGithub />}
-              onClick={() => openUrlInNewTab(TWENTY_REPOSITORY_URL)}
-            >
-              {t`Source code`}
-            </Button>
           </StyledSettingsBillingCardHeader>
           <StyledSettingsBillingCardGridBody>
             <StyledSettingsBillingCardFieldList>

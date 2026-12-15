@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { AppPath, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import { IconLayoutDashboard, IconPencil, IconSparkle2 } from 'twenty-ui/icon';
+import { IconLayoutDashboard, IconPencil } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import coverDark from '~/pages/settings/layout/assets/cover-dark.png';
 import coverLight from '~/pages/settings/layout/assets/cover-light.png';
@@ -29,15 +29,6 @@ export const SettingsLayout = () => {
     }
   };
 
-  const heroTabs = [
-    {
-      id: 'layout_walkthrough',
-      title: t`Walkthrough`,
-      Icon: IconSparkle2,
-      vimeoId: '1217964357',
-      hasSound: true,
-    },
-  ];
 
   return (
     <SettingsPageLayout
@@ -56,7 +47,7 @@ export const SettingsLayout = () => {
             lightSrc={coverLight}
             darkSrc={coverDark}
             instanceIdPrefix={SETTINGS_LAYOUT_HERO_INSTANCE_ID_PREFIX}
-            tabs={heroTabs}
+            tabs={[]}
             playButtonAriaLabel={t`Watch customization demo`}
             footer={
               <SettingsDiscoveryHeroCardFooter

@@ -13,7 +13,7 @@ type Story = StoryObj<typeof SettingsTextLink>;
 
 export const External: Story = {
   args: {
-    href: 'https://hub.docker.com/r/twentycrm/twenty',
+    href: 'https://example.com/wilenny',
     children: 'v2.64.0',
   },
   play: async ({ canvasElement }) => {
@@ -21,7 +21,7 @@ export const External: Story = {
 
     await expect(link).toHaveAttribute(
       'href',
-      'https://hub.docker.com/r/twentycrm/twenty',
+      'https://example.com/wilenny',
     );
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', 'noopener noreferrer');

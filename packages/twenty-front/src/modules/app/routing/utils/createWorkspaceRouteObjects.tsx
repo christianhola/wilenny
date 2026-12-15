@@ -78,6 +78,12 @@ const PagesPage = lazy(() =>
   })),
 );
 
+const HelpPage = lazy(() =>
+  import('~/pages/help/HelpPage').then((module) => ({
+    default: module.HelpPage,
+  })),
+);
+
 const MobileHomePage = lazy(() =>
   import('~/pages/mobile-home/MobileHomePage').then((module) => ({
     default: module.MobileHomePage,
@@ -221,6 +227,14 @@ export const createWorkspaceRouteObjects = ({
         </LazyRoute>
       ),
       handle: { workspaceSurfaces: MAIN_AND_SIDE_PANEL },
+    },
+    {
+      path: AppPath.Help,
+      element: (
+        <LazyRoute>
+          <HelpPage />
+        </LazyRoute>
+      ),
     },
     {
       path: AppPath.Home,

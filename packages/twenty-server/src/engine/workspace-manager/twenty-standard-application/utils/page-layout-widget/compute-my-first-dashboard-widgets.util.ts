@@ -138,7 +138,7 @@ const createWelcomeRichText = ({
                   {
                     type: TIPTAP_MARK_TYPES.LINK,
                     attrs: {
-                      href: 'https://docs.twenty.com/getting-started/introduction',
+                      href: 'https://wilenny.com',
                     },
                   },
                 ],

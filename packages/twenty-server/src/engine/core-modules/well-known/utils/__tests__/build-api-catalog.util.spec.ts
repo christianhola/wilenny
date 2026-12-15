@@ -1,7 +1,7 @@
 import { buildApiCatalog } from 'src/engine/core-modules/well-known/utils/build-api-catalog.util';
 
 describe('buildApiCatalog', () => {
-  const baseUrl = 'https://mycompany.twenty.com';
+  const baseUrl = 'https://mycompany.wilenny.com';
 
   it('anchors each surface at its canonical URL on the given host', () => {
     const catalog = buildApiCatalog(baseUrl);
@@ -53,9 +53,7 @@ describe('buildApiCatalog', () => {
     const catalog = buildApiCatalog(baseUrl);
 
     for (const entry of catalog.linkset) {
-      expect(entry['service-doc']?.[0]?.href).toMatch(
-        /^https:\/\/docs\.twenty\.com\//,
-      );
+      expect(entry['service-doc']?.[0]?.href.startsWith(baseUrl)).toBe(true);
     }
   });
 });

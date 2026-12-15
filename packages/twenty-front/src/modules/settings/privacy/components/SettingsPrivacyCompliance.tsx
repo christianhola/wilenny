@@ -1,6 +1,6 @@
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { SettingsPath } from 'twenty-shared/types';
+import { AppPath, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import {
   IconEuStars,
@@ -10,7 +10,6 @@ import {
 import { MOBILE_VIEWPORT, themeCssVariables, useTheme } from 'twenty-ui/theme';
 
 import { SettingsCard } from '@/settings/components/SettingsCard';
-import { TWENTY_TRUST_CENTER_URLS } from '@/settings/privacy/constants/TwentyTrustCenterUrls';
 
 const StyledCardsGrid = styled.div`
   display: grid;
@@ -36,7 +35,7 @@ export const SettingsPrivacyCompliance = () => {
   return (
     <StyledCardsGrid>
       <SettingsCard
-        href={TWENTY_TRUST_CENTER_URLS.soc2}
+        to={AppPath.Help}
         illustrationColor="green"
         Icon={
           <IconRosetteDiscountCheck
@@ -60,7 +59,7 @@ export const SettingsPrivacyCompliance = () => {
         description={t`Generate a signed copy in one click`}
       />
       <SettingsCard
-        href={TWENTY_TRUST_CENTER_URLS.subprocessors}
+        to={AppPath.Help}
         illustrationColor="purple"
         Icon={
           <>
@@ -73,7 +72,7 @@ export const SettingsPrivacyCompliance = () => {
         description={t`Every provider that handles your data`}
       />
       <SettingsCard
-        href={TWENTY_TRUST_CENTER_URLS.gdpr}
+        to={AppPath.Help}
         illustrationColor="blue"
         Icon={<IconEuStars size={theme.icon.size.md} />}
         title={t`GDPR`}

@@ -16,6 +16,7 @@ export enum AppPath {
   AiChat = '/chat/:threadId?',
   AiChatInbox = '/inbox/:threadId?',
   GettingStarted = '/getting-started',
+  Help = '/help',
   Index = '/',
   // Mobile only: the navigation menu is a page there rather than a drawer.
   Home = '/home',

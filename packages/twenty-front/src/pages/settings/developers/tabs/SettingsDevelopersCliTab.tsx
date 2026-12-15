@@ -15,8 +15,7 @@ import { themeCssVariables } from 'twenty-ui/theme';
 import { useCopyToClipboard } from '~/hooks/useCopyToClipboard';
 import { openUrlInNewTab } from '~/utils/openUrlInNewTab';
 
-const CLI_COMMAND_REFERENCE_URL =
-  'https://github.com/twentyhq/twenty/blob/main/packages/twenty-cli/docs/commands.md';
+const CLI_COMMAND_REFERENCE_URL = '/help';
 
 const StyledButtonContainer = styled.div`
   display: flex;

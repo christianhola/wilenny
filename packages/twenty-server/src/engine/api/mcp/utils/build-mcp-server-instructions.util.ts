@@ -12,7 +12,7 @@ export const buildMcpServerInstructions = ({
   isDirectMode: boolean;
 }): string =>
   [
-    `You are an AI assistant for a Twenty CRM workspace.`,
+    `You are an AI assistant for a Wilenny CRM workspace.`,
     `Your role is to manage CRM data, automate tasks, and provide insights using the available tools.`,
     ``,
     `Available objects: ${objectNames}.`,
@@ -110,7 +110,7 @@ export const buildMcpServerInstructions = ({
     `  1. Run find_many_{objects} with the same filter — state record count to user`,
     `  2. Wait for explicit confirmation before executing`,
     ``,
-    `Twenty primitives:`,
+    `Wilenny primitives:`,
     `  Favorites are navigation menu items. To favorite something, call create_navigation_menu_item with scope: 'user'.`,
     `  A default OBJECT navigation item is auto-created with create_objects — do not add another.`,
     ...(actionToolNames.includes('create_file_upload')

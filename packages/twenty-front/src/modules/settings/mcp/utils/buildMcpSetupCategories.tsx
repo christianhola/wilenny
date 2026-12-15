@@ -50,7 +50,7 @@ export const buildMcpSetupCategories = ({
         badge: t`Official app`,
         description: t`Open Wilenny's official ChatGPT integration for your workspace.`,
         ctaLabel: t`Open`,
-        href: MCP_SETUP.chatGptTwentyAppUrl,
+        href: MCP_SETUP.chatGptAppUrl,
         logo: <McpClientLogo src={OpenAiLogo} invertInDarkMode />,
       },
       {

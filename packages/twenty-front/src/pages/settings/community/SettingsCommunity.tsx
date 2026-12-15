@@ -9,14 +9,8 @@ import { SettingsLabContent } from '@/settings/lab/components/SettingsLabContent
 import { SettingsPageLayout } from '@/settings/components/layout/SettingsPageLayout';
 import { styled } from '@linaria/react';
 import { Section } from 'twenty-ui/components/layout';
-import {
-  IconBrandX,
-  IconBriefcase,
-  IconTransform,
-  type IconComponent,
-} from 'twenty-ui/icon';
-import { useIcons } from 'twenty-ui/icon/provider';
-import { SettingsPath } from 'twenty-shared/types';
+import { IconBriefcase, IconTransform, type IconComponent } from 'twenty-ui/icon';
+import { AppPath, SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { MOBILE_VIEWPORT, useTheme, themeCssVariables } from 'twenty-ui/theme';
 import coverDark from '~/pages/settings/community/assets/cover-dark.png';
@@ -54,23 +48,8 @@ export const SettingsCommunity = () => {
   const { t } = useLingui();
   const theme = useTheme();
   const pageLabel = t(SETTINGS_COMMUNITY_PAGE.label);
-  const { getIcon } = useIcons();
-  const IconBrandDiscord = getIcon('IconBrandDiscord');
 
-  const socialLinks: SettingsCommunityLink[] = [
-    {
-      href: 'https://discord.com/invite/cx5n4Jzs57',
-      Icon: IconBrandDiscord,
-      iconColor: themeCssVariables.color.blue9,
-      cardTitle: t`Join our Discord`,
-    },
-    {
-      href: 'https://x.com/twentycrm',
-      Icon: IconBrandX,
-      iconColor: themeCssVariables.font.color.primary,
-      cardTitle: t`Follow us on X`,
-    },
-  ];
+  const socialLinks: SettingsCommunityLink[] = [];
 
   return (
     <SettingsPageLayout
@@ -136,7 +115,7 @@ export const SettingsCommunity = () => {
               description={t`Hire a partner to help you implement and customize Wilenny.`}
             />
             <SettingsCard
-              href="https://twenty.com/partners/list"
+              to={AppPath.Help}
               Icon={
                 <IconBriefcase
                   size={theme.icon.size.md}
@@ -162,7 +141,7 @@ export const SettingsCommunity = () => {
             <StyledFeaturesContent>
               <SettingsLabContent />
               <SettingsCard
-                href="https://twenty.com/releases"
+                to={AppPath.Help}
                 Icon={
                   <IconTransform
                     size={theme.icon.size.md}

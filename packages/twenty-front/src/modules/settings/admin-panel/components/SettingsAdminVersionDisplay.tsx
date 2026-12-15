@@ -1,4 +1,3 @@
-import { SettingsTextLink } from '@/settings/components/SettingsTextLink';
 import { useLingui } from '@lingui/react/macro';
 import { isNonEmptyString } from '@sniptt/guards';
 
@@ -23,12 +22,7 @@ export const SettingsAdminVersionDisplay = ({
     return <>{noVersionMessage}</>;
   }
 
-  return (
-    <SettingsTextLink
-      href={`https://hub.docker.com/r/twentycrm/twenty/tags?name=${version}`}
-      title={version}
-    >
-      {version}
-    </SettingsTextLink>
-  );
+  // The version is shown as plain text: the upstream Docker repository is
+  // no longer the source for Wilenny builds, so there is nothing to link to.
+  return <>{version}</>;
 };

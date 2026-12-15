@@ -13,7 +13,7 @@ import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
 import { SettingsPath } from 'twenty-shared/types';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import { IconPlus, IconSparkle2 } from 'twenty-ui/icon';
+import { IconPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
 import { SettingsAgentSkillsTab } from '~/pages/settings/ai/components/SettingsAgentSkillsTab';
 import { SettingsAgentToolsTab } from '~/pages/settings/ai/components/SettingsAgentToolsTab';
@@ -138,16 +138,7 @@ export const SettingsAI = () => {
               lightSrc={AI_HERO_LIGHT}
               darkSrc={AI_HERO_DARK}
               instanceIdPrefix={SETTINGS_AI_HERO_INSTANCE_ID_PREFIX}
-              tabs={[
-                {
-                  id: 'ai_walkthrough',
-                  title: t`Walkthrough`,
-                  Icon: IconSparkle2,
-                  vimeoId: '1217964358',
-                  hasSound: true,
-                },
-              ]}
-              playButtonAriaLabel={t`Watch AI demo`}
+              tabs={[]}
             />
           </Section.Root>
         )}

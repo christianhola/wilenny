@@ -4,13 +4,13 @@ const apps = [
   {
     name: 'Slack',
     description: 'Your CRM, in the conversation.',
-    author: 'Twenty',
+    author: 'Wilenny',
     category: 'Communication',
   },
   {
     name: 'People Data Labs',
     description: 'Enrich People and Companies.',
-    author: 'Twenty',
+    author: 'Wilenny',
     category: 'Enrichment',
   },
   {
@@ -44,7 +44,7 @@ describe('filterMarketplaceApps', () => {
       }).map(({ name }) => name),
     ).toEqual(['People Data Labs']);
     expect(
-      filterMarketplaceApps({ marketplaceApps: apps, searchTerm: 'twenty' }),
+      filterMarketplaceApps({ marketplaceApps: apps, searchTerm: 'wilenny' }),
     ).toHaveLength(2);
     expect(
       filterMarketplaceApps({

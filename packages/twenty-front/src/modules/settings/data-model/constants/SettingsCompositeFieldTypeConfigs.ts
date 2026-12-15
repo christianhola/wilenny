@@ -124,20 +124,20 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryEmail: 'tim@twenty.com',
+        primaryEmail: 'tim@wilenny.com',
         additionalEmails: [
-          'tim@twenty.com',
-          'timapple@twenty.com',
-          'johnappletim@twenty.com',
+          'tim@wilenny.com',
+          'timapple@wilenny.com',
+          'johnappletim@wilenny.com',
         ],
       },
       {
-        primaryEmail: 'jane@twenty.com',
-        additionalEmails: ['jane@twenty.com', 'jane.doe@twenty.com'],
+        primaryEmail: 'jane@wilenny.com',
+        additionalEmails: ['jane@wilenny.com', 'jane.doe@wilenny.com'],
       },
       {
-        primaryEmail: 'john@twenty.com',
-        additionalEmails: ['john.doe@twenty.com'],
+        primaryEmail: 'john@wilenny.com',
+        additionalEmails: ['john.doe@wilenny.com'],
       },
     ]),
     category: 'Basic',
@@ -182,12 +182,12 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     ],
     exampleValues: doNotTranslate([
       {
-        primaryLinkUrl: 'twenty.com',
+        primaryLinkUrl: 'wilenny.com',
         primaryLinkLabel: '',
         secondaryLinks: [{ url: 'wilenny.com', label: 'Wilenny' }],
       },
       {
-        primaryLinkUrl: 'github.com/twentyhq/twenty',
+        primaryLinkUrl: 'github.com/wilenny/wilenny',
         primaryLinkLabel: 'Wilenny Repo',
         secondaryLinks: [{ url: 'wilenny.com', label: '' }],
       },

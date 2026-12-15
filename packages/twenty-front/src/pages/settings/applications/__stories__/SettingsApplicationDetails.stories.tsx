@@ -145,7 +145,7 @@ const MARKETPLACE_APP_DETAIL: FindMarketplaceAppDetailQuery['findMarketplaceAppD
     latestAvailableVersion: '1.0.0',
     isListed: true,
     description: 'Records and transcribes every meeting.',
-    author: 'Twenty',
+    author: 'Wilenny',
     category: 'Productivity',
     logoUrl: null,
     websiteUrl: null,

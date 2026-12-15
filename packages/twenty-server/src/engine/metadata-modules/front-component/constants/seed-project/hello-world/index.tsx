@@ -19,8 +19,7 @@ import { Heading, Text } from 'twenty-ui/primitives/typography';
 import { useTheme } from 'twenty-ui/theme';
 import { type ReactNode, useState } from 'react';
 
-const FRONT_COMPONENTS_DOCS_URL =
-  'https://docs.twenty.com/developers/extend/apps/layout/front-components';
+const FRONT_COMPONENTS_DOCS_URL = 'https://wilenny.com';
 
 const shortenId = (id: string) =>
   id.length > 16 ? `${id.slice(0, 8)}…${id.slice(-4)}` : id;

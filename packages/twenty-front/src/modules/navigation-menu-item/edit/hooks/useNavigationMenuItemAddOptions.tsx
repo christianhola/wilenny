@@ -238,7 +238,7 @@ export const useNavigationMenuItemAddOptions = ({
             addItem({
               type: NavigationMenuItemType.LINK,
               name: 'Wilenny',
-              link: 'https://twenty.com',
+              link: 'https://wilenny.com',
               color: DEFAULT_NAVIGATION_MENU_ITEM_COLOR_LINK,
             });
           },

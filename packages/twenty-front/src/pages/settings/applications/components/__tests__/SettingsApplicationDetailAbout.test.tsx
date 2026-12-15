@@ -64,7 +64,7 @@ const renderAbout = ({
           'https://cdn.example.com/screenshot-1.png',
           'https://cdn.example.com/screenshot-2.png',
         ]}
-        author="Twenty"
+        author="Wilenny"
         version="2.0"
         installCount={installCount}
         category="Finance"
@@ -115,7 +115,7 @@ describe('SettingsApplicationDetailAbout', () => {
 
     expect(screen.getByText('Stripe')).toBeVisible();
     expect(screen.getByText(SHORT_DESCRIPTION)).toBeVisible();
-    expect(screen.getByText('by Twenty')).toBeVisible();
+    expect(screen.getByText('by Wilenny')).toBeVisible();
     expect(screen.getByText('2.0')).toBeVisible();
     expect(screen.getByText('7 installs')).toBeVisible();
     expect(screen.getByText('Finance')).toBeVisible();
