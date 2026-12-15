@@ -46,7 +46,7 @@ const StyledBar = styled.div`
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
   border-radius: ${themeCssVariables.border.radius.md};
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.light};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;

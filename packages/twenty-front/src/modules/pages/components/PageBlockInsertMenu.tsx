@@ -53,14 +53,19 @@ const StyledPlusButton = styled.button`
     background-color: ${themeCssVariables.background.transparent.light};
     color: ${themeCssVariables.font.color.primary};
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--t-color-lime9);
+    outline-offset: 2px;
+  }
 `;
 
 const StyledMenu = styled.div`
   animation: page-block-menu-in 140ms ease;
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.light};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   box-sizing: border-box;
   left: ${themeCssVariables.spacing[8]};
   min-width: 320px;
@@ -123,6 +128,8 @@ const StyledItem = styled.button<{ isSelected: boolean }>`
     isSelected
       ? themeCssVariables.background.transparent.light
       : 'transparent'};
+  box-shadow: ${({ isSelected }) =>
+    isSelected ? 'inset 2px 0 0 var(--t-color-lime9)' : 'none'};
   border: none;
   border-radius: ${themeCssVariables.border.radius.sm};
   color: ${themeCssVariables.font.color.primary};

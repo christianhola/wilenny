@@ -54,8 +54,8 @@ const StyledGrid = styled.div`
   animation: page-icon-in 140ms ease;
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.strong};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   display: grid;
   gap: ${themeCssVariables.spacing['0.5']};
   grid-template-columns: repeat(6, ${themeCssVariables.spacing[8]});

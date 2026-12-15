@@ -37,8 +37,9 @@ export const collectHeadings = (doc: ProseMirrorNode): TocHeading[] => {
 };
 
 const StyledWrapper = styled.div`
+  background-color: ${themeCssVariables.background.secondary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
+  border-radius: ${themeCssVariables.border.radius.md};
   box-sizing: border-box;
   margin-bottom: ${themeCssVariables.spacing[3]};
   padding: ${themeCssVariables.spacing[3]} ${themeCssVariables.spacing[4]};

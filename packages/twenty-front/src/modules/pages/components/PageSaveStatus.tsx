@@ -17,15 +17,15 @@ const StyledSaveArea = styled.span`
 
 const StyledSaveLabel = styled.span`
   color: ${themeCssVariables.font.color.tertiary};
-  font-size: 12px;
-  line-height: 20px;
+  font-size: ${themeCssVariables.font.size.sm};
+  line-height: ${themeCssVariables.spacing[5]};
   white-space: nowrap;
 `;
 
 const StyledErrorLabel = styled.span`
   color: ${themeCssVariables.font.color.danger};
-  font-size: 12px;
-  line-height: 20px;
+  font-size: ${themeCssVariables.font.size.sm};
+  line-height: ${themeCssVariables.spacing[5]};
   white-space: nowrap;
 `;
 
@@ -36,8 +36,8 @@ const StyledRetryButton = styled.button`
   color: ${themeCssVariables.font.color.danger};
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: ${themeCssVariables.font.size.sm};
+  line-height: ${themeCssVariables.spacing[5]};
   padding: 0 ${themeCssVariables.spacing[1]};
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -45,18 +45,23 @@ const StyledRetryButton = styled.button`
   &:hover {
     color: ${themeCssVariables.font.color.primary};
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--t-color-lime9);
+    outline-offset: 2px;
+  }
 `;
 
 /* Punto lima de 6 px junto al título: cambios sin guardar y sin
    petición en vuelo. */
 export const StyledDirtyDot = styled.span`
   background-color: var(--t-color-lime9);
-  border-radius: 50%;
+  border-radius: ${themeCssVariables.border.radius.rounded};
   display: inline-block;
   flex-shrink: 0;
-  height: 6px;
-  margin-top: 10px;
-  width: 6px;
+  height: ${themeCssVariables.spacing['1.5']};
+  margin-top: ${themeCssVariables.spacing[3]};
+  width: ${themeCssVariables.spacing['1.5']};
 `;
 
 type PageSaveStatusProps = {

@@ -38,8 +38,8 @@ const StyledActions = styled.div`
   align-items: center;
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 2px 8px ${themeCssVariables.background.transparent.light};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.light};
   display: flex;
   gap: ${themeCssVariables.spacing['0.5']};
   opacity: 0;
@@ -82,8 +82,8 @@ const StyledPicker = styled.div`
   animation: page-cover-picker-in 140ms ease;
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 4px 16px ${themeCssVariables.background.transparent.strong};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   box-sizing: border-box;
   padding: ${themeCssVariables.spacing[3]};
   position: absolute;
@@ -157,8 +157,10 @@ const StyledUrlInput = styled.input`
   transition: border-color 140ms ease;
   width: 100%;
 
-  &:focus {
-    border-color: ${themeCssVariables.border.color.strong};
+  &:focus-visible {
+    border-color: var(--t-color-lime9);
+    outline: 2px solid var(--t-color-lime9);
+    outline-offset: 2px;
   }
 
   &::placeholder {

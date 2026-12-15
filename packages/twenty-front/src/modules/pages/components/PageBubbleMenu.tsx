@@ -70,8 +70,8 @@ const StyledRow = styled.div`
 
 const StyledCommentNotice = styled.div`
   background-color: ${themeCssVariables.background.transparent.primary};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.light};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   color: ${themeCssVariables.font.color.secondary};
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.sm};

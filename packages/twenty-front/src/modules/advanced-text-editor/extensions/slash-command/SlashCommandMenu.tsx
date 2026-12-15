@@ -17,6 +17,12 @@ import {
 
 const getItemKey = (item: SlashCommandItem) => item.id;
 
+const StyledSlashItem = styled.div<{ isSelected: boolean }>`
+  border-radius: ${themeCssVariables.border.radius.sm};
+  box-shadow: ${({ isSelected }) =>
+    isSelected ? 'inset 2px 0 0 var(--t-color-lime9)' : 'none'};
+`;
+
 const StyledEmptyRow = styled.div`
   color: ${themeCssVariables.font.color.tertiary};
   font-family: ${themeCssVariables.font.family};
@@ -89,6 +95,7 @@ export const SlashCommandMenu = forwardRef<unknown, SlashCommandMenuProps>(
         const Icon = item.icon;
 
         return (
+          <StyledSlashItem isSelected={isSelected}>
           <SuggestionListItem
             id={id}
             startIcon={isDefined(Icon) ? <Icon /> : undefined}
@@ -100,6 +107,7 @@ export const SlashCommandMenu = forwardRef<unknown, SlashCommandMenuProps>(
           >
             {item.title}
           </SuggestionListItem>
+          </StyledSlashItem>
         );
       },
       [onSelect],

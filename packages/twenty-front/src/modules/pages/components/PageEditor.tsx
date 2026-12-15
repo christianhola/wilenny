@@ -58,6 +58,7 @@ import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDebouncedCallback } from 'use-debounce';
 
 const StyledPageShell = styled.div`
+  background-color: ${themeCssVariables.background.primary};
   width: 100%;
 `;
 
@@ -91,7 +92,7 @@ const StyledBreadcrumbs = styled.nav`
   font-size: ${themeCssVariables.font.size.xs};
   height: ${themeCssVariables.spacing[5]};
   line-height: ${themeCssVariables.spacing[5]};
-  margin-bottom: ${themeCssVariables.spacing[3]};
+  margin-bottom: ${themeCssVariables.spacing[4]};
   overflow-x: auto;
   scrollbar-width: none;
   white-space: nowrap;
@@ -122,6 +123,11 @@ const StyledCrumb = styled.button`
   &:hover {
     background-color: ${themeCssVariables.background.transparent.light};
     color: ${themeCssVariables.font.color.primary};
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--t-color-lime9);
+    outline-offset: 2px;
   }
 `;
 
@@ -170,8 +176,8 @@ const StyledCrumbMenu = styled.div`
   animation: page-crumb-in 140ms ease;
   background-color: ${themeCssVariables.background.primary};
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.sm};
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.light};
+  border-radius: ${themeCssVariables.border.radius.md};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   left: 0;
   min-width: 180px;
   padding: ${themeCssVariables.spacing[1]};
@@ -247,7 +253,7 @@ const StyledTitleRow = styled.div`
   align-items: flex-start;
   display: flex;
   gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[4]};
+  margin-bottom: ${themeCssVariables.spacing[6]};
 `;
 
 const StyledTitleInput = styled.input`
@@ -257,14 +263,19 @@ const StyledTitleInput = styled.input`
   color: ${themeCssVariables.font.color.primary};
   flex: 1;
   font-family: 'Manrope', ${themeCssVariables.font.family};
-  font-size: 40px;
-  font-weight: 700;
+  font-size: var(--editor-heading-1-font-size, ${themeCssVariables.font.size.xxl});
+  font-weight: ${themeCssVariables.font.weight.semiBold};
   letter-spacing: -0.01em;
   line-height: 1.2;
   min-width: 0;
   outline: none;
   padding: 0 0 ${themeCssVariables.spacing[2]} 0;
   width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid var(--t-color-lime9);
+    outline-offset: 2px;
+  }
 
   &::placeholder {
     color: ${themeCssVariables.font.color.extraLight};
@@ -301,27 +312,31 @@ const StyledEditorContainer = styled.div`
     }
 
     h1 {
-      font-size: 30px;
+      font-size: var(--editor-heading-1-font-size, ${themeCssVariables.font.size.xl});
       line-height: 1.25;
+      margin-top: ${themeCssVariables.spacing[8]};
     }
 
     h2 {
-      font-size: 24px;
+      font-size: var(--editor-heading-2-font-size, ${themeCssVariables.font.size.xl});
       line-height: 1.3;
+      margin-top: ${themeCssVariables.spacing[6]};
     }
 
     h3 {
-      font-size: 20px;
+      font-size: var(--editor-heading-3-font-size, ${themeCssVariables.font.size.lg});
       line-height: 1.35;
+      margin-top: ${themeCssVariables.spacing[5]};
     }
 
     :is(p, li[data-checked] > div > p) {
-      margin-bottom: ${themeCssVariables.spacing['0.5']};
+      margin-bottom: ${themeCssVariables.spacing[1]};
+      padding: 0 ${themeCssVariables.spacing[1]};
     }
 
     ul,
     ol {
-      margin-bottom: ${themeCssVariables.spacing['0.5']};
+      margin-bottom: ${themeCssVariables.spacing[1]};
     }
 
     li {
@@ -336,7 +351,7 @@ const StyledEditorContainer = styled.div`
       transition: background-color 140ms ease;
     }
 
-    :is(p, h1, h2, h3, blockquote, pre):hover {
+    :is(p, h1, h2, h3, blockquote, pre, li):hover {
       background-color: ${themeCssVariables.background.transparent.lighter};
     }
 
@@ -527,9 +542,7 @@ const StyledEditorContainer = styled.div`
 
   /* Bloque arrastrado: elevado con sombra mientras se mueve */
   .tiptap [data-dragging='true'] {
-    box-shadow:
-      0 2px 4px ${themeCssVariables.background.transparent.light},
-      0 8px 24px ${themeCssVariables.background.transparent.light};
+    box-shadow: ${themeCssVariables.boxShadow.strong};
     position: relative;
     z-index: 2;
   }
@@ -658,7 +671,7 @@ const StyledNotice = styled.div`
   border: 1px solid ${themeCssVariables.border.color.light};
   border-radius: ${themeCssVariables.border.radius.md};
   bottom: calc(${themeCssVariables.spacing[16]} + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 2px 12px ${themeCssVariables.background.transparent.light};
+  box-shadow: ${themeCssVariables.boxShadow.strong};
   color: ${themeCssVariables.font.color.primary};
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.sm};
