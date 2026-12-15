@@ -63,6 +63,7 @@ COPY packages/twenty-oxlint-rules ./packages/twenty-oxlint-rules
 COPY tsconfig.base.json ./tsconfig.base.json
 COPY nx.json ./nx.json
 COPY jest.preset.js ./jest.preset.js
+COPY scripts/railway-start.sh ./scripts/railway-start.sh
 
 RUN node .yarn/releases/yarn-4.18.1.cjs nx run-many -t build \
   -p twenty-shared twenty-emails twenty-client-sdk twenty-sdk twenty-ui twenty-server
@@ -78,4 +79,4 @@ EXPOSE 3000
 # but keep a sane default so `docker run` also works.
 # --dns-result-order=ipv4first: Supabase direct host resolves to IPv6 first;
 # Railway egress has no IPv6 route (ENETUNREACH) and the app dies before HTTP.
-CMD ["sh", "-c", "cd packages/twenty-server && node dist/database/scripts/setup-db.js && node dist/command/command.js run-instance-commands --force --include-slow && NODE_PORT=${PORT:-3000} node --dns-result-order=ipv4first --enable-source-maps dist/main"]
+CMD ["sh", "scripts/railway-start.sh"]

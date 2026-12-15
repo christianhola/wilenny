@@ -166,16 +166,16 @@
       0px 8px 64px -16px color(display-p3 0 0 0 / 0.478),
       0px 24px 56px -16px color(display-p3 0 0 0 / 0.078);
     --t-font-color-primary: color(display-p3 0.2 0.2 0.2);
-    --t-font-color-secondary: color(display-p3 0.4 0.4 0.4);
-    --t-font-color-tertiary: color(display-p3 0.6 0.6 0.6);
-    --t-font-color-light: color(display-p3 0.702 0.702 0.702);
-    --t-font-color-extra-light: color(display-p3 0.8 0.8 0.8);
+    --t-font-color-secondary: color(display-p3 0.31 0.31 0.31);
+    --t-font-color-tertiary: color(display-p3 0.42 0.42 0.42);
+    --t-font-color-light: color(display-p3 0.46 0.46 0.46);
+    --t-font-color-extra-light: color(display-p3 0.48 0.48 0.48);
     --t-font-color-inverted: color(display-p3 1 1 1);
     --t-font-color-on-accent: color(display-p3 1 1 1);
     --t-font-color-danger: color(display-p3 0.83 0.329 0.324);
-    --t-font-size-xxs: 0.625rem;
-    --t-font-size-xs: 0.85rem;
-    --t-font-size-sm: 0.92rem;
+    --t-font-size-xxs: 0.72rem;
+    --t-font-size-xs: 0.92rem;
+    --t-font-size-sm: 1rem;
     --t-font-size-md: 1rem;
     --t-font-size-lg: 1.23rem;
     --t-font-size-xl: 1.54rem;

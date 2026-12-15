@@ -7,5 +7,5 @@ export const StyledAuthContent = styled.div`
   flex: 1 1 0%;
   flex-direction: column;
   justify-content: center;
-  padding: ${themeCssVariables.spacing[10]};
+  padding: ${themeCssVariables.spacing[6]};
 `;

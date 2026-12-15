@@ -14,15 +14,15 @@ import { type PublicWorkspaceData } from '~/generated-metadata/graphql';
 
 const StyledTitleContainer = styled.div`
   line-height: 1.2;
-  margin-top: ${themeCssVariables.spacing[10]};
+  margin-top: ${themeCssVariables.spacing[6]};
 `;
 
 const StyledFormContainer = styled.div`
   align-items: center;
   display: flex;
   flex-direction: column;
-  margin-bottom: ${themeCssVariables.spacing[6]};
-  margin-top: ${themeCssVariables.spacing[6]};
+  margin-bottom: ${themeCssVariables.spacing[5]};
+  margin-top: ${themeCssVariables.spacing[5]};
   min-width: 0;
   width: 100%;
 `;

@@ -29,10 +29,10 @@ const StyledTitle = styled.div`
 `;
 
 const StyledDescription = styled.div`
-  color: var(--t-font-color-tertiary);
-  font-size: var(--t-font-size-xs);
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-sm);
   font-weight: var(--t-font-weight-regular);
-  line-height: var(--t-text-line-height-md);
+  line-height: var(--t-text-line-height-lg);
   max-height: 2.4em;
   overflow: hidden;
 `;

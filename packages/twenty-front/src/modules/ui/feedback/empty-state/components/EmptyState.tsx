@@ -39,8 +39,8 @@ const StyledTitle = styled.div`
 `;
 
 const StyledDescription = styled.div`
-  color: var(--t-font-color-tertiary);
-  font-size: var(--t-font-size-sm);
+  color: var(--t-font-color-secondary);
+  font-size: var(--t-font-size-md);
   font-weight: var(--t-font-weight-regular);
   line-height: var(--t-text-line-height-lg);
   width: min(100%, max(50%, 48ch));
