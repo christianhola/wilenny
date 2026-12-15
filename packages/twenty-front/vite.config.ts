@@ -120,6 +120,7 @@ export default defineConfig(({ mode }) => {
       // server) are not part of ApiPath; proxy them explicitly so the
       // dev/preview origin keeps the session cookie same-origin.
       buildApiProxyMatcher('mcp-connectors' as never),
+      buildApiProxyMatcher('wilenny-api-keys' as never),
     ].map((matcher) => [matcher, { target: apiProxyTarget }]),
   );
 

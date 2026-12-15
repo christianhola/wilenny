@@ -11,6 +11,9 @@ import PlaygroundCoverLight from '@/settings/developers/assets/cover-light.png';
 import { PlaygroundSetupForm } from '@/settings/developers/components/PlaygroundSetupForm';
 import { SettingsApiKeysTable } from '@/settings/developers/components/SettingsApiKeysTable';
 import { SettingsWebhooksTable } from '@/settings/developers/components/SettingsWebhooksTable';
+import { SettingsWilennyApiKeysSection } from '@/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection';
+import { permissionFlagMapSelector } from '@/settings/roles/states/permissionFlagMapSelector';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { SETTINGS_DEVELOPERS_PAGE } from '@/settings/developers/constants/SettingsDevelopersPage';
 import { SETTINGS_DEVELOPERS_SECTION_IDS } from '@/settings/developers/constants/SettingsDevelopersSectionIds';
 import { SETTINGS_DEVELOPERS_TABS } from '@/settings/developers/constants/SettingsDevelopersTabs';
@@ -18,6 +21,7 @@ import { TableFooter } from '@/ui/layout/table/components/TableFooter';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { SettingsPath } from 'twenty-shared/types';
+import { PermissionFlagType } from '~/generated-metadata/graphql';
 import { getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
 import { IconPlus } from 'twenty-ui/icon';
@@ -56,6 +60,9 @@ const StyledTableContainer = styled.div<{ isMobile?: boolean }>`
 export const SettingsDevelopers = () => {
   const isMobile = useIsMobile();
   const { t } = useLingui();
+  const permissionFlagMap = useAtomStateValue(permissionFlagMapSelector);
+  const canManageWilennyApiKeys =
+    permissionFlagMap[PermissionFlagType.API_KEYS_AND_WEBHOOKS] ?? false;
 
   const pageLabel = t(SETTINGS_DEVELOPERS_PAGE.label);
 
@@ -145,6 +152,22 @@ export const SettingsDevelopers = () => {
                 </StyledTableContainer>
               </Section.Root>
             </SettingsSectionAnchor>
+
+            {canManageWilennyApiKeys && (
+              <SettingsSectionAnchor
+                sectionId={SETTINGS_DEVELOPERS_SECTION_IDS.WILENNY_API_KEYS}
+              >
+                <Section.Root>
+                  <Section.Header
+                    title={t`Wilenny API keys`}
+                    description={t`Secret keys for programs and integrations. A key is shown once when you create it, and it never has more power than you.`}
+                  />
+                  <SettingsWilennyApiKeysSection
+                    canManage={canManageWilennyApiKeys}
+                  />
+                </Section.Root>
+              </SettingsSectionAnchor>
+            )}
 
             <SettingsDevelopersLogsSection />
           </StyledTabContent>
