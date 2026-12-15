@@ -2,14 +2,7 @@ import { EmptyState } from '@/ui/feedback/empty-state/components/EmptyState';
 import { ErrorState } from '@/ui/feedback/empty-state/components/ErrorState';
 import { NavigationButton } from '@/ui/input/components/NavigationButton';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Suspense, lazy } from 'react';
 import { AppPath } from 'twenty-shared/types';
-
-const BackgroundMockPage = lazy(() =>
-  import('@/sign-in-background-mock/components/BackgroundMockPage').then(
-    (module) => ({ default: module.BackgroundMockPage }),
-  ),
-);
 
 import { AnimatedPlaceholder } from '@/ui/feedback/empty-state/components/AnimatedPlaceholder/AnimatedPlaceholder';
 import { RootStackingContextZIndices } from '@/ui/layout/constants/RootStackingContextZIndices';
@@ -66,9 +59,6 @@ export const NotFound = () => {
           </StyledButtonContainer>
         </ErrorState.Root>
       </StyledBackDrop>
-      <Suspense fallback={null}>
-        <BackgroundMockPage />
-      </Suspense>
     </>
   );
 };
