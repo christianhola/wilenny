@@ -76,4 +76,6 @@ EXPOSE 3000
 
 # Railway overrides this with the service startCommand (see railway.json),
 # but keep a sane default so `docker run` also works.
-CMD ["sh", "-c", "cd packages/twenty-server && node dist/database/scripts/setup-db.js && node dist/command/command.js run-instance-commands --force --include-slow && PORT=${PORT:-3000} NODE_PORT=${PORT:-3000} node --enable-source-maps dist/main"]
+# --dns-result-order=ipv4first: Supabase direct host resolves to IPv6 first;
+# Railway egress has no IPv6 route (ENETUNREACH) and the app dies before HTTP.
+CMD ["sh", "-c", "cd packages/twenty-server && node dist/database/scripts/setup-db.js && node dist/command/command.js run-instance-commands --force --include-slow && NODE_PORT=${PORT:-3000} node --dns-result-order=ipv4first --enable-source-maps dist/main"]
