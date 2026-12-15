@@ -3,6 +3,6 @@
   "framework": "vite",
   "installCommand": "cd ../.. && node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build",
   "buildCommand": "cd ../.. && node .yarn/releases/yarn-4.18.1.cjs nx run-many -t build -p twenty-shared twenty-ui twenty-front-component-renderer twenty-client-sdk twenty-front",
-  "outputDirectory": "packages/twenty-front/build",
+  "outputDirectory": "build",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
