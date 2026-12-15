@@ -253,7 +253,7 @@ const StyledTitleRow = styled.div`
   align-items: flex-start;
   display: flex;
   gap: ${themeCssVariables.spacing[2]};
-  margin-bottom: ${themeCssVariables.spacing[6]};
+  margin-bottom: ${themeCssVariables.spacing[8]};
 `;
 
 const StyledTitleInput = styled.input`
@@ -263,13 +263,13 @@ const StyledTitleInput = styled.input`
   color: ${themeCssVariables.font.color.primary};
   flex: 1;
   font-family: 'Manrope', ${themeCssVariables.font.family};
-  font-size: var(--editor-heading-1-font-size, ${themeCssVariables.font.size.xxl});
+  font-size: calc(${themeCssVariables.font.size.xxl} * 1.5);
   font-weight: ${themeCssVariables.font.weight.semiBold};
   letter-spacing: -0.01em;
   line-height: 1.2;
   min-width: 0;
   outline: none;
-  padding: 0 0 ${themeCssVariables.spacing[2]} 0;
+  padding: 0 0 ${themeCssVariables.spacing[3]} 0;
   width: 100%;
 
   &:focus-visible {
@@ -286,7 +286,7 @@ const StyledTitleInput = styled.input`
   }
 
   @media (max-width: 767px) {
-    font-size: var(--editor-heading-1-font-size);
+    font-size: calc(${themeCssVariables.font.size.xxl} * 1.25);
   }
 `;
 
@@ -352,7 +352,7 @@ const StyledEditorContainer = styled.div`
     }
 
     :is(p, h1, h2, h3, blockquote, pre, li):hover {
-      background-color: ${themeCssVariables.background.transparent.lighter};
+      background-color: ${themeCssVariables.background.transparent.light};
     }
 
     blockquote {
