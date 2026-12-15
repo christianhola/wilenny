@@ -69,7 +69,10 @@ export const typeORMCoreModuleOptions: TypeOrmModuleOptions = {
     undefined: 'throw',
     null: 'throw',
   },
-  poolSize: Number(process.env.PG_POOL_MAX_CONNECTIONS ?? 10),
+  // Wilenny (Supabase session pooler, pool_size 15): default 5 leaves
+  // room for the workspace pool, setup-db and the old instance during
+  // a rolling deploy. Set PG_POOL_MAX_CONNECTIONS to override.
+  poolSize: Number(process.env.PG_POOL_MAX_CONNECTIONS ?? 5),
   migrationsTableName: '_typeorm_migrations',
   metadataTableName: '_typeorm_generated_columns_and_materialized_views',
   // The TypeORM migration system is frozen — historical migrations live in
