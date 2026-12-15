@@ -43,6 +43,7 @@ const isJest = process.argv.some((arg) => arg.includes('jest'));
 // core connection already knows the entity metadata.
 const EXTRA_CORE_ENTITIES = [
   `${isJest ? 'src/' : 'dist/'}modules/mcp-connectors/**/*.entity.{ts,js}`,
+  `${isJest ? 'src/' : 'dist/'}modules/wilenny-api-key/**/*.entity.{ts,js}`,
 ];
 
 export const typeORMCoreModuleOptions: TypeOrmModuleOptions = {

@@ -396,6 +396,8 @@ import { AddPageLayoutWidthFastInstanceCommand } from 'src/database/commands/upg
 import { BackfillPageLayoutWidthSlowInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-slow-1796996059978-backfill-page-layout-width';
 import { AddNoneChannelVisibilityFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-fast-1797008996038-add-none-channel-visibility';
 
+import { CreateWilennyApiKeyCoreTableFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-fast-1797303623895-create-wilenny-api-key-core-table';
+
 export const INSTANCE_COMMANDS = [
   AddViewFieldGroupIdIndexOnViewFieldFastInstanceCommand,
   MigrateMessagingCalendarToCoreFastInstanceCommand,
@@ -792,4 +794,5 @@ export const INSTANCE_COMMANDS = [
   AddPageLayoutWidthFastInstanceCommand,
   BackfillPageLayoutWidthSlowInstanceCommand,
   AddNoneChannelVisibilityFastInstanceCommand,
+  CreateWilennyApiKeyCoreTableFastInstanceCommand,
 ];
