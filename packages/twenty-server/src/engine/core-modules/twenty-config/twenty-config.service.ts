@@ -61,7 +61,13 @@ export class TwentyConfigService {
     if (this.isDatabaseDriverActive) {
       const cachedValueFromDb = this.databaseConfigDriver.get(key);
 
-      if (cachedValueFromDb !== undefined) {
+      // An empty cached value means "unset"; fall back to the environment so
+      // values added via Railway/env are not shadowed by stale empty DB rows.
+      if (
+        cachedValueFromDb !== undefined &&
+        cachedValueFromDb !== null &&
+        cachedValueFromDb !== ''
+      ) {
         return cachedValueFromDb;
       }
     }
