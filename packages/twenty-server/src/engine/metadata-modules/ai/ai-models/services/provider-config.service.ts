@@ -71,19 +71,34 @@ export class ProviderConfigService {
       return value;
     }
 
-    // falls back to process.env for vars outside ConfigVariables (e.g. CI-replaced catalogs)
-    try {
-      const resolved = this.twentyConfigService.get(
-        varName as keyof ConfigVariables,
-      ) as string | undefined;
+    const aliasMap: Record<string, string> = {
+      TRUSTEDROUTER_API_KEY: 'TRUSTED_ROUTER_API_KEY',
+      TRUSTED_ROUTER_API_KEY: 'TRUSTEDROUTER_API_KEY',
+      TRUSTEDROUTER_BASE_URL: 'TRUSTED_ROUTER_BASE_URL',
+      TRUSTED_ROUTER_BASE_URL: 'TRUSTEDROUTER_BASE_URL',
+    };
 
-      if (resolved) {
-        return resolved;
+    const candidates = [varName, aliasMap[varName]].filter(Boolean) as string[];
+
+    for (const candidate of candidates) {
+      // falls back to process.env for vars outside ConfigVariables (e.g. CI-replaced catalogs)
+      try {
+        const resolved = this.twentyConfigService.get(
+          candidate as keyof ConfigVariables,
+        ) as string | undefined;
+
+        if (resolved) {
+          return resolved;
+        }
+      } catch {
+        // Not a registered config variable — fall through to env
       }
-    } catch {
-      // Not a registered config variable — fall through to env
+
+      if (process.env[candidate]) {
+        return process.env[candidate];
+      }
     }
 
-    return process.env[varName] || undefined;
+    return undefined;
   }
 }
