@@ -27,6 +27,43 @@ const isLoopbackOrigin = (origin: string): boolean => {
   }
 };
 
+// Wildcard patterns (e.g. "https://*.vercel.app") use "*" as a glob over the
+// hostname so dynamically generated Vercel preview URLs can be allowlisted.
+const originMatchesPattern = (origin: string, pattern: string): boolean => {
+  if (!pattern.includes('*')) {
+    return origin === pattern;
+  }
+
+  const escapedPattern = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+  const regexSource = '^' + escapedPattern.replace(/\*/g, '[^/]*') + '$';
+
+  try {
+    return new RegExp(regexSource).test(origin);
+  } catch {
+    return false;
+  }
+};
+
+// A Set subclass so wildcard patterns stored in the set are matched by `has`
+// in addition to exact origin strings, while keeping iterable/cache semantics.
+class AllowedOriginsSet extends Set<string> {
+  has(value: string): boolean {
+    const normalizedValue = value.toLowerCase();
+
+    if (super.has(normalizedValue)) {
+      return true;
+    }
+
+    for (const candidate of this) {
+      if (candidate.includes('*') && originMatchesPattern(normalizedValue, candidate)) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+}
+
 type AllowedOriginsSettings = {
   serverUrl: string;
   frontendUrl: string;
@@ -55,7 +92,7 @@ const computeAllowedCredentialedOrigins = ({
   authCookieAllowedOrigins,
   nodeEnvironment,
 }: AllowedOriginsSettings): ReadonlySet<string> => {
-  const allowedOrigins = new Set<string>();
+  const allowedOrigins = new AllowedOriginsSet();
 
   const derivedUrls = [serverUrl, frontendUrl];
 

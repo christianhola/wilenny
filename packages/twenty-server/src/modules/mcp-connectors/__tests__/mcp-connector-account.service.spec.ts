@@ -93,9 +93,9 @@ const encryptionService = {
     accessToken: PlaintextString;
     refreshToken: PlaintextString | null;
   }) => ({
-    encryptedAccessToken: `enc:v2:test:${encode(accessToken)}` as EncryptedString,
+    encryptedAccessToken: `enc:v2:test:${encode(accessToken as string)}` as EncryptedString,
     encryptedRefreshToken: isNonEmpty(refreshToken)
-      ? (`enc:v2:test:${encode(refreshToken)}` as EncryptedString)
+      ? (`enc:v2:test:${encode(refreshToken as string)}` as EncryptedString)
       : null,
   }),
   decrypt: ({ ciphertext }: { ciphertext: EncryptedString }) =>

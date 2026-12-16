@@ -32,6 +32,39 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
       include_granted_scopes: 'true',
     },
   },
+  canva: {
+    appId: 'canva',
+    kind: 'rest-api',
+    authorizationEndpoint: 'https://canva.com/api/oauth/authorize',
+    tokenEndpoint: 'https://api.canva.com/auth/v1/oauth/token',
+    clientIdEnvVar: 'CANVA_MCP_CLIENT_ID',
+    clientSecretEnvVar: 'CANVA_MCP_CLIENT_SECRET',
+    scopes: ['design:content:read'],
+    extraAuthorizeParams: {},
+  },
+  vercel: {
+    appId: 'vercel',
+    kind: 'rest-api',
+    authorizationEndpoint: 'https://vercel.com/oauth/authorize',
+    tokenEndpoint: 'https://api.vercel.com/login/oauth/token',
+    clientIdEnvVar: 'VERCEL_MCP_CLIENT_ID',
+    clientSecretEnvVar: 'VERCEL_MCP_CLIENT_SECRET',
+    scopes: ['openid', 'email', 'profile', 'offline_access'],
+    extraAuthorizeParams: {},
+  },
+  // Cursor is an MCP *client*, not an OAuth provider: it connects to Wilenny
+  // rather than the other way around. Entry kept as a scaffold; fill in a real
+  // provider's endpoints if you add a Cursor-side integration.
+  cursor: {
+    appId: 'cursor',
+    kind: 'rest-api',
+    authorizationEndpoint: 'https://cursor.com/oauth/authorize',
+    tokenEndpoint: 'https://cursor.com/oauth/token',
+    clientIdEnvVar: 'CURSOR_MCP_CLIENT_ID',
+    clientSecretEnvVar: 'CURSOR_MCP_CLIENT_SECRET',
+    scopes: [],
+    extraAuthorizeParams: {},
+  },
 };
 
 export const getMcpConnectorProvider = (
