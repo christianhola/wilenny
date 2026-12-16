@@ -13,7 +13,10 @@
         "cachedInputCostPerMillionTokens": 0.5,
         "contextWindowTokens": 1047576,
         "maxOutputTokens": 32768,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 99,
           "measuredAt": "2026-12-11"
@@ -29,7 +32,10 @@
         "cachedInputCostPerMillionTokens": 0.1,
         "contextWindowTokens": 1047576,
         "maxOutputTokens": 32768,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 59,
           "measuredAt": "2026-12-11"
@@ -45,7 +51,10 @@
         "cachedInputCostPerMillionTokens": 1.25,
         "contextWindowTokens": 128000,
         "maxOutputTokens": 16384,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 71,
           "measuredAt": "2026-12-11"
@@ -61,7 +70,9 @@
         "cachedInputCostPerMillionTokens": 1.25,
         "contextWindowTokens": 128000,
         "maxOutputTokens": 16384,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 71,
           "measuredAt": "2026-12-11"
@@ -77,7 +88,9 @@
         "cachedInputCostPerMillionTokens": 1.25,
         "contextWindowTokens": 128000,
         "maxOutputTokens": 16384,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 71,
           "measuredAt": "2026-12-11"
@@ -93,7 +106,10 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 128000,
         "maxOutputTokens": 16384,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 54,
           "measuredAt": "2026-12-11"
@@ -109,7 +125,9 @@
         "cachedInputCostPerMillionTokens": 0.125,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 99,
@@ -127,7 +145,9 @@
         "cachedInputCostPerMillionTokens": 0.025,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 113,
@@ -145,7 +165,9 @@
         "cachedInputCostPerMillionTokens": 0.005,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 142,
@@ -162,7 +184,9 @@
         "outputCostPerMillionTokens": 120,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 272000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       },
@@ -175,7 +199,9 @@
         "cachedInputCostPerMillionTokens": 0.125,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 80,
@@ -193,7 +219,9 @@
         "cachedInputCostPerMillionTokens": 0.175,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 76,
@@ -209,7 +237,9 @@
         "outputCostPerMillionTokens": 168,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true
       },
       {
@@ -221,7 +251,10 @@
         "cachedInputCostPerMillionTokens": 0.175,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 66,
@@ -245,9 +278,18 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 67,
           "effort": "none",
@@ -280,7 +322,9 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 139,
@@ -297,7 +341,9 @@
         "cachedInputCostPerMillionTokens": 0.02,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 132,
@@ -319,7 +365,9 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true
       },
       {
@@ -337,9 +385,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 65,
           "effort": "xhigh",
@@ -386,7 +444,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -406,7 +467,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -426,9 +490,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 24,
           "outputTokensPerSecond": 106,
@@ -488,9 +562,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 91,
           "effort": "low",
@@ -546,9 +630,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 32,
           "outputTokensPerSecond": 94,
@@ -608,9 +702,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 57,
           "outputTokensPerSecond": 46,
@@ -671,7 +775,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -691,9 +798,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 28,
           "outputTokensPerSecond": 151,
@@ -763,9 +880,19 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 44,
           "outputTokensPerSecond": 118,
@@ -820,7 +947,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 55,
@@ -845,7 +975,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -865,7 +998,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 51,
@@ -892,7 +1028,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 62,
@@ -919,7 +1058,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -939,7 +1081,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 57,
@@ -966,7 +1111,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -986,7 +1134,10 @@
         },
         "contextWindowTokens": 1050000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 91,
@@ -1005,7 +1156,9 @@
         "cacheCreationCostPerMillionTokens": 15.625,
         "contextWindowTokens": 400000,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       },
@@ -1018,7 +1171,10 @@
         "cachedInputCostPerMillionTokens": 0.5,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 100000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 124,
@@ -1034,11 +1190,14 @@
         "outputCostPerMillionTokens": 80,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 100000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       }
-    ]
+    ],
+    "baseUrl": "{{OPENAI_BASE_URL}}"
   },
   "anthropic": {
     "npm": "@ai-sdk/anthropic",
@@ -1055,9 +1214,18 @@
         "cacheCreationCostPerMillionTokens": 12.5,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 84,
           "effort": "max",
@@ -1081,9 +1249,18 @@
         "cacheCreationCostPerMillionTokens": 12.5,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 50,
           "outputTokensPerSecond": 84,
@@ -1139,7 +1316,10 @@
         "cacheCreationCostPerMillionTokens": 10,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 65,
@@ -1159,7 +1339,10 @@
         "cacheCreationCostPerMillionTokens": 1.25,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 64000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1172,7 +1355,10 @@
         "cacheCreationCostPerMillionTokens": 1.25,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 64000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1192,9 +1378,18 @@
         },
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 37,
           "outputTokensPerSecond": 256,
@@ -1250,9 +1445,16 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 64000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high"],
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 57,
           "measuredAt": "2026-12-11"
@@ -1269,9 +1471,16 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 200000,
         "maxOutputTokens": 64000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high"],
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 57,
           "measuredAt": "2026-12-11"
@@ -1288,9 +1497,17 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 51,
           "effort": "high",
@@ -1319,9 +1536,18 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 76,
           "effort": "high",
@@ -1350,9 +1576,18 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 81,
           "effort": "max",
@@ -1376,9 +1611,18 @@
         "cacheCreationCostPerMillionTokens": 6.25,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 44,
           "outputTokensPerSecond": 74,
@@ -1426,9 +1670,18 @@
         "cacheCreationCostPerMillionTokens": 5,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 59,
           "outputTokensPerSecond": 117,
@@ -1484,9 +1737,17 @@
         "cacheCreationCostPerMillionTokens": 3.75,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 56,
           "effort": "high",
@@ -1520,9 +1781,18 @@
         "cacheCreationCostPerMillionTokens": 2.5,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 95,
           "effort": "low",
@@ -1566,9 +1836,18 @@
         "cacheCreationCostPerMillionTokens": 2.5,
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 128000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "benchmark": {
           "intelligenceIndex": 55,
           "outputTokensPerSecond": 146,
@@ -1636,7 +1915,12 @@
         },
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1654,7 +1938,12 @@
         },
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1666,7 +1955,12 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "audio", "video", "pdf"],
+        "modalities": [
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 326,
@@ -1683,7 +1977,12 @@
         "cachedInputCostPerMillionTokens": 0.01,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "audio", "video", "pdf"],
+        "modalities": [
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 324,
@@ -1700,7 +1999,12 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "audio", "video", "pdf"],
+        "modalities": [
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 112,
@@ -1717,9 +2021,19 @@
         "cachedInputCostPerMillionTokens": 0.05,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["minimal", "low", "medium", "high"],
+        "efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 178,
           "effort": "none",
@@ -1735,7 +2049,12 @@
         "cachedInputCostPerMillionTokens": 0.025,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 6,
@@ -1753,7 +2072,11 @@
         "outputCostPerMillionTokens": 1.5,
         "contextWindowTokens": 65536,
         "maxOutputTokens": 4096,
-        "modalities": ["image", "video", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1764,7 +2087,11 @@
         "outputCostPerMillionTokens": 4.5,
         "contextWindowTokens": 131072,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio"],
+        "modalities": [
+          "image",
+          "video",
+          "audio"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1782,9 +2109,18 @@
         },
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high"],
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 122,
           "measuredAt": "2026-12-11"
@@ -1805,7 +2141,12 @@
         },
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -1817,9 +2158,19 @@
         "cachedInputCostPerMillionTokens": 0.15,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["minimal", "low", "medium", "high"],
+        "efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 180,
           "effort": "high",
@@ -1853,9 +2204,19 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["minimal", "low", "medium", "high"],
+        "efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "intelligenceIndex": 12,
           "outputTokensPerSecond": 327,
@@ -1872,9 +2233,19 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["minimal", "low", "medium", "high"],
+        "efforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 181,
           "effort": "high",
@@ -1897,10 +2268,19 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true,
-        "efforts": ["low", "medium", "high"]
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
       },
       {
         "name": "gemini-3.8-flash",
@@ -1911,9 +2291,18 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high"],
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "intelligenceIndex": 31,
           "outputTokensPerSecond": 111,
@@ -1953,7 +2342,12 @@
         "cachedInputCostPerMillionTokens": 0.2,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 32768,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 51,
@@ -1973,7 +2367,12 @@
         "cachedInputCostPerMillionTokens": 0.2,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 32768,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 60,
@@ -1992,7 +2391,12 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 54,
@@ -2011,7 +2415,12 @@
         "cachedInputCostPerMillionTokens": 0.15,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 62,
@@ -2030,7 +2439,12 @@
         "cachedInputCostPerMillionTokens": 0.075,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 31,
@@ -2049,7 +2463,12 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 12,
@@ -2073,7 +2492,12 @@
         },
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 65536,
-        "modalities": ["image", "video", "audio", "pdf"],
+        "modalities": [
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -2084,7 +2508,9 @@
         "outputCostPerMillionTokens": 0,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 32768,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true
       },
       {
@@ -2095,7 +2521,9 @@
         "outputCostPerMillionTokens": 0,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 32768,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true
       }
     ]
@@ -2114,7 +2542,9 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 256000,
         "maxOutputTokens": 8192,
-        "modalities": ["pdf"],
+        "modalities": [
+          "pdf"
+        ],
         "isDeprecated": true
       },
       {
@@ -2126,7 +2556,9 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 256000,
         "maxOutputTokens": 4096,
-        "modalities": ["pdf"],
+        "modalities": [
+          "pdf"
+        ],
         "isDeprecated": true
       },
       {
@@ -2138,7 +2570,10 @@
         "cachedInputCostPerMillionTokens": 0.15,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       },
@@ -2151,7 +2586,10 @@
         "cachedInputCostPerMillionTokens": 0.02,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "ministral-14b-latest",
@@ -2162,7 +2600,10 @@
         "cachedInputCostPerMillionTokens": 0.02,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "ministral-3b-2512",
@@ -2173,7 +2614,10 @@
         "cachedInputCostPerMillionTokens": 0.01,
         "contextWindowTokens": 131072,
         "maxOutputTokens": 131072,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "ministral-3b-latest",
@@ -2184,7 +2628,10 @@
         "cachedInputCostPerMillionTokens": 0.01,
         "contextWindowTokens": 131072,
         "maxOutputTokens": 131072,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "ministral-8b-2512",
@@ -2195,7 +2642,10 @@
         "cachedInputCostPerMillionTokens": 0.015,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "ministral-8b-latest",
@@ -2206,7 +2656,10 @@
         "cachedInputCostPerMillionTokens": 0.015,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "mistral-large-2512",
@@ -2217,7 +2670,10 @@
         "cachedInputCostPerMillionTokens": 0.05,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "isDeprecated": true
       },
       {
@@ -2229,7 +2685,10 @@
         "cachedInputCostPerMillionTokens": 0.07,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 26,
@@ -2248,7 +2707,10 @@
         "cachedInputCostPerMillionTokens": 0.07,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 26,
@@ -2267,7 +2729,10 @@
         "cachedInputCostPerMillionTokens": 0.15,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       },
@@ -2280,7 +2745,10 @@
         "cachedInputCostPerMillionTokens": 0.15,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 262144,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "isDeprecated": true
       },
@@ -2293,7 +2761,10 @@
         "cachedInputCostPerMillionTokens": 0.015,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 256000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -2305,9 +2776,15 @@
         "cachedInputCostPerMillionTokens": 0.015,
         "contextWindowTokens": 262144,
         "maxOutputTokens": 256000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["none", "high"]
+        "efforts": [
+          "none",
+          "high"
+        ]
       },
       {
         "name": "voxtral-small-2507",
@@ -2317,7 +2794,10 @@
         "outputCostPerMillionTokens": 0.3,
         "contextWindowTokens": 32768,
         "maxOutputTokens": 32000,
-        "modalities": ["audio", "pdf"]
+        "modalities": [
+          "audio",
+          "pdf"
+        ]
       },
       {
         "name": "voxtral-small-latest",
@@ -2327,7 +2807,10 @@
         "outputCostPerMillionTokens": 0.3,
         "contextWindowTokens": 32768,
         "maxOutputTokens": 32000,
-        "modalities": ["audio", "pdf"]
+        "modalities": [
+          "audio",
+          "pdf"
+        ]
       },
       {
         "name": "zai-glm-5-3",
@@ -2349,7 +2832,10 @@
         "cachedInputCostPerMillionTokens": 0.03,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 131072,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -2361,7 +2847,9 @@
         "cachedInputCostPerMillionTokens": 0.14,
         "contextWindowTokens": 1048576,
         "maxOutputTokens": 128000,
-        "modalities": ["image"],
+        "modalities": [
+          "image"
+        ],
         "supportsReasoning": true
       }
     ]
@@ -2386,7 +2874,10 @@
         },
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 30000,
-        "modalities": ["image", "pdf"]
+        "modalities": [
+          "image",
+          "pdf"
+        ]
       },
       {
         "name": "grok-4.20-0309-reasoning",
@@ -2403,7 +2894,10 @@
         },
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 30000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true
       },
       {
@@ -2421,7 +2915,10 @@
         },
         "contextWindowTokens": 1000000,
         "maxOutputTokens": 30000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "outputTokensPerSecond": 78,
@@ -2444,9 +2941,16 @@
         },
         "contextWindowTokens": 500000,
         "maxOutputTokens": 500000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high"],
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "benchmark": {
           "outputTokensPerSecond": 66,
           "effort": "high",
@@ -2475,9 +2979,17 @@
         },
         "contextWindowTokens": 500000,
         "maxOutputTokens": 500000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
-        "efforts": ["low", "medium", "high", "xhigh"],
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
         "benchmark": {
           "intelligenceIndex": 31,
           "outputTokensPerSecond": 74,
@@ -2525,7 +3037,10 @@
         },
         "contextWindowTokens": 500000,
         "maxOutputTokens": 500000,
-        "modalities": ["image", "pdf"],
+        "modalities": [
+          "image",
+          "pdf"
+        ],
         "supportsReasoning": true,
         "benchmark": {
           "intelligenceIndex": 35,
@@ -2549,7 +3064,11 @@
         "description": "Structured decisions in one round trip: classification, routing, scoring and verification. Returns calibrated probabilities instead of text.",
         "inputCostPerMillionTokens": 0.042,
         "outputCostPerMillionTokens": 0,
-        "supportedQuestionTypes": ["choice", "score", "boolean"],
+        "supportedQuestionTypes": [
+          "choice",
+          "score",
+          "boolean"
+        ],
         "maxCriteriaPerQuestion": 255,
         "maxScoreLevels": 10,
         "medianLatencyMs": 200
