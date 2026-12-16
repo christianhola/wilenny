@@ -19,6 +19,7 @@ import { SecureHttpClientModule } from 'src/engine/core-modules/secure-http-clie
 import { UserSessionModule } from 'src/engine/core-modules/user-session/user-session.module';
 import { UserWorkspaceEntity } from 'src/engine/core-modules/user-workspace/user-workspace.entity';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
+import { WilennyApiKeyEntity } from 'src/modules/wilenny-api-key/entities/wilenny-api-key.entity';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 import { CoreEntityCacheModule } from 'src/engine/core-entity-cache/core-entity-cache.module';
 import { WorkspaceCacheModule } from 'src/engine/workspace-cache/workspace-cache.module';
@@ -33,6 +34,7 @@ import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspac
       WorkspaceEntity,
       UserWorkspaceEntity,
       ApplicationEntity,
+      WilennyApiKeyEntity,
     ]),
     WorkspaceCacheModule,
     CoreEntityCacheModule,
