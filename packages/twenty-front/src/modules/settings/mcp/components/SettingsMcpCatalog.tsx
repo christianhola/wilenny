@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import {
   MCP_CATALOG,
+  isMcpCatalogIdConnectable,
   type McpCatalogEntry,
   type McpCatalogFamily,
 } from '@/settings/mcp/constants/McpCatalog';
@@ -266,23 +267,29 @@ const StyledEmptyMessage = styled.p`
 type SettingsMcpCatalogProps = {
   onOpenEntry: (entry: McpCatalogEntry) => void;
   connectedIds: string[];
+  connectingId: string | null;
   onConnect: (entry: McpCatalogEntry) => void;
 };
 
 export const SettingsMcpCatalog = ({
   onOpenEntry,
   connectedIds,
+  connectingId,
   onConnect,
 }: SettingsMcpCatalogProps) => {
   const [search, setSearch] = useState('');
   const [familyFilter, setFamilyFilter] = useState<McpCatalogFamily>('todos');
 
-  const enabledEntries = MCP_CATALOG.filter((entry) =>
+  const connectableEntries = MCP_CATALOG.filter((entry) =>
+    isMcpCatalogIdConnectable(entry.id),
+  );
+
+  const enabledEntries = connectableEntries.filter((entry) =>
     connectedIds.includes(entry.id),
   );
 
   const query = search.trim().toLowerCase();
-  const availableEntries = MCP_CATALOG.filter(
+  const availableEntries = connectableEntries.filter(
     (entry) =>
       !connectedIds.includes(entry.id) &&
       (familyFilter === 'todos' || entry.family === familyFilter),
@@ -363,10 +370,11 @@ export const SettingsMcpCatalog = ({
               </StyledOpenButton>
               <StyledConnectButton
                 type="button"
+                disabled={connectingId === entry.id}
                 onClick={() => onConnect(entry)}
                 aria-label={`Conectar ${entry.name}`}
               >
-                Conectar
+                {connectingId === entry.id ? 'Conectando…' : 'Conectar'}
               </StyledConnectButton>
             </StyledCardRow>
           ))}

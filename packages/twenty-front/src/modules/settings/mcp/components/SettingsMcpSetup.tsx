@@ -8,11 +8,7 @@ import ModelContextProtocolLogo from '@/settings/mcp/assets/model-context-protoc
 import { SettingsMcpSetupCard } from '@/settings/mcp/components/SettingsMcpSetupCard';
 import { SettingsMcpCatalog } from '@/settings/mcp/components/SettingsMcpCatalog';
 import { SettingsMcpCatalogEntryDetail } from '@/settings/mcp/components/SettingsMcpCatalogEntryDetail';
-import {
-  MCP_CATALOG,
-  getInitiallyEnabledMcpIds,
-  type McpCatalogEntry,
-} from '@/settings/mcp/constants/McpCatalog';
+import { type McpCatalogEntry } from '@/settings/mcp/constants/McpCatalog';
 import {
   connectMcpCatalogEntry,
   fetchMcpConnectorStates,
@@ -124,9 +120,8 @@ export const SettingsMcpSetup = () => {
   const [selectedEntry, setSelectedEntry] = useState<McpCatalogEntry | null>(
     null,
   );
-  const [connectedIds, setConnectedIds] = useState<string[]>(() =>
-    getInitiallyEnabledMcpIds(),
-  );
+  const [connectedIds, setConnectedIds] = useState<string[]>([]);
+  const [connectingId, setConnectingId] = useState<string | null>(null);
   const [connectorNotice, setConnectorNotice] = useState<string | null>(null);
   const connectorNoticeTimer = useRef<number | undefined>(undefined);
 
@@ -138,9 +133,11 @@ export const SettingsMcpSetup = () => {
     }, 8000);
   };
 
-  // Real server state wins over the local seed once it loads: the catalog
-  // reflects this user's actual connections. On failure we keep the local
-  // seed so the page never breaks offline.
+  // The catalog shows only this user's real server connections. Until the
+  // request answers, or when it fails, the enabled list stays empty.
+  // After an OAuth round trip the server redirects back here with
+  // ?mcpConnector=<id>&status=connected|error; refresh state from the
+  // server so "connected" only reflects what the server actually stored.
   useEffect(() => {
     let cancelled = false;
 
@@ -152,24 +149,29 @@ export const SettingsMcpSetup = () => {
           return;
         }
 
-        setConnectedIds((current) => {
-          const localExtras = current.filter(
-            (id) => !getInitiallyEnabledMcpIds().includes(id),
-          );
-          const next = [
-            ...getInitiallyEnabledMcpIds(),
-            ...connectors.map((connector) => connector.appId),
-            ...localExtras,
-          ];
-
-          return [...new Set(next)];
-        });
+        setConnectedIds(connectors.map((connector) => connector.appId));
       } catch {
-        // Server unreachable: keep the local seed, show nothing.
+        // Server unreachable: leave the enabled list empty.
       }
     };
 
     void loadServerState();
+
+    const params = new URLSearchParams(window.location.search);
+    const callbackAppId = params.get('mcpConnector');
+    const callbackStatus = params.get('status');
+    if (callbackAppId && callbackStatus) {
+      if (callbackStatus === 'connected') {
+        showConnectorNotice(`Conectado: ${callbackAppId}`);
+      } else {
+        showConnectorNotice(`No se pudo conectar ${callbackAppId}.`);
+      }
+      // Drop the one-shot params from the URL without reloading.
+      params.delete('mcpConnector');
+      params.delete('status');
+      const clean = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
+      window.history.replaceState(null, '', clean);
+    }
 
     return () => {
       cancelled = true;
@@ -177,15 +179,19 @@ export const SettingsMcpSetup = () => {
   }, []);
 
   const handleConnect = (entry: McpCatalogEntry) => {
+    setConnectingId(entry.id);
     void connectMcpCatalogEntry(entry)
       .then((result) => {
         if (result.mode === 'local') {
           setConnectedIds((current) =>
             current.includes(entry.id) ? current : [...current, entry.id],
           );
+          setConnectingId(null);
         }
+        // oauth mode redirects the browser; keep the spinner until unload.
       })
       .catch((error: unknown) => {
+        setConnectingId(null);
         showConnectorNotice(
           error instanceof McpConnectorStartError
             ? error.message
@@ -227,6 +233,7 @@ export const SettingsMcpSetup = () => {
           <SettingsMcpCatalogEntryDetail
             entry={selectedEntry}
             isConnected={connectedIds.includes(selectedEntry.id)}
+            isConnecting={connectingId === selectedEntry.id}
             onTryInChat={handleTryInChat}
             onConnect={handleConnect}
           />
@@ -305,6 +312,7 @@ export const SettingsMcpSetup = () => {
         <SettingsMcpCatalog
           onOpenEntry={setSelectedEntry}
           connectedIds={connectedIds}
+          connectingId={connectingId}
           onConnect={handleConnect}
         />
       </Section.Root>

@@ -109,34 +109,6 @@ const StyledSectionTitle = styled.h3`
   margin: ${themeCssVariables.spacing[7]} 0 ${themeCssVariables.spacing[3]};
 `;
 
-const StyledSkillList = styled.ul`
-  list-style: none;
-  margin: 0;
-  padding: 0;
-`;
-
-const StyledSkillItem = styled.li`
-  align-items: center;
-  border-bottom: 1px solid ${themeCssVariables.border.color.light};
-  display: flex;
-  gap: ${themeCssVariables.spacing[3]};
-  min-height: 52px;
-  padding: ${themeCssVariables.spacing[2]} 2px;
-`;
-
-const StyledSkillText = styled.span`
-  color: ${themeCssVariables.font.color.primary};
-  font-size: ${themeCssVariables.font.size.md};
-  font-weight: ${themeCssVariables.font.weight.medium};
-  min-width: 0;
-`;
-
-const StyledSkillChevron = styled.span`
-  color: ${themeCssVariables.font.color.tertiary};
-  flex: none;
-  margin-left: auto;
-`;
-
 const StyledInfoList = styled.dl`
   border-top: 1px solid ${themeCssVariables.border.color.medium};
   margin: 0;
@@ -197,6 +169,7 @@ const StyledMobileBottomSpacer = styled.div`
 type SettingsMcpCatalogEntryDetailProps = {
   entry: McpCatalogEntry;
   isConnected: boolean;
+  isConnecting: boolean;
   onTryInChat: (entry: McpCatalogEntry) => void;
   onConnect: (entry: McpCatalogEntry) => void;
 };
@@ -204,6 +177,7 @@ type SettingsMcpCatalogEntryDetailProps = {
 export const SettingsMcpCatalogEntryDetail = ({
   entry,
   isConnected,
+  isConnecting,
   onTryInChat,
   onConnect,
 }: SettingsMcpCatalogEntryDetailProps) => {
@@ -273,9 +247,10 @@ export const SettingsMcpCatalogEntryDetail = ({
             ) : (
               <StyledPrimaryButton
                 type="button"
+                disabled={isConnecting}
                 onClick={() => onConnect(entry)}
               >
-                Conectar
+                {isConnecting ? 'Conectando…' : 'Conectar'}
               </StyledPrimaryButton>
             )}
             <StyledSecondaryButton
@@ -286,17 +261,6 @@ export const SettingsMcpCatalogEntryDetail = ({
               Ajustes
             </StyledSecondaryButton>
           </div>
-
-          <StyledSectionTitle>Skills</StyledSectionTitle>
-          <StyledSkillList>
-            {entry.skills.map((skill) => (
-              <StyledSkillItem key={skill}>
-                <McpCatalogLogo entry={entry} size={32} />
-                <StyledSkillText>{skill}</StyledSkillText>
-                <StyledSkillChevron aria-hidden="true">›</StyledSkillChevron>
-              </StyledSkillItem>
-            ))}
-          </StyledSkillList>
         </div>
 
         <div>
