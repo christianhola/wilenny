@@ -21,6 +21,8 @@ export type McpConnectorOAuthStatePayload = {
   nonce: string;
   iat: number;
   exp: number;
+  // PKCE verifier, kept server-side inside the signed state (never in the URL).
+  codeVerifier?: string;
 };
 
 const base64UrlEncode = (value: string): string =>
@@ -40,11 +42,13 @@ export class McpConnectorOAuthStateService {
     userId,
     workspaceId,
     appId,
+    codeVerifier,
     now = Date.now(),
   }: {
     userId: string;
     workspaceId: string;
     appId: string;
+    codeVerifier?: string;
     now?: number;
   }): string {
     const payload: McpConnectorOAuthStatePayload = {
@@ -55,6 +59,7 @@ export class McpConnectorOAuthStateService {
       nonce: randomUUID(),
       iat: now,
       exp: now + MCP_CONNECTOR_OAUTH_STATE_TTL_MS,
+      codeVerifier,
     };
     const encodedPayload = base64UrlEncode(JSON.stringify(payload));
 
