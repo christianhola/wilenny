@@ -2271,6 +2271,16 @@ export class ConfigVariables {
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.LLM,
+    isSensitive: false,
+    description:
+      'Base URL for an OpenAI-compatible endpoint (Azure, proxy, self-hosted). Leave empty to use the official OpenAI API.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  OPENAI_BASE_URL?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
     isSensitive: true,
     description: 'API key for Anthropic models (Claude)',
     type: ConfigVariableType.STRING,
@@ -2322,6 +2332,63 @@ export class ConfigVariables {
   })
   @IsOptional()
   TYPESAFE_AI_API_KEY?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: true,
+    description: 'API key for NVIDIA NIM / NGC models (OpenAI-compatible)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  NVIDIA_API_KEY?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: false,
+    description:
+      'Base URL for NVIDIA NIM (default https://integrate.api.nvidia.com/v1). Only needed for a custom endpoint.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  NVIDIA_BASE_URL?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: true,
+    description: 'API key for OpenRouter (OpenAI-compatible router)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  OPENROUTER_API_KEY?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: false,
+    description:
+      'Base URL for OpenRouter (default https://openrouter.ai/api/v1).',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  OPENROUTER_BASE_URL?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: true,
+    description: 'API key for TrustedRouter (OpenAI-compatible router)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  TRUSTEDROUTER_API_KEY?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: false,
+    description:
+      'Base URL for TrustedRouter (required, OpenAI-compatible endpoint).',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  TRUSTEDROUTER_BASE_URL?: string;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.LLM,
