@@ -2382,6 +2382,15 @@ export class ConfigVariables {
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.LLM,
+    isSensitive: true,
+    description: 'API key for TrustedRouter (OpenAI-compatible router) — Railway name.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  TRUSTED_ROUTER_API_KEY?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
     isSensitive: false,
     description:
       'Base URL for TrustedRouter (required, OpenAI-compatible endpoint).',
@@ -2389,6 +2398,16 @@ export class ConfigVariables {
   })
   @IsOptional()
   TRUSTEDROUTER_BASE_URL?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.LLM,
+    isSensitive: false,
+    description:
+      'Base URL for TrustedRouter (required, OpenAI-compatible endpoint) — Railway name.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  TRUSTED_ROUTER_BASE_URL?: string;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.LLM,
