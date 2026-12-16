@@ -26,10 +26,20 @@ import { UserSessionService } from 'src/engine/core-modules/user-session/service
 import { UserSessionCookieService } from 'src/engine/core-modules/user-session/services/user-session-cookie.service';
 import { isUserSessionToken } from 'src/engine/core-modules/user-session/utils/is-user-session-token.util';
 import { UserWorkspaceEntity } from 'src/engine/core-modules/user-workspace/user-workspace.entity';
+import { WilennyApiKeyEntity } from 'src/modules/wilenny-api-key/entities/wilenny-api-key.entity';
 import { UserWorkspaceNotFoundDefaultError } from 'src/engine/core-modules/user-workspace/user-workspace.exception';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { userValidator } from 'src/engine/core-modules/user/user.validate';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
+import { fromWorkspaceEntityToFlat } from 'src/engine/core-modules/workspace/utils/from-workspace-entity-to-flat.util';
+import { type FlatApiKey } from 'src/engine/core-modules/api-key/types/flat-api-key.type';
+import {
+  WILENNY_API_KEY_PREFIX,
+  getWilennyApiKeyVisiblePrefix,
+  hashWilennyApiKey,
+  hashesEqual,
+  isWilennyApiKeyFormatValid,
+} from 'src/modules/wilenny-api-key/utils/wilenny-api-key-crypto.util';
 import { WorkspaceNotFoundDefaultError } from 'src/engine/core-modules/workspace/workspace.exception';
 import { WorkspaceOrmManager } from 'src/engine/twenty-orm/workspace-orm.manager';
 import { buildSystemAuthContext } from 'src/engine/twenty-orm/utils/build-system-auth-context.util';
@@ -48,6 +58,8 @@ export class AccessTokenService {
     private readonly workspaceOrmManager: WorkspaceOrmManager,
     @InjectRepository(UserWorkspaceEntity)
     private readonly userWorkspaceRepository: Repository<UserWorkspaceEntity>,
+    @InjectRepository(WilennyApiKeyEntity)
+    private readonly wilennyApiKeyRepository: Repository<WilennyApiKeyEntity>,
     private readonly userSessionService: UserSessionService,
     private readonly userSessionCookieService: UserSessionCookieService,
     private readonly serverAdminIdentityAssertionService: ServerAdminIdentityAssertionService,
@@ -203,10 +215,82 @@ export class AccessTokenService {
     return authContext;
   }
 
+  private async validateWilennyApiKey(
+    plainTextKey: string,
+  ): Promise<RawAuthContext> {
+    if (!isWilennyApiKeyFormatValid(plainTextKey)) {
+      throw new AuthException(
+        'Malformed Wilenny API key',
+        AuthExceptionCode.UNAUTHENTICATED,
+      );
+    }
+
+    const keyPrefix = getWilennyApiKeyVisiblePrefix(plainTextKey);
+    const candidates = await this.wilennyApiKeyRepository.find({
+      where: { keyPrefix },
+    });
+    const keyHash = hashWilennyApiKey(plainTextKey);
+    const key = candidates.find((candidate) =>
+      hashesEqual(candidate.keyHash, keyHash),
+    );
+
+    if (!key) {
+      throw new AuthException(
+        'Wilenny API key not found',
+        AuthExceptionCode.UNAUTHENTICATED,
+      );
+    }
+
+    if (key.revokedAt) {
+      throw new AuthException(
+        'Wilenny API key is revoked',
+        AuthExceptionCode.FORBIDDEN_EXCEPTION,
+      );
+    }
+
+    key.lastUsedAt = new Date();
+    await this.wilennyApiKeyRepository.save(key);
+
+    const workspaceEntity = await this.workspaceRepository.findOne({
+      where: { id: key.workspaceId },
+    });
+
+    if (!workspaceEntity) {
+      throw new AuthException(
+        'Workspace not found',
+        AuthExceptionCode.WORKSPACE_NOT_FOUND,
+      );
+    }
+
+    const workspace = fromWorkspaceEntityToFlat(workspaceEntity);
+
+    const apiKey: FlatApiKey = {
+      id: key.id,
+      name: key.name,
+      workspaceId: key.workspaceId,
+      expiresAt: new Date(
+        Date.now() + 1000 * 60 * 60 * 24 * 365 * 100,
+      ).toISOString(),
+      revokedAt: null,
+      createdAt: key.createdAt.toISOString(),
+      updatedAt: key.updatedAt.toISOString(),
+    };
+
+    return {
+      apiKey,
+      workspace,
+      tokenType: JwtTokenTypeEnum.API_KEY,
+    };
+  }
+
   private async resolveAuthContextFromRequest(
     request: Request,
   ): Promise<RawAuthContext> {
     const token = this.jwtWrapperService.extractJwtFromRequest()(request);
+
+    if (token && token.startsWith(WILENNY_API_KEY_PREFIX)) {
+      return this.validateWilennyApiKey(token);
+    }
 
     if (token) {
       if (isUserSessionToken(token)) {
