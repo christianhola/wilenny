@@ -123,7 +123,11 @@ const USER_B = 'user-b';
 
 const buildService = () => {
   const repository = new InMemoryRepository();
+  const dataSource = {
+    query: jest.fn().mockResolvedValue([]),
+  } as never;
   const service = new McpConnectorAccountService(
+    dataSource,
     repository as never,
     encryptionService as never,
     oauthService as never,

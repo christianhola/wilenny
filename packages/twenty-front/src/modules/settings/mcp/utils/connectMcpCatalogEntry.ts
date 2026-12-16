@@ -4,6 +4,7 @@ import { SESSION_COOKIE_OPT_IN_HEADER_NAME } from 'twenty-shared/constants';
 
 import {
   MCP_CATALOG,
+  isMcpCatalogIdConnectable,
   type McpCatalogEntry,
 } from '@/settings/mcp/constants/McpCatalog';
 
@@ -28,10 +29,8 @@ export type McpConnectorServerState = {
 // Apps with real per-user OAuth on the server. Anything else keeps the
 // local-only behaviour (marked connected in this browser) so the catalog
 // never offers a fake OAuth round trip.
-const CONNECTABLE_APP_IDS = new Set(['notion', 'gdrive']);
-
 export const isMcpCatalogEntryConnectable = (entry: McpCatalogEntry): boolean =>
-  CONNECTABLE_APP_IDS.has(entry.id) &&
+  isMcpCatalogIdConnectable(entry.id) &&
   MCP_CATALOG.some((candidate) => candidate.id === entry.id);
 
 export class McpConnectorStartError extends Error {
@@ -120,16 +119,18 @@ export const connectMcpCatalogEntry = async (
 export const fetchMcpConnectorStates = async (): Promise<
   McpConnectorServerState[]
 > => {
-  const response = await fetch(buildMcpConnectorsUrl(), {
-    credentials: 'include',
-    headers: SESSION_HEADERS,
-  });
+  let response: Response;
+  try {
+    response = await fetch(buildMcpConnectorsUrl(), {
+      credentials: 'include',
+      headers: SESSION_HEADERS,
+    });
+  } catch {
+    return [];
+  }
 
   if (!response.ok) {
-    throw new McpConnectorStartError(
-      await readErrorMessage(response),
-      '',
-    );
+    return [];
   }
 
   const body = (await response.json()) as {

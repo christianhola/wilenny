@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
+import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 
 import { isDefined } from 'twenty-shared/utils';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 
 import { type EncryptedString } from 'src/engine/core-modules/secret-encryption/branded-strings/encrypted-string.type';
 import { type PlaintextString } from 'src/engine/core-modules/secret-encryption/branded-strings/plaintext-string.type';
@@ -32,17 +32,71 @@ type ConnectorSubject = {
 // person, and tokens only exist here as AES-GCM v2 ciphertext.
 @Injectable()
 export class McpConnectorAccountService {
+  private tableEnsurePromise: Promise<void> | null = null;
+
   constructor(
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
     @InjectRepository(McpConnectorAccountEntity)
     private readonly connectorAccountRepository: Repository<McpConnectorAccountEntity>,
     private readonly tokenEncryptionService: ConnectedAccountTokenEncryptionService,
     private readonly oauthService: McpConnectorOAuthService,
   ) {}
 
+  // The core.mcpConnectorAccount table is created by an instance upgrade
+  // command, but on instances where that command never ran (or the DB was
+  // provisioned out of band) the table is missing and every connector read
+  // fails with "relation does not exist". Create it lazily so connectors keep
+  // working instead of breaking the whole settings page.
+  private async ensureTableExists(): Promise<void> {
+    if (this.tableEnsurePromise) {
+      return this.tableEnsurePromise;
+    }
+
+    this.tableEnsurePromise = (async () => {
+      try {
+        await this.dataSource.query(
+          'CREATE TABLE IF NOT EXISTS "core"."mcpConnectorAccount" ("id" uuid NOT NULL DEFAULT gen_random_uuid(), "workspaceId" uuid NOT NULL, "userId" uuid NOT NULL, "appId" character varying NOT NULL, "accessToken" character varying NOT NULL, "refreshToken" character varying, "expiresAt" TIMESTAMP WITH TIME ZONE, "grantedScopes" character varying array, "providerAccountId" character varying, "createdAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), "updatedAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), CONSTRAINT "PK_mcpConnectorAccount" PRIMARY KEY ("id"))',
+        );
+        await this.dataSource.query(
+          'CREATE UNIQUE INDEX IF NOT EXISTS "UQ_mcpConnectorAccount_workspace_user_app" ON "core"."mcpConnectorAccount" ("workspaceId", "userId", "appId")',
+        );
+        await this.dataSource.query(
+          'CREATE INDEX IF NOT EXISTS "IDX_mcpConnectorAccount_workspace_user" ON "core"."mcpConnectorAccount" ("workspaceId", "userId")',
+        );
+        // CHECK constraints and FK are not supported with IF NOT EXISTS in
+        // older Postgres, so add them defensively and ignore duplicates.
+        const addConstraint = async (sql: string) => {
+          try {
+            await this.dataSource.query(sql);
+          } catch {
+            // constraint already exists (or unsupported) — ignore
+          }
+        };
+        await addConstraint(
+          'ALTER TABLE "core"."mcpConnectorAccount" ADD CONSTRAINT "CHK_mcpConnectorAccount_accessToken_encrypted" CHECK ("accessToken" LIKE \'enc:v2:%\')',
+        );
+        await addConstraint(
+          'ALTER TABLE "core"."mcpConnectorAccount" ADD CONSTRAINT "CHK_mcpConnectorAccount_refreshToken_encrypted" CHECK ("refreshToken" IS NULL OR "refreshToken" LIKE \'enc:v2:%\')',
+        );
+        await addConstraint(
+          'ALTER TABLE "core"."mcpConnectorAccount" ADD CONSTRAINT "FK_mcpConnectorAccount_workspace" FOREIGN KEY ("workspaceId") REFERENCES "core"."workspace"("id") ON DELETE CASCADE ON UPDATE NO ACTION',
+        );
+      } catch (error) {
+        // Reset so a later call can retry.
+        this.tableEnsurePromise = null;
+        throw error;
+      }
+    })();
+
+    return this.tableEnsurePromise;
+  }
+
   async listForUser({
     workspaceId,
     userId,
   }: ConnectorSubject): Promise<McpConnectorAccountView[]> {
+    await this.ensureTableExists();
     const accounts = await this.connectorAccountRepository.find({
       where: { workspaceId, userId },
       order: { createdAt: 'ASC' },
@@ -56,6 +110,7 @@ export class McpConnectorAccountService {
     userId,
     appId,
   }: ConnectorSubject & { appId: string }): Promise<McpConnectorAccountEntity | null> {
+    await this.ensureTableExists();
     return this.connectorAccountRepository.findOne({
       where: { workspaceId, userId, appId },
     });
@@ -70,6 +125,7 @@ export class McpConnectorAccountService {
     appId: string;
     tokens: McpConnectorTokenResponse;
   }): Promise<McpConnectorAccountEntity> {
+    await this.ensureTableExists();
     const { encryptedAccessToken, encryptedRefreshToken } =
       this.tokenEncryptionService.encryptTokenPair({
         accessToken: tokens.accessToken as PlaintextString,
@@ -112,6 +168,7 @@ export class McpConnectorAccountService {
     userId,
     appId,
   }: ConnectorSubject & { appId: string }): Promise<boolean> {
+    await this.ensureTableExists();
     const existing = await this.findForUser({ workspaceId, userId, appId });
 
     if (!existing) {
