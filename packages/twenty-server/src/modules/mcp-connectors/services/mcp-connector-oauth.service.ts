@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
+import { createHash, randomBytes } from 'crypto';
+
 import type { AxiosInstance } from 'axios';
 import { isDefined, isNonEmptyString } from 'twenty-shared/utils';
 
@@ -62,10 +64,15 @@ export class McpConnectorOAuthService {
       );
     }
 
+    // PKCE (S256) — supported by Google, Vercel, Canva and others.
+    const codeVerifier = this.generateCodeVerifier();
+    const codeChallenge = this.codeChallengeFor(codeVerifier);
+
     const state = this.oauthStateService.create({
       userId,
       workspaceId,
       appId: provider.appId,
+      codeVerifier,
     });
 
     const params = new URLSearchParams({
@@ -73,6 +80,8 @@ export class McpConnectorOAuthService {
       client_id: this.getEnvValue(provider.clientIdEnvVar) ?? '',
       redirect_uri: redirectUri,
       state,
+      code_challenge: codeChallenge,
+      code_challenge_method: 'S256',
       ...provider.extraAuthorizeParams,
     });
 
@@ -89,23 +98,30 @@ export class McpConnectorOAuthService {
     redirectUri,
     httpClient,
     workspaceId,
+    codeVerifier,
   }: {
     provider: McpConnectorProvider;
     code: string;
     redirectUri: string;
     httpClient: AxiosInstance;
     workspaceId: string;
+    codeVerifier?: string;
   }): Promise<McpConnectorTokenResponse> {
     void workspaceId;
+
+    const body = new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: redirectUri,
+    });
+    if (codeVerifier) {
+      body.set('code_verifier', codeVerifier);
+    }
 
     const response = await this.postToTokenEndpoint({
       provider,
       httpClient,
-      body: new URLSearchParams({
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: redirectUri,
-      }),
+      body,
     });
 
     return this.toTokenResponse(response, provider);
@@ -209,6 +225,14 @@ export class McpConnectorOAuthService {
           : [...provider.scopes],
       providerAccountId: null,
     };
+  }
+
+  private generateCodeVerifier(): string {
+    return randomBytes(32).toString('base64url');
+  }
+
+  private codeChallengeFor(verifier: string): string {
+    return createHash('sha256').update(verifier).digest('base64url');
   }
 
   private getEnvValue(name: string): string | undefined {
