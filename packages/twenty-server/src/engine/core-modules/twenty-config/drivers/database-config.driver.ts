@@ -93,6 +93,12 @@ export class DatabaseConfigDriver
     const configVars = await this.configStorage.loadAll();
 
     for (const [key, value] of configVars.entries()) {
+      // Empty values are treated as "unset" so environment variables can
+      // still take effect (e.g. API keys added via Railway after an empty DB row).
+      if (value === undefined || value === null || value === '') {
+        this.configCache.clear(key);
+        continue;
+      }
       this.configCache.set(key, value);
     }
 
@@ -121,9 +127,15 @@ export class DatabaseConfigDriver
       const dbValues = await this.configStorage.loadAll();
 
       for (const [key, value] of dbValues.entries()) {
-        if (!isEnvOnlyConfigVar(key)) {
-          this.configCache.set(key, value);
+        if (isEnvOnlyConfigVar(key)) {
+          continue;
         }
+        // Empty DB values must not shadow environment variables.
+        if (value === undefined || value === null || value === '') {
+          this.configCache.clear(key);
+          continue;
+        }
+        this.configCache.set(key, value);
       }
 
       for (const key of this.allPossibleConfigKeys) {
