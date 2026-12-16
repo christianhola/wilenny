@@ -774,5 +774,8 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
   },
 ];
 
+export const getInitiallyEnabledMcpIds = (): string[] => [];
+
 export const getMcpCatalogEntry = (id: string): McpCatalogEntry | undefined =>
   MCP_CATALOG.find((entry) => entry.id === id);
+
