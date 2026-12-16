@@ -1946,6 +1946,66 @@ export class ConfigVariables {
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Canva connector (per-user connections). Leave unset to disable the Canva connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  CANVA_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Canva connector (per-user connections). Leave unset to disable the Canva connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  CANVA_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Vercel connector (per-user connections). Leave unset to disable the Vercel connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  VERCEL_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Vercel connector (per-user connections). Leave unset to disable the Vercel connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  VERCEL_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Cursor connector (per-user connections). Leave unset to disable the Cursor connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  CURSOR_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Cursor connector (per-user connections). Leave unset to disable the Cursor connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  CURSOR_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
     isSensitive: true,
     description:
       'Verification-only fallback key. During rotation, set this to the previous ENCRYPTION_KEY so rows encrypted with the old key remain decryptable and session cookies signed under it still verify.',
