@@ -117,7 +117,7 @@ export class McpConnectorsController {
       );
     }
 
-    this.oauthStateService.verifyAndParse({
+    const parsedState = this.oauthStateService.verifyAndParse({
       state,
       userId: user.id,
       workspaceId: workspace.id,
@@ -136,6 +136,7 @@ export class McpConnectorsController {
       redirectUri: this.buildRedirectUri(appId),
       httpClient,
       workspaceId: workspace.id,
+      codeVerifier: parsedState.codeVerifier,
     });
 
     await this.accountService.saveTokensForUser({
