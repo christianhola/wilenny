@@ -10,9 +10,12 @@ import { SettingsMcpCatalog } from '@/settings/mcp/components/SettingsMcpCatalog
 import { SettingsMcpCatalogEntryDetail } from '@/settings/mcp/components/SettingsMcpCatalogEntryDetail';
 import { type McpCatalogEntry } from '@/settings/mcp/constants/McpCatalog';
 import {
+  buildMcpConnectorsUrl,
   connectMcpCatalogEntry,
   fetchMcpConnectorStates,
   McpConnectorStartError,
+  SESSION_HEADERS,
+  type McpConnectorServerState,
 } from '@/settings/mcp/utils/connectMcpCatalogEntry';
 import { buildMcpSetupCategories } from '@/settings/mcp/utils/buildMcpSetupCategories';
 import {
@@ -121,6 +124,7 @@ export const SettingsMcpSetup = () => {
     null,
   );
   const [connectedIds, setConnectedIds] = useState<string[]>([]);
+  const [connectorStates, setConnectorStates] = useState<McpConnectorServerState[]>([]);
   const [connectingId, setConnectingId] = useState<string | null>(null);
   const [connectorNotice, setConnectorNotice] = useState<string | null>(null);
   const connectorNoticeTimer = useRef<number | undefined>(undefined);
@@ -150,6 +154,7 @@ export const SettingsMcpSetup = () => {
         }
 
         setConnectedIds(connectors.map((connector) => connector.appId));
+        setConnectorStates(connectors);
       } catch {
         // Server unreachable: leave the enabled list empty.
       }
@@ -199,6 +204,28 @@ export const SettingsMcpSetup = () => {
         );
       });
   };
+  const handleDisconnect = async (entry: McpCatalogEntry) => {
+    try {
+      const response = await fetch(buildMcpConnectorsUrl(`/${entry.id}`), {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: SESSION_HEADERS,
+      });
+      if (!response.ok) {
+        throw new Error('disconnect failed');
+      }
+      setConnectedIds((current) =>
+        current.filter((id) => id !== entry.id),
+      );
+      setConnectorStates((current) =>
+        current.filter((connector) => connector.appId !== entry.id),
+      );
+      showConnectorNotice(`Desconectado: ${entry.id}`);
+    } catch {
+      showConnectorNotice('No se pudo desconectar.');
+    }
+  };
+
   const mcpServerUrl = buildMcpServerUrl(REACT_APP_SERVER_BASE_URL);
   const mcpConfig = buildMcpConfig(mcpServerUrl);
   const categories = buildMcpSetupCategories({
@@ -234,8 +261,12 @@ export const SettingsMcpSetup = () => {
             entry={selectedEntry}
             isConnected={connectedIds.includes(selectedEntry.id)}
             isConnecting={connectingId === selectedEntry.id}
+            connectorState={connectorStates.find(
+              (connector) => connector.appId === selectedEntry.id,
+            )}
             onTryInChat={handleTryInChat}
             onConnect={handleConnect}
+            onDisconnect={handleDisconnect}
           />
         </div>
       </StyledMcpSetupContainer>

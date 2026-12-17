@@ -78,7 +78,7 @@ const StyledPrimaryButton = styled.button`
   }
 `;
 
-const StyledSecondaryButton = styled.a`
+const StyledSecondaryButton = styled.button`
   align-items: center;
   border: 1px solid ${themeCssVariables.border.color.medium};
   border-radius: 999px;
@@ -166,21 +166,35 @@ const StyledMobileBottomSpacer = styled.div`
   }
 `;
 
+import { useState } from 'react';
+
+type McpConnectorServerState = {
+  appId: string;
+  connectedAt: string;
+  grantedScopes: string[] | null;
+  providerAccountId: string | null;
+};
+
 type SettingsMcpCatalogEntryDetailProps = {
   entry: McpCatalogEntry;
   isConnected: boolean;
   isConnecting: boolean;
+  connectorState?: McpConnectorServerState;
   onTryInChat: (entry: McpCatalogEntry) => void;
   onConnect: (entry: McpCatalogEntry) => void;
+  onDisconnect: (entry: McpCatalogEntry) => void;
 };
 
 export const SettingsMcpCatalogEntryDetail = ({
   entry,
   isConnected,
   isConnecting,
+  connectorState,
   onTryInChat,
   onConnect,
+  onDisconnect,
 }: SettingsMcpCatalogEntryDetailProps) => {
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const infoRows: { label: string; value: React.ReactNode }[] = [
     { label: 'Funciones', value: entry.functions },
     { label: 'Desarrollador', value: entry.developer },
@@ -254,13 +268,77 @@ export const SettingsMcpCatalogEntryDetail = ({
               </StyledPrimaryButton>
             )}
             <StyledSecondaryButton
-              href={entry.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
+              onClick={() => setSettingsOpen((value) => !value)}
             >
-              Ajustes
+              {settingsOpen ? 'Ocultar ajustes' : 'Ajustes'}
             </StyledSecondaryButton>
           </div>
+
+          {settingsOpen && (
+            <div style={{ marginTop: 16 }}>
+              <StyledSectionTitle>Ajustes del conector</StyledSectionTitle>
+              <StyledInfoList>
+                <StyledInfoRow>
+                  <StyledInfoTerm>Estado</StyledInfoTerm>
+                  <StyledInfoValue>
+                    {isConnected ? 'Conectado' : 'No conectado'}
+                  </StyledInfoValue>
+                </StyledInfoRow>
+                {connectorState?.connectedAt && (
+                  <StyledInfoRow>
+                    <StyledInfoTerm>Conectado el</StyledInfoTerm>
+                    <StyledInfoValue>{connectorState.connectedAt}</StyledInfoValue>
+                  </StyledInfoRow>
+                )}
+                {connectorState?.grantedScopes && (
+                  <StyledInfoRow>
+                    <StyledInfoTerm>Scopes</StyledInfoTerm>
+                    <StyledInfoValue>
+                      {connectorState.grantedScopes.join(', ') || '—'}
+                    </StyledInfoValue>
+                  </StyledInfoRow>
+                )}
+                {!entry.isVerified && (
+                  <StyledInfoRow>
+                    <StyledInfoTerm>Verificación</StyledInfoTerm>
+                    <StyledInfoValue>Not verified yet. Data to be confirmed.</StyledInfoValue>
+                  </StyledInfoRow>
+                )}
+              </StyledInfoList>
+              <div style={{ marginTop: 12, display: 'flex', gap: 8 }}>
+                {isConnected ? (
+                  <>
+                    <StyledPrimaryButton
+                      type="button"
+                      onClick={() => onConnect(entry)}
+                    >
+                      Reconectar
+                    </StyledPrimaryButton>
+                    <StyledSecondaryButton
+                      type="button"
+                      onClick={() => onDisconnect(entry)}
+                    >
+                      Desconectar
+                    </StyledSecondaryButton>
+                  </>
+                ) : (
+                  <StyledPrimaryButton
+                    type="button"
+                    disabled={isConnecting}
+                    onClick={() => onConnect(entry)}
+                  >
+                    {isConnecting ? 'Conectando…' : 'Autorizar OAuth'}
+                  </StyledPrimaryButton>
+                )}
+              </div>
+              <p style={{ marginTop: 12, fontSize: 13, color: '#888' }}>
+                Si faltan variables de entorno (CLIENT_ID/SECRET) o redirect URIs en
+                Google Cloud Console, la conexión fallará. Revisa el backend del
+                preview.
+              </p>
+            </div>
+          )}
         </div>
 
         <div>

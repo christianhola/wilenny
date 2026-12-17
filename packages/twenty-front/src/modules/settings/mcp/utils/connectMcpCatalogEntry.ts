@@ -12,7 +12,7 @@ const baseUrl = () => REACT_APP_SERVER_BASE_URL.replace(/\/+$/, '');
 
 // The server only honours (and issues) the session cookie on requests that
 // opt in explicitly; Apollo sends this header on every GraphQL call.
-const SESSION_HEADERS: Record<string, string> = {
+export const SESSION_HEADERS: Record<string, string> = {
   [SESSION_COOKIE_OPT_IN_HEADER_NAME]: '1',
 };
 
