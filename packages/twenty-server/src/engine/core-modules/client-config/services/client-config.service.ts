@@ -79,8 +79,17 @@ export class ClientConfigService {
 
     const isBillingEnabled = this.twentyConfigService.get('IS_BILLING_ENABLED');
 
-    const availableModels =
-      this.aiModelRegistryService.getAdminFilteredModels();
+    // Only free / open-source (NVIDIA) models reach the chat selector. Paid
+    // providers stay registered for admin use but are hidden from the client.
+    const availableModels = this.aiModelRegistryService
+      .getAdminFilteredModels()
+      .filter(
+        (registeredModel) =>
+          registeredModel.modelId.startsWith('nvidia/') ||
+          (registeredModel.providerName ?? '')
+            .toLowerCase()
+            .includes('nvidia'),
+      );
     const resolvedProviders =
       this.aiModelRegistryService.getResolvedProvidersForAdmin();
 
@@ -179,7 +188,7 @@ export class ClientConfigService {
           },
         ];
       }),
-    );
+    ).filter((entry) => entry.modelId.startsWith('nvidia/'));
 
     const clientConfig: ClientConfig = {
       appVersion: this.twentyConfigService.get('APP_VERSION'),
