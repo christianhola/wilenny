@@ -51,11 +51,13 @@ export class McpConnectorOAuthService {
     redirectUri,
     userId,
     workspaceId,
+    returnTo,
   }: {
     provider: McpConnectorProvider;
     redirectUri: string;
     userId: string;
     workspaceId: string;
+    returnTo?: string;
   }): string {
     if (!this.isProviderConfigured(provider)) {
       throw new McpConnectorException(
@@ -73,6 +75,7 @@ export class McpConnectorOAuthService {
       workspaceId,
       appId: provider.appId,
       codeVerifier,
+      returnTo,
     });
 
     const params = new URLSearchParams({

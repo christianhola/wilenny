@@ -5,12 +5,13 @@ import {
   HttpCode,
   Param,
   Query,
+  Req,
   Res,
   UseFilters,
   UseGuards,
 } from '@nestjs/common';
 
-import { type Response } from 'express';
+import { type Request, type Response } from 'express';
 import { isDefined } from 'twenty-shared/utils';
 
 import { RestApiExceptionFilter } from 'src/engine/api/rest/rest-api-exception.filter';
@@ -71,6 +72,8 @@ export class McpConnectorsController {
     @AuthWorkspace() workspace: FlatWorkspace,
     @AuthUser() user: UserEntity,
     @Param('appId') appId: string,
+    @Query('returnTo') returnToQuery: string | undefined,
+    @Req() req: Request,
   ): { authorizationUrl: string; appId: string } {
     const provider = getMcpConnectorProvider(appId);
 
@@ -81,11 +84,18 @@ export class McpConnectorsController {
       );
     }
 
+    // Capture where the flow started so the callback can return there
+    // (production or a Vercel preview URL). Falls back to FRONTEND_URL.
+    const returnTo =
+      this.resolveReturnTo(returnToQuery) ??
+      this.resolveReturnTo(req.headers.origin ?? req.headers.referer);
+
     const authorizationUrl = this.oauthService.buildAuthorizeUrl({
       provider,
       redirectUri: this.buildRedirectUri(appId),
       userId: user.id,
       workspaceId: workspace.id,
+      returnTo,
     });
 
     return { authorizationUrl, appId };
@@ -146,7 +156,9 @@ export class McpConnectorsController {
       tokens,
     });
 
-    res.redirect(this.buildFrontRedirect(appId, true));
+    res.redirect(
+      this.buildFrontRedirect(appId, true, this.resolveReturnTo(parsedState.returnTo)),
+    );
   }
 
   @Get()
@@ -194,9 +206,15 @@ export class McpConnectorsController {
     return `${serverUrl}/mcp-connectors/${appId}/callback`;
   }
 
-  private buildFrontRedirect(appId: string, connected: boolean): string {
-    const frontendUrl = (
-      this.twentyConfigService.get('FRONTEND_URL') ?? ''
+  private buildFrontRedirect(
+    appId: string,
+    connected: boolean,
+    origin?: string,
+  ): string {
+    const base = (
+      origin ??
+      this.twentyConfigService.get('FRONTEND_URL') ??
+      ''
     ).replace(/\/+$/, '');
     const params = new URLSearchParams({
       tab: 'mcp',
@@ -204,6 +222,57 @@ export class McpConnectorsController {
       status: connected ? 'connected' : 'error',
     });
 
-    return `${frontendUrl}/settings/ai?${params.toString()}`;
+    return `${base}/settings/ai?${params.toString()}`;
+  }
+
+  // Only allow the production frontend origin and Vercel preview origins so
+  // the OAuth callback cannot be turned into an open redirect.
+  private resolveReturnTo(value: string | string[] | undefined): string | undefined {
+    if (Array.isArray(value)) {
+      value = value[0];
+    }
+
+    if (typeof value !== 'string' || value.trim() === '') {
+      return undefined;
+    }
+
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      return undefined;
+    }
+
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      return undefined;
+    }
+
+    const productionOrigin = this.normalizeOrigin(
+      this.twentyConfigService.get('FRONTEND_URL'),
+    );
+
+    if (productionOrigin && url.origin === productionOrigin) {
+      return url.origin;
+    }
+
+    // Vercel preview deployments: *.vercel.app (and localhost for dev).
+    const hostname = url.hostname.toLowerCase();
+    if (hostname.endsWith('.vercel.app') || hostname === 'localhost') {
+      return url.origin;
+    }
+
+    return undefined;
+  }
+
+  private normalizeOrigin(value: unknown): string | undefined {
+    if (typeof value !== 'string' || value.trim() === '') {
+      return undefined;
+    }
+
+    try {
+      return new URL(value).origin;
+    } catch {
+      return undefined;
+    }
   }
 }

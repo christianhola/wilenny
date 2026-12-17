@@ -23,6 +23,9 @@ export type McpConnectorOAuthStatePayload = {
   exp: number;
   // PKCE verifier, kept server-side inside the signed state (never in the URL).
   codeVerifier?: string;
+  // Origin to redirect back to after the OAuth callback (e.g. a Vercel
+  // preview URL). Validated when issued and when consumed.
+  returnTo?: string;
 };
 
 const base64UrlEncode = (value: string): string =>
@@ -43,12 +46,14 @@ export class McpConnectorOAuthStateService {
     workspaceId,
     appId,
     codeVerifier,
+    returnTo,
     now = Date.now(),
   }: {
     userId: string;
     workspaceId: string;
     appId: string;
     codeVerifier?: string;
+    returnTo?: string;
     now?: number;
   }): string {
     const payload: McpConnectorOAuthStatePayload = {
@@ -60,6 +65,7 @@ export class McpConnectorOAuthStateService {
       iat: now,
       exp: now + MCP_CONNECTOR_OAUTH_STATE_TTL_MS,
       codeVerifier,
+      returnTo,
     };
     const encodedPayload = base64UrlEncode(JSON.stringify(payload));
 

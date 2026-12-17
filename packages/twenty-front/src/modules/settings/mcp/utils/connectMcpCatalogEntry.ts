@@ -82,10 +82,15 @@ export const connectMcpCatalogEntry = async (
   let response: Response;
 
   try {
-    response = await fetch(buildMcpConnectorsUrl(`/${entry.id}/start`), {
-      credentials: 'include',
-      headers: SESSION_HEADERS,
-    });
+    response = await fetch(
+      buildMcpConnectorsUrl(
+        `/${entry.id}/start?returnTo=${encodeURIComponent(window.location.origin)}`,
+      ),
+      {
+        credentials: 'include',
+        headers: SESSION_HEADERS,
+      },
+    );
   } catch {
     throw new McpConnectorStartError(
       'No se pudo contactar el servidor de conexiones.',
