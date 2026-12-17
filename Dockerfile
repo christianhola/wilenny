@@ -47,9 +47,7 @@ COPY packages/twenty-server/patches ./packages/twenty-server/patches
 
 # Install the whole workspace. Projects whose source was not copied
 # cannot be built or run, but their dependencies install normally.
-# Railway requires an explicit cache id that includes the service id.
-RUN --mount=type=cache,id=s/5b569025-dbfd-4f2a-86da-635d97d3038d-/root/.yarn/berry/cache,target=/root/.yarn/berry/cache \
-  node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
+RUN node .yarn/releases/yarn-4.18.1.cjs install --immutable --mode=skip-build
 
 # Copy the full sources of the server and of the workspace packages it
 # imports at runtime, then build them in dependency order.
