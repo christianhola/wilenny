@@ -587,12 +587,17 @@ export class AiModelRegistryService {
       }
     }
 
-    const allowedModels = this.getAdminFilteredModels().filter((model) =>
-      this.isModelCompliantWithDataPolicy({
-        modelId: model.modelId,
-        aiDataPolicy,
-      }),
-    );
+    const allowedModels = this.getAdminFilteredModels()
+      .filter((model) =>
+        model.modelId.startsWith('nvidia/') ||
+        (model.providerName ?? '').toLowerCase().includes('nvidia'),
+      )
+      .filter((model) =>
+        this.isModelCompliantWithDataPolicy({
+          modelId: model.modelId,
+          aiDataPolicy,
+        }),
+      );
 
     return (
       allowedModels.find(

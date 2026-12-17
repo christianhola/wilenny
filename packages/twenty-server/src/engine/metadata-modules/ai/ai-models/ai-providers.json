@@ -3074,5 +3074,26 @@
         "medianLatencyMs": 200
       }
     ]
+  },
+  "nvidia": {
+    "npm": "@ai-sdk/openai",
+    "label": "NVIDIA NIM",
+    "apiKey": "{{NVIDIA_API_KEY}}",
+    "baseUrl": "https://integrate.api.nvidia.com/v1",
+    "models": [
+      {
+        "name": "meta/llama-3.1-8b-instruct",
+        "label": "Llama 3.1 8B Instruct",
+        "modelFamily": "LLAMA",
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0,
+        "contextWindowTokens": 128000,
+        "maxOutputTokens": 4096,
+        "modalities": [
+          "text"
+        ],
+        "isDeprecated": false
+      }
+    ]
   }
 }
