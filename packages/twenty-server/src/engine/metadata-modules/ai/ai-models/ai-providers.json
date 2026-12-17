@@ -3076,7 +3076,7 @@
     ]
   },
   "nvidia": {
-    "npm": "@ai-sdk/openai",
+    "npm": "@ai-sdk/openai-compatible",
     "label": "NVIDIA NIM",
     "apiKey": "{{NVIDIA_API_KEY}}",
     "baseUrl": "https://integrate.api.nvidia.com/v1",
