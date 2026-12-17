@@ -208,7 +208,7 @@ export const SettingsMcpSetup = () => {
   });
 
   const handleTryInChat = (entry: McpCatalogEntry) => {
-    const prompt = `Use ${entry.name} to help me with my workspace.`;
+    const prompt = `Prueba el conector ${entry.name} y confirma que funciona: lista mis datos recientes y resume lo que encuentres.`;
     const opener = window.open(
       `${window.location.origin}/chat?prompt=${encodeURIComponent(prompt)}`,
       '_blank',
