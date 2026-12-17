@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react/macro';
-import { useId, useMemo } from 'react';
+import { useId } from 'react';
 import {
   AUTO_SELECT_MODEL_ID_BY_TIER,
   AUTO_SELECT_WORKSPACE_DEFAULT_MODEL_ID,
@@ -31,16 +31,7 @@ export const AiModelPicker = ({
   const dropdownId = useId();
   const tiers = useAiModelTiers();
   const { agentTier } = useWorkspaceAiModelTiers();
-  const allWorkspaceAiModels = useAtomStateValue(workspaceAiModelsSelector);
-  const workspaceAiModels = useMemo(() => {
-    const nvidiaModels = allWorkspaceAiModels.filter(
-      (model) =>
-        model.modelId.startsWith('nvidia/') ||
-        (model.providerName ?? '').toLowerCase().includes('nvidia'),
-    );
-
-    return nvidiaModels.length > 0 ? nvidiaModels : allWorkspaceAiModels;
-  }, [allWorkspaceAiModels]);
+  const workspaceAiModels = useAtomStateValue(workspaceAiModelsSelector);
   const workspaceTierLabel = getAiModelTierLabel(agentTier);
 
   return (

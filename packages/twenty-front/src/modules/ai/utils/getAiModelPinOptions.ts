@@ -24,12 +24,16 @@ export const getAiModelPinOptions = ({
       const residencyFlag = model.dataResidency
         ? ` ${getDataResidencyDisplay(model.dataResidency)}`
         : '';
+      const isFree =
+        (model.inputCostPerMillionTokens ?? 0) === 0 &&
+        (model.outputCostPerMillionTokens ?? 0) === 0;
+      const costLabel = isFree ? t`Free` : t`Paid`;
       const label = `${model.label}${residencyFlag}`;
 
       return {
         value: model.modelId,
         label: model.isDeprecated ? t`${label} (deprecated)` : label,
-        contextualText: model.providerLabel ?? model.providerName ?? undefined,
+        contextualText: `${model.providerLabel ?? model.providerName ?? ''} · ${costLabel}`,
         Icon: getModelIcon(model.modelFamily, model.providerName),
       };
     })

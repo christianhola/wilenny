@@ -3082,16 +3082,23 @@
     "baseUrl": "https://integrate.api.nvidia.com/v1",
     "models": [
       {
-        "name": "meta/llama-3.1-8b-instruct",
-        "label": "Llama 3.1 8B Instruct",
-        "modelFamily": "LLAMA",
+        "name": "qwen/qwen4-35b-a3b",
+        "label": "Qwen 4 35B A3B",
+        "modelFamily": "QWEN",
         "inputCostPerMillionTokens": 0,
         "outputCostPerMillionTokens": 0,
-        "contextWindowTokens": 128000,
-        "maxOutputTokens": 4096,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 8192,
         "modalities": [
           "text"
         ],
+        "supportsReasoning": true,
+        "benchmark": {
+          "intelligenceIndex": 20,
+          "outputTokensPerSecond": 100,
+          "costPerTask": 0.1,
+          "measuredAt": "2026-12-17"
+        },
         "isDeprecated": false
       }
     ]

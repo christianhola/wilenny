@@ -54,22 +54,11 @@ export const useAiModelTiers = (): ResolvedAiModelTier[] => {
     const findModel = (modelId: string | undefined) =>
       workspaceAiModels.find((model) => model.modelId === modelId);
 
-    const isNvidiaModel = (model: ClientAiModelConfig | undefined) =>
-      isDefined(model) &&
-      (model.modelId.startsWith('nvidia/') ||
-        (model.providerName ?? '').toLowerCase().includes('nvidia'));
-
-    const nvidiaFallbackModel = workspaceAiModels.find((model) =>
-      model.modelId === 'nvidia/meta/llama-3.1-8b-instruct',
-    );
-
     const resolvedModels = AI_MODEL_TIERS.map((tier) => {
       const pinnedCandidate = isAutoModelSelectionEnabled
         ? undefined
         : findModel(aiModelIdByTier?.[tier]);
-      const pinnedModel = isNvidiaModel(pinnedCandidate)
-        ? pinnedCandidate
-        : undefined;
+      const pinnedModel = pinnedCandidate;
 
       if (isDefined(pinnedModel)) {
         return { tier, model: pinnedModel, isPinned: true };
@@ -88,9 +77,7 @@ export const useAiModelTiers = (): ResolvedAiModelTier[] => {
 
       return {
         tier,
-        model: isNvidiaModel(resolvedModel)
-          ? resolvedModel
-          : nvidiaFallbackModel,
+        model: resolvedModel,
         isPinned: false,
       };
     });
