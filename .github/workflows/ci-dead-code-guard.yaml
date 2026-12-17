@@ -1,0 +1,79 @@
+name: CI Dead Code Guard (draft)
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [dev, main]
+  merge_group:
+
+concurrency:
+  group: ci-dead-code-guard-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  changed-files-check:
+    if: github.event_name != 'merge_group'
+    uses: ./.github/workflows/changed-files.yaml
+    with:
+      files: |
+        package.json
+        yarn.lock
+        tsconfig*.json
+        knip.json
+        nx.json
+        packages/twenty-front/**.ts
+        packages/twenty-front/**.tsx
+        packages/twenty-server/**.ts
+        packages/twenty-shared/**.ts
+        packages/twenty-ui/**.ts
+        packages/twenty-ui/**.tsx
+
+  typecheck:
+    needs: changed-files-check
+    if: >-
+      always() &&
+      (github.event_name == 'merge_group' ||
+      needs.changed-files-check.outputs.any_changed == 'true')
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch custom Github Actions
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Install dependencies
+        uses: ./.github/actions/yarn-install
+      - name: Build twenty-shared
+        run: npx nx build twenty-shared
+      - name: Typecheck frontend
+        run: npx tsc --noEmit -p packages/twenty-front/tsconfig.json
+      - name: Typecheck server
+        run: npx tsc --noEmit -p packages/twenty-server/tsconfig.json
+
+  knip:
+    needs: changed-files-check
+    if: >-
+      always() &&
+      (github.event_name == 'merge_group' ||
+      needs.changed-files-check.outputs.any_changed == 'true')
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch custom Github Actions
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Install dependencies
+        uses: ./.github/actions/yarn-install
+      - name: Build twenty-shared
+        run: npx nx build twenty-shared
+      - name: Run knip
+        run: npx nx run-many -t knip --parallel=1
+
+  ci-dead-code-guard-status-check:
+    if: always() && !cancelled()
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    needs: [changed-files-check, typecheck, knip]
+    steps:
+      - name: Fail job if any needs failed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

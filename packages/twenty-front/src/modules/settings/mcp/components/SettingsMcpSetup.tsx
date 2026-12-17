@@ -185,8 +185,18 @@ export const SettingsMcpSetup = () => {
 
   const handleConnect = (entry: McpCatalogEntry) => {
     setConnectingId(entry.id);
+    const timeoutId = window.setTimeout(() => {
+      setConnectingId((current) =>
+        current === entry.id ? null : current,
+      );
+      showConnectorNotice(
+        'La redirección de autorización no se completó. Revisa bloqueadores de popups o la configuración del servidor.',
+      );
+    }, 12000);
+
     void connectMcpCatalogEntry(entry)
       .then((result) => {
+        window.clearTimeout(timeoutId);
         if (result.mode === 'local') {
           setConnectedIds((current) =>
             current.includes(entry.id) ? current : [...current, entry.id],
@@ -196,6 +206,7 @@ export const SettingsMcpSetup = () => {
         // oauth mode redirects the browser; keep the spinner until unload.
       })
       .catch((error: unknown) => {
+        window.clearTimeout(timeoutId);
         setConnectingId(null);
         showConnectorNotice(
           error instanceof McpConnectorStartError

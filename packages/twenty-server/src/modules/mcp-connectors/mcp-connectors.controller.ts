@@ -84,6 +84,21 @@ export class McpConnectorsController {
       );
     }
 
+    const missingEnvVar =
+      !process.env[provider.clientIdEnvVar]?.trim() ||
+      !process.env[provider.clientSecretEnvVar]?.trim()
+        ? !process.env[provider.clientIdEnvVar]?.trim()
+          ? provider.clientIdEnvVar
+          : provider.clientSecretEnvVar
+        : undefined;
+
+    if (missingEnvVar) {
+      throw new McpConnectorException(
+        `Missing environment variable ${missingEnvVar} for ${appId}`,
+        McpConnectorExceptionCode.MISSING_CONFIGURATION,
+      );
+    }
+
     // Capture where the flow started so the callback can return there
     // (production or a Vercel preview URL). Falls back to FRONTEND_URL.
     const returnTo =

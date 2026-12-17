@@ -54,6 +54,17 @@ const readErrorMessage = async (response: Response): Promise<string> => {
 
     // Server errors carry the human-readable text in `messages[0]` (or
     // `message`); `error` is only the class name ("Error", "ForbiddenException").
+    const code = (body as { code?: string }).code;
+    if (code === 'APP_NOT_CONNECTABLE') {
+      return 'Este conector aún no está disponible en el backend.';
+    }
+    if (code === 'MISSING_CONFIGURATION') {
+      return (
+        body.messages?.[0] ??
+        'Falta configuración en el servidor (variables de entorno).'
+      );
+    }
+
     return (
       body.messages?.[0] ??
       body.message ??

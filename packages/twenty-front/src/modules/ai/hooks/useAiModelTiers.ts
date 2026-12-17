@@ -54,27 +54,43 @@ export const useAiModelTiers = (): ResolvedAiModelTier[] => {
     const findModel = (modelId: string | undefined) =>
       workspaceAiModels.find((model) => model.modelId === modelId);
 
+    const isNvidiaModel = (model: ClientAiModelConfig | undefined) =>
+      isDefined(model) &&
+      (model.modelId.startsWith('nvidia/') ||
+        (model.providerName ?? '').toLowerCase().includes('nvidia'));
+
+    const nvidiaFallbackModel = workspaceAiModels.find((model) =>
+      model.modelId === 'nvidia/meta/llama-3.1-8b-instruct',
+    );
+
     const resolvedModels = AI_MODEL_TIERS.map((tier) => {
-      const pinnedModel = isAutoModelSelectionEnabled
+      const pinnedCandidate = isAutoModelSelectionEnabled
         ? undefined
         : findModel(aiModelIdByTier?.[tier]);
+      const pinnedModel = isNvidiaModel(pinnedCandidate)
+        ? pinnedCandidate
+        : undefined;
 
       if (isDefined(pinnedModel)) {
         return { tier, model: pinnedModel, isPinned: true };
       }
 
+      const resolvedModel = findModel(
+        findAiModelTierForDataPolicy({
+          aiModelTiers,
+          tier,
+          aiDataPolicy: {
+            requiredDataResidencyRegion,
+            isZeroDataRetentionRequired,
+          },
+        })?.modelId,
+      );
+
       return {
         tier,
-        model: findModel(
-          findAiModelTierForDataPolicy({
-            aiModelTiers,
-            tier,
-            aiDataPolicy: {
-              requiredDataResidencyRegion,
-              isZeroDataRetentionRequired,
-            },
-          })?.modelId,
-        ),
+        model: isNvidiaModel(resolvedModel)
+          ? resolvedModel
+          : nvidiaFallbackModel,
         isPinned: false,
       };
     });

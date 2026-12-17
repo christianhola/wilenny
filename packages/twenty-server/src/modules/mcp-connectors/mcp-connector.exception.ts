@@ -6,6 +6,7 @@ import { CustomException } from 'src/utils/custom-exception';
 
 export const McpConnectorExceptionCode = {
   APP_NOT_CONNECTABLE: 'APP_NOT_CONNECTABLE',
+  MISSING_CONFIGURATION: 'MISSING_CONFIGURATION',
   CONNECTOR_NOT_CONFIGURED: 'CONNECTOR_NOT_CONFIGURED',
   CONNECTOR_NOT_CONNECTED: 'CONNECTOR_NOT_CONNECTED',
   INVALID_OAUTH_STATE: 'INVALID_OAUTH_STATE',
@@ -19,6 +20,8 @@ const getUserFriendlyMessage = (
   switch (code) {
     case McpConnectorExceptionCode.APP_NOT_CONNECTABLE:
       return msg`This app cannot be connected yet.`;
+    case McpConnectorExceptionCode.MISSING_CONFIGURATION:
+      return msg`This connection is missing server configuration.`;
     case McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED:
       return msg`This connection is not configured on the server yet.`;
     case McpConnectorExceptionCode.CONNECTOR_NOT_CONNECTED:
@@ -40,6 +43,8 @@ const getStatusCode = (
     case McpConnectorExceptionCode.APP_NOT_CONNECTABLE:
     case McpConnectorExceptionCode.CONNECTOR_NOT_CONNECTED:
       return 404;
+    case McpConnectorExceptionCode.MISSING_CONFIGURATION:
+      return 503;
     case McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED:
       return 503;
     case McpConnectorExceptionCode.INVALID_OAUTH_STATE:
