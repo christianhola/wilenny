@@ -8,11 +8,24 @@ import { ConnectedAccountTokenEncryptionModule } from 'src/engine/metadata-modul
 import { JwtAuthGuard } from 'src/engine/guards/jwt-auth.guard';
 import { McpConnectorAccountEntity } from 'src/modules/mcp-connectors/entities/mcp-connector-account.entity';
 import { McpConnectorsController } from 'src/modules/mcp-connectors/mcp-connectors.controller';
+import { McpOAuthCallbackController } from 'src/modules/mcp-connectors/mcp-oauth-callback.controller';
+import { McpOAuthCallbackAliasController } from 'src/modules/mcp-connectors/mcp-oauth-callback-alias.controller';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
 import { McpConnectorOAuthStateService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth-state.service';
+import { CanvaApiService } from 'src/modules/mcp-connectors/services/canva-api.service';
+import { CursorApiService } from 'src/modules/mcp-connectors/services/cursor-api.service';
+import { GmailApiService } from 'src/modules/mcp-connectors/services/gmail-api.service';
+import { GoogleCalendarApiService } from 'src/modules/mcp-connectors/services/google-calendar-api.service';
+import { GoogleContactsApiService } from 'src/modules/mcp-connectors/services/google-contacts-api.service';
+import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google-docs-api.service';
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
+import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
+import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
+import { NotionApiService } from 'src/modules/mcp-connectors/services/notion-api.service';
 import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
+import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
+import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api.service';
 
 @Module({
   imports: [
@@ -22,19 +35,45 @@ import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remo
     TokenModule,
     WorkspaceCacheStorageModule,
   ],
-  controllers: [McpConnectorsController],
+  controllers: [
+    McpConnectorsController,
+    McpOAuthCallbackController,
+    McpOAuthCallbackAliasController,
+  ],
   providers: [
     McpConnectorAccountService,
     McpConnectorOAuthService,
     McpConnectorOAuthStateService,
+    GmailApiService,
+    GoogleCalendarApiService,
+    GoogleContactsApiService,
+    GoogleDocsApiService,
     GoogleDriveApiService,
+    GoogleSheetsApiService,
+    CanvaApiService,
+    VercelApiService,
+    CursorApiService,
+    SupabaseApiService,
+    LinearApiService,
+    NotionApiService,
     RemoteMcpClientService,
     JwtAuthGuard,
   ],
   exports: [
     McpConnectorAccountService,
     RemoteMcpClientService,
+    GmailApiService,
+    GoogleCalendarApiService,
+    GoogleContactsApiService,
+    GoogleDocsApiService,
     GoogleDriveApiService,
+    GoogleSheetsApiService,
+    CanvaApiService,
+    VercelApiService,
+    CursorApiService,
+    SupabaseApiService,
+    LinearApiService,
+    NotionApiService,
   ],
 })
 export class McpConnectorsModule {}
