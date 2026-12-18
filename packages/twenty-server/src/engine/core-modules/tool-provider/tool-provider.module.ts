@@ -29,6 +29,7 @@ import { MetadataToolsModule } from 'src/engine/metadata-modules/object-metadata
 import { PermissionsModule } from 'src/engine/permissions/permissions.module';
 import { WorkspaceSchemaCardService } from 'src/engine/core-modules/tool-provider/services/workspace-schema-card.service';
 import { RecordSharingToolsModule } from 'src/engine/permissions/record-share/tools/record-sharing-tools.module';
+import { SecureHttpClientModule } from 'src/engine/core-modules/secure-http-client/secure-http-client.module';
 import { SearchToolsModule } from 'src/engine/core-modules/search/tools/search-tools.module';
 import { RelatedRecordPathToolsModule } from 'src/engine/metadata-modules/related-record-path/tools/related-record-path-tools.module';
 import { RoleToolsModule } from 'src/engine/metadata-modules/role/tools/role-tools.module';
@@ -50,6 +51,7 @@ import { ToolRegistryService } from './services/tool-registry.service';
 @Module({
   imports: [
     DiscoveryModule,
+    SecureHttpClientModule,
     ApplicationTranslationCatalogModule,
     ToolModule,
     RecordCrudModule,
