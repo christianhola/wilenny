@@ -43,7 +43,10 @@ export class McpConnectorStartError extends Error {
   }
 }
 
-const readErrorMessage = async (response: Response): Promise<string> => {
+const readErrorMessage = async (
+  response: Response,
+  fallback = 'No se pudo iniciar la conexión.',
+): Promise<string> => {
   try {
     const body = (await response.json()) as {
       error?: string;
@@ -59,10 +62,10 @@ const readErrorMessage = async (response: Response): Promise<string> => {
       body.message ??
       body.errors?.[0]?.message ??
       body.error ??
-      'No se pudo iniciar la conexión.'
+      fallback
     );
   } catch {
-    return 'No se pudo iniciar la conexión.';
+    return fallback;
   }
 };
 
@@ -143,4 +146,33 @@ export const fetchMcpConnectorStates = async (): Promise<
   };
 
   return body.connectors ?? [];
+};
+
+// Disconnects the signed-in user's connector account on the server. Removing
+// the stored tokens is the only thing that revokes access; the catalog state
+// is then refreshed from the server on the next load.
+export const disconnectMcpCatalogEntry = async (
+  entry: McpCatalogEntry,
+): Promise<void> => {
+  let response: Response;
+
+  try {
+    response = await fetch(buildMcpConnectorsUrl(`/${entry.id}`), {
+      method: 'DELETE',
+      credentials: 'include',
+      headers: SESSION_HEADERS,
+    });
+  } catch {
+    throw new McpConnectorStartError(
+      'No se pudo contactar el servidor de conexiones.',
+      entry.id,
+    );
+  }
+
+  if (!response.ok) {
+    throw new McpConnectorStartError(
+      await readErrorMessage(response, 'No se pudo desconectar.'),
+      entry.id,
+    );
+  }
 };
