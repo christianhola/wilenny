@@ -22,6 +22,7 @@ import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
 import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
+import { NotionApiService } from 'src/modules/mcp-connectors/services/notion-api.service';
 import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
 import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
 import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api.service';
@@ -54,6 +55,7 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
     CursorApiService,
     SupabaseApiService,
     LinearApiService,
+    NotionApiService,
     RemoteMcpClientService,
     JwtAuthGuard,
   ],
@@ -71,6 +73,7 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
     CursorApiService,
     SupabaseApiService,
     LinearApiService,
+    NotionApiService,
   ],
 })
 export class McpConnectorsModule {}

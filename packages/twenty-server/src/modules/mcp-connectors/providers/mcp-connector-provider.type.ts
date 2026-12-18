@@ -6,11 +6,10 @@ export type McpConnectorTokenResponse = {
   providerAccountId: string | null;
 };
 
-// Registry entry for one connectable app. Notion speaks MCP over HTTPS and
-// its OAuth endpoints come from its authorization server metadata; Google
-// services have no MCP endpoint, so they are used through their REST API
-// with the same per-user OAuth grant. writeScopes are only requested when
-// the authorization starts with write=true.
+// Registry entry for one connectable app. Every connectable app is used
+// through its REST API with the per-user OAuth grant (Notion included:
+// its OAuth token is a public API token for api.notion.com/v1). writeScopes
+// are only requested when the authorization starts with write=true.
 export type McpConnectorProvider = {
   appId: string;
   kind: 'remote-mcp' | 'rest-api';
