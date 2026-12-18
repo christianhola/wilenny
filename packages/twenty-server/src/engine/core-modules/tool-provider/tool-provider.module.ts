@@ -8,6 +8,7 @@ import { FilesFieldModule } from 'src/engine/core-modules/file/files-field/files
 import { RecordCrudModule } from 'src/engine/core-modules/record-crud/record-crud.module';
 import { TOOL_PROVIDERS } from 'src/engine/core-modules/tool-provider/constants/tool-providers.token';
 import { ActionToolProvider } from 'src/engine/core-modules/tool-provider/providers/action-tool.provider';
+import { ConnectorToolProvider } from 'src/engine/core-modules/tool-provider/providers/connector-tool.provider';
 import { DatabaseToolProvider } from 'src/engine/core-modules/tool-provider/providers/database-tool.provider';
 import { LogicFunctionToolProvider } from 'src/engine/core-modules/tool-provider/providers/logic-function-tool.provider';
 import { McpToolProvider } from 'src/engine/core-modules/tool-provider/providers/mcp-tool.provider';
@@ -39,6 +40,7 @@ import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspac
 import { WorkspaceCacheModule } from 'src/engine/workspace-cache/workspace-cache.module';
 import { DashboardToolsModule } from 'src/modules/dashboard/tools/dashboard-tools.module';
 import { EmailingModule } from 'src/modules/emailing/emailing.module';
+import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
 
 import { ToolIndexResolver } from './resolvers/tool-index.resolver';
 import { ToolRegistryService } from './services/tool-registry.service';
@@ -60,6 +62,7 @@ import { ToolRegistryService } from './services/tool-registry.service';
     WorkspaceCacheModule,
     WorkspaceManyOrAllFlatEntityMapsCacheModule,
     McpServerClientModule,
+    McpConnectorsModule,
     NavigationMenuItemToolsModule,
     WebhookToolsModule,
     RoleToolsModule,
@@ -86,24 +89,25 @@ import { ToolRegistryService } from './services/tool-registry.service';
     DatabaseToolProvider,
     LogicFunctionToolProvider,
     McpToolProvider,
+    ConnectorToolProvider,
     {
       provide: TOOL_PROVIDERS,
       useFactory: (
         actionProvider: ActionToolProvider,
         databaseProvider: DatabaseToolProvider,
         logicFunctionProvider: LogicFunctionToolProvider,
-        mcpProvider: McpToolProvider,
+        connectorProvider: ConnectorToolProvider,
       ) => [
         actionProvider,
         databaseProvider,
         logicFunctionProvider,
-        mcpProvider,
+        connectorProvider,
       ],
       inject: [
         ActionToolProvider,
         DatabaseToolProvider,
         LogicFunctionToolProvider,
-        McpToolProvider,
+        ConnectorToolProvider,
       ],
     },
     ToolRegistryService,
