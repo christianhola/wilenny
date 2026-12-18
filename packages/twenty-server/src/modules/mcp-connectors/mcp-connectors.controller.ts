@@ -94,7 +94,7 @@ export class McpConnectorsController {
 
     const authorizationUrl = this.oauthService.buildAuthorizeUrl({
       provider: this.withRequestedScopes(provider, writeQuery),
-      redirectUri: this.buildRedirectUri(appId),
+      redirectUri: this.buildRedirectUri(),
       userId: user.id,
       workspaceId: workspace.id,
       returnTo,
@@ -145,7 +145,7 @@ export class McpConnectorsController {
     const tokens = await this.oauthService.exchangeCodeForTokens({
       provider,
       code,
-      redirectUri: this.buildRedirectUri(appId),
+      redirectUri: this.buildRedirectUri(),
       httpClient,
       workspaceId: workspace.id,
       codeVerifier: parsedState.codeVerifier,
@@ -216,12 +216,12 @@ export class McpConnectorsController {
     };
   }
 
-  private buildRedirectUri(appId: string): string {
+  private buildRedirectUri(): string {
     const serverUrl = (
       this.twentyConfigService.get('SERVER_URL') ?? ''
     ).replace(/\/+$/, '');
 
-    return `${serverUrl}/mcp-connectors/${appId}/callback`;
+    return `${serverUrl}/api/mcp/oauth/callback`;
   }
 
   private buildFrontRedirect(
