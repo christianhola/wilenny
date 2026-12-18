@@ -13,8 +13,9 @@ const GOOGLE_EXTRA_AUTHORIZE_PARAMS: Record<string, string> = {
 export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
   notion: {
     appId: 'notion',
-    kind: 'remote-mcp',
-    mcpUrl: 'https://mcp.notion.com/mcp',
+    // The OAuth token is a Notion public API token; tools call
+    // api.notion.com/v1 directly instead of mcp.notion.com/mcp.
+    kind: 'rest-api',
     authorizationEndpoint: 'https://api.notion.com/v1/oauth/authorize',
     tokenEndpoint: 'https://api.notion.com/v1/oauth/token',
     clientIdEnvVar: 'NOTION_MCP_CLIENT_ID',

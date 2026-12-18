@@ -1,13 +1,8 @@
 import { Injectable } from '@nestjs/common';
 
-import {
-  isDestructiveMcpServerTool,
-  PROPOSE_TOOL_CALL_TOOL_NAME,
-  ToolCategory,
-} from 'twenty-shared/ai';
+import { PROPOSE_TOOL_CALL_TOOL_NAME, ToolCategory } from 'twenty-shared/ai';
 import { isDefined } from 'twenty-shared/utils';
 
-import { SecureHttpClientService } from 'src/engine/core-modules/secure-http-client/secure-http-client.service';
 import { type GenerateDescriptorOptions } from 'src/engine/core-modules/tool-provider/interfaces/generate-descriptor-options.type';
 import {
   type ToolProvider,
@@ -19,8 +14,6 @@ import { type ToolDescriptor } from 'src/engine/core-modules/tool-provider/types
 import { type ToolIndexEntry } from 'src/engine/core-modules/tool-provider/types/tool-index-entry.type';
 import { toToolJsonSchema } from 'src/engine/core-modules/record-crud/utils/to-tool-json-schema.util';
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
-import { fromCallToolResultToToolOutput } from 'src/engine/metadata-modules/mcp-server/utils/from-call-tool-result-to-tool-output.util';
-import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
 import { CanvaApiService } from 'src/modules/mcp-connectors/services/canva-api.service';
 import { CursorApiService } from 'src/modules/mcp-connectors/services/cursor-api.service';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
@@ -31,7 +24,7 @@ import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
 import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
-import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
+import { NotionApiService } from 'src/modules/mcp-connectors/services/notion-api.service';
 import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
 import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api.service';
 import { type ConnectorToolDefinition } from 'src/modules/mcp-connectors/services/rest-mcp-provider.service';
@@ -64,18 +57,10 @@ const toToolLabel = (name: string): string =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 
-const toNotionToolName = (rawName: string): string => {
-  const sanitized = rawName
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_]/g, '_');
-
-  return `notion_${sanitized}`.slice(0, 64);
-};
-
 // Exposes the per-user connectors as agent tools under the MCP category:
-// Notion remote MCP tools (resolved with the caller's own token) and the
-// REST connector tools (Gmail, Calendar, Drive, Docs, Sheets, Contacts).
+// the Notion REST API tools (only when the caller has a Notion account) and
+// the other REST connector tools (Gmail, Calendar, Drive, Docs, Sheets,
+// Contacts, Canva, Vercel, Cursor, Supabase, Linear).
 // It also keeps Twenty's native MCP server tools working by delegating
 // them to McpToolProvider, so the MCP category still resolves to one
 // provider at dispatch time.
@@ -85,9 +70,7 @@ export class ConnectorToolProvider implements ToolProvider {
 
   constructor(
     private readonly mcpToolProvider: McpToolProvider,
-    private readonly secureHttpClientService: SecureHttpClientService,
     private readonly connectorAccountService: McpConnectorAccountService,
-    private readonly remoteMcpClientService: RemoteMcpClientService,
     private readonly gmailApiService: GmailApiService,
     private readonly googleCalendarApiService: GoogleCalendarApiService,
     private readonly googleDriveApiService: GoogleDriveApiService,
@@ -99,6 +82,7 @@ export class ConnectorToolProvider implements ToolProvider {
     private readonly cursorApiService: CursorApiService,
     private readonly supabaseApiService: SupabaseApiService,
     private readonly linearApiService: LinearApiService,
+    private readonly notionApiService: NotionApiService,
   ) {}
 
   async isAvailable(context: ToolContext): Promise<boolean> {
@@ -125,7 +109,11 @@ export class ConnectorToolProvider implements ToolProvider {
         (definition) => !isDefined(toolNames) || toolNames.has(definition.name),
       )
       .map((definition) =>
-        this.buildRestDescriptor({ definition, includeSchemas }),
+        this.buildConnectorDescriptor({
+          definition,
+          includeSchemas,
+          connector: REST_CONNECTOR,
+        }),
       );
 
     const notionDescriptors = await this.buildNotionDescriptors({
@@ -184,18 +172,12 @@ export class ConnectorToolProvider implements ToolProvider {
     const toolContext = { workspaceId: context.workspaceId, userId };
 
     try {
-      if (connector === NOTION_CONNECTOR) {
-        return await this.executeNotionTool({
-          context,
-          userId,
-          rawToolName,
-          args,
-          toolName: descriptor.name,
-        });
-      }
-
-      const definition = this.getRestToolDefinitions().find(
-        (item) => item.name === descriptor.name,
+      const definitions =
+        connector === NOTION_CONNECTOR
+          ? this.notionApiService.getToolDefinitions()
+          : this.getRestToolDefinitions();
+      const definition = definitions.find(
+        (item) => item.name === rawToolName,
       );
 
       if (!isDefined(definition)) {
@@ -239,12 +221,14 @@ export class ConnectorToolProvider implements ToolProvider {
     }
   }
 
-  private buildRestDescriptor({
+  private buildConnectorDescriptor({
     definition,
     includeSchemas,
+    connector,
   }: {
     definition: ConnectorToolDefinition;
     includeSchemas: boolean;
+    connector: string;
   }): ToolIndexEntry | ToolDescriptor {
     const entry: ToolIndexEntry = {
       name: definition.name,
@@ -253,7 +237,7 @@ export class ConnectorToolProvider implements ToolProvider {
       category: ToolCategory.MCP,
       executionRef: {
         kind: 'static',
-        toolId: `${CONNECTOR_TOOL_ID_PREFIX}${REST_CONNECTOR}:${definition.name}`,
+        toolId: `${CONNECTOR_TOOL_ID_PREFIX}${connector}:${definition.name}`,
       },
       isOpenWorld: true,
       ...(definition.isWrite ? { isDestructive: true } : { isReadOnly: true }),
@@ -274,18 +258,12 @@ export class ConnectorToolProvider implements ToolProvider {
     toolNames?: Set<string>;
   }): Promise<(ToolIndexEntry | ToolDescriptor)[]> {
     const userId = resolveConnectorUserId(context);
-    const provider = getMcpConnectorProvider(NOTION_CONNECTOR);
 
-    if (
-      !isDefined(userId) ||
-      !isDefined(provider) ||
-      provider.kind !== 'remote-mcp' ||
-      !isDefined(provider.mcpUrl)
-    ) {
+    if (!isDefined(userId)) {
       return [];
     }
 
-    // Skip the remote call when the caller only asks for non-Notion tools.
+    // Skip the account lookup when the caller only asks for non-Notion tools.
     if (
       isDefined(toolNames) &&
       ![...toolNames].some((name) => name.startsWith('notion_'))
@@ -293,121 +271,34 @@ export class ConnectorToolProvider implements ToolProvider {
       return [];
     }
 
-    const workspaceId = context.workspaceId;
-
     try {
       const account = await this.connectorAccountService.findForUser({
-        workspaceId,
+        workspaceId: context.workspaceId,
         userId,
         appId: NOTION_CONNECTOR,
       });
 
+      // No Notion connection for this user: expose zero Notion tools.
       if (!isDefined(account)) {
         return [];
       }
 
-      const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
-        workspaceId,
-        userId,
-        source: 'mcp-connector',
-      });
-
-      const tools = await this.remoteMcpClientService.listToolsForConnector({
-        workspaceId,
-        userId,
-        appId: NOTION_CONNECTOR,
-        url: provider.mcpUrl,
-        provider,
-        httpClient,
-      });
-
-      const entries = tools.map((tool) => {
-        const name = toNotionToolName(tool.name);
-        const isDestructive = isDestructiveMcpServerTool(tool);
-        const entry: ToolIndexEntry = {
-          name,
-          label: `Notion: ${tool.name}`,
-          description: tool.description ?? `Notion tool ${tool.name}`,
-          category: ToolCategory.MCP,
-          executionRef: {
-            kind: 'static',
-            toolId: `${CONNECTOR_TOOL_ID_PREFIX}${NOTION_CONNECTOR}:${tool.name}`,
-          },
-          isOpenWorld: true,
-          ...(isDestructive
-            ? { isDestructive: true }
-            : tool.annotations?.readOnlyHint === true
-              ? { isReadOnly: true }
-              : {}),
-        };
-
-        return includeSchemas
-          ? { ...entry, inputSchema: tool.inputSchema }
-          : entry;
-      });
-
-      return entries.filter(
-        (entry) => !isDefined(toolNames) || toolNames.has(entry.name),
-      );
+      return this.notionApiService
+        .getToolDefinitions()
+        .filter(
+          (definition) =>
+            !isDefined(toolNames) || toolNames.has(definition.name),
+        )
+        .map((definition) =>
+          this.buildConnectorDescriptor({
+            definition,
+            includeSchemas,
+            connector: NOTION_CONNECTOR,
+          }),
+        );
     } catch {
       return [];
     }
-  }
-
-  private async executeNotionTool({
-    context,
-    userId,
-    rawToolName,
-    args,
-    toolName,
-  }: {
-    context: ToolContext;
-    userId: string;
-    rawToolName: string;
-    args: Record<string, unknown>;
-    toolName: string;
-  }): Promise<ToolOutput> {
-    const provider = getMcpConnectorProvider(NOTION_CONNECTOR);
-
-    if (
-      !isDefined(provider) ||
-      provider.kind !== 'remote-mcp' ||
-      !isDefined(provider.mcpUrl)
-    ) {
-      return {
-        success: false,
-        message: 'Notion is not configured',
-        error: 'Missing Notion connector provider configuration.',
-      };
-    }
-
-    const workspaceId = context.workspaceId;
-    const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
-      workspaceId,
-      userId,
-      source: 'mcp-connector',
-    });
-
-    const accessToken =
-      await this.connectorAccountService.resolveAccessTokenForUser({
-        workspaceId,
-        userId,
-        appId: NOTION_CONNECTOR,
-        provider,
-        httpClient,
-      });
-
-    const result = await this.remoteMcpClientService.callTool({
-      workspaceId,
-      userId,
-      appId: NOTION_CONNECTOR,
-      url: provider.mcpUrl,
-      accessToken,
-      toolName: rawToolName,
-      toolArguments: args,
-    });
-
-    return fromCallToolResultToToolOutput({ toolName, result });
   }
 
   private getRestToolDefinitions(): ConnectorToolDefinition[] {
