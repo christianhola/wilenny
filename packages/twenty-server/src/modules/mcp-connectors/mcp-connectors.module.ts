@@ -8,6 +8,7 @@ import { ConnectedAccountTokenEncryptionModule } from 'src/engine/metadata-modul
 import { JwtAuthGuard } from 'src/engine/guards/jwt-auth.guard';
 import { McpConnectorAccountEntity } from 'src/modules/mcp-connectors/entities/mcp-connector-account.entity';
 import { McpConnectorsController } from 'src/modules/mcp-connectors/mcp-connectors.controller';
+import { McpOAuthCallbackController } from 'src/modules/mcp-connectors/mcp-oauth-callback.controller';
 import { McpOAuthCallbackAliasController } from 'src/modules/mcp-connectors/mcp-oauth-callback-alias.controller';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
@@ -33,7 +34,11 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
     TokenModule,
     WorkspaceCacheStorageModule,
   ],
-  controllers: [McpConnectorsController, McpOAuthCallbackAliasController],
+  controllers: [
+    McpConnectorsController,
+    McpOAuthCallbackController,
+    McpOAuthCallbackAliasController,
+  ],
   providers: [
     McpConnectorAccountService,
     McpConnectorOAuthService,
