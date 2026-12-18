@@ -199,6 +199,18 @@ export const SettingsMcpSetup = () => {
         );
       });
   };
+
+  const handleDisconnect = (entry) => {
+    void fetch(`/mcp-connectors/${entry.id}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
+    .then(() => {
+      setConnectedIds((current) =>
+        current.filter((id) => id !== entry.id),
+      );
+    });
+  };
   const mcpServerUrl = buildMcpServerUrl(REACT_APP_SERVER_BASE_URL);
   const mcpConfig = buildMcpConfig(mcpServerUrl);
   const categories = buildMcpSetupCategories({
@@ -236,6 +248,7 @@ export const SettingsMcpSetup = () => {
             isConnecting={connectingId === selectedEntry.id}
             onTryInChat={handleTryInChat}
             onConnect={handleConnect}
+          onDisconnect={handleDisconnect}
           />
         </div>
       </StyledMcpSetupContainer>
@@ -314,6 +327,7 @@ export const SettingsMcpSetup = () => {
           connectedIds={connectedIds}
           connectingId={connectingId}
           onConnect={handleConnect}
+        onDisconnect={handleDisconnect}
         />
       </Section.Root>
     </StyledMcpSetupContainer>

@@ -104,7 +104,12 @@ export class JwtAuthStrategy extends PassportStrategy(Strategy, 'jwt') {
       );
     }
 
-    return { apiKey, workspace, workspaceMemberId: payload.workspaceMemberId };
+    return {
+    apiKey,
+    workspace,
+    user: fromUserEntityToFlat(owner),
+    workspaceMemberId: payload.workspaceMemberId,
+  };
   }
 
   private async validateAccessToken(

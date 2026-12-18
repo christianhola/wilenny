@@ -172,6 +172,7 @@ type SettingsMcpCatalogEntryDetailProps = {
   isConnecting: boolean;
   onTryInChat: (entry: McpCatalogEntry) => void;
   onConnect: (entry: McpCatalogEntry) => void;
+  onDisconnect: (entry: McpCatalogEntry) => void;
 };
 
 export const SettingsMcpCatalogEntryDetail = ({
@@ -180,6 +181,7 @@ export const SettingsMcpCatalogEntryDetail = ({
   isConnecting,
   onTryInChat,
   onConnect,
+  onDisconnect,
 }: SettingsMcpCatalogEntryDetailProps) => {
   const infoRows: { label: string; value: React.ReactNode }[] = [
     { label: 'Funciones', value: entry.functions },
@@ -253,10 +255,19 @@ export const SettingsMcpCatalogEntryDetail = ({
                 {isConnecting ? 'Conectando…' : 'Conectar'}
               </StyledPrimaryButton>
             )}
+            {/* Button to disconnect the MCP connector */}
+            {isConnected && (
+              <StyledPrimaryButton
+                type="button"
+                style={{ marginLeft: themeCssVariables.spacing[5] }}
+                onClick={() => onDisconnect(entry)}
+              >
+                Desconectar
+              </StyledPrimaryButton>
+            )}
+            {/* Settings button: removed href to avoid sending to developer's own integration */}
             <StyledSecondaryButton
-              href={entry.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              style={{ marginLeft: themeCssVariables.spacing[5] }}
             >
               Ajustes
             </StyledSecondaryButton>
@@ -269,13 +280,4 @@ export const SettingsMcpCatalogEntryDetail = ({
             {infoRows.map((row) => (
               <StyledInfoRow key={row.label}>
                 <StyledInfoTerm>{row.label}</StyledInfoTerm>
-                <StyledInfoValue>{row.value}</StyledInfoValue>
-              </StyledInfoRow>
-            ))}
-          </StyledInfoList>
-        </div>
-      </StyledMainGrid>
-      <StyledMobileBottomSpacer aria-hidden="true" />
-    </StyledContainer>
-  );
-};
+    
