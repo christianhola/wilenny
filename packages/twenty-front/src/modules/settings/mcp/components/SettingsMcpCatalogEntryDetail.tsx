@@ -78,11 +78,13 @@ const StyledPrimaryButton = styled.button`
   }
 `;
 
-const StyledSecondaryButton = styled.a`
+const StyledSecondaryButton = styled.button`
   align-items: center;
+  background: transparent;
   border: 1px solid ${themeCssVariables.border.color.medium};
   border-radius: 999px;
   color: ${themeCssVariables.font.color.primary};
+  cursor: pointer;
   display: inline-flex;
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.md};
@@ -90,7 +92,6 @@ const StyledSecondaryButton = styled.a`
   height: 40px;
   margin-left: ${themeCssVariables.spacing[3]};
   padding: 0 ${themeCssVariables.spacing[6]};
-  text-decoration: none;
 
   &:hover {
     background: ${themeCssVariables.background.transparent.lighter};
@@ -98,6 +99,31 @@ const StyledSecondaryButton = styled.a`
 
   @media (max-width: ${MOBILE_VIEWPORT}px) {
     display: none;
+  }
+`;
+
+const StyledDisconnectButton = styled.button`
+  align-items: center;
+  background: transparent;
+  border: 1px solid ${themeCssVariables.border.color.medium};
+  border-radius: 999px;
+  color: ${themeCssVariables.font.color.primary};
+  cursor: pointer;
+  display: inline-flex;
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.md};
+  font-weight: ${themeCssVariables.font.weight.medium};
+  height: 40px;
+  margin-left: ${themeCssVariables.spacing[3]};
+  padding: 0 ${themeCssVariables.spacing[6]};
+
+  &:hover {
+    background: ${themeCssVariables.background.transparent.lighter};
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
   }
 `;
 
@@ -172,6 +198,9 @@ type SettingsMcpCatalogEntryDetailProps = {
   isConnecting: boolean;
   onTryInChat: (entry: McpCatalogEntry) => void;
   onConnect: (entry: McpCatalogEntry) => void;
+  onDisconnect: (entry: McpCatalogEntry) => void;
+  onOpenSettings: (entry: McpCatalogEntry) => void;
+  isDisconnecting: boolean;
 };
 
 export const SettingsMcpCatalogEntryDetail = ({
@@ -180,6 +209,9 @@ export const SettingsMcpCatalogEntryDetail = ({
   isConnecting,
   onTryInChat,
   onConnect,
+  onDisconnect,
+  onOpenSettings,
+  isDisconnecting,
 }: SettingsMcpCatalogEntryDetailProps) => {
   const infoRows: { label: string; value: React.ReactNode }[] = [
     { label: 'Funciones', value: entry.functions },
@@ -253,10 +285,18 @@ export const SettingsMcpCatalogEntryDetail = ({
                 {isConnecting ? 'Conectando…' : 'Conectar'}
               </StyledPrimaryButton>
             )}
+            {isConnected && (
+              <StyledDisconnectButton
+                type="button"
+                disabled={isDisconnecting}
+                onClick={() => onDisconnect(entry)}
+              >
+                {isDisconnecting ? 'Desconectando…' : 'Desconectar'}
+              </StyledDisconnectButton>
+            )}
             <StyledSecondaryButton
-              href={entry.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
+              onClick={() => onOpenSettings(entry)}
             >
               Ajustes
             </StyledSecondaryButton>
