@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 
 import { type ToolSet } from 'ai';
 import {
@@ -35,6 +35,7 @@ import { AiModelConfigService } from 'src/engine/metadata-modules/ai/ai-models/s
 import { type RegisteredAiModel } from 'src/engine/metadata-modules/ai/ai-models/services/ai-model-registry.service';
 import { type NativeModelToolOptions } from 'src/engine/metadata-modules/ai/ai-models/types/native-model-tool-options.type';
 import { SkillService } from 'src/engine/metadata-modules/skill/skill.service';
+import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 
 export type AgentRegistryAccess =
   // every tool the member may use, checked on each call; generic record tools replace the per-object ones
@@ -101,13 +102,32 @@ type RegistryToolset = {
 
 const NO_TOOL_NAMES: ReadonlySet<string> = new Set();
 
+export const CONNECTOR_APP_TOOL_PREFIXES: Record<string, string[]> = {
+  notion: ['notion_'],
+  gmail: ['gmail_'],
+  gdrive: ['drive_'],
+  gcalendar: ['calendar_'],
+  gdocs: ['docs_'],
+  gsheets: ['sheets_'],
+  gcontacts: ['contacts_'],
+  canva: ['canva_'],
+  vercel: ['vercel_'],
+  cursor: ['cursor_'],
+  supabase: ['supabase_'],
+  linear: ['linear_'],
+};
+
 @Injectable()
 export class AgentToolsetService {
   constructor(
     private readonly toolRegistry: ToolRegistryService,
     private readonly aiModelConfigService: AiModelConfigService,
     private readonly skillService: SkillService,
+    @Optional()
+    private readonly mcpConnectorAccountService?: McpConnectorAccountService,
   ) {}
+
+
 
   async build({
     registryAccess,
@@ -184,13 +204,20 @@ export class AgentToolsetService {
           outputOptions: chatOutputOptions,
         });
 
+        const connectedConnectorToolNames =
+          await this.resolveConnectedConnectorToolNames(toolContext, toolCatalog);
+        const preloadedToolNames = [
+          ...registryAccess.preloadedToolNames,
+          ...connectedConnectorToolNames,
+        ];
+
         return this.buildCatalogToolset({
           toolContext,
           toolCatalog,
           directTools: {
             ...recordTools,
             ...(await this.toolRegistry.getToolsByName(
-              registryAccess.preloadedToolNames,
+              preloadedToolNames,
               toolContext,
               chatOutputOptions,
             )),
@@ -384,5 +411,68 @@ export class AgentToolsetService {
     }
 
     return { ...input, toolName: lookup.entry.name, arguments: args };
+  }
+
+  private resolveConnectorUserId(toolContext: ToolContext): string | undefined {
+    if (isDefined(toolContext.userId)) {
+      return toolContext.userId;
+    }
+
+    const authContext = toolContext.authContext;
+    if (
+      isDefined(authContext) &&
+      (authContext.type === 'user' ||
+        authContext.type === 'pendingActivationUser')
+    ) {
+      return authContext.user.id;
+    }
+
+    return undefined;
+  }
+
+  private async resolveConnectedConnectorToolNames(
+    toolContext: ToolContext,
+    toolCatalog: ToolIndexEntry[],
+  ): Promise<string[]> {
+    if (!this.mcpConnectorAccountService) {
+      return [];
+    }
+
+    const userId = this.resolveConnectorUserId(toolContext);
+    if (!isDefined(userId)) {
+      return [];
+    }
+
+    let accounts: { appId: string }[] = [];
+    try {
+      accounts = await this.mcpConnectorAccountService.listForUser({
+        workspaceId: toolContext.workspaceId,
+        userId,
+      });
+    } catch {
+      return [];
+    }
+
+    const prefixes = new Set<string>();
+    for (const account of accounts) {
+      const mapped = CONNECTOR_APP_TOOL_PREFIXES[account.appId];
+      if (isDefined(mapped)) {
+        for (const prefix of mapped) {
+          prefixes.add(prefix);
+        }
+      }
+    }
+
+    if (prefixes.size === 0) {
+      return [];
+    }
+
+    const names = toolCatalog
+      .map((entry) => entry.name)
+      .filter((name) =>
+        [...prefixes].some((prefix) => name.startsWith(prefix)),
+      );
+
+    return Array.from(new Set(names));
   }
 }

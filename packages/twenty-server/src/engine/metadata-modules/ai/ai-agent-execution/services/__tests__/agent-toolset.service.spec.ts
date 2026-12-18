@@ -227,3 +227,73 @@ describe('AgentToolsetService assistant toolset', () => {
     expect(output).toMatchObject({ success: false });
   });
 });
+
+describe('AgentToolsetService connector tools', () => {
+  const CONNECTOR_TOOL_CATALOG: ToolIndexEntry[] = [
+    {
+      name: 'notion_search',
+      label: 'notion_search',
+      description: 'search',
+      category: ToolCategory.MCP,
+      executionRef: { kind: 'static', toolId: 'connector:notion:search' },
+    } as unknown as ToolIndexEntry,
+  ];
+
+  const buildWithConnector = async (accounts: { appId: string }[]) => {
+    const toolRegistry = {
+      getCatalog: jest.fn().mockResolvedValue(CONNECTOR_TOOL_CATALOG),
+      getToolsByName: jest.fn().mockImplementation(async (names: string[]) => {
+        const result: Record<string, unknown> = {};
+        for (const name of names) {
+          if (name === 'notion_search') {
+            result[name] = { name };
+          }
+        }
+        return result;
+      }),
+      getToolInfo: jest.fn(async (toolNames: string[]) =>
+        toolNames.map((name) => ({ name })),
+      ),
+      suggestSimilarToolNames: jest.fn().mockResolvedValue({}),
+      resolveAndExecute: jest.fn(),
+      resolveAndExecuteDatabaseCrud: jest.fn(),
+    };
+    const mcpConnectorAccountService = {
+      listForUser: jest.fn().mockResolvedValue(accounts),
+    };
+    const service = new AgentToolsetService(
+      toolRegistry as unknown as ToolRegistryService,
+      {
+        getNativeModelTools: jest.fn().mockReturnValue({}),
+      } as unknown as AiModelConfigService,
+      {} as SkillService,
+      mcpConnectorAccountService as unknown as any,
+    );
+    const { tools } = await service.build({
+      registryAccess: {
+        type: 'assistant',
+        toolContext: { workspaceId: 'workspace-id', userId: 'user-id' },
+        preloadedToolNames: [],
+      },
+      registeredModel: {} as RegisteredAiModel,
+      aiDataPolicy: {
+        requiredDataResidencyRegion: null,
+        isZeroDataRetentionRequired: false,
+        isProductImprovementDataSharingEnabled: false,
+      },
+      nativeToolOptions: {},
+      canProposeToolCalls: false,
+    });
+    return { tools, toolRegistry, mcpConnectorAccountService };
+  };
+
+  it('exposes connector tools when the connector account is connected', async () => {
+    const { tools } = await buildWithConnector([{ appId: 'notion' }]);
+    expect(Object.keys(tools)).toContain('notion_search');
+  });
+
+  it('does not expose connector tools when no connector account is connected', async () => {
+    const { tools } = await buildWithConnector([]);
+    expect(Object.keys(tools)).not.toContain('notion_search');
+  });
+});

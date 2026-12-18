@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 
 import { type AiChatAssistantProfile } from 'twenty-shared/ai';
+import { isDefined } from 'twenty-shared/utils';
 import { FeatureFlagKey } from 'twenty-shared/types';
 
 import { getWorkspaceAuthContext } from 'src/engine/core-modules/auth/storage/workspace-auth-context.storage';
@@ -12,6 +13,8 @@ import { AI_CHAT_INSTRUCTION_SECTIONS } from 'src/engine/metadata-modules/ai/ai-
 import { AI_CHAT_EXCLUDED_TOOL_NAMES } from 'src/engine/metadata-modules/ai/ai-chat/constants/ai-chat-excluded-tool-names.constant';
 import { AI_CHAT_TOOL_NAMES_TO_PRELOAD } from 'src/engine/metadata-modules/ai/ai-chat/constants/ai-chat-tool-names-to-preload.constant';
 import { WorkspaceSchemaCardService } from 'src/engine/core-modules/tool-provider/services/workspace-schema-card.service';
+import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
+import { CONNECTOR_APP_TOOL_PREFIXES } from 'src/engine/metadata-modules/ai/ai-agent-execution/services/agent-toolset.service';
 import { buildSystemPromptSections } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-system-prompt-sections.util';
 import { type SystemPromptSection } from 'src/engine/metadata-modules/ai/ai-chat/types/system-prompt-section.type';
 import { SkillService } from 'src/engine/metadata-modules/skill/skill.service';
@@ -32,6 +35,8 @@ export class SystemPromptBuilderService {
     private readonly agentActorContextService: AgentActorContextService,
     private readonly featureFlagService: FeatureFlagService,
     private readonly workspaceSchemaCardService: WorkspaceSchemaCardService,
+    @Optional()
+    private readonly mcpConnectorAccountService?: McpConnectorAccountService,
   ) {}
 
   async buildPreview({
@@ -68,6 +73,29 @@ export class SystemPromptBuilderService {
       ],
     );
 
+    // Resolve connected connectors for this user so the prompt can mention them.
+    let connectedConnectorAppIds: string[] = [];
+    if (this.mcpConnectorAccountService && userId) {
+      try {
+        const accounts = await this.mcpConnectorAccountService.listForUser({
+          workspaceId,
+          userId,
+        });
+        connectedConnectorAppIds = accounts.map((account) => account.appId);
+      } catch {
+        connectedConnectorAppIds = [];
+      }
+    }
+
+    const connectedConnectorToolNames = toolCatalog
+      .map((entry) => entry.name)
+      .filter((name) =>
+        connectedConnectorAppIds.some((appId) => {
+          const prefixes = CONNECTOR_APP_TOOL_PREFIXES[appId];
+          return isDefined(prefixes) && prefixes.some((p) => name.startsWith(p));
+        }),
+      );
+
     const workspaceSchema =
       await this.workspaceSchemaCardService.findQueryableObjects({
         workspaceId,
@@ -75,11 +103,23 @@ export class SystemPromptBuilderService {
         toolCatalog,
       });
 
+    const instructionSections = [
+      ...AI_CHAT_INSTRUCTION_SECTIONS,
+      ...(connectedConnectorAppIds.length > 0
+        ? [
+            {
+              title: 'Connected Connectors',
+              content: `The user has these connectors connected: ${connectedConnectorAppIds.join(', ')}. Their tools are pre-loaded and ready to use directly.`,
+            },
+          ]
+        : []),
+    ];
+
     const { sharedSections, conversationSections } = buildSystemPromptSections({
       assistantDisplayName: isAiChatInboxEnabled
         ? assistantProfile.displayName
         : undefined,
-      instructionSections: AI_CHAT_INSTRUCTION_SECTIONS,
+      instructionSections,
       toolCatalog,
       skillCatalog,
       preloadedTools: [
@@ -87,6 +127,7 @@ export class SystemPromptBuilderService {
         ...AI_CHAT_TOOL_NAMES_TO_PRELOAD.filter((toolName) =>
           toolCatalog.some(({ name }) => name === toolName),
         ),
+        ...connectedConnectorToolNames,
       ],
       workspaceInstructions,
       workspaceSchema,
