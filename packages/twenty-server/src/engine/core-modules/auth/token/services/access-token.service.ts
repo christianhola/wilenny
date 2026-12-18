@@ -29,6 +29,7 @@ import { UserWorkspaceEntity } from 'src/engine/core-modules/user-workspace/user
 import { WilennyApiKeyEntity } from 'src/modules/wilenny-api-key/entities/wilenny-api-key.entity';
 import { UserWorkspaceNotFoundDefaultError } from 'src/engine/core-modules/user-workspace/user-workspace.exception';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
+import { fromUserEntityToFlat } from 'src/engine/core-modules/user/utils/from-user-entity-to-flat.util';
 import { userValidator } from 'src/engine/core-modules/user/user.validate';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 import { fromWorkspaceEntityToFlat } from 'src/engine/core-modules/workspace/utils/from-workspace-entity-to-flat.util';
@@ -251,9 +252,15 @@ export class AccessTokenService {
     key.lastUsedAt = new Date();
     await this.wilennyApiKeyRepository.save(key);
 
-    const workspaceEntity = await this.workspaceRepository.findOne({
-      where: { id: key.workspaceId },
-    });
+    const [workspaceEntity, owner, userWorkspace] = await Promise.all([
+      this.workspaceRepository.findOne({
+        where: { id: key.workspaceId },
+      }),
+      this.userRepository.findOne({ where: { id: key.userId } }),
+      this.userWorkspaceRepository.findOne({
+        where: { userId: key.userId, workspaceId: key.workspaceId },
+      }),
+    ]);
 
     if (!workspaceEntity) {
       throw new AuthException(
@@ -262,7 +269,35 @@ export class AccessTokenService {
       );
     }
 
+    if (!owner || !userWorkspace) {
+      throw new AuthException(
+        'Owner of Wilenny API key not found',
+        AuthExceptionCode.FORBIDDEN_EXCEPTION,
+      );
+    }
+
     const workspace = fromWorkspaceEntityToFlat(workspaceEntity);
+
+    const workspaceMember = await this.workspaceOrmManager.executeInWorkspaceContext(
+      async () => {
+        const workspaceMemberRepository =
+          this.workspaceOrmManager.getRepositoryWithoutPermissionChecks<WorkspaceMemberWorkspaceEntity>(
+            'workspaceMember',
+          );
+
+        return workspaceMemberRepository.findOne({
+          where: { userId: owner.id },
+        });
+      },
+      buildSystemAuthContext(key.workspaceId),
+    );
+
+    if (!workspaceMember) {
+      throw new AuthException(
+        'Owner of Wilenny API key is not a member of the workspace',
+        AuthExceptionCode.FORBIDDEN_EXCEPTION,
+      );
+    }
 
     const apiKey: FlatApiKey = {
       id: key.id,
@@ -280,6 +315,10 @@ export class AccessTokenService {
       apiKey,
       workspace,
       tokenType: JwtTokenTypeEnum.API_KEY,
+      user: fromUserEntityToFlat(owner),
+      userWorkspaceId: userWorkspace.id,
+      workspaceMemberId: workspaceMember.id,
+      workspaceMember,
     };
   }
 

@@ -27,7 +27,17 @@ const getUserSessionVariant = (req: Request): UserSessionVariant => {
 export const buildWorkspaceAuthContextFromRequest = (
   req: Request,
 ): WorkspaceAuthContext => {
-  if (isDefined(req.apiKey)) {
+  // A Wilenny API key also resolves its owner, so workspace permissions come
+  // from the owner (the key can never grant more than its owner).
+  if (
+    isDefined(req.apiKey) &&
+    !(
+      isDefined(req.user) &&
+      isDefined(req.userWorkspaceId) &&
+      isDefined(req.workspaceMemberId) &&
+      isDefined(req.workspaceMember)
+    )
+  ) {
     return buildApiKeyAuthContext({
       workspace: req.workspace!,
       apiKey: req.apiKey,

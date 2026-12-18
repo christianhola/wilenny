@@ -29,8 +29,9 @@ export const classifyAuthPrincipal = (
 ): AuthPrincipalVariant | undefined => {
   switch (request.tokenType) {
     case JwtTokenTypeEnum.API_KEY:
+      // Standard API keys carry no user. A Wilenny API key also resolves its
+      // owner, and still acts as an API key for route access policies.
       return isDefined(request.apiKey) &&
-        !isDefined(request.user) &&
         !isDefined(request.application) &&
         !isDefined(request.agentId) &&
         !isDefined(request.impersonationContext)
