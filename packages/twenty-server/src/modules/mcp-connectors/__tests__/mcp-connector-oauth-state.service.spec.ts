@@ -81,28 +81,13 @@ describe('McpConnectorOAuthStateService', () => {
     const state = service.create({ ...SUBJECT, now: NOW });
 
     expectInvalid(() =>
-      service.verifyAndParse({
-        state,
-        ...SUBJECT,
-        userId: 'user-2',
-        now: NOW,
-      }),
+      service.verifyAndParse({ state, ...SUBJECT, userId: 'user-2', now: NOW }),
     );
     expectInvalid(() =>
-      service.verifyAndParse({
-        state,
-        ...SUBJECT,
-        workspaceId: 'workspace-2',
-        now: NOW,
-      }),
+      service.verifyAndParse({ state, ...SUBJECT, workspaceId: 'workspace-2', now: NOW }),
     );
     expectInvalid(() =>
-      service.verifyAndParse({
-        state,
-        ...SUBJECT,
-        appId: 'gdrive',
-        now: NOW,
-      }),
+      service.verifyAndParse({ state, ...SUBJECT, appId: 'gdrive', now: NOW }),
     );
   });
 
@@ -130,4 +115,83 @@ describe('McpConnectorOAuthStateService', () => {
       );
     },
   );
+
+  describe('verifyForApp (public OAuth callback)', () => {
+    it('accepts a valid state and returns the user and workspace from it', () => {
+      const state = service.create({
+        ...SUBJECT,
+        codeVerifier: 'verifier-1',
+        returnTo: 'https://wilenny.vercel.app',
+        now: NOW,
+      });
+
+      const parsed = service.verifyForApp({
+        state,
+        appId: SUBJECT.appId,
+        now: NOW + 1_000,
+      });
+
+      expect(parsed.userId).toBe(SUBJECT.userId);
+      expect(parsed.workspaceId).toBe(SUBJECT.workspaceId);
+      expect(parsed.appId).toBe(SUBJECT.appId);
+      expect(parsed.codeVerifier).toBe('verifier-1');
+      expect(parsed.returnTo).toBe('https://wilenny.vercel.app');
+    });
+
+    it('rejects a tampered state', () => {
+      const state = service.create({ ...SUBJECT, now: NOW });
+      const [encodedPayload, signature] = state.split('.');
+      const forgedPayload = Buffer.from(
+        JSON.stringify({
+          ...SUBJECT,
+          userId: 'attacker',
+          v: 1,
+          nonce: 'x',
+          iat: NOW,
+          exp: NOW + 60_000,
+        }),
+        'utf8',
+      ).toString('base64url');
+
+      expectInvalid(() =>
+        service.verifyForApp({
+          state: `${forgedPayload}.${signature}`,
+          appId: SUBJECT.appId,
+          now: NOW,
+        }),
+      );
+
+      expectInvalid(() =>
+        service.verifyForApp({
+          state: `${encodedPayload}.bad-signature`,
+          appId: SUBJECT.appId,
+          now: NOW,
+        }),
+      );
+    });
+
+    it('rejects a state when the path appId does not match the state appId', () => {
+      const state = service.create({ ...SUBJECT, now: NOW });
+
+      expectInvalid(() =>
+        service.verifyForApp({
+          state,
+          appId: 'supabase',
+          now: NOW,
+        }),
+      );
+    });
+
+    it('rejects an expired state', () => {
+      const state = service.create({ ...SUBJECT, now: NOW });
+
+      expectInvalid(() =>
+        service.verifyForApp({
+          state,
+          appId: SUBJECT.appId,
+          now: NOW + MCP_CONNECTOR_OAUTH_STATE_TTL_MS + 1,
+        }),
+      );
+    });
+  });
 });
