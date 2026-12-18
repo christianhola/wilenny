@@ -12,7 +12,7 @@ import {
   type ConnectorToolDefinition,
 } from 'src/modules/mcp-connectors/services/rest-mcp-provider.service';
 
-const APP_ID = 'google-drive';
+const APP_ID = 'gdrive';
 const DRIVE_API_BASE_URL = 'https://www.googleapis.com/drive/v3';
 const DRIVE_UPLOAD_BASE_URL = 'https://www.googleapis.com/upload/drive/v3';
 const DRIVE_API_TIMEOUT_MS = 20_000;
@@ -29,7 +29,7 @@ type DriveFile = {
 
 // Google Drive has no MCP endpoint: the connector wraps the REST API as
 // tools. The access token always belongs to the calling user (appId
-// "google-drive").
+// "gdrive").
 @Injectable()
 export class GoogleDriveApiService extends RestMcpProviderService {
   constructor(

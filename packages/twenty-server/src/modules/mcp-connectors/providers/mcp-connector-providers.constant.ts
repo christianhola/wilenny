@@ -29,6 +29,7 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     clientIdEnvVar: GOOGLE_CLIENT_ID_ENV_VAR,
     clientSecretEnvVar: GOOGLE_CLIENT_SECRET_ENV_VAR,
     scopes: ['https://www.googleapis.com/auth/drive.readonly'],
+    writeScopes: ['https://www.googleapis.com/auth/drive'],
     extraAuthorizeParams: GOOGLE_EXTRA_AUTHORIZE_PARAMS,
   },
   'google-calendar': {
@@ -40,17 +41,6 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     clientSecretEnvVar: GOOGLE_CLIENT_SECRET_ENV_VAR,
     scopes: ['https://www.googleapis.com/auth/calendar.readonly'],
     writeScopes: ['https://www.googleapis.com/auth/calendar.events'],
-    extraAuthorizeParams: GOOGLE_EXTRA_AUTHORIZE_PARAMS,
-  },
-  'google-drive': {
-    appId: 'google-drive',
-    kind: 'rest-api',
-    authorizationEndpoint: GOOGLE_AUTHORIZATION_ENDPOINT,
-    tokenEndpoint: GOOGLE_TOKEN_ENDPOINT,
-    clientIdEnvVar: GOOGLE_CLIENT_ID_ENV_VAR,
-    clientSecretEnvVar: GOOGLE_CLIENT_SECRET_ENV_VAR,
-    scopes: ['https://www.googleapis.com/auth/drive.readonly'],
-    writeScopes: ['https://www.googleapis.com/auth/drive'],
     extraAuthorizeParams: GOOGLE_EXTRA_AUTHORIZE_PARAMS,
   },
   'google-docs': {
