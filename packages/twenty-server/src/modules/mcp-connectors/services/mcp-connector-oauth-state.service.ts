@@ -72,6 +72,27 @@ export class McpConnectorOAuthStateService {
     return `${encodedPayload}.${this.sign(encodedPayload)}`;
   }
 
+  // Verifies signature, version and expiry, then checks that the state was
+  // issued for the given app. Used by the public callback, which has no
+  // session and reads the user and workspace from the state itself.
+  verifyForApp({
+    state,
+    appId,
+    now = Date.now(),
+  }: {
+    state: string;
+    appId: string;
+    now?: number;
+  }): McpConnectorOAuthStatePayload {
+    const payload = this.decodeAndVerify(state, now);
+
+    if (payload.appId !== appId) {
+      throw this.invalidStateError();
+    }
+
+    return payload;
+  }
+
   verifyAndParse({
     state,
     userId,
@@ -85,22 +106,33 @@ export class McpConnectorOAuthStateService {
     appId: string;
     now?: number;
   }): McpConnectorOAuthStatePayload {
-    const invalid = () =>
-      new McpConnectorException(
-        'Invalid or expired OAuth state',
-        McpConnectorExceptionCode.INVALID_OAUTH_STATE,
-      );
+    const payload = this.decodeAndVerify(state, now);
 
+    if (
+      payload.userId !== userId ||
+      payload.workspaceId !== workspaceId ||
+      payload.appId !== appId
+    ) {
+      throw this.invalidStateError();
+    }
+
+    return payload;
+  }
+
+  private decodeAndVerify(
+    state: string,
+    now: number,
+  ): McpConnectorOAuthStatePayload {
     const parts = state?.split('.');
 
     if (!parts || parts.length !== 2 || !parts[0] || !parts[1]) {
-      throw invalid();
+      throw this.invalidStateError();
     }
 
     const [encodedPayload, signature] = parts;
 
     if (!this.signaturesMatch(encodedPayload, signature)) {
-      throw invalid();
+      throw this.invalidStateError();
     }
 
     let payload: McpConnectorOAuthStatePayload;
@@ -110,23 +142,33 @@ export class McpConnectorOAuthStateService {
         base64UrlDecode(encodedPayload),
       ) as McpConnectorOAuthStatePayload;
     } catch {
-      throw invalid();
+      throw this.invalidStateError();
     }
 
     if (
       payload.v !== MCP_CONNECTOR_OAUTH_STATE_VERSION ||
-      payload.userId !== userId ||
-      payload.workspaceId !== workspaceId ||
-      payload.appId !== appId ||
+      typeof payload.userId !== 'string' ||
+      payload.userId.length === 0 ||
+      typeof payload.workspaceId !== 'string' ||
+      payload.workspaceId.length === 0 ||
+      typeof payload.appId !== 'string' ||
+      payload.appId.length === 0 ||
       !isDefined(payload.exp) ||
       payload.exp <= now ||
       !isDefined(payload.iat) ||
       payload.iat > now
     ) {
-      throw invalid();
+      throw this.invalidStateError();
     }
 
     return payload;
+  }
+
+  private invalidStateError(): McpConnectorException {
+    return new McpConnectorException(
+      'Invalid or expired OAuth state',
+      McpConnectorExceptionCode.INVALID_OAUTH_STATE,
+    );
   }
 
   private sign(encodedPayload: string): string {

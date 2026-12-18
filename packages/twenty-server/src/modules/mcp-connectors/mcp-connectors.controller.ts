@@ -16,7 +16,6 @@ import { isDefined } from 'twenty-shared/utils';
 
 import { RestApiExceptionFilter } from 'src/engine/api/rest/rest-api-exception.filter';
 import { AuthRestApiExceptionFilter } from 'src/engine/core-modules/auth/filters/auth-rest-api-exception.filter';
-import { SecureHttpClientService } from 'src/engine/core-modules/secure-http-client/secure-http-client.service';
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { FlatWorkspace } from 'src/engine/core-modules/workspace/types/flat-workspace.type';
@@ -30,13 +29,18 @@ import {
   McpConnectorExceptionCode,
 } from 'src/modules/mcp-connectors/mcp-connector.exception';
 import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
+import { type McpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-provider.type';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
-import { McpConnectorOAuthStateService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth-state.service';
+import {
+  buildMcpConnectorRedirectUri,
+  resolveMcpConnectorReturnTo,
+} from 'src/modules/mcp-connectors/utils/mcp-connector-redirect.util';
 
 // Per-user MCP connector routes. Every route requires an authenticated user
-// session (or access token) bound to a workspace; the OAuth callback also
-// validates the signed state issued at /start. Tokens never leave the
+// session (or access token) bound to a workspace. The OAuth callback lives in
+// McpOAuthCallbackController because the provider redirect lands on the
+// server domain without the frontend session cookie. Tokens never leave the
 // server: list returns metadata only.
 @Controller('mcp-connectors')
 @UseGuards(
@@ -62,9 +66,7 @@ export class McpConnectorsController {
   constructor(
     private readonly accountService: McpConnectorAccountService,
     private readonly oauthService: McpConnectorOAuthService,
-    private readonly oauthStateService: McpConnectorOAuthStateService,
     private readonly twentyConfigService: TwentyConfigService,
-    private readonly secureHttpClientService: SecureHttpClientService,
   ) {}
 
   @Get(':appId/start')
@@ -73,6 +75,7 @@ export class McpConnectorsController {
     @AuthUser() user: UserEntity,
     @Param('appId') appId: string,
     @Query('returnTo') returnToQuery: string | undefined,
+    @Query('write') writeQuery: string | undefined,
     @Req() req: Request,
   ): { authorizationUrl: string; appId: string } {
     const provider = getMcpConnectorProvider(appId);
@@ -84,96 +87,24 @@ export class McpConnectorsController {
       );
     }
 
-    const missingEnvVar =
-      !process.env[provider.clientIdEnvVar]?.trim() ||
-      !process.env[provider.clientSecretEnvVar]?.trim()
-        ? !process.env[provider.clientIdEnvVar]?.trim()
-          ? provider.clientIdEnvVar
-          : provider.clientSecretEnvVar
-        : undefined;
-
-    if (missingEnvVar) {
-      throw new McpConnectorException(
-        `Missing environment variable ${missingEnvVar} for ${appId}`,
-        McpConnectorExceptionCode.MISSING_CONFIGURATION,
-      );
-    }
-
     // Capture where the flow started so the callback can return there
     // (production or a Vercel preview URL). Falls back to FRONTEND_URL.
     const returnTo =
-      this.resolveReturnTo(returnToQuery) ??
-      this.resolveReturnTo(req.headers.origin ?? req.headers.referer);
+      resolveMcpConnectorReturnTo(this.twentyConfigService, returnToQuery) ??
+      resolveMcpConnectorReturnTo(
+        this.twentyConfigService,
+        req.headers.origin ?? req.headers.referer,
+      );
 
     const authorizationUrl = this.oauthService.buildAuthorizeUrl({
-      provider,
-      redirectUri: this.buildRedirectUri(appId),
+      provider: this.withRequestedScopes(provider, writeQuery),
+      redirectUri: buildMcpConnectorRedirectUri(this.twentyConfigService),
       userId: user.id,
       workspaceId: workspace.id,
       returnTo,
     });
 
     return { authorizationUrl, appId };
-  }
-
-  @Get(':appId/callback')
-  @HttpCode(302)
-  async callback(
-    @AuthWorkspace() workspace: FlatWorkspace,
-    @AuthUser() user: UserEntity,
-    @Param('appId') appId: string,
-    @Query('code') code: string | undefined,
-    @Query('state') state: string | undefined,
-    @Res() res: Response,
-  ): Promise<void> {
-    const provider = getMcpConnectorProvider(appId);
-
-    if (!provider) {
-      throw new McpConnectorException(
-        `App "${appId}" is not connectable yet`,
-        McpConnectorExceptionCode.APP_NOT_CONNECTABLE,
-      );
-    }
-
-    if (!isDefined(code) || !isDefined(state)) {
-      throw new McpConnectorException(
-        'Missing OAuth code or state',
-        McpConnectorExceptionCode.INVALID_OAUTH_STATE,
-      );
-    }
-
-    const parsedState = this.oauthStateService.verifyAndParse({
-      state,
-      userId: user.id,
-      workspaceId: workspace.id,
-      appId,
-    });
-
-    const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
-      workspaceId: workspace.id,
-      userId: user.id,
-      source: 'mcp-connector',
-    });
-
-    const tokens = await this.oauthService.exchangeCodeForTokens({
-      provider,
-      code,
-      redirectUri: this.buildRedirectUri(appId),
-      httpClient,
-      workspaceId: workspace.id,
-      codeVerifier: parsedState.codeVerifier,
-    });
-
-    await this.accountService.saveTokensForUser({
-      workspaceId: workspace.id,
-      userId: user.id,
-      appId,
-      tokens,
-    });
-
-    res.redirect(
-      this.buildFrontRedirect(appId, true, this.resolveReturnTo(parsedState.returnTo)),
-    );
   }
 
   @Get()
@@ -213,81 +144,19 @@ export class McpConnectorsController {
     res.status(204).send();
   }
 
-  private buildRedirectUri(appId: string): string {
-    const serverUrl = (
-      this.twentyConfigService.get('SERVER_URL') ?? ''
-    ).replace(/\/+$/, '');
+  private withRequestedScopes(
+    provider: McpConnectorProvider,
+    writeQuery: string | undefined,
+  ): McpConnectorProvider {
+    const wantsWrite = writeQuery === 'true' || writeQuery === '1';
 
-    return `${serverUrl}/mcp-connectors/${appId}/callback`;
-  }
-
-  private buildFrontRedirect(
-    appId: string,
-    connected: boolean,
-    origin?: string,
-  ): string {
-    const base = (
-      origin ??
-      this.twentyConfigService.get('FRONTEND_URL') ??
-      ''
-    ).replace(/\/+$/, '');
-    const params = new URLSearchParams({
-      tab: 'mcp',
-      mcpConnector: appId,
-      status: connected ? 'connected' : 'error',
-    });
-
-    return `${base}/settings/ai?${params.toString()}`;
-  }
-
-  // Only allow the production frontend origin and Vercel preview origins so
-  // the OAuth callback cannot be turned into an open redirect.
-  private resolveReturnTo(value: string | string[] | undefined): string | undefined {
-    if (Array.isArray(value)) {
-      value = value[0];
+    if (!wantsWrite || !isDefined(provider.writeScopes) || provider.writeScopes.length === 0) {
+      return provider;
     }
 
-    if (typeof value !== 'string' || value.trim() === '') {
-      return undefined;
-    }
-
-    let url: URL;
-    try {
-      url = new URL(value);
-    } catch {
-      return undefined;
-    }
-
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-      return undefined;
-    }
-
-    const productionOrigin = this.normalizeOrigin(
-      this.twentyConfigService.get('FRONTEND_URL'),
-    );
-
-    if (productionOrigin && url.origin === productionOrigin) {
-      return url.origin;
-    }
-
-    // Vercel preview deployments: *.vercel.app (and localhost for dev).
-    const hostname = url.hostname.toLowerCase();
-    if (hostname.endsWith('.vercel.app') || hostname === 'localhost') {
-      return url.origin;
-    }
-
-    return undefined;
-  }
-
-  private normalizeOrigin(value: unknown): string | undefined {
-    if (typeof value !== 'string' || value.trim() === '') {
-      return undefined;
-    }
-
-    try {
-      return new URL(value).origin;
-    } catch {
-      return undefined;
-    }
+    return {
+      ...provider,
+      scopes: Array.from(new Set([...provider.scopes, ...provider.writeScopes])),
+    };
   }
 }

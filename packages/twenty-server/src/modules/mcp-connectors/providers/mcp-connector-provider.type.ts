@@ -6,10 +6,10 @@ export type McpConnectorTokenResponse = {
   providerAccountId: string | null;
 };
 
-// Registry entry for one connectable app. Notion speaks MCP over HTTPS and
-// its OAuth endpoints come from its authorization server metadata; Google
-// Drive has no MCP endpoint, so it is used through its REST API with the
-// same per-user OAuth grant.
+// Registry entry for one connectable app. Every connectable app is used
+// through its REST API with the per-user OAuth grant (Notion included:
+// its OAuth token is a public API token for api.notion.com/v1). writeScopes
+// are only requested when the authorization starts with write=true.
 export type McpConnectorProvider = {
   appId: string;
   kind: 'remote-mcp' | 'rest-api';
@@ -18,7 +18,15 @@ export type McpConnectorProvider = {
   authorizationEndpoint: string;
   tokenEndpoint: string;
   clientIdEnvVar: string;
+  // Extra env vars accepted when the primary client id variable is unset.
+  clientIdFallbackEnvVars?: string[];
   clientSecretEnvVar: string;
   scopes: string[];
+  writeScopes?: string[];
+  // Some providers (Linear) expect comma-separated scopes instead of spaces.
+  scopeSeparator?: string;
+  // Default is HTTP Basic on the token endpoint; "body" sends client_id and
+  // client_secret in the form body instead (Linear documents this style).
+  tokenEndpointAuth?: 'basic' | 'body';
   extraAuthorizeParams?: Record<string, string>;
 };

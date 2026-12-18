@@ -41,7 +41,7 @@ export class McpConnectorOAuthService {
 
   isProviderConfigured(provider: McpConnectorProvider): boolean {
     return (
-      isNonEmptyString(this.getEnvValue(provider.clientIdEnvVar)) &&
+      isNonEmptyString(this.resolveClientId(provider)) &&
       isNonEmptyString(this.getEnvValue(provider.clientSecretEnvVar))
     );
   }
@@ -59,9 +59,11 @@ export class McpConnectorOAuthService {
     workspaceId: string;
     returnTo?: string;
   }): string {
-    if (!this.isProviderConfigured(provider)) {
+    const clientId = this.resolveClientId(provider);
+
+    if (!isNonEmptyString(clientId) || !isNonEmptyString(this.getEnvValue(provider.clientSecretEnvVar))) {
       throw new McpConnectorException(
-        `Connector "${provider.appId}" is not configured: set ${provider.clientIdEnvVar} and ${provider.clientSecretEnvVar}.`,
+        `Connector "${provider.appId}" is not configured: set ${this.describeClientIdEnvVars(provider)} and ${provider.clientSecretEnvVar}.`,
         McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
       );
     }
@@ -80,7 +82,7 @@ export class McpConnectorOAuthService {
 
     const params = new URLSearchParams({
       response_type: 'code',
-      client_id: this.getEnvValue(provider.clientIdEnvVar) ?? '',
+      client_id: clientId,
       redirect_uri: redirectUri,
       state,
       code_challenge: codeChallenge,
@@ -89,7 +91,7 @@ export class McpConnectorOAuthService {
     });
 
     if (provider.scopes.length > 0) {
-      params.set('scope', provider.scopes.join(' '));
+      params.set('scope', provider.scopes.join(provider.scopeSeparator ?? ' '));
     }
 
     return `${provider.authorizationEndpoint}?${params.toString()}`;
@@ -128,6 +130,34 @@ export class McpConnectorOAuthService {
     });
 
     return this.toTokenResponse(response, provider);
+  }
+
+  // Resolves the client id from the primary variable or its declared
+  // fallbacks (e.g. VERCEL_MCP_CLIENT_ID or VERCEL_CLIENT_ID).
+  resolveClientId(provider: McpConnectorProvider): string | undefined {
+    const names = [
+      provider.clientIdEnvVar,
+      ...(provider.clientIdFallbackEnvVars ?? []),
+    ];
+
+    for (const name of names) {
+      const value = this.getEnvValue(name);
+
+      if (isNonEmptyString(value)) {
+        return value;
+      }
+    }
+
+    return undefined;
+  }
+
+  private describeClientIdEnvVars(provider: McpConnectorProvider): string {
+    const names = [
+      provider.clientIdEnvVar,
+      ...(provider.clientIdFallbackEnvVars ?? []),
+    ];
+
+    return names.join(' (or ') + ')'.repeat(names.length - 1);
   }
 
   async refreshAccessToken({
@@ -170,25 +200,37 @@ export class McpConnectorOAuthService {
     httpClient: AxiosInstance;
     body: URLSearchParams;
   }): Promise<TokenEndpointResponse> {
-    const clientId = this.getEnvValue(provider.clientIdEnvVar);
+    const clientId = this.resolveClientId(provider);
     const clientSecret = this.getEnvValue(provider.clientSecretEnvVar);
 
     if (!isNonEmptyString(clientId) || !isNonEmptyString(clientSecret)) {
       throw new McpConnectorException(
-        `Connector "${provider.appId}" is not configured: set ${provider.clientIdEnvVar} and ${provider.clientSecretEnvVar}.`,
+        `Connector "${provider.appId}" is not configured: set ${this.describeClientIdEnvVars(provider)} and ${provider.clientSecretEnvVar}.`,
         McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
       );
+    }
+
+    const useBodyAuth = provider.tokenEndpointAuth === 'body';
+    const requestBody = new URLSearchParams(body);
+
+    if (useBodyAuth) {
+      requestBody.set('client_id', clientId);
+      requestBody.set('client_secret', clientSecret);
     }
 
     try {
       const { data } = await httpClient.post<TokenEndpointResponse>(
         provider.tokenEndpoint,
-        body.toString(),
+        requestBody.toString(),
         {
           timeout: TOKEN_REQUEST_TIMEOUT_MS,
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
-            Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
+            ...(useBodyAuth
+              ? {}
+              : {
+                  Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
+                }),
           },
         },
       );
