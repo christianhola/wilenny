@@ -11,6 +11,7 @@ import { SettingsMcpCatalogEntryDetail } from '@/settings/mcp/components/Setting
 import { type McpCatalogEntry } from '@/settings/mcp/constants/McpCatalog';
 import {
   connectMcpCatalogEntry,
+  disconnectMcpCatalogEntry,
   fetchMcpConnectorStates,
   McpConnectorStartError,
 } from '@/settings/mcp/utils/connectMcpCatalogEntry';
@@ -122,6 +123,7 @@ export const SettingsMcpSetup = () => {
   );
   const [connectedIds, setConnectedIds] = useState<string[]>([]);
   const [connectingId, setConnectingId] = useState<string | null>(null);
+  const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
   const [connectorNotice, setConnectorNotice] = useState<string | null>(null);
   const connectorNoticeTimer = useRef<number | undefined>(undefined);
 
@@ -199,6 +201,32 @@ export const SettingsMcpSetup = () => {
         );
       });
   };
+
+  const handleDisconnect = (entry: McpCatalogEntry) => {
+    setDisconnectingId(entry.id);
+    void disconnectMcpCatalogEntry(entry)
+      .then(() => {
+        setConnectedIds((current) =>
+          current.filter((id) => id !== entry.id),
+        );
+        showConnectorNotice(`Desconectado: ${entry.name}`);
+      })
+      .catch((error: unknown) => {
+        showConnectorNotice(
+          error instanceof McpConnectorStartError
+            ? error.message
+            : 'No se pudo desconectar.',
+        );
+      })
+      .finally(() => {
+        setDisconnectingId(null);
+      });
+  };
+
+  const handleOpenSettings = () => {
+    setSelectedEntry(null);
+  };
+
   const mcpServerUrl = buildMcpServerUrl(REACT_APP_SERVER_BASE_URL);
   const mcpConfig = buildMcpConfig(mcpServerUrl);
   const categories = buildMcpSetupCategories({
@@ -236,6 +264,9 @@ export const SettingsMcpSetup = () => {
             isConnecting={connectingId === selectedEntry.id}
             onTryInChat={handleTryInChat}
             onConnect={handleConnect}
+            onDisconnect={handleDisconnect}
+            onOpenSettings={handleOpenSettings}
+            isDisconnecting={disconnectingId === selectedEntry.id}
           />
         </div>
       </StyledMcpSetupContainer>
