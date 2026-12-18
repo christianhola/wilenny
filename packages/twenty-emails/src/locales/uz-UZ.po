@@ -90,11 +90,6 @@ msgstr "Yangi elektron pochta manzilingizni tasdiqlang"
 
 #. js-lingui-explicit-id
 #: src/emails/password-update-notify.email.tsx
-#~ msgid "Connect to Twenty"
-#~ msgstr "Twenty ga ulaning"
-
-#. js-lingui-explicit-id
-#: src/emails/password-update-notify.email.tsx
 msgid "Connect to Wilenny"
 msgstr ""
 
@@ -170,11 +165,6 @@ msgstr "Agar buni siz qilmagan bo‘lsangiz, ish maydoni administratoringiz bila
 
 #. js-lingui-explicit-id
 #: src/emails/billing-trial-converting.email.tsx
-#~ msgid "If Twenty is working for you, you're all set — there's nothing to do. If it's not the right fit, you can cancel in one click before then and you won't be charged."
-#~ msgstr "Agar Twenty siz uchun mos boʻlsa, hammasi tayyor — siz hech narsa qilishingiz shart emas. Agar u sizga toʻgʻri kelmasa, shu muddatgacha bir marta bosish bilan bekor qilishingiz mumkin va sizdan toʻlov olinmaydi."
-
-#. js-lingui-explicit-id
-#: src/emails/billing-trial-converting.email.tsx
 msgid "If Wilenny is working for you, you're all set — there's nothing to do. If it's not the right fit, you can cancel in one click before then and you won't be charged."
 msgstr ""
 
@@ -200,11 +190,6 @@ msgstr "Hech narsa qilmasangiz, biz ish maydoningizni pauza holatiga oʻtkazamiz
 
 #. js-lingui-explicit-id
 #: src/emails/clean-suspended-workspace.email.tsx
-#~ msgid "If you'd ever like to give Twenty another try, you can start a fresh workspace in minutes — we'd love to have you back."
-#~ msgstr "Agar qachondir Twentyʼga yana bir bor imkon berishni istasangiz, bir necha daqiqada yangi ish maydonini boshlashingiz mumkin — sizni yana koʻrishdan mamnun boʻlamiz."
-
-#. js-lingui-explicit-id
-#: src/emails/clean-suspended-workspace.email.tsx
 msgid "If you'd ever like to give Wilenny another try, you can start a fresh workspace in minutes — we'd love to have you back."
 msgstr ""
 
@@ -222,11 +207,6 @@ msgstr "Bu mijozlar bilan munosabatlarni boshqarish tizimi, bizneslarga mijozlar
 #: src/emails/clean-suspended-workspace.email.tsx
 msgid "Its data has been removed and can no longer be recovered."
 msgstr "Uning maʼlumotlari olib tashlangan va endi qayta tiklab boʻlmaydi."
-
-#. js-lingui-explicit-id
-#: src/emails/send-invite-link.email.tsx
-#~ msgid "Join your team on Twenty"
-#~ msgstr "Jamoangizga Twenty da qoʻshiling"
 
 #. js-lingui-explicit-id
 #: src/emails/send-invite-link.email.tsx
@@ -273,11 +253,6 @@ msgstr "Uni keyingi {remainingDays, plural, one {# kun} other {# kun}} ichida qa
 #: src/emails/warn-suspended-workspace.email.tsx
 msgid "Reactivate workspace"
 msgstr "Ish maydonini qayta faollashtirish"
-
-#. js-lingui-explicit-id
-#: src/components/Footer.tsx
-#~ msgid "Read Twenty's user guide"
-#~ msgstr "Twenty foydalanuvchi qoʻllanmasini oʻqing"
 
 #. js-lingui-explicit-id
 #: src/components/Footer.tsx
@@ -332,11 +307,6 @@ msgstr "Sinov xati"
 
 #. js-lingui-explicit-id
 #: src/emails/send-email-verification-link.email.tsx
-#~ msgid "Thanks for registering for an account on Twenty! Before we get started, we just need to confirm that this is you. Click below to verify your email address."
-#~ msgstr "Twenty’da hisob qaydnomasidan o‘tganingiz uchun rahmat! Boshlashdan oldin, bu siz ekaningizni tasdiqlashimiz kerak. Elektron pochta manzilingizni tasdiqlash uchun quyidagi tugmani bosing."
-
-#. js-lingui-explicit-id
-#: src/emails/send-email-verification-link.email.tsx
 msgid "Thanks for registering for an account on Wilenny! Before we get started, we just need to confirm that this is you. Click below to verify your email address."
 msgstr ""
 
@@ -364,21 +334,6 @@ msgstr "Ushbu havola faqat keyingi {duration} davomida amal qiladi. Agar havola 
 #: src/emails/billing-trial-ending.email.tsx
 msgid "To keep your workspace and everything you've built, add a payment method and pick a plan."
 msgstr "Ish maydoningiz va unda yaratganlaringizni saqlab qolish uchun toʻlov usulini qoʻshing va rejani tanlang."
-
-#. js-lingui-explicit-id
-#: src/components/BaseHead.tsx
-#~ msgid "Twenty email"
-#~ msgstr "Twenty elektron pochtasi"
-
-#. js-lingui-explicit-id
-#: src/components/Logo.tsx
-#~ msgid "Twenty logo"
-#~ msgstr "Twenty logotipi"
-
-#. js-lingui-explicit-id
-#: src/components/Footer.tsx
-#~ msgid "Twenty.com, Public Benefit Corporation"
-#~ msgstr "Twenty.com, Public Benefit Corporation"
 
 #. js-lingui-explicit-id
 #: src/emails/two-factor-authentication-recovery-code-issued.email.tsx
@@ -413,21 +368,6 @@ msgstr "Elektron pochtani tasdiqlang"
 
 #. js-lingui-explicit-id
 #: src/components/Footer.tsx
-#~ msgid "Visit Twenty's developer documentation"
-#~ msgstr "Twenty’ning dasturchilar uchun hujjatlariga tashrif buyuring"
-
-#. js-lingui-explicit-id
-#: src/components/Footer.tsx
-#~ msgid "Visit Twenty's GitHub repository"
-#~ msgstr "Twenty’ning GitHub repozitoriyasiga tashrif buyuring"
-
-#. js-lingui-explicit-id
-#: src/components/Footer.tsx
-#~ msgid "Visit Twenty's website"
-#~ msgstr "Twenty veb-saytiga tashrif buyuring"
-
-#. js-lingui-explicit-id
-#: src/components/Footer.tsx
 msgid "Visit Wilenny's developer documentation"
 msgstr ""
 
@@ -448,11 +388,6 @@ msgstr "Kutilmagan toʻlovlarni yoqtirmaymiz, shuning uchun sizni doʻstona tarz
 
 #. js-lingui-explicit-id
 #: src/emails/send-email-verification-link.email.tsx
-#~ msgid "We received a request to change the email address associated with your Twenty account. Click below to confirm this change."
-#~ msgstr "Twenty hisob qaydnomangiz bilan bog‘langan elektron pochta manzilini o‘zgartirish so‘rovini oldik. Ushbu o‘zgarishni tasdiqlash uchun quyidagi tugmani bosing."
-
-#. js-lingui-explicit-id
-#: src/emails/send-email-verification-link.email.tsx
 msgid "We received a request to change the email address associated with your Wilenny account. Click below to confirm this change."
 msgstr ""
 
@@ -460,11 +395,6 @@ msgstr ""
 #: src/components/Footer.tsx
 msgid "Website"
 msgstr "Veb-sayt"
-
-#. js-lingui-explicit-id
-#: src/components/WhatIsTwenty.tsx
-#~ msgid "What is Twenty?"
-#~ msgstr "Twenty nima?"
 
 #. js-lingui-explicit-id
 #: src/components/WhatIsTwenty.tsx

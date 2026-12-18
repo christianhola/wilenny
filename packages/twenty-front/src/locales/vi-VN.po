@@ -18,18 +18,8 @@ msgstr ""
 "X-Crowdin-File: /packages/twenty-front/src/locales/en.po\n"
 "X-Crowdin-File-ID: 29\n"
 
-#. js-lingui-explicit-id
-#: src/modules/pages/components/PageSaveStatus.tsx
-msgid "database.saveFailed"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/modules/pages/components/PageBlockInsertMenu.tsx
-#: src/modules/pages/constants/pageSlashCommands.ts
-msgid "database.description"
-msgstr ""
-
 #. js-lingui-id: SEVGQb
+#. placeholder {0}: httpRequestTestData.output.duration
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/HttpRequestExecutionResult.tsx
 msgid " - {0}ms"
 msgstr " - {0} ms"
@@ -105,6 +95,13 @@ msgstr ": Hôm nay{timeZoneAbbreviationSuffix}"
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "· FREE"
 msgstr "· MIỄN PHÍ"
+
+#. js-lingui-id: ZYrRG5
+#. placeholder {0}: apiKey.name
+#. placeholder {1}: apiKey.keyPrefix
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "“{0}” ({1}…) will stop working right away. Programs using it will lose access."
+msgstr ""
 
 #. js-lingui-id: 4aQ2HL
 #: src/modules/validation-rules/utils/getValidationRuleErrorMessage.ts
@@ -226,256 +223,320 @@ msgid "[empty string]"
 msgstr ""
 
 #. js-lingui-id: gJXeRg
+#. placeholder {0}: counts.duplicateEmails
+#. placeholder {1}: formatNumber(counts.duplicateEmails)
+#. placeholder {2}: formatNumber(counts.duplicateEmails)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0, plural, one {{1} duplicate} other {{2} duplicates}}"
 msgstr ""
 
 #. js-lingui-id: 5pucMh
+#. placeholder {0}: audiencePreview.sendable
+#. placeholder {1}: formatNumber(audiencePreview.sendable)
+#. placeholder {2}: formatNumber(audiencePreview.sendable)
 #: src/modules/side-panel/components/SidePanelSendCampaignInfo.tsx
 msgid "{0, plural, one {{1} recipient} other {{2} recipients}}"
 msgstr "{0, plural, other {{2} người nhận}}"
 
 #. js-lingui-id: +jAuMQ
+#. placeholder {0}: contentLink.itemCount
+#. placeholder {1}: formatNumber(contentLink.itemCount)
+#. placeholder {2}: formatNumber(contentLink.itemCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{0, plural, one {{1} resource} other {{2} resources}}"
 msgstr "{0, plural, other {{2} tài nguyên}}"
 
 #. js-lingui-id: 0LMb5P
+#. placeholder {0}: Math.abs(days)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{days} day} other {{days} days}}"
 msgstr "{0, plural, one {{days} ngày} other {{days} ngày}}"
 
 #. js-lingui-id: dXYycw
+#. placeholder {0}: Math.abs(years)
 #: src/utils/date-utils.ts
 msgid "{0, plural, one {{years} year} other {{years} years}}"
 msgstr "{0, plural, one {{years} năm} other {{years} năm}}"
 
 #. js-lingui-id: rsUtpS
+#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat selected} other {# chats selected}}"
 msgstr "{0, plural, other {Đã chọn # cuộc trò chuyện}}"
 
 #. js-lingui-id: iwKytO
+#. placeholder {0}: selectedThreads.length
 #: src/modules/inbox/components/InboxSelectionPane.tsx
 msgid "{0, plural, one {# chat} other {# chats}}"
 msgstr "{0, plural, other {# cuộc trò chuyện}}"
 
 #. js-lingui-id: jitezQ
+#. placeholder {0}: emails.length
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalEmailConfirmation.tsx
 msgid "{0, plural, one {# email selected · 0 emails skipped} other {# emails selected · 0 emails skipped}}"
 msgstr "{0, plural, other {# email đã chọn · 0 email đã bỏ qua}}"
 
 #. js-lingui-id: MJt9SW
+#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/security/components/SettingsSecurityEditableProfileFields.tsx
 msgid "{0, plural, one {# Field} other {# Fields}}"
 msgstr "{0, plural, other {# Trường}}"
 
 #. js-lingui-id: XHO5F1
+#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useDeleteJobs.ts
 msgid "{0, plural, one {# job could not be deleted} other {# jobs could not be deleted}}"
 msgstr "{0, plural, other {Không thể xóa # công việc}}"
 
 #. js-lingui-id: AHhuJj
+#. placeholder {0}: failedResults.length
 #: src/modules/settings/admin-panel/health-status/hooks/useRetryJobs.ts
 msgid "{0, plural, one {# job could not be retried} other {# jobs could not be retried}}"
 msgstr "{0, plural, other {Không thể thử lại # công việc}}"
 
 #. js-lingui-id: xSKnoG
+#. placeholder {0}: provider.modelCount
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "{0, plural, one {# model} other {# models}}"
 msgstr "{0, plural, other {# mô hình}}"
 
 #. js-lingui-id: 2JCHMt
+#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object record:} other {# object records:}}"
 msgstr "{0, plural, other {# bản ghi đối tượng:}}"
 
 #. js-lingui-id: WIsYgg
+#. placeholder {0}: objectUniversalIdentifiers.length
 #: src/modules/marketplace/utils/buildObjectRecordsPermissionSummary.ts
 msgid "{0, plural, one {# object} other {# objects}}"
 msgstr "{0, plural, other {# đối tượng}}"
 
 #. js-lingui-id: Qvm3VE
+#. placeholder {0}: selectedOptions.length
 #: src/modules/settings/components/SettingsMorphRelationMultiSelect.tsx
 msgid "{0, plural, one {# Object} other {# Objects}}"
 msgstr "{0, plural, other {# Đối tượng}}"
 
 #. js-lingui-id: l3E3VM
+#. placeholder {0}: names.length - AI_CHAT_DRAFT_INTRO_MAX_LISTED_PARTICIPANTS
 #: src/modules/ai-chat/composer/utils/formatAiChatParticipantNames.ts
 msgid "{0, plural, one {# other} other {# others}}"
 msgstr "{0, plural, other {# người khác}}"
 
 #. js-lingui-id: 9coNnw
+#. placeholder {0}: rules.length
 #: src/modules/settings/roles/role-permissions/object-overrides/components/SettingsRolePermissionsObjectOverrideRow.tsx
 msgid "{0, plural, one {# record-level permission} other {# record-level permissions}}"
 msgstr "{0, plural, other {# quyền ở cấp bản ghi}}"
 
 #. js-lingui-id: zHa4lw
+#. placeholder {0}: parts.length
 #: src/modules/ai-chat/thinking-steps/components/ThinkingStepsDisplay.tsx
 msgid "{0, plural, one {# step} other {# steps}}"
 msgstr "{0, plural, one {# bước} other {# bước}}"
 
 #. js-lingui-id: 8ob0vY
+#. placeholder {0}: failedCount + behindCount
 #: src/modules/settings/admin-panel/utils/getWorkspacesUpgradeHealthText.ts
 msgid "{0, plural, one {# workspace failed or behind} other {# workspaces failed or behind}}"
 msgstr "{0, plural, one {# không gian làm việc bị lỗi hoặc tụt lại} other {# không gian làm việc bị lỗi hoặc tụt lại}}"
 
 #. js-lingui-id: fkfOKg
+#. placeholder {0}: agentIds.length
 #: src/modules/ai-chat/messages/components/AiChatMessageReactions.tsx
 msgid "{0, plural, one {an agent} other {# agents}}"
 msgstr "{0, plural, other {# tác tử}}"
 
 #. js-lingui-id: EBaAnO
+#. placeholder {0}: otherFieldDiffs.length
 #: src/modules/log-console/components/LogConsoleChangesCell.tsx
 msgid "{0, plural, one {and # more} other {and # more}}"
 msgstr "{0, plural, other {và # mục nữa}}"
 
 #. js-lingui-id: V5p/Lu
+#. placeholder {0}: canceled.canceledMessageCount
+#. placeholder {1}: canceled.canceledMessageCount
+#. placeholder {2}: canceled.canceledMessageCount
 #: src/modules/activities/emails/hooks/useCancelMessageCampaign.ts
 msgid "{0, plural, one {Campaign canceled, {1} pending email stopped} other {Campaign canceled, {2} pending emails stopped}}"
 msgstr "{0, plural, other {Đã hủy chiến dịch, đã dừng {2} email đang chờ xử lý}}"
 
 #. js-lingui-id: C9lNed
+#. placeholder {0}: onboardingConfig.importContactsCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credit} other {Connect your mailbox to earn {formattedImportContactsCreditsReward} free credits}}"
 msgstr "{0, plural, other {Kết nối hộp thư của bạn để nhận {formattedImportContactsCreditsReward} tín dụng miễn phí}}"
 
 #. js-lingui-id: xEqptn
+#. placeholder {0}: item.includedCredits
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {credit/period} other {credits/period}}"
 msgstr "{0, plural, other {tín dụng/kỳ}}"
 
 #. js-lingui-id: i/aCMO
+#. placeholder {0}: onboardingConfig.inviteTeamCreditsRewardPerUser
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Earn {formattedInviteTeamCreditsRewardPerUser} free credit per teammate who joins} other {Earn {formattedInviteTeamCreditsRewardPerUser} free credits per teammate who joins}}"
 msgstr "{0, plural, other {Nhận {formattedInviteTeamCreditsRewardPerUser} tín dụng miễn phí cho mỗi đồng đội tham gia}}"
 
 #. js-lingui-id: ywXd/t
+#. placeholder {0}: end.occurrenceCount
 #: src/modules/activities/calendar/components/CalendarEventComposerRecurrenceFields.tsx
 msgid "{0, plural, one {occurrence} other {occurrences}}"
 msgstr "{0, plural, other {lần xuất hiện}}"
 
 #. js-lingui-id: AkeiJW
+#. placeholder {0}: item.quantity
 #: src/modules/settings/admin-panel/utils/formatSubscriptionItemValue.ts
 msgid "{0, plural, one {seat} other {seats}}"
 msgstr ""
 
 #. js-lingui-id: QaXvAD
+#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Send invite} other {Send # invites}}"
 msgstr "{0, plural, other {Gửi # lời mời}}"
 
 #. js-lingui-id: ZibzHZ
+#. placeholder {0}: records.length
 #: src/modules/ai-chat/messages/components/AiChatApplicationPromptRecordSentence.tsx
 msgid "{0, plural, one {Started when # record changed} other {Started when # records changed}}"
 msgstr "{0, plural, other {Đã bắt đầu khi # bản ghi thay đổi}}"
 
 #. js-lingui-id: xpxT5R
+#. placeholder {0}: tools.length
 #: src/modules/settings/mcp-servers/hooks/useSyncMcpServerTools.ts
 msgid "{0, plural, one {Synced # tool} other {Synced # tools}}"
 msgstr "{0, plural, other {Đã đồng bộ # công cụ}}"
 
 #. js-lingui-id: 4jHYiZ
+#. placeholder {0}: onboardingConfig.upgradeCreditsReward
 #: src/modules/onboarding/hooks/useOnboardingFreeCreditsTooltipContent.ts
 msgid "{0, plural, one {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credit} other {Upgrade your trial to earn {formattedUpgradeCreditsReward} free credits}}"
 msgstr "{0, plural, other {Nâng cấp bản dùng thử để nhận {formattedUpgradeCreditsReward} tín dụng miễn phí}}"
 
 #. js-lingui-id: WTc9VY
+#. placeholder {0}: restriction.fieldNames.length
 #: src/modules/page-layout/widgets/components/PageLayoutWidgetForbiddenDisplay.tsx
 msgid "{0, plural, one {You do not have permission to access the {fieldsList} field} other {You do not have permission to access the {fieldsList} fields}}"
 msgstr "{0, plural, other {Bạn không có quyền truy cập vào trường {fieldsList}}}"
 
 #. js-lingui-id: CTbd/n
+#. placeholder {0}: onboardingInviteTeamValidEmails.length
 #: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
 msgid "{0, plural, one {Your invite isn't sent yet} other {Your # invites aren't sent yet}}"
 msgstr "{0, plural, other {# lời mời của bạn chưa được gửi}}"
 
 #. js-lingui-id: 2UOALe
+#. placeholder {0}: t(AI_CHAT_ASSISTANT_AVATAR_SHAPE_LABELS[preset.avatarShape])
+#. placeholder {1}: t(AI_CHAT_ASSISTANT_AVATAR_COLOR_LABELS[preset.avatarColor])
 #: src/pages/settings/ai/components/SettingsAiAssistantSection.tsx
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. js-lingui-id: jCdXuE
+#. placeholder {0}: selectedFroms.length
 #: src/modules/pages/components/PageSelectionBar.tsx
 msgid "{0} blocks selected"
 msgstr ""
 
 #. js-lingui-id: 6lE3tD
+#. placeholder {0}: formatNumber(counts.hardSuppressed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} bounced or complained"
 msgstr "{0} bị trả lại hoặc khiếu nại"
 
 #. js-lingui-id: C+O9y6
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
 msgid "{0} created"
 msgstr "Đã tạo {0}"
 
 #. js-lingui-id: dNIJYp
+#. placeholder {0}: formatNumber(nextCreditsByPeriod, { decimals: 2, })
 #: src/modules/settings/billing/components/SettingsBillingSubscriptionInfo.tsx
 msgid "{0} credits"
 msgstr "{0} tín dụng"
 
 #. js-lingui-id: QpgBEp
+#. placeholder {0}: withoutCreditCardTrialPeriod.duration
 #: src/pages/onboarding/UpgradeFreeTrial.tsx
 msgid "{0} days"
 msgstr "{0} ngày"
 
 #. js-lingui-id: JDUS2f
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/page-layout/hooks/useCreatePendingFieldsWidgetViews.ts
 msgid "{0} Fields"
 msgstr "{0} Trường"
 
 #. js-lingui-id: l8kqMU
+#. placeholder {0}: loadBalanceObjectMetadataItem.labelPlural
 #: src/modules/workflow/workflow-steps/workflow-actions/pick-record-action/components/WorkflowEditActionPickRecord.tsx
 msgid "{0} have no relation to {loadBalancePoolObjectLabel}. Pick a different object to balance by."
 msgstr "{0} không có quan hệ với {loadBalancePoolObjectLabel}. Hãy chọn một đối tượng khác để cân bằng."
 
 #. js-lingui-id: BaQ5Y3
+#. placeholder {0}: (size / 1024).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} KB"
 msgstr "{0} KB"
 
 #. js-lingui-id: Zo6POu
+#. placeholder {0}: recordPageLayoutObject.labelPlural
 #: src/modules/layout-customization/components/LayoutCustomizationBarTitle.tsx
 msgid "{0} layout edition"
 msgstr "Chỉnh sửa bố cục {0}"
 
 #. js-lingui-id: ZTysYT
+#. placeholder {0}: (size / (1024 * 1024)).toFixed(1)
 #: src/modules/file/utils/formatFileSize.ts
 msgid "{0} MB"
 msgstr "{0} MB"
 
 #. js-lingui-id: gx/V/r
+#. placeholder {0}: formatNumber(objectCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects"
 msgstr "{0} đối tượng"
 
 #. js-lingui-id: Z70Dyr
+#. placeholder {0}: formatNumber(objectCount)
+#. placeholder {1}: formatNumber(recordCount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "{0} objects, {1} records"
 msgstr "{0} đối tượng, {1} bản ghi"
 
 #. js-lingui-id: FGOUAP
+#. placeholder {0}: formatNumber(displayedRecords.length)
+#. placeholder {1}: formatNumber(totalCount + liveRecords.length)
 #: src/modules/settings/event-logs/components/SettingsLogs.tsx
 msgid "{0} of {1}"
 msgstr "{0} trên {1}"
 
 #. js-lingui-id: iM5/Ny
+#. placeholder {0}: formatNumber(audiencePreview.trackingRefused)
 #: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
 msgid "{0} opted out of email tracking, their opens and clicks are not recorded."
 msgstr "{0} đã từ chối theo dõi email, các lượt mở và nhấp của họ không được ghi lại."
 
 #. js-lingui-id: BzvoVr
+#. placeholder {0}: formatNumber(counts.topicUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} opted out of this topic"
 msgstr "{0} đã chọn không nhận chủ đề này"
 
 #. js-lingui-id: 55frRG
+#. placeholder {0}: index + 1
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
 msgid "{0} retries"
 msgstr "{0} lần thử lại"
 
 #. js-lingui-id: fvImQM
+#. placeholder {0}: formatNumber(numberOfSelectedRecords)
+#. placeholder {0}: formatNumber(selectedThreadCount)
+#. placeholder {0}: formatNumber(totalCount ?? 0)
 #: src/modules/inbox/components/InboxViewHeading.tsx
 #: src/modules/object-record/record-index/components/RecordIndexPageHeaderTitle.tsx
 #: src/modules/side-panel/components/SidePanelMultipleRecordsInfo.tsx
@@ -483,12 +544,19 @@ msgid "{0} selected"
 msgstr "{0} được chọn"
 
 #. js-lingui-id: MhL6rF
+#. placeholder {0}: activeCard.selectedCount
+#. placeholder {0}: card.selectedCount
+#. placeholder {1}: activeCard.skippedCount
+#. placeholder {1}: card.skippedCount
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalReviewDeck.tsx
 msgid "{0} selected · {1} skipped"
 msgstr "Đã chọn {0} · Đã bỏ qua {1}"
 
 #. js-lingui-id: peiknr
+#. placeholder {0}: activeFilterLabels.length
+#. placeholder {0}: activeSortLabels.length
+#. placeholder {0}: activeVisibleFieldLabels.length
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
 #: src/modules/side-panel/pages/page-layout/hooks/useRecordTableSettingsDescriptions.ts
@@ -496,57 +564,72 @@ msgid "{0} shown"
 msgstr "Đang hiển thị {0}"
 
 #. js-lingui-id: eGJhle
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/page-layout/widgets/record-table/utils/buildRecordTableWidgetViewSnapshot.ts
 msgid "{0} Table"
 msgstr "{0} Bảng"
 
 #. js-lingui-id: 1+rLw7
+#. placeholder {0}: formatNumber(model.contextWindowTokens, { abbreviate: true, decimals: 1, })
+#. placeholder {0}: formatNumber(model.maxOutputTokens, { abbreviate: true, decimals: 1, })
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 #: src/modules/settings/ai/components/SettingsAiModelHoverCard.tsx
 msgid "{0} tokens"
 msgstr "{0} token"
 
 #. js-lingui-id: 0PXtku
+#. placeholder {0}: formatNumber(tier.model.outputTokensPerSecond, { decimals: 0 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "{0} tokens/s"
 msgstr "{0} token/giây"
 
 #. js-lingui-id: nZUq+6
+#. placeholder {0}: formatNumber(counts.globallyUnsubscribed)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} unsubscribed from everything"
 msgstr "{0} đã hủy đăng ký khỏi tất cả"
 
 #. js-lingui-id: r4l/MK
+#. placeholder {0}: formatUsageValue(totalCredits)
 #: src/pages/settings/billing/SettingsUsageUserDetail.tsx
 msgid "{0} used"
 msgstr "Đã sử dụng {0}"
 
 #. js-lingui-id: 0T6nHI
+#. placeholder {0}: item.name
+#. placeholder {1}: item.spenderName
 #: src/modules/settings/billing/components/SettingsBillingLimitsTable.tsx
 msgid "{0} used by {1}"
 msgstr "{0} được sử dụng bởi {1}"
 
 #. js-lingui-id: /ZFL82
+#. placeholder {0}: widgets.length
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "{0} widgets"
 msgstr "{0} tiện ích"
 
 #. js-lingui-id: eehF34
+#. placeholder {0}: formatNumber(counts.withoutEmail)
 #: src/modules/activities/emails/utils/buildExcludedRecipientReasons.ts
 msgid "{0} without an email address"
 msgstr "{0} không có địa chỉ email"
 
 #. js-lingui-id: 2UKfhY
+#. placeholder {0}: selectedItemNames.length
 #: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInput.tsx
 msgid "{0} workspace members"
 msgstr "{0} thành viên không gian làm việc"
 
 #. js-lingui-id: vZ4SMq
+#. placeholder {0}: entry.label
 #: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
 msgid "{0}, back"
 msgstr "Quay lại {0}"
 
 #. js-lingui-id: stF+5U
+#. placeholder {0}: fieldMetadataItem.label
+#. placeholder {0}: relationFieldMetadataItem.label
+#. placeholder {0}: selectedField.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterRelationTargetFieldSelectMenu.tsx
 #: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
@@ -558,6 +641,8 @@ msgid "{0}, back to fields"
 msgstr "{0}, quay lại trường"
 
 #. js-lingui-id: kofqAN
+#. placeholder {0}: selectedResolvedTier.label
+#. placeholder {1}: selectedResolvedTier.model.label
 #: src/modules/ai-chat/components/AiModelTierDropdown.tsx
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -969,6 +1054,8 @@ msgid "{importContactsCallRecordingHours, plural, one {{formattedImportContactsA
 msgstr "{importContactsCallRecordingHours, plural, other {{formattedImportContactsAiActions} hành động AI, {formattedImportContactsEnrichments} lượt làm giàu dữ liệu hoặc {formattedImportContactsCallRecordingHours} giờ ghi âm cuộc gọi.}}"
 
 #. js-lingui-id: m+qcrh
+#. placeholder {0}: formatNumber(installCount)
+#. placeholder {1}: formatNumber(installCount)
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "{installCount, plural, one {{0} install} other {{1} installs}}"
 msgstr "{installCount, plural, other {{0} lượt cài đặt}}"
@@ -1114,6 +1201,11 @@ msgstr "{num, selectordinal, other {{num}}}"
 msgid "{numberOfSelectedItems} workspace members"
 msgstr "{numberOfSelectedItems} thành viên không gian làm việc"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.tableLabel"
+msgstr ""
+
 #. js-lingui-id: luWGLQ
 #: src/modules/workflow/workflow-variables/utils/generate/generateWaitForEventOutputSchema.ts
 msgid "{objectLabelSingular} Before Update"
@@ -1215,6 +1307,8 @@ msgid "{quantity} members"
 msgstr "{quantity} thành viên"
 
 #. js-lingui-id: 2V2T+0
+#. placeholder {0}: formatNumber(queuedCount)
+#. placeholder {1}: formatNumber(queuedCount)
 #: src/modules/activities/emails/hooks/useSendMessageCampaign.ts
 msgid "{queuedCount, plural, one {Campaign queued to {0} recipient} other {Campaign queued to {1} recipients}}"
 msgstr "{queuedCount, plural, other {Đã xếp hàng chiến dịch để gửi đến {1} người nhận}}"
@@ -1229,15 +1323,15 @@ msgstr "{queuedMessage}, bỏ qua {skipReasons}"
 msgid "{readOnlyFieldCount, plural, one {Can't edit # field} other {Can't edit # fields}}"
 msgstr "{readOnlyFieldCount, plural, other {Không thể chỉnh sửa # trường}}"
 
+#. js-lingui-id: HFkZ/O
+#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+msgid "{recordCount} records"
+msgstr "{recordCount} bản ghi"
+
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.recordCount.plural"
 msgstr ""
-
-#. js-lingui-id: HFkZ/O
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "{recordCount} records"
-msgstr "{recordCount} bản ghi"
 
 #. js-lingui-id: ociapy
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationBackupCodesSection.tsx
@@ -1445,6 +1539,16 @@ msgstr "{tabName}, có cập nhật"
 msgid "{tabName}, needs your attention"
 msgstr "{tabName}, cần bạn chú ý"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.cardInColumn"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.moveHintFull"
+msgstr ""
+
 #. js-lingui-id: RIjnws
 #: src/modules/settings/mcp-servers/utils/getMcpServerStatus.ts
 msgid "{toolCount, plural, one {# tool} other {# tools}}"
@@ -1586,6 +1690,11 @@ msgstr "#"
 msgid "% left"
 msgstr "% còn lại"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.moreCount"
+msgstr ""
+
 #. js-lingui-id: rhCsft
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "+{estimatedInstallCount} installs"
@@ -1597,6 +1706,8 @@ msgid "+{formattedCreditsReward} each"
 msgstr "+{formattedCreditsReward} mỗi mục"
 
 #. js-lingui-id: SMgdEJ
+#. placeholder {0}: formatNumber( section.estimatedTokenCount, { abbreviate: true, decimals: 1, }, )
+#. placeholder {0}: formatNumber(preview.estimatedTokenCount, { abbreviate: true, decimals: 1, })
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 #: src/pages/settings/ai/SettingsAiPrompts.tsx
 msgid "~ {0} tokens"
@@ -1629,6 +1740,7 @@ msgid "≈ 500 AI tasks/week"
 msgstr "≈ 500 tác vụ AI/tuần"
 
 #. js-lingui-id: w++m8p
+#. placeholder {0}: formatNumber(tier.model.outputCostPerMillionTokens, { decimals: 2 })
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
 msgid "${0} / 1M"
 msgstr "${0} / 1M"
@@ -1712,15 +1824,15 @@ msgstr "1 Đối tượng"
 msgid "1 of 2 done"
 msgstr "Hoàn thành 1/2"
 
+#. js-lingui-id: qarnor
+#: src/modules/settings/roles/role-permissions/object-overrides/utils/getRowLevelPermissionRuleLabel.ts
+msgid "1 record"
+msgstr "1 bản ghi"
+
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.recordCount.singular"
 msgstr ""
-
-#. js-lingui-id: qarnor
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "1 record"
-msgstr "1 bản ghi"
 
 #. js-lingui-id: lKmQeh
 #: src/modules/side-panel/pages/workflow/step/settings/components/SidePanelWorkflowStepSettingsContent.tsx
@@ -2069,11 +2181,6 @@ msgstr "Quyền truy cập vào {objectLabelPlural} được thiết lập theo 
 msgid "Access to specific features"
 msgstr "Quyền truy cập vào các tính năng cụ thể"
 
-#. js-lingui-id: rkbqAv
-#: src/modules/settings/mcp/utils/mcpSetup.ts
-#~ msgid "Access your Twenty workspace through MCP"
-#~ msgstr "Truy cập không gian làm việc Twenty của bạn qua MCP"
-
 #. js-lingui-id: cfiaGQ
 #: src/modules/settings/mcp/utils/mcpSetup.ts
 msgid "Access your Wilenny workspace through MCP"
@@ -2243,6 +2350,7 @@ msgstr "Đang kích hoạt..."
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
 #: src/modules/settings/billing/components/SettingsBillingSubscriptionInfo.tsx
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectValidationRulesSection.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysTableRow.tsx
 #: src/modules/settings/domains/components/SettingsWorkspaceDomainCard.tsx
 #: src/modules/workflow/workflow-diagram/utils/getWorkflowVersionStatusTagProps.ts
 #: src/pages/settings/applications/tabs/SettingsApplicationTimelineActivityTypeSettingsTab.tsx
@@ -2896,36 +3004,6 @@ msgstr "Thêm tab"
 msgid "Add teammates"
 msgstr "Thêm đồng đội"
 
-#. js-lingui-id: FKGcEL
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty MCP server as a remote context server in Zed."
-#~ msgstr "Thêm máy chủ Twenty MCP làm máy chủ ngữ cảnh từ xa trong Zed."
-
-#. js-lingui-id: iA2nHX
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty MCP server from Augment Code settings."
-#~ msgstr "Thêm máy chủ Twenty MCP trong phần cài đặt Augment Code."
-
-#. js-lingui-id: l+NzAk
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty MCP server from Raycast's MCP commands or settings."
-#~ msgstr "Thêm máy chủ Twenty MCP từ lệnh hoặc cài đặt MCP của Raycast."
-
-#. js-lingui-id: j6G/yI
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty MCP server in Gemini CLI settings."
-#~ msgstr "Thêm máy chủ Twenty MCP trong phần cài đặt Gemini CLI."
-
-#. js-lingui-id: /OyhlM
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty MCP server to your LibreChat configuration file."
-#~ msgstr "Thêm máy chủ Twenty MCP vào tệp cấu hình LibreChat của bạn."
-
-#. js-lingui-id: K0DXoj
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add the Twenty remote server with LM Studio's install link."
-#~ msgstr "Thêm máy chủ từ xa Twenty bằng đường dẫn cài đặt của LM Studio."
-
 #. js-lingui-id: pJvNJf
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Add the Wilenny MCP server as a remote context server in Zed."
@@ -2955,11 +3033,6 @@ msgstr ""
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Add the Wilenny remote server with LM Studio's install link."
 msgstr ""
-
-#. js-lingui-id: BTFMKE
-#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
-#~ msgid "Add these records at your DNS provider. Twenty checks them automatically."
-#~ msgstr "Thêm các bản ghi này tại nhà cung cấp DNS của bạn. Twenty tự động kiểm tra chúng."
 
 #. js-lingui-id: cr+kUw
 #: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
@@ -2998,11 +3071,6 @@ msgstr "Thêm chủ đề"
 msgid "Add trigger"
 msgstr "Thêm trình kích hoạt"
 
-#. js-lingui-id: 4D/zWv
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Add Twenty as a Streamable HTTP extension in Goose."
-#~ msgstr "Thêm Twenty làm tiện ích mở rộng Streamable HTTP trong Goose."
-
 #. js-lingui-id: XnwceV
 #: src/pages/settings/applications/components/SettingsApplicationRegistrationRedirectURIsInput.tsx
 msgid "Add URI"
@@ -3037,6 +3105,7 @@ msgid "Add widget above"
 msgstr "Thêm tiện ích ở trên"
 
 #. js-lingui-id: kMd29S
+#. placeholder {0}: widget.title
 #: src/modules/page-layout/widgets/components/RecordPageWidgetInsertionSeparator.tsx
 msgid "Add widget above {0}"
 msgstr "Thêm tiện ích phía trên {0}"
@@ -3459,6 +3528,7 @@ msgid "AI credits"
 msgstr "Tín dụng AI"
 
 #. js-lingui-id: leS03Y
+#. placeholder {0}: userCreditsUsage.daysUntilReset
 #: src/modules/ai-chat/messages/components/AiChatUserCreditsExhaustedMessage.tsx
 msgid "AI credits renew in {0, plural, one {# day} other {# days}}."
 msgstr "Tín dụng AI sẽ được gia hạn sau {0, plural, other {# ngày}}."
@@ -4026,6 +4096,11 @@ msgstr "Đã có trong phần này"
 msgid "Also available anywhere in the app from the command menu ({commandMenuShortcut}) or with {logConsoleShortcut}."
 msgstr "Cũng có sẵn ở mọi nơi trong ứng dụng từ menu lệnh ({commandMenuShortcut}) hoặc bằng {logConsoleShortcut}."
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.moveHint"
+msgstr ""
+
 #. js-lingui-id: u/DP73
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
 msgid "Alt text"
@@ -4223,6 +4298,7 @@ msgid "Answers"
 msgstr "Câu trả lời"
 
 #. js-lingui-id: 9BhGWn
+#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/object-record/advanced-filter/components/AdvancedFilterCompositeSubFieldSelectMenu.tsx
 msgid "Any {0} field"
 msgstr "Bất kỳ trường {0} nào"
@@ -4278,6 +4354,11 @@ msgstr "Khóa API"
 msgid "API key configured"
 msgstr "Khóa API đã được cấu hình"
 
+#. js-lingui-id: 7U7CcX
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "API key copied to clipboard"
+msgstr ""
+
 #. js-lingui-id: r+NRG6
 #: src/modules/settings/developers/components/ApiKeyInput.tsx
 msgid "API Key copied to clipboard"
@@ -4292,6 +4373,11 @@ msgstr "Khóa API là bắt buộc"
 #: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
 msgid "API key name cannot be empty"
 msgstr "Tên Khóa API không thể để trống"
+
+#. js-lingui-id: Rt2Sd+
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "API key revoked. It no longer works."
+msgstr ""
 
 #. js-lingui-id: Widx6n
 #: src/modules/settings/roles/components/SettingsRolesList.tsx
@@ -4450,6 +4536,7 @@ msgid "Appearance"
 msgstr "Giao diện"
 
 #. js-lingui-id: YhZuwP
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/settings/data-model/object-details/components/SettingsObjectFieldItemTableRow.tsx
 msgid "Appears filled in fewer than 5% of {0}. Fields that stay empty can be deactivated."
 msgstr "Được điền trong ít hơn 5% của {0}. Các trường vẫn để trống có thể được vô hiệu hóa."
@@ -4538,11 +4625,6 @@ msgstr "biến ứng dụng"
 #: src/pages/settings/logic-functions/SettingsLogicFunctionDetail.tsx
 msgid "Applications"
 msgstr "Ứng dụng"
-
-#. js-lingui-id: q7rlQw
-#: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
-#~ msgid "Applications below have not been reviewed by Twenty. Use at your own risk."
-#~ msgstr "Các ứng dụng bên dưới chưa được Twenty xem xét. Tự chịu rủi ro khi sử dụng."
 
 #. js-lingui-id: 9nyg1k
 #: src/pages/settings/applications/tabs/SettingsApplicationsAvailableTab.tsx
@@ -4734,11 +4816,13 @@ msgid "Are you sure you want to delete this tool? This action cannot be undone."
 msgstr "Bạn có chắc chắn muốn xóa công cụ này không? Hành động này không thể hoàn tác."
 
 #. js-lingui-id: EySr+c
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy these {0}? They won't be recoverable anymore."
 msgstr "Bạn có chắc chắn muốn hủy bỏ các {0} này không? Chúng sẽ không thể khôi phục được nữa."
 
 #. js-lingui-id: GfgNgF
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/DestroyRecordsCommand.tsx
 msgid "Are you sure you want to destroy this {0}? It cannot be recovered anymore."
 msgstr "Bạn có chắc chắn muốn hủy bỏ {0} này không? Nó sẽ không thể khôi phục được nữa."
@@ -4749,11 +4833,13 @@ msgid "Are you sure you want to reset this variable?"
 msgstr "Bạn có chắc chắn muốn đặt lại biến này không?"
 
 #. js-lingui-id: RzJL8J
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore these {0}?"
 msgstr "Bạn có chắc chắn muốn khôi phục các {0} này không?"
 
 #. js-lingui-id: XTKWxO
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/command-menu-item/engine-command/record/components/RestoreRecordsCommand.tsx
 msgid "Are you sure you want to restore this {0}?"
 msgstr "Bạn có chắc chắn muốn khôi phục {0} này không?"
@@ -5052,6 +5138,7 @@ msgid "at {minuteNumStr} minutes past the hour"
 msgstr "vào {minuteNumStr} phút qua giờ"
 
 #. js-lingui-id: FNAAlz
+#. placeholder {0}: lastTime ?? ''
 #: src/utils/cron-to-human/descriptors/getHoursDescription.ts
 msgid "at {remainingTimes} and {0}"
 msgstr "vào lúc {remainingTimes} và {0}"
@@ -5108,6 +5195,7 @@ msgid "at minutes {firstValue} and {secondValue}"
 msgstr "vào lúc {firstValue} và {secondValue}"
 
 #. js-lingui-id: VgeWVl
+#. placeholder {0}: lastValue ?? ''
 #: src/utils/cron-to-human/descriptors/getMinutesDescription.ts
 msgid "at minutes {remainingValues} and {0}"
 msgstr "vào phút {remainingValues} và {0}"
@@ -5354,11 +5442,6 @@ msgstr "Tự động tạo bản ghi Người khi nhận hoặc gửi email"
 #: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationGeneralSwitches.tsx
 msgid "Automatically install this app on every newly created workspace"
 msgstr "Tự động cài đặt ứng dụng này trên mọi không gian làm việc mới được tạo"
-
-#. js-lingui-id: MHsVk5
-#: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
-#~ msgid "Automatically selected by Twenty for this mode."
-#~ msgstr "Được Twenty tự động chọn cho chế độ này."
 
 #. js-lingui-id: Fyhx0t
 #: src/pages/settings/ai/components/SettingsAiModelTiersPreview.tsx
@@ -5700,11 +5783,6 @@ msgstr "Khoảng thời gian thanh toán"
 msgid "Billing period"
 msgstr "Chu kỳ thanh toán"
 
-#. js-lingui-id: xF/NXI
-#: src/modules/settings/billing/hooks/useBillingPortalSession.ts
-#~ msgid "Billing portal session error. Please retry or contact Twenty team"
-#~ msgstr "Lỗi phiên cổng thanh toán. Vui lòng thử lại hoặc liên hệ nhóm Twenty"
-
 #. js-lingui-id: 2rwsKK
 #: src/modules/settings/billing/hooks/useBillingPortalSession.ts
 msgid "Billing portal session error. Please retry or contact Wilenny team"
@@ -5731,6 +5809,7 @@ msgid "Block link copied"
 msgstr ""
 
 #. js-lingui-id: 0yXkwb
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Block of code"
 msgstr "Khối mã"
@@ -5742,6 +5821,7 @@ msgstr "Chặn các bản ghi vi phạm quy tắc của bạn, chẳng hạn nh�
 
 #. js-lingui-id: 3Swn2q
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/side-panel/hooks/useOpenEmailBlockStyleInSidePanel.ts
 msgid "Block style"
 msgstr "Kiểu khối"
 
@@ -5989,7 +6069,12 @@ msgid "Bullet list"
 msgstr "Danh sách dấu đầu dòng"
 
 #. js-lingui-id: s1c0ja
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Bullet List"
 msgstr ""
 
@@ -6030,11 +6115,6 @@ msgstr "bởi {author}"
 #: src/modules/settings/applications/components/SettingsApplicationAboutSidebar.tsx
 msgid "by {trimmedAuthor}"
 msgstr "bởi {trimmedAuthor}"
-
-#. js-lingui-id: gynnGv
-#: src/modules/auth/sign-in-up/components/FooterNote.tsx
-#~ msgid "By using Twenty, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-#~ msgstr "Khi sử dụng Twenty, bạn đồng ý với <0>Điều khoản dịch vụ</0> và <1>Chính sách quyền riêng tư</1>."
 
 #. js-lingui-id: xHdVwT
 #: src/modules/auth/sign-in-up/components/FooterNote.tsx
@@ -6122,6 +6202,11 @@ msgstr "Tên người dùng CalDAV"
 #: src/modules/settings/accounts/components/SettingsAccountsConnectionForm.tsx
 msgid "caldav.example.com"
 msgstr "caldav.example.com"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewCalendar"
+msgstr ""
 
 #. js-lingui-id: AjVXBS
 #: src/modules/activities/calendar/components/CalendarEventComposerFields.tsx
@@ -6294,6 +6379,16 @@ msgstr "Chiến dịch được lên lịch vào {sendTime}"
 msgid "Campaign unscheduled and back in your drafts"
 msgstr "Đã hủy lịch chiến dịch và đưa lại vào bản nháp của bạn"
 
+#. js-lingui-id: xAioll
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Can read and write data and change sensitive settings. Use with care."
+msgstr ""
+
+#. js-lingui-id: H4+9ci
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Can read and write data, but cannot change settings."
+msgstr ""
+
 #. js-lingui-id: AnhtKd
 #: src/modules/settings/roles/role-permissions/field-permissions/utils/getReadOnlyFieldLockedReason.ts
 msgid "Can't be edited"
@@ -6330,15 +6425,46 @@ msgstr "Không thể xem"
 msgid "Canada"
 msgstr "Ca-na-đa"
 
+#. js-lingui-id: dEgA5A
+#: src/modules/ai-chat/tool-calls/components/AiChatApprovalConfirmation.tsx
+#: src/modules/applications/components/AuthorizeActionButtons.tsx
+#: src/modules/media-access/components/MediaAccessSessionRow.tsx
+#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
+#: src/modules/object-record/record-update-multiple/components/UpdateMultipleRecordsFooter.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceBillingArrangementModal.tsx
+#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantModal.tsx
+#: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceUsageLimitModal.tsx
+#: src/modules/settings/billing/components/AddCreditCardModal.tsx
+#: src/modules/settings/billing/components/internal/ResourceCreditPackagePickerModal.tsx
+#: src/modules/settings/billing/components/UpdatePaymentMethodModal.tsx
+#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
+#: src/modules/settings/components/SaveAndCancelButtons/CancelButton.tsx
+#: src/modules/settings/config-variables/components/ConfigVariableEdit.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+#: src/modules/settings/profile/components/EmailField.tsx
+#: src/modules/side-panel/pages/add-to-message-list/components/SidePanelAddToMessageListPage.tsx
+#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnForm.tsx
+#: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
+#: src/modules/side-panel/pages/send-campaign/components/SendCampaignForm.tsx
+#: src/modules/spreadsheet-import/provider/components/SpreadsheetImport.tsx
+#: src/modules/spreadsheet-import/steps/components/ImportDataStep.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
+#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/MatchColumnsStep.tsx
+#: src/modules/spreadsheet-import/steps/components/ValidationStep/ValidationStep.tsx
+#: src/modules/ui/feedback/toast/components/__tests__/AppToaster.test.tsx
+#: src/modules/ui/feedback/toast/utils/getLocalizedToastProps.ts
+#: src/modules/ui/layout/dialog/components/ConfirmationDialog.tsx
+#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.removeConfirmCancel"
 msgstr ""
-
-#. js-lingui-id: dEgA5A
-#: src/modules/pages/components/PageHeaderMenu.tsx
-msgid "Cancel"
-msgstr "Hủy bỏ"
 
 #. js-lingui-id: C4uQHu
 #: src/modules/command-menu-item/engine-command/record/single-record/message-campaign/components/CancelMessageCampaignSingleRecordCommand.tsx
@@ -6579,6 +6705,12 @@ msgstr "Điều khiển ô"
 msgid "Change"
 msgstr "Đổi"
 
+#. js-lingui-id: YS/3SL
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "Change API key level"
+msgstr ""
+
 #. js-lingui-id: VyTYmS
 #: src/modules/object-core/agents/components/CoreAgentAvatarPicker.tsx
 msgid "Change avatar"
@@ -6599,6 +6731,11 @@ msgstr ""
 #: src/modules/auth/sign-in-up/components/EmailVerificationSent.tsx
 msgid "Change email"
 msgstr "Thay đổi địa chỉ email"
+
+#. js-lingui-id: R/gBap
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Change level"
+msgstr ""
 
 #. js-lingui-id: qTyVHs
 #: src/modules/workflow/workflow-diagram/workflow-nodes/components/WorkflowDiagramStepNodeOptionsDropdown.tsx
@@ -6678,11 +6815,6 @@ msgstr "Nhật ký thay đổi"
 #: src/modules/log-console/constants/LogConsoleRecordChangeColumns.tsx
 msgid "Changes"
 msgstr "Thay đổi"
-
-#. js-lingui-id: OhVo1W
-#: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
-#~ msgid "Changes saved. Reload open Twenty tabs to apply the updated permissions. Reloading ends active calls and recordings."
-#~ msgstr "Đã lưu thay đổi. Tải lại các tab Twenty đang mở để áp dụng các quyền đã cập nhật. Việc tải lại sẽ kết thúc các cuộc gọi và bản ghi đang hoạt động."
 
 #. js-lingui-id: kJlQ4o
 #: src/modules/settings/applications/components/SettingsApplicationIframeMediaPermissionsSection.tsx
@@ -6827,7 +6959,11 @@ msgid "Check again"
 msgstr "Kiểm tra lại"
 
 #. js-lingui-id: 10GIoH
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Check List"
 msgstr "Danh sách kiểm tra"
 
@@ -6890,12 +7026,6 @@ msgstr "Chỉ được kiểm tra khi bản ghi chứa quy tắc này được l
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
 msgid "Checking calendar availability…"
 msgstr "Đang kiểm tra tình trạng rảnh của lịch…"
-
-#. js-lingui-id: SxwQE8
-#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
-#: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
-#~ msgid "Checkout session error. Please retry or contact Twenty team"
-#~ msgstr "Lỗi phiên thanh toán. Vui lòng thử lại hoặc liên hệ nhóm Twenty"
 
 #. js-lingui-id: 5gUwic
 #: src/modules/settings/billing/hooks/useHandleCheckoutSession.ts
@@ -7089,6 +7219,13 @@ msgstr "Chọn định dạng dùng để hiển thị giá trị ngày"
 msgid "Choose values"
 msgstr "Chọn các giá trị"
 
+#. js-lingui-id: h1piPD
+#. placeholder {0}: apiKey.name
+#. placeholder {1}: apiKey.keyPrefix
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "Choose what “{0}” ({1}…) can do. A key can never do more than its owner."
+msgstr ""
+
 #. js-lingui-id: CiPJbh
 #: src/modules/settings/data-model/fields/forms/utils/getSettingsDataModelFieldOnClickActionDescription.ts
 msgid "Choose what happens when you click a link"
@@ -7103,11 +7240,6 @@ msgstr "Chọn điều gì sẽ xảy ra khi bạn nhấp vào một số điệ
 #: src/modules/settings/data-model/fields/forms/utils/getSettingsDataModelFieldOnClickActionDescription.ts
 msgid "Choose what happens when you click an email"
 msgstr "Chọn điều gì sẽ xảy ra khi bạn nhấp vào một địa chỉ email"
-
-#. js-lingui-id: XDg9PA
-#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-#~ msgid "Choose what Twenty can access to support you and improve the product."
-#~ msgstr "Chọn những gì Twenty có thể truy cập để hỗ trợ bạn và cải thiện sản phẩm."
 
 #. js-lingui-id: neKTpU
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
@@ -7506,7 +7638,11 @@ msgid "Code - Logic Function"
 msgstr "Mã - Hàm logic"
 
 #. js-lingui-id: N2eHWq
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Code Block"
 msgstr "Khối mã"
 
@@ -7531,6 +7667,7 @@ msgid "Code Interpreter"
 msgstr "Trình thông dịch mã"
 
 #. js-lingui-id: IxHJmF
+#. placeholder {0}: beautifyExactDateTime(pendingRecoveryCodeExpiresAt)
 #: src/modules/settings/members/components/MemberTwoFactorAuthenticationRecoverySection.tsx
 msgid "Code pending until {0}"
 msgstr "Mã đang chờ đến {0}"
@@ -7656,8 +7793,18 @@ msgstr "Tùy chọn cột"
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
 #: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "columns"
 msgstr "cột"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "page.columns"
+msgstr ""
 
 #. js-lingui-id: jEu4bB
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
@@ -7697,6 +7844,7 @@ msgid "Command Menu"
 msgstr "Menu lệnh"
 
 #. js-lingui-id: rCuQyC
+#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/side-panel/components/SidePanelToggleButton.tsx
 msgid "Command menu | {0}"
 msgstr "Menu lệnh | {0}"
@@ -8065,16 +8213,6 @@ msgstr "Cấu hình máy chủ MCP từ xa thông qua cài đặt agent của Wa
 msgid "Configure the remote server in Amazon Q Developer's MCP settings."
 msgstr "Cấu hình máy chủ từ xa trong phần cài đặt MCP của Amazon Q Developer."
 
-#. js-lingui-id: g1/8jH
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Configure the Twenty MCP server manually in Cascade."
-#~ msgstr "Cấu hình thủ công máy chủ MCP của Twenty trong Cascade."
-
-#. js-lingui-id: XiyvRh
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Configure the Twenty MCP server manually in Cline."
-#~ msgstr "Cấu hình thủ công máy chủ MCP của Twenty trong Cline."
-
 #. js-lingui-id: o3wYMf
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Configure the Wilenny MCP server manually in Cascade."
@@ -8270,6 +8408,8 @@ msgid "Connect via IMAP/SMTP"
 msgstr "Kết nối qua IMAP/SMTP"
 
 #. js-lingui-id: LqKH42
+#. placeholder {0}: connectionProvider.displayName
+#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect with {0}"
@@ -8298,11 +8438,13 @@ msgid "Connect your email and calendar to see your entire network instantly. Tak
 msgstr "Kết nối email và lịch của bạn để xem toàn bộ mạng lưới của bạn ngay lập tức. Chỉ mất 30 giây."
 
 #. js-lingui-id: fF56Ez
+#. placeholder {0}: provider.displayName
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesConnectionsTab.tsx
 msgid "Connect your own {0} account for this app to use on your behalf."
 msgstr "Kết nối tài khoản {0} của riêng bạn để ứng dụng này sử dụng thay mặt bạn."
 
 #. js-lingui-id: Y1cA8P
+#. placeholder {0}: connectionProvider.displayName
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerConnectionsSection.tsx
 msgid "Connect your own {0} account for this server to use on your behalf."
 msgstr "Kết nối tài khoản {0} của riêng bạn với máy chủ này để sử dụng thay mặt bạn."
@@ -8591,6 +8733,7 @@ msgstr "Bánh quy"
 #. js-lingui-id: 6V3Ea3
 #: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Copied"
 msgstr ""
 
@@ -8622,6 +8765,7 @@ msgstr "Sao chép lời nhắc thiết lập Cloudflare cho công cụ lập tr�
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
 #: src/modules/pages/components/PageSelectionBar.tsx
 #: src/modules/settings/developers/components/ApiKeyInput.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoOidcForm.tsx
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
@@ -8683,6 +8827,11 @@ msgstr ""
 msgid "Copy email"
 msgstr "Sao chép email"
 
+#. js-lingui-id: oXAYxT
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "Copy it now and save it somewhere safe. You will not see it again."
+msgstr ""
+
 #. js-lingui-id: 4jdeR0
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
 msgid "Copy key ID"
@@ -8690,6 +8839,8 @@ msgstr "Sao chép ID khóa"
 
 #. js-lingui-id: y1eoq1
 #: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/side-panel/pages/share-record/components/SidePanelShareRecordContent.tsx
+#: src/modules/workspace/components/WorkspaceInviteLink.tsx
 msgid "Copy link"
 msgstr "Sao chép liên kết"
 
@@ -8697,6 +8848,11 @@ msgstr "Sao chép liên kết"
 #: src/modules/command-menu-item/display/hooks/useCommandMenuAppActions.ts
 msgid "Copy link to page"
 msgstr "Sao chép liên kết đến trang"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.copyViewLink"
+msgstr ""
 
 #. js-lingui-id: eZ5HO9
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownDefaultView.tsx
@@ -9038,24 +9194,19 @@ msgstr "Không thể tải các trang"
 msgid "database.error"
 msgstr ""
 
-#. js-lingui-id: C32n0M
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "Couldn’t load the database"
-msgstr ""
-
 #. js-lingui-id: kjbTwZ
 #: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemEditController.ts
 msgid "Couldn't remove favorite"
 msgstr "Không thể xóa khỏi mục yêu thích"
 
 #. js-lingui-explicit-id
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "database.saveError"
+#: src/modules/pages/components/PageSaveStatus.tsx
+msgid "database.saveFailed"
 msgstr ""
 
-#. js-lingui-id: Dl1e2c
-#: src/modules/pages/components/PageSaveStatus.tsx
-msgid "Couldn’t save"
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saveError"
 msgstr ""
 
 #. js-lingui-id: WSmI/y
@@ -9086,11 +9237,6 @@ msgstr "Số lượng tất cả"
 #: src/modules/workflow/workflow-steps/workflow-actions/pick-record-action/components/WorkflowEditActionPickRecord.tsx
 msgid "Count by"
 msgstr "Đếm theo"
-
-#. js-lingui-id: EEqRLn
-#: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
-#~ msgid "Count clicks by routing campaign links through Twenty before the original page."
-#~ msgstr "Đếm lượt nhấp bằng cách định tuyến các liên kết chiến dịch qua Twenty trước khi đến trang gốc."
 
 #. js-lingui-id: 30dWYz
 #: src/modules/settings/workspace/components/ClickTrackingSwitch.tsx
@@ -9179,6 +9325,7 @@ msgid "Create"
 msgstr "Tạo"
 
 #. js-lingui-id: b9XOHo
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordCreationFormProvider.tsx
 #: src/modules/side-panel/hooks/useOpenRecordCreationFormSettingsInSidePanel.ts
 #: src/modules/side-panel/pages/record-creation-form/components/SidePanelRecordCreationFormPage.tsx
@@ -9201,6 +9348,7 @@ msgid "Create {selectedCount}"
 msgstr "Tạo {selectedCount}"
 
 #. js-lingui-id: jmGqEp
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/validation-rules/components/SettingsValidationRulePreview.tsx
 msgid "Create a few {0} to preview this rule on real records."
 msgstr "Tạo một vài {0} để xem trước quy tắc này trên các bản ghi thực."
@@ -9305,6 +9453,9 @@ msgid "Create another"
 msgstr "Tạo một bản ghi khác"
 
 #. js-lingui-id: uXGLuq
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/pages/settings/developers/SettingsDevelopers.tsx
 msgid "Create API key"
 msgstr "Tạo khóa API"
@@ -9346,6 +9497,11 @@ msgstr "Tạo trường ngày"
 msgid "Create event"
 msgstr "Tạo sự kiện"
 
+#. js-lingui-id: NkXL2X
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "Create key"
+msgstr ""
+
 #. js-lingui-id: vY2Gfm
 #: src/modules/views/view-picker/components/ViewPickerCreateButton.tsx
 msgid "Create new view"
@@ -9355,6 +9511,11 @@ msgstr "Tạo chế độ xem mới"
 #: src/modules/activities/hooks/useCreateActivityRelatedRecordAction.ts
 msgid "Create note"
 msgstr "Tạo ghi chú"
+
+#. js-lingui-id: zXBJew
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Create one, copy it once, and give it to the program that needs it. A key starts read-only (Level 1) and never has more power than you."
+msgstr ""
 
 #. js-lingui-id: 61qV4l
 #: src/modules/workflow/workflow-steps/workflow-actions/constants/actions/UpsertRecordAction.ts
@@ -9462,6 +9623,7 @@ msgstr "Tạo, chỉnh sửa và xóa chế độ xem không gian làm việc"
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceContent.tsx
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 #: src/modules/settings/components/SettingsDatabaseEventsForm.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/pages/settings/admin-panel/SettingsAdminUserDetail.tsx
 #: src/pages/settings/applications/SettingsApplicationConnectionDetail.tsx
 #: src/pages/settings/applications/tabs/SettingsApplicationCommandMenuItemSettingsTab.tsx
@@ -9491,6 +9653,7 @@ msgid "Created object <0>{subscriptionsLabel}</0>"
 msgstr "Đã tạo đối tượng <0>{subscriptionsLabel}</0>"
 
 #. js-lingui-id: t3sqJR
+#. placeholder {0}: beautifyExactDateTime(signingKey.createdAt)
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
 msgid "Created on {0}"
 msgstr "Được tạo vào {0}"
@@ -9968,16 +10131,21 @@ msgid "Custom Providers"
 msgstr "Các nhà cung cấp tùy chỉnh"
 
 #. js-lingui-id: 79QPp0
+#. placeholder {0}: access.seatThreshold
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. Above that, an Organization plan is required."
 msgstr "Các nhà cung cấp tùy chỉnh được miễn phí cho tổ chức có tối đa {0} chỗ. Vượt quá số đó, cần có gói Tổ chức."
 
 #. js-lingui-id: dDp+uz
+#. placeholder {0}: access.seatThreshold
+#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary for organizations of up to {0} seats. This instance has {1} seats, so an Organization plan is required."
 msgstr "Các nhà cung cấp tùy chỉnh được miễn phí cho tổ chức có tối đa {0} chỗ. Phiên bản này có {1} chỗ, vì vậy cần có gói Tổ chức."
 
 #. js-lingui-id: FjmF6O
+#. placeholder {0}: access.seatThreshold
+#. placeholder {1}: access.seatCount
 #: src/modules/settings/admin-panel/ai/hooks/useCustomAiProviderAccess.ts
 msgid "Custom providers are complimentary up to {0} seats. This instance has {1}. Upgrade to add more."
 msgstr "Các nhà cung cấp tùy chỉnh được miễn phí cho tối đa {0} chỗ. Phiên bản này có {1}. Nâng cấp để thêm chỗ."
@@ -10331,21 +10499,18 @@ msgstr "Khu vực lưu trữ dữ liệu"
 msgid "Data type"
 msgstr "Loại dữ liệu"
 
-#. js-lingui-id: H8LVZq
-#: src/modules/pages/constants/pageSlashCommands.ts
-msgid "database"
-msgstr ""
+#. js-lingui-id: JY5Oyv
+#: src/modules/settings/admin-panel/config-variables/constants/ConfigVariableSourceOptions.ts
+msgid "Database"
+msgstr "Cơ sở dữ liệu"
 
 #. js-lingui-explicit-id
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.title"
 msgstr ""
-
-#. js-lingui-id: JY5Oyv
-#: src/modules/pages/components/PageBlockInsertMenu.tsx
-#: src/modules/pages/constants/pageSlashCommands.ts
-msgid "Database"
-msgstr "Cơ sở dữ liệu"
 
 #. js-lingui-id: GEMJqo
 #: src/modules/settings/admin-panel/config-variables/components/ConfigVariableHelpText.tsx
@@ -10666,24 +10831,82 @@ msgid "delete"
 msgstr "xóa"
 
 #. js-lingui-id: cnGeoo
+#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
+#: src/modules/activities/files/components/AttachmentDropdown.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterOptionsDropdown.tsx
+#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
+#: src/modules/object-core/agents/constants/CoreAgentRecordAccessLevels.ts
+#: src/modules/object-record/record-field-list/record-detail-section/relation/components/RecordDetailRelationRecordsListItem.tsx
+#: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldMenuItem.tsx
+#: src/modules/page-layout/widgets/fields/components/FieldsConfigurationGroupDropdown.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/settings/admin-panel/health-status/components/SettingsAdminDeleteJobsConfirmationModal.tsx
+#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
+#: src/modules/settings/billing/components/SettingsBillingLimitEditForm.tsx
+#: src/modules/settings/data-model/object-details/components/SettingsObjectFieldDisabledActionDropdown.tsx
+#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
+#: src/modules/settings/data-model/object-details/components/tabs/ObjectSettings.tsx
+#: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectIndexesSection.tsx
+#: src/modules/settings/data-model/objects/components/SettingsObjectInactiveMenuDropDown.tsx
+#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
+#: src/modules/settings/developers/components/SettingsDevelopersWebhookForm.tsx
+#: src/modules/settings/domains/components/SettingPublicDomain.tsx
+#: src/modules/settings/domains/components/SettingPublicDomainRowDropdownMenu.tsx
+#: src/modules/settings/domains/components/SettingsCustomDomain.tsx
+#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
+#: src/modules/settings/mcp-servers/components/SettingsMcpServerDangerZone.tsx
+#: src/modules/settings/roles/role-permissions/object-overrides/constants/SettingsRoleObjectPermissionIconConfig.ts
+#: src/modules/settings/security/components/approvedAccessDomains/SettingsSecurityApprovedAccessDomainRowDropdownMenu.tsx
+#: src/modules/settings/security/components/sso/SettingsSecuritySsoRowDropdownMenu.tsx
+#: src/modules/side-panel/pages/email-block-settings/components/SidePanelEmailBlockSettingsPage.tsx
+#: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableSettingsSortsContent.tsx
+#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
+#: src/modules/side-panel/pages/page-layout/components/SingleWidgetTabSettingsContent.tsx
+#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
+#: src/modules/validation-rules/components/SettingsValidationRuleEditForm.tsx
+#: src/modules/views/view-picker/components/ViewPickerCreateButton.tsx
+#: src/modules/views/view-picker/components/ViewPickerEditButton.tsx
+#: src/modules/views/view-picker/components/ViewPickerOptionDropdown.tsx
+#: src/modules/workflow/workflow-steps/components/WorkflowStepFooter.tsx
+#: src/modules/workflow/workflow-steps/filters/components/WorkflowStepFilterOptionsDropdown.tsx
+#: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowEditActionClassify.tsx
+#: src/modules/workflow/workflow-steps/workflow-actions/find-records-action/components/WorkflowFindRecordsSorts.tsx
+#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
+#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/KeyValuePairInput.tsx
+#: src/pages/settings/admin-panel/SettingsAdminApplicationRegistrationDangerZone.tsx
+#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
+#: src/pages/settings/ai/components/SettingsSkillDangerZone.tsx
+#: src/pages/settings/ai/components/SettingsSkillInactiveMenuDropDown.tsx
+#: src/pages/settings/ai/SettingsToolDetail.tsx
+#: src/pages/settings/ai/SettingsToolDetail.tsx
+#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
+#: src/pages/settings/communications/SettingsWorkspaceCommunicationGroupChannelDetail.tsx
+#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
+#: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
+#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
+#: src/pages/settings/data-model/SettingsObjectFieldEdit.tsx
+#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
+#: src/pages/settings/developers/api-keys/SettingsDevelopersApiKeyDetail.tsx
 msgid "Delete"
 msgstr "Xóa"
 
 #. js-lingui-id: 9XoYNI
+#. placeholder {0}: pageTitle || t`Untitled`
+#. placeholder {0}: pageToDelete.label
+#: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Delete “{0}” and its sub-pages?"
 msgstr ""
 
 #. js-lingui-id: ASTAv6
+#. placeholder {0}: pageToDelete.label
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Delete “{0}”?"
-msgstr ""
-
-#. js-lingui-id: hnMJWu
-#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
-msgid "Delete “{label}” and its sub-pages?"
 msgstr ""
 
 #. js-lingui-id: KocE4m
@@ -10735,6 +10958,11 @@ msgstr "Xóa {selectedCount}"
 #: src/modules/marketplace/utils/getRecordAccessLabel.ts
 msgid "Delete {target}"
 msgstr "Xóa {target}"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.confirmDeleteView"
+msgstr ""
 
 #. js-lingui-id: ZDGm40
 #: src/modules/settings/members/components/MemberInfosTab.tsx
@@ -10823,6 +11051,8 @@ msgstr "Xóa ứng dụng"
 
 #. js-lingui-id: PzfiUQ
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Delete block and its children?"
 msgstr ""
 
@@ -10923,6 +11153,8 @@ msgid "Delete or transfer this app registration"
 msgstr "Xóa hoặc chuyển đăng ký ứng dụng này"
 
 #. js-lingui-id: O1M1zi
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
@@ -11033,6 +11265,11 @@ msgstr "Xóa Phương Thức Xác Thực Hai Yếu Tố"
 #: src/pages/settings/communications/SettingsWorkspaceUnsubscribeTopicDetail.tsx
 msgid "Delete unsubscribe topic"
 msgstr "Xóa chủ đề hủy đăng ký"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.deleteView"
+msgstr ""
 
 #. js-lingui-id: aRG49z
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownCustomView.tsx
@@ -11442,7 +11679,10 @@ msgid "Disabled"
 msgstr "Vô hiệu hóa"
 
 #. js-lingui-id: bzSI52
+#: src/modules/ai-chat/tool-calls/components/AiChatToolCallApprovalEmailCard.tsx
 #: src/modules/pages/components/PageRecoveryBanner.tsx
+#: src/modules/side-panel/pages/compose-calendar-event/components/SidePanelComposeCalendarEventPage.tsx
+#: src/modules/side-panel/pages/compose-email/components/SidePanelComposeEmailPage.tsx
 msgid "Discard"
 msgstr "Hủy bỏ"
 
@@ -11556,7 +11796,12 @@ msgid "divider"
 msgstr "đường phân cách"
 
 #. js-lingui-id: R8AthW
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Divider"
 msgstr "Đường phân cách"
 
@@ -11692,6 +11937,7 @@ msgstr "Không nhập các sự kiện được đánh dấu là riêng tư"
 #: src/modules/inbox/constants/InboxThreadPresetFilterLabels.ts
 #: src/modules/object-core/agents/utils/getCoreAgentRunStatusLabelAndColor.ts
 #: src/modules/page-layout/widgets/fields/components/FieldsConfigurationGroupRenameInput.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
 #: src/modules/views/utils/getViewPresetFilterLabel.ts
 msgid "Done"
@@ -11868,6 +12114,11 @@ msgstr "Thả các trường vào đây"
 msgid "Drop file here..."
 msgstr "Thả tệp vào đây..."
 
+#. js-lingui-id: vxKDBy
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+msgid "Drop here to move to top level"
+msgstr ""
+
 #. js-lingui-id: 3DHZvz
 #: src/modules/getting-started/components/GettingStartedImportAction.tsx
 msgid "Drop to start your import"
@@ -11880,6 +12131,9 @@ msgstr "Thả tệp CSV hoặc Excel của bạn từ bất kỳ công cụ nào
 
 #. js-lingui-id: euc6Ns
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/side-panel/pages/page-layout/components/RegularTabSettingsContent.tsx
 msgid "Duplicate"
 msgstr ""
 
@@ -12207,6 +12461,7 @@ msgid "Edit payment method, see your invoices and more"
 msgstr "Chỉnh sửa phương pháp thanh toán, xem hóa đơn của bạn và nhiều hơn nữa"
 
 #. js-lingui-id: bQBJjz
+#. placeholder {0}: pinnedTab.title
 #: src/modules/page-layout/components/PageLayoutRecordIdentifierBar.tsx
 msgid "Edit pinned tab: {0}"
 msgstr "Chỉnh sửa tab đã ghim: {0}"
@@ -12854,6 +13109,11 @@ msgstr "Nhập một đối tượng JSON"
 msgid "Enter a JSON value"
 msgstr "Nhập một giá trị JSON"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewNameRequired"
+msgstr ""
+
 #. js-lingui-id: 8Yr1fg
 #: src/pages/settings/ai/components/SettingsAiAssistantNameInput.tsx
 msgid "Enter a name between 1 and {AI_CHAT_ASSISTANT_DISPLAY_NAME_MAX_LENGTH} characters on one line. Square brackets must be paired and cannot be nested."
@@ -13189,11 +13449,13 @@ msgid "entityID is not a valid URL"
 msgstr "entityID không phải là một URL hợp lệ"
 
 #. js-lingui-id: /qwiJU
+#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0}, latest iteration only)"
 msgstr "Bản ghi ({0}, chỉ lần lặp mới nhất)"
 
 #. js-lingui-id: 3aFckQ
+#. placeholder {0}: entries.length
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsEntries.tsx
 msgid "Entries ({0})"
 msgstr "Bản ghi ({0})"
@@ -13367,11 +13629,6 @@ msgstr "Lỗi khi hủy chuyển đổi khoảng thời gian."
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Error while cancelling plan switching."
 msgstr "Lỗi khi hủy chuyển đổi kế hoạch."
-
-#. js-lingui-id: QmR+2U
-#: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
-#~ msgid "Error while ending trial period. Please contact Twenty team."
-#~ msgstr "Lỗi khi kết thúc giai đoạn dùng thử. Vui lòng liên hệ nhóm Twenty."
 
 #. js-lingui-id: h5Bphc
 #: src/modules/settings/billing/hooks/useEndSubscriptionTrialPeriod.ts
@@ -13580,49 +13837,6 @@ msgstr "Mọi nhà cung cấp xử lý dữ liệu của bạn"
 msgid "Every regular object follows the all objects access. Advanced objects have their own access, shown with the filter."
 msgstr "Mọi đối tượng thông thường tuân theo quyền truy cập của tất cả đối tượng. Đối tượng nâng cao có quyền truy cập riêng, được hiển thị bằng bộ lọc."
 
-#. js-lingui-id: SpXUci
-#: src/modules/applications/utils/getStandardApplicationReadme.ts
-#~ msgid ""
-#~ "Every Twenty workspace starts with this app. It defines the shape of your CRM: the core objects, how they relate to each other, and the views and record pages your team works in. Marketplace apps, AI agents and your own customizations all build on top of it.\n"
-#~ "\n"
-#~ "## ✨ What you get\n"
-#~ "\n"
-#~ "- **People & Companies**: your contacts and the accounts they belong to\n"
-#~ "- **Opportunities**: your sales pipeline, stage by stage\n"
-#~ "- **Notes & Tasks**: activity and follow-ups attached to any record\n"
-#~ "- **Emails & Calendar events**: synced from your connected accounts and linked to the right records\n"
-#~ "- **Workflows & Dashboards**: automation and reporting on top of your data\n"
-#~ "\n"
-#~ "## 📌 Good to know\n"
-#~ "\n"
-#~ "- Installed on every workspace and maintained by Twenty\n"
-#~ "- Cannot be uninstalled: the rest of the workspace is built on it\n"
-#~ "- Your own objects, fields and layouts live in the **Custom** app\n"
-#~ "\n"
-#~ "## 💳 Billing\n"
-#~ "\n"
-#~ "**Free**: no credits, no metering."
-#~ msgstr ""
-#~ "Mọi không gian làm việc Twenty đều bắt đầu với ứng dụng này. Ứng dụng này xác định cấu trúc CRM của bạn: các đối tượng cốt lõi, cách chúng liên kết với nhau và các chế độ xem cũng như trang bản ghi mà nhóm của bạn làm việc. Các ứng dụng Marketplace, tác nhân AI và các tùy chỉnh riêng của bạn đều được xây dựng trên nền tảng này.\n"
-#~ "\n"
-#~ "## ✨ Những gì bạn nhận được\n"
-#~ "\n"
-#~ "- **Cá nhân & Công ty**: các liên hệ của bạn và các tài khoản mà họ thuộc về\n"
-#~ "- **Cơ hội**: quy trình bán hàng của bạn, theo từng giai đoạn\n"
-#~ "- **Ghi chú & Nhiệm vụ**: hoạt động và các lần theo dõi được đính kèm với bất kỳ bản ghi nào\n"
-#~ "- **Email & Sự kiện lịch**: được đồng bộ từ các tài khoản đã kết nối của bạn và liên kết với đúng bản ghi\n"
-#~ "- **Quy trình công việc & Bảng điều khiển**: tự động hóa và báo cáo dựa trên dữ liệu của bạn\n"
-#~ "\n"
-#~ "## 📌 Thông tin cần biết\n"
-#~ "\n"
-#~ "- Được cài đặt trên mọi không gian làm việc và do Twenty duy trì\n"
-#~ "- Không thể gỡ cài đặt: phần còn lại của không gian làm việc được xây dựng dựa trên ứng dụng này\n"
-#~ "- Các đối tượng, trường và bố cục riêng của bạn nằm trong ứng dụng **Tùy chỉnh**\n"
-#~ "\n"
-#~ "## 💳 Thanh toán\n"
-#~ "\n"
-#~ "**Miễn phí**: không có credit, không tính phí theo mức sử dụng."
-
 #. js-lingui-id: ZOgimd
 #: src/modules/applications/utils/getStandardApplicationReadme.ts
 msgid ""
@@ -13668,45 +13882,6 @@ msgstr "Mọi người có quyền truy cập vào {objectLabelPlural}"
 #: src/modules/settings/accounts/components/SettingsAccountsMessageVisibilityCard.tsx
 msgid "Everything"
 msgstr "Mọi thứ"
-
-#. js-lingui-id: BnV3Mw
-#: src/modules/applications/utils/getCustomApplicationReadme.ts
-#~ msgid ""
-#~ "Everything you build directly in this workspace lives here. Every object, field, view or automation you add on top of the Standard app is grouped under Custom, so your schema changes, interface changes and workspace-specific logic stay in one place.\n"
-#~ "\n"
-#~ "## ✨ What you get\n"
-#~ "\n"
-#~ "- **Custom objects and fields**: your own data model, next to the standard objects\n"
-#~ "- **Views, navigation items and record layouts**: the screens that shape how your team works\n"
-#~ "- **Logic functions, front components and agents**: automation and extensions specific to this workspace\n"
-#~ "\n"
-#~ "## 📌 Good to know\n"
-#~ "\n"
-#~ "- Created with your workspace and unique to it\n"
-#~ "- Cannot be uninstalled: it holds your workspace's customizations\n"
-#~ "- Customizations you make from the Twenty interface are saved here automatically\n"
-#~ "\n"
-#~ "## 💳 Billing\n"
-#~ "\n"
-#~ "**Free**: no credits, no metering."
-#~ msgstr ""
-#~ "Mọi thứ bạn xây dựng trực tiếp trong không gian làm việc này đều nằm ở đây. Mọi đối tượng, trường, chế độ xem hoặc tự động hóa bạn thêm vào ứng dụng Standard đều được nhóm trong Custom, để các thay đổi về schema, thay đổi giao diện và logic dành riêng cho không gian làm việc của bạn ở cùng một nơi.\n"
-#~ "\n"
-#~ "## ✨ Những gì bạn nhận được\n"
-#~ "\n"
-#~ "- **Đối tượng và trường Custom**: mô hình dữ liệu riêng của bạn, bên cạnh các đối tượng tiêu chuẩn\n"
-#~ "- **Chế độ xem, mục điều hướng và bố cục bản ghi**: các màn hình định hình cách nhóm của bạn làm việc\n"
-#~ "- **Hàm logic, thành phần front và tác nhân**: tự động hóa và phần mở rộng dành riêng cho không gian làm việc này\n"
-#~ "\n"
-#~ "## 📌 Điều cần biết\n"
-#~ "\n"
-#~ "- Được tạo cùng với không gian làm việc của bạn và chỉ dành riêng cho không gian đó\n"
-#~ "- Không thể gỡ cài đặt: đây là nơi chứa các tùy chỉnh của không gian làm việc\n"
-#~ "- Các tùy chỉnh bạn thực hiện từ giao diện Twenty sẽ được tự động lưu ở đây\n"
-#~ "\n"
-#~ "## 💳 Thanh toán\n"
-#~ "\n"
-#~ "**Miễn phí**: không có credit, không đo lường mức sử dụng."
 
 #. js-lingui-id: DMjYRW
 #: src/modules/applications/utils/getCustomApplicationReadme.ts
@@ -14295,6 +14470,8 @@ msgid "Failed to fetch client config"
 msgstr "Không thể tìm nạp cấu hình máy khách"
 
 #. js-lingui-id: MkZ/9G
+#. placeholder {0}: response.status
+#. placeholder {1}: response.statusText
 #: src/modules/client-config/utils/getClientConfig.ts
 msgid "Failed to fetch client config: {0} {1}"
 msgstr "Không thể tìm nạp cấu hình máy khách: {0} {1}"
@@ -14328,6 +14505,7 @@ msgid "Failed to get response"
 msgstr "Không thể lấy được phản hồi"
 
 #. js-lingui-id: HJd0J5
+#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/hooks/useHandleImpersonate.ts
 msgid "Failed to impersonate user. {0}"
 msgstr "Không thể mạo danh người dùng. {0}"
@@ -14370,6 +14548,7 @@ msgid "Failed to load billing plans"
 msgstr "Không thể tải các gói thanh toán"
 
 #. js-lingui-id: mvgFp1
+#. placeholder {0}: error.message
 #: src/modules/front-components/components/FrontComponentRendererContent.tsx
 msgid "Failed to load front component: {0}"
 msgstr "Không thể tải thành phần front-end: {0}"
@@ -14537,6 +14716,7 @@ msgid "Failed to set maintenance mode."
 msgstr "Không thể thiết lập chế độ bảo trì."
 
 #. js-lingui-id: dfZQdQ
+#. placeholder {0}: error.message
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceDataExportSection.tsx
 msgid "Failed to start the export. {0}"
 msgstr "Không thể bắt đầu xuất. {0}"
@@ -14572,6 +14752,7 @@ msgid "Failed to update default model"
 msgstr "Cập nhật mô hình mặc định thất bại"
 
 #. js-lingui-id: 7BaAmr
+#. placeholder {0}: error.message
 #: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
 msgid "Failed to update feature flag. {0}"
 msgstr "Không thể cập nhật cờ tính năng. {0}"
@@ -14650,6 +14831,7 @@ msgid "Failed to upgrade the application."
 msgstr "Không thể nâng cấp ứng dụng."
 
 #. js-lingui-id: cM8q3k
+#. placeholder {0}: file.name
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
 msgid "Failed to upload \"{0}\""
 msgstr "Không thể tải lên \"{0}\""
@@ -14787,6 +14969,7 @@ msgid "Field \"{fieldName}\" not found"
 msgstr "Không tìm thấy trường \"{fieldName}\""
 
 #. js-lingui-id: cdSPqd
+#. placeholder {0}: fieldMetadata.name
 #: src/modules/object-record/graphql/record-gql-fields/utils/generateDepthRecordGqlFieldsFromFields.ts
 msgid "Field {0} is missing, please refresh the page. If the problem persists, please contact support."
 msgstr "Thiếu trường {0}, vui lòng làm mới trang. Nếu sự cố vẫn tiếp diễn, vui lòng liên hệ bộ phận hỗ trợ."
@@ -14802,6 +14985,8 @@ msgid "Field deleted"
 msgstr "Đã xóa trường"
 
 #. js-lingui-id: 24y0Kh
+#. placeholder {0}: fieldValidationDefinition.value
+#. placeholder {1}: fieldValidationDefinition.flags ?? ''
 #: src/modules/spreadsheet-import/utils/dataMutations.ts
 msgid "Field did not match the regex /{0}/{1} "
 msgstr "Trường không khớp với regex /{0}/{1} "
@@ -14992,7 +15177,9 @@ msgid "file"
 msgstr "tập tin"
 
 #. js-lingui-id: J2eKUI
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
 msgid "File"
 msgstr "Tập tin"
 
@@ -15034,6 +15221,7 @@ msgid "File Storage"
 msgstr "Lưu trữ tệp"
 
 #. js-lingui-id: WPiFwT
+#. placeholder {0}: putResponse.status
 #: src/modules/file/utils/putFileToUploadTarget.ts
 msgid "File upload failed ({0})."
 msgstr "Tải tệp lên không thành công ({0})."
@@ -15319,6 +15507,11 @@ msgstr "Dòng chảy"
 msgid "Flower"
 msgstr "Hoa"
 
+#. js-lingui-id: 5If4Uu
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "foldable"
+msgstr ""
+
 #. js-lingui-id: kNqMMd
 #: src/modules/navigation-menu-item/display/folder/hooks/useNavigationMenuItemsByFolder.ts
 #: src/modules/navigation-menu-item/display/folder/utils/getFolderNavigationMenuItemLabel.ts
@@ -15346,17 +15539,13 @@ msgstr "Nhập thư mục/Nhãn"
 msgid "Folders"
 msgstr "Thư mục"
 
-#. js-lingui-id: I7Exsw
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Follow us on X"
-msgstr "Theo dõi chúng tôi trên X"
-
 #. js-lingui-id: 2LsdFn
 #: src/pages/settings/developers/components/SettingsDevelopersLogsSection.tsx
 msgid "Follow what happens in your workspace: record changes, app logs, webhook calls, security events and usage."
 msgstr "Theo dõi những gì xảy ra trong không gian làm việc của bạn: thay đổi bản ghi, nhật ký ứng dụng, lệnh gọi webhook, sự kiện bảo mật và mức sử dụng."
 
 #. js-lingui-id: cG+zzj
+#. placeholder {0}: objectMetadataItem.labelPlural
 #: src/modules/related-record-paths/components/SettingsObjectRelatedRecordPathsSection.tsx
 msgid "Follows {0}"
 msgstr "Tuân theo {0}"
@@ -15365,6 +15554,11 @@ msgstr "Tuân theo {0}"
 #: src/modules/advanced-text-editor/utils/getAdvancedTextEditorTypographySettings.ts
 msgid "Font size"
 msgstr "Cỡ phông chữ"
+
+#. js-lingui-id: 9Do0R3
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "For example: Accounting integration"
+msgstr ""
 
 #. js-lingui-id: JM8DiQ
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowEditActionClassify.tsx
@@ -15390,6 +15584,11 @@ msgstr "Ví dụ: Khách hàng này có giới thiệu dịch vụ dựa trên p
 #: src/modules/settings/roles/components/SettingsRolesDefaultRole.tsx
 msgid "For members who join without a role or lose theirs"
 msgstr "Dành cho các thành viên tham gia mà không có vai trò hoặc mất vai trò của họ"
+
+#. js-lingui-id: wREAGU
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "For security, Wilenny only keeps a fingerprint of this key. If you lose it, revoke it and create a new one."
+msgstr ""
 
 #. js-lingui-id: glx6on
 #: src/modules/auth/sign-in-up/components/SignInUpGlobalScopeForm.tsx
@@ -15570,6 +15769,7 @@ msgid "From"
 msgstr "Từ"
 
 #. js-lingui-id: DHlfWg
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "From {0}, you will be charged {priceLabel}."
 msgstr "Từ {0}, bạn sẽ bị tính phí {priceLabel}."
@@ -15743,6 +15943,11 @@ msgstr "Chức năng"
 msgid "Functions - Settings"
 msgstr "Cài đặt - Chức năng"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewGallery"
+msgstr ""
+
 #. js-lingui-id: arkG3W
 #: src/modules/settings/privacy/components/SettingsPrivacyCompliance.tsx
 msgid "GDPR"
@@ -15885,11 +16090,6 @@ msgstr "Nhận Tổ chức"
 msgid "Get Organization Key"
 msgstr "Nhận khóa Tổ chức"
 
-#. js-lingui-id: tSEBGq
-#: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
-#~ msgid "Get push notifications on this device when you are not looking at Twenty"
-#~ msgstr "Nhận thông báo đẩy trên thiết bị này khi bạn không xem Twenty"
-
 #. js-lingui-id: YdHCSm
 #: src/modules/settings/experience/components/SettingsExperienceNotificationsTab.tsx
 msgid "Get push notifications on this device when you are not looking at Wilenny"
@@ -15935,6 +16135,11 @@ msgstr "GIN (tìm kiếm toàn văn và JSONB)"
 #: src/pages/settings/applications/utils/getClaimErrorContent.ts
 msgid "GitHub authorization failed or was denied. Please connect your GitHub account again."
 msgstr "Việc ủy quyền GitHub không thành công hoặc đã bị từ chối. Vui lòng kết nối lại tài khoản GitHub của bạn."
+
+#. js-lingui-id: n0YXry
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "Give the key a name so you can recognise it later. It starts at Level 1 (read only)."
+msgstr ""
 
 #. js-lingui-id: 2GT3Hf
 #: src/modules/ai/constants/DataResidencyConfig.ts
@@ -16139,6 +16344,7 @@ msgid "grid"
 msgstr "lưới"
 
 #. js-lingui-id: gWA5iK
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Grid of rows and columns"
 msgstr "Lưới gồm các hàng và cột"
@@ -16151,11 +16357,6 @@ msgstr "Lưới gồm các hàng và cột"
 msgid "Group"
 msgstr "Nhóm"
 
-#. js-lingui-explicit-id
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "database.groupBy"
-msgstr ""
-
 #. js-lingui-id: ALoP4W
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownRecordGroupFieldsContent.tsx
 #: src/modules/object-record/object-options-dropdown/components/ObjectOptionsDropdownRecordGroupsContent.tsx
@@ -16166,6 +16367,11 @@ msgstr ""
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Group by"
 msgstr "Nhóm theo"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.groupBy"
+msgstr ""
 
 #. js-lingui-id: tyyaxS
 #: src/modules/side-panel/pages/page-layout/components/SidePanelPageLayoutRecordPageWidgetTypeSelect.tsx
@@ -16346,17 +16552,35 @@ msgid "Heading"
 msgstr "Tiêu đề"
 
 #. js-lingui-id: lXKZGw
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Heading 1"
 msgstr ""
 
 #. js-lingui-id: El7NbA
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Heading 2"
 msgstr ""
 
 #. js-lingui-id: SFN6dN
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Heading 3"
 msgstr ""
 
@@ -16412,19 +16636,29 @@ msgstr "Tình trạng Sức khỏe"
 msgid "Hebrew"
 msgstr "Tiếng Do Thái"
 
+#. js-lingui-id: c3XJ18
+#: src/pages/help/HelpPage.tsx
+msgid "Help"
+msgstr ""
+
+#. js-lingui-id: 6xFnt0
+#: src/pages/help/HelpPage.tsx
+msgid "Help | Wilenny"
+msgstr ""
+
 #. js-lingui-id: CRzGla
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
 msgid "Help center"
 msgstr "Trung tâm trợ giúp"
 
-#. js-lingui-id: GY8MUv
-#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-#~ msgid "Help improve Twenty"
-#~ msgstr "Giúp cải thiện Twenty"
-
 #. js-lingui-id: h2SZ8A
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
 msgid "Help improve Wilenny"
+msgstr ""
+
+#. js-lingui-id: NqwQZR
+#: src/pages/help/HelpPage.tsx
+msgid "Help is coming soon"
 msgstr ""
 
 #. js-lingui-id: tIb8bD
@@ -16470,6 +16704,7 @@ msgid "Hide"
 msgstr ""
 
 #. js-lingui-id: LqWHk1
+#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownVisibleFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Hide {0}"
@@ -16520,6 +16755,7 @@ msgid "Hide for good"
 msgstr "Ẩn vĩnh viễn"
 
 #. js-lingui-id: CbeJV4
+#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Hide group {0}"
 msgstr "Ẩn nhóm {0}"
@@ -16560,14 +16796,10 @@ msgid "Highlight"
 msgstr ""
 
 #. js-lingui-id: xq2p7Z
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Highlighted quotation"
 msgstr "Trích dẫn nổi bật"
-
-#. js-lingui-id: 1ETc0T
-#: src/pages/settings/community/SettingsCommunity.tsx
-#~ msgid "Hire a partner to help you implement and customize Twenty."
-#~ msgstr "Thuê một đối tác để giúp bạn triển khai và tùy chỉnh Twenty."
 
 #. js-lingui-id: 7R0HKj
 #: src/pages/settings/community/SettingsCommunity.tsx
@@ -16914,7 +17146,11 @@ msgid "image"
 msgstr "hình ảnh"
 
 #. js-lingui-id: hG89Ed
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
+#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
+#: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
 msgid "Image"
 msgstr "Hình ảnh"
 
@@ -17085,11 +17321,6 @@ msgstr "Chỉ nhập các thư mục/nhãn đã chọn"
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Import or add the MCP configuration from JetBrains settings."
 msgstr "Nhập hoặc thêm cấu hình MCP từ phần cài đặt JetBrains."
-
-#. js-lingui-id: LHHO6e
-#: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
-#~ msgid "Import the attached files into Twenty. Work out which records they contain and shape the workspace around them: reuse the objects and fields that fit, add the ones that are missing, then create the records and link them together."
-#~ msgstr "Nhập các tệp đính kèm vào Twenty. Xác định xem chúng chứa những bản ghi nào và định hình không gian làm việc dựa trên chúng: sử dụng lại các đối tượng và trường phù hợp, thêm những đối tượng và trường còn thiếu, sau đó tạo các bản ghi và liên kết chúng với nhau."
 
 #. js-lingui-id: ykbzFx
 #: src/modules/getting-started/constants/GettingStartedImportPrompt.ts
@@ -17263,6 +17494,7 @@ msgstr "Các biện pháp kiểm soát bảo mật được kiểm toán độc 
 
 #. js-lingui-id: O5wNUa
 #: src/modules/metadata-error-handler/hooks/useMetadataErrorHandler.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "index"
 msgstr "chỉ mục"
 
@@ -17392,6 +17624,11 @@ msgstr ""
 #. js-lingui-id: +fH/Zw
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandle.tsx
 msgid "Insert block below"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/PageColumns.ts
+msgid "page.columnsInsert"
 msgstr ""
 
 #. js-lingui-id: CoIXZj
@@ -17641,6 +17878,7 @@ msgid "Invalid cron expression: {errorMessage}"
 msgstr "Biểu thức cron không hợp lệ: {errorMessage}"
 
 #. js-lingui-id: L/FNHX
+#. placeholder {0}: parts.length
 #: src/utils/cron-to-human/utils/parseCronExpression.ts
 msgid "Invalid cron expression. Expected 4-6 fields, got {0}"
 msgstr "Biểu thức cron không hợp lệ. Cần 4-6 trường, nhận được {0}"
@@ -17710,6 +17948,7 @@ msgid "Invalid emails: {invalidEmailsList}"
 msgstr "Các email không hợp lệ: {invalidEmailsList}"
 
 #. js-lingui-id: 4D6/HO
+#. placeholder {0}: samlMetadataParsed.reason
 #: src/modules/settings/security/components/sso/SettingsSsoSamlForm.tsx
 msgid "Invalid file: {0}"
 msgstr "Tệp không hợp lệ: {0}"
@@ -17801,6 +18040,7 @@ msgid "Invite as"
 msgstr "Mời với vai trò"
 
 #. js-lingui-id: n+SzcH
+#. placeholder {0}: getRecordShareAccessLevelLabel(value)
 #: src/modules/object-record/record-sharing/components/RecordSharingInvitationAccessPicker.tsx
 msgid "Invite as {0}"
 msgstr "Mời với vai trò {0}"
@@ -18129,11 +18369,6 @@ msgstr "john.doe@example.com"
 msgid "Join {workspaceName} team"
 msgstr "Tham gia nhóm {workspaceName}"
 
-#. js-lingui-id: 31TuIx
-#: src/pages/settings/community/SettingsCommunity.tsx
-msgid "Join our Discord"
-msgstr "Tham gia Discord của chúng tôi"
-
 #. js-lingui-id: cIo6Vk
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
 msgid "Join the community"
@@ -18202,12 +18437,6 @@ msgstr "Tiếp tục theo dõi lượt mở của tôi"
 #: src/modules/settings/unsubscribers/utils/getUnsubscribePageTrackingCopy.ts
 msgid "Keep tracking my opens and clicks"
 msgstr "Tiếp tục theo dõi lượt mở và lượt nhấp của tôi"
-
-#. js-lingui-id: TOIQKe
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-#: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
-#~ msgid "Keep Twenty"
-#~ msgstr "Giữ Twenty"
 
 #. js-lingui-id: PfKYv3
 #: src/modules/getting-started/components/GettingStartedKeepPlanButton.tsx
@@ -18349,6 +18578,7 @@ msgid "Large heading that hides its content"
 msgstr "Tiêu đề lớn ẩn nội dung của nó"
 
 #. js-lingui-id: 59o/ag
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Large section heading"
 msgstr ""
@@ -18484,6 +18714,7 @@ msgid "Last active {lastActive}"
 msgstr "Hoạt động lần cuối {lastActive}"
 
 #. js-lingui-id: vmfZix
+#. placeholder {0}: details.join(' · ')
 #: src/modules/settings/profile/devices/components/SettingsProfileDevicesSection.tsx
 msgid "Last active {lastActive} · {0}"
 msgstr "Hoạt động lần cuối {lastActive} · {0}"
@@ -18570,6 +18801,7 @@ msgid "Last signed in"
 msgstr "Lần đăng nhập gần đây nhất"
 
 #. js-lingui-id: ElUyt8
+#. placeholder {0}: mcpServer.toolsSyncError
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerToolsSection.tsx
 msgid "Last sync failed: {0}"
 msgstr "Lần đồng bộ gần nhất thất bại: {0}"
@@ -18593,12 +18825,14 @@ msgid "Last updated"
 msgstr "Cập nhật lần cuối"
 
 #. js-lingui-id: oIDTlg
+#. placeholder {0}: document.lastUpdatedLabel
 #: src/modules/settings/legal/components/DpaDocumentPreview.tsx
 msgid "Last Updated: {0}"
 msgstr "Cập nhật lần cuối: {0}"
 
 #. js-lingui-id: JGvwnU
 #: src/modules/settings/applications/components/SettingsApplicationConnectedMembersSection.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 msgid "Last used"
 msgstr "Sử dụng lần cuối"
 
@@ -18648,6 +18882,7 @@ msgstr "Khởi chạy thủ công"
 #. js-lingui-id: pNPdL3
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "layout"
 msgstr "bố cục"
 
@@ -18686,6 +18921,7 @@ msgid "Layout customization menu"
 msgstr "Menu tùy chỉnh bố cục"
 
 #. js-lingui-id: uQ0+Yc
+#. placeholder {0}: tab.layoutMode
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Layout mode: {0}"
 msgstr "Chế độ bố cục: {0}"
@@ -18865,14 +19101,31 @@ msgstr "Khoảng cách chữ"
 #: src/modules/log-console/constants/LogConsoleApplicationLogFilterFields.tsx
 #: src/modules/log-console/constants/LogConsoleSources.tsx
 #: src/modules/settings/application-monitoring/components/ApplicationMonitoringIssuesTable.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/settings/event-logs/utils/getColumnsForEventLogTable.tsx
 msgid "Level"
 msgstr "Mức"
 
 #. js-lingui-id: BCFc3b
+#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Level {0} name"
 msgstr "Tên cấp độ {0}"
+
+#. js-lingui-id: ye08Fk
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Level 1"
+msgstr ""
+
+#. js-lingui-id: +8PKcl
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Level 2"
+msgstr ""
+
+#. js-lingui-id: wOQ/Qw
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Level 3"
+msgstr ""
 
 #. js-lingui-id: NaBPMD
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
@@ -19043,6 +19296,11 @@ msgstr "Liên kết"
 msgid "Link content"
 msgstr "Nội dung liên kết"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.linkCopied"
+msgstr ""
+
 #. js-lingui-id: pQjjYo
 #: src/modules/command-menu-item/display/hooks/useCommandMenuAppActions.ts
 #: src/modules/marketplace/hooks/useCopyMarketplaceAppLink.ts
@@ -19142,6 +19400,7 @@ msgid "List widget"
 msgstr "Widget Danh sách"
 
 #. js-lingui-id: PP59jq
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "List with checkboxes"
 msgstr "Danh sách có hộp kiểm"
@@ -19216,6 +19475,11 @@ msgstr "Cân bằng tải"
 msgid "Load limit"
 msgstr "Giới hạn tải"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.loadMore"
+msgstr ""
+
 #. js-lingui-id: yQ2kGp
 #: src/modules/object-record/record-table/record-table-section/components/RecordTableRecordGroupSectionLoadMore.tsx
 msgid "Load more"
@@ -19252,6 +19516,11 @@ msgstr "Đã tải kỹ năng"
 msgid "Loading {formattedNames}"
 msgstr "Đang tải {formattedNames}"
 
+#. js-lingui-id: tTmrOP
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Loading API keys…"
+msgstr ""
+
 #. js-lingui-id: 58V8TX
 #: src/modules/settings/admin-panel/apps/components/SettingsAdminApps.tsx
 msgid "Loading apps..."
@@ -19280,11 +19549,6 @@ msgstr "Đang tải csv ... "
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.loading"
-msgstr ""
-
-#. js-lingui-id: CBNqVS
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "Loading database"
 msgstr ""
 
 #. js-lingui-id: Zzca95
@@ -19339,6 +19603,7 @@ msgstr "Đang tải thêm..."
 
 #. js-lingui-id: NrRDQy
 #: src/modules/pages/components/PageEditor.tsx
+#: src/pages/pages/PagesPage.tsx
 msgid "Loading page…"
 msgstr ""
 
@@ -19408,7 +19673,10 @@ msgid "Loading..."
 msgstr "Đang tải..."
 
 #. js-lingui-id: Pwqkdw
+#: src/modules/ai-chat/usage/utils/getAiChatUsageLabel.ts
+#: src/modules/page-layout/widgets/chat-threads/components/ChatThreadsCard.tsx
 #: src/modules/pages/components/PageEditor.tsx
+#: src/modules/settings/billing/components/internal/SettingsBillingLimitSpenderOptionList.tsx
 msgid "Loading…"
 msgstr "Đang tải…"
 
@@ -19632,11 +19900,6 @@ msgstr "Thấp nhất trước"
 msgid "M"
 msgstr "Tr"
 
-#. js-lingui-id: PcJKDa
-#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-#~ msgid "macOS can block notifications even when {browserLabel} allows Twenty. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
-#~ msgstr "macOS có thể chặn thông báo ngay cả khi {browserLabel} cho phép Twenty. Mở Thông báo, chọn {settingsEntryLabel} rồi bật Cho phép thông báo. Nếu Chế độ tập trung đang bật, hãy tắt chế độ này. Sau đó gửi thử nghiệm."
-
 #. js-lingui-id: ahyLGx
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
 msgid "macOS can block notifications even when {browserLabel} allows Wilenny. Open Notifications, select {settingsEntryLabel} and turn on Allow notifications. If Focus is on, turn it off. Then send a test."
@@ -19712,6 +19975,7 @@ msgid "Manage blocklist"
 msgstr "Quản lý danh sách chặn"
 
 #. js-lingui-id: GDz4fg
+#. placeholder {0}: provider.displayName
 #: src/pages/settings/applications/tabs/SettingsApplicationConnectionsSection.tsx
 msgid "Manage connections used by this app to call {0}."
 msgstr "Quản lý các kết nối mà ứng dụng này sử dụng để gọi {0}."
@@ -19906,6 +20170,7 @@ msgid "Marketplace catalog synchronization started."
 msgstr "Đã bắt đầu đồng bộ danh mục marketplace."
 
 #. js-lingui-id: 8r6vNs
+#. placeholder {0}: fieldLabel ?? ''
 #: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/UnmatchColumn.tsx
 msgid "Match {0} ({unmatchedCount} Unmatched)"
 msgstr "Khớp {0} ({unmatchedCount} chưa khớp)"
@@ -20113,6 +20378,7 @@ msgid "Medium heading that hides its content"
 msgstr "Tiêu đề trung bình ẩn nội dung của nó"
 
 #. js-lingui-id: IAcjOi
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Medium section heading"
 msgstr ""
@@ -20504,11 +20770,13 @@ msgid "Model"
 msgstr "Mô hình"
 
 #. js-lingui-id: bC/dq9
+#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
 msgid "Model \"{0}\" added"
 msgstr "Đã thêm mô hình \"{0}\""
 
 #. js-lingui-id: dpLl7b
+#. placeholder {0}: modelToRemove.label
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Model \"{0}\" removed"
 msgstr "Đã xóa mô hình \"{0}\""
@@ -20543,11 +20811,6 @@ msgstr "Mô hình là bắt buộc"
 #: src/modules/settings/privacy/components/SettingsPrivacyAffectedByAiDataPolicy.tsx
 msgid "Model tier · switches to an allowed model"
 msgstr "Cấp mô hình · chuyển sang một mô hình được cho phép"
-
-#. js-lingui-id: iaurWj
-#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-#~ msgid "Model used when you chat with Twenty"
-#~ msgstr "Mô hình được sử dụng khi bạn trò chuyện với Twenty"
 
 #. js-lingui-id: l+s9dC
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
@@ -20799,6 +21062,7 @@ msgid "Move through list items"
 msgstr "Di chuyển qua các mục trong danh sách"
 
 #. js-lingui-id: mcfB2A
+#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemActions.tsx
 #: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PageHeaderMenu.tsx
 msgid "Move to"
@@ -20853,6 +21117,11 @@ msgstr "Di chuyển lên"
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWorkspaceCreationForm.tsx
 msgid "Move work forward across teams and agents"
 msgstr "Thúc đẩy công việc tiến lên giữa các nhóm và tác nhân"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.movedTo"
+msgstr ""
 
 #. js-lingui-id: Qf/mt6
 #: src/modules/log-console/constants/LogConsoleRecordActions.ts
@@ -20968,6 +21237,8 @@ msgstr "N/A"
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectSearchSection.tsx
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectValidationRulesSection.tsx
 #: src/modules/settings/developers/components/SettingsApiKeysTable.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/settings/logic-functions/components/SettingsLogicFunctionNewForm.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerFormFields.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServerToolsTable.tsx
@@ -21061,6 +21332,7 @@ msgid "Name should start with a letter."
 msgstr "Tên phải bắt đầu bằng một chữ cái."
 
 #. js-lingui-id: UVRlfm
+#. placeholder {0}: record.key
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Name: {0}"
 msgstr "Tên: {0}"
@@ -21172,11 +21444,6 @@ msgstr "Không bao giờ sẽ không để {assistantName} tham gia. Chỉ khi �
 msgid "Never shown at sign-in. Members use the workspace URL."
 msgstr "Không bao giờ được hiển thị khi đăng nhập. Thành viên sử dụng URL không gian làm việc."
 
-#. js-lingui-id: 3JnA+j
-#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-#~ msgid "Never, by Twenty or providers"
-#~ msgstr "Không bao giờ, bởi Twenty hoặc nhà cung cấp"
-
 #. js-lingui-id: jejANt
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
 msgid "Never, by Wilenny or providers"
@@ -21195,6 +21462,7 @@ msgid "New"
 msgstr "Mới"
 
 #. js-lingui-id: 6WSYbN
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/side-panel/hooks/useOpenRecordInSidePanel.ts
 msgid "New {0}"
 msgstr "{0} mới"
@@ -21561,6 +21829,11 @@ msgstr "Hóa đơn tiếp theo {totalRenewDate}. Số tiền hóa đơn có th�
 msgid "Next iteration"
 msgstr "Lần lặp tiếp theo"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.calendarNext"
+msgstr ""
+
 #. js-lingui-id: g8JmSC
 #: src/modules/ai-chat/tool-calls/components/AiChatTimePickerCard.tsx
 #: src/modules/getting-started/components/GettingStartedBookCallAction.tsx
@@ -21743,6 +22016,11 @@ msgstr "Không có khóa API nào có sẵn"
 #: src/modules/settings/roles/role-assignment/components/SettingsRoleAssignmentEntityPickerDropdown.tsx
 msgid "No API keys match your search"
 msgstr "Không có khóa API nào nào phù hợp với tìm kiếm của bạn"
+
+#. js-lingui-id: BwZw8C
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "No API keys yet. An API key is a secret that a program or integration uses to access this workspace data on your behalf."
+msgstr ""
 
 #. js-lingui-id: OaNsaF
 #: src/pages/settings/applications/components/SettingsClaimApplicationSection.tsx
@@ -22076,6 +22354,11 @@ msgstr "Không tìm thấy thư mục nào cho tài khoản này"
 msgid "No function ran in this period"
 msgstr "Không có hàm nào chạy trong giai đoạn này"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/TableOfContentsNodeView.tsx
+msgid "page.tocEmpty"
+msgstr ""
+
 #. js-lingui-id: 9kCSLK
 #: src/modules/settings/data-model/object-details/components/SettingsObjectIndexTable.tsx
 msgid "No indexes match your filters."
@@ -22343,6 +22626,11 @@ msgstr "Chưa chọn bản ghi"
 
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.emptyGallery"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.emptyBoard"
 msgstr ""
 
@@ -22361,6 +22649,11 @@ msgstr "Không tìm thấy bản ghi"
 msgid "No records matching the filter criteria were found."
 msgstr "Không tìm thấy bản ghi nào khớp với tiêu chí lọc."
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.noRecordsThisMonth"
+msgstr ""
+
 #. js-lingui-id: To7xRG
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "No records to review"
@@ -22369,11 +22662,6 @@ msgstr "Không có bản ghi nào để xem xét"
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.empty"
-msgstr ""
-
-#. js-lingui-id: /7XRvQ
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "No records yet"
 msgstr ""
 
 #. js-lingui-id: AxHLth
@@ -22417,7 +22705,24 @@ msgid "No response from server"
 msgstr "Không có phản hồi từ máy chủ"
 
 #. js-lingui-id: Ev2r9A
+#: src/modules/activities/emails/recipients/components/EmailRecipientSuggestionsDropdownContent.tsx
+#: src/modules/conditional-availability/filter-builder/components/ConditionalAvailabilityFilterValueInput.tsx
+#: src/modules/log-console/components/LogConsoleToolbar.tsx
+#: src/modules/log-console/components/LogConsoleToolbar.tsx
+#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCountrySelect.tsx
+#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownCurrencySelect.tsx
+#: src/modules/object-record/object-filter-dropdown/components/ObjectFilterDropdownOptionSelect.tsx
+#: src/modules/object-record/record-column-lookup/components/RecordTableLookupTargetFieldSelectMenu.tsx
+#: src/modules/object-record/record-field/ui/form-types/components/FormWorkspaceMemberFilterValueInputDropdownContent.tsx
+#: src/modules/object-record/record-table/record-table-header/components/RecordTableHeaderPlusButtonContent.tsx
+#: src/modules/object-record/select/components/MultipleSelectDropdown.tsx
+#: src/modules/page-layout/widgets/timeline/components/WidgetActionTimelineFilter.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/side-panel/pages/edit-column/components/SidePanelEditColumnShowSelect.tsx
+#: src/modules/ui/input/components/internal/country/components/CountrySelect.tsx
+#: src/modules/ui/input/components/internal/currency/components/CurrencyPickerDropdownButton.tsx
+#: src/modules/ui/input/components/internal/phone/components/PhoneCountryPickerDropdownButton.tsx
+#: src/modules/views/components/ViewFieldsSearchDropdownSection.tsx
 msgid "No results"
 msgstr "Không có kết quả"
 
@@ -23089,6 +23394,8 @@ msgid "numbered"
 msgstr ""
 
 #. js-lingui-id: M3G9ZD
+#: src/modules/advanced-text-editor/components/TextBubbleMenu.tsx
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Numbered list"
 msgstr ""
@@ -23336,6 +23643,7 @@ msgid "on the {ordinalDay} of the month"
 msgstr "vào {ordinalDay} của tháng"
 
 #. js-lingui-id: P5MEzQ
+#. placeholder {0}: lastDay ?? ''
 #: src/utils/cron-to-human/descriptors/getDayOfMonthDescription.ts
 msgid "on the {remainingDays} and {0} of the month"
 msgstr "vào {remainingDays} và {0} của tháng"
@@ -23395,11 +23703,6 @@ msgstr "Một phần của ngày dưới dạng số, theo UTC: YEAR, QUARTER, M
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowConversationFields.tsx
 msgid "One per run"
 msgstr "Một cho mỗi lần chạy"
-
-#. js-lingui-id: 1WZTTl
-#: src/pages/settings/enterprise/SettingsEnterprise.tsx
-#~ msgid "One subscription provides one Organization key that powers one production instance and one potential staging or test instance. To run a staging or test environment, install Twenty on a second server, activate it with this same Organization key, then register that server as a development instance. Development instances unlock premium features without extra billing and do not count toward your production seats."
-#~ msgstr "Mỗi gói đăng ký cung cấp một khóa Tổ chức để vận hành một môi trường sản xuất và một môi trường dàn dựng hoặc thử nghiệm tiềm năng. Để chạy môi trường dàn dựng hoặc thử nghiệm, hãy cài đặt Twenty trên máy chủ thứ hai, kích hoạt bằng cùng khóa Tổ chức này, sau đó đăng ký máy chủ đó là một môi trường phát triển. Các môi trường phát triển mở khóa các tính năng cao cấp mà không phát sinh thêm chi phí và không được tính vào số suất môi trường sản xuất của bạn."
 
 #. js-lingui-id: jMJJhN
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
@@ -23472,11 +23775,6 @@ msgstr "Chỉ bật cho các bước có thể chạy hai lần một cách an t
 msgid "Only for a formula that reads its own record"
 msgstr "Chỉ dành cho công thức đọc bản ghi của chính nó"
 
-#. js-lingui-id: KsHGCA
-#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-#~ msgid "Only if a Twenty partner referred you. Once applied, it can't be changed."
-#~ msgstr "Chỉ khi bạn được đối tác Twenty giới thiệu. Sau khi áp dụng, không thể thay đổi."
-
 #. js-lingui-id: Rg37s4
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
 msgid "Only if a Wilenny partner referred you. Once applied, it can't be changed."
@@ -23499,6 +23797,7 @@ msgid "only in {monthName}"
 msgstr "chỉ trong {monthName}"
 
 #. js-lingui-id: VKB4PB
+#. placeholder {0}: lastMonth ?? ''
 #: src/utils/cron-to-human/descriptors/getMonthsDescription.ts
 msgid "only in {remainingMonths} and {0}"
 msgstr "chỉ trong {remainingMonths} và {0}"
@@ -23581,6 +23880,7 @@ msgid "Open"
 msgstr "Mở"
 
 #. js-lingui-id: awIyH2
+#. placeholder {0}: account.handle
 #: src/modules/getting-started/components/GettingStartedConnectedAccountSettingsButton.tsx
 msgid "Open {0} settings"
 msgstr "Mở cài đặt {0}"
@@ -23628,11 +23928,6 @@ msgstr "Mở cuộc trò chuyện"
 msgid "Open chats in"
 msgstr "Mở cuộc trò chuyện trong"
 
-#. js-lingui-id: n0vVgf
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Open Claude with the Twenty connector name and MCP URL prefilled."
-#~ msgstr "Mở Claude với tên connector Twenty và MCP URL được điền sẵn."
-
 #. js-lingui-id: RH/4Vm
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Open Claude with the Wilenny connector name and MCP URL prefilled."
@@ -23647,11 +23942,6 @@ msgstr "Mở menu cột"
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowRunStepAiAgentConversationButton.tsx
 msgid "Open conversation"
 msgstr "Mở cuộc trò chuyện"
-
-#. js-lingui-id: +n2jpB
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Open Cursor's MCP installer with the Twenty remote server config."
-#~ msgstr "Mở trình cài đặt MCP của Cursor với cấu hình máy chủ từ xa Twenty."
 
 #. js-lingui-id: cmQ5je
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
@@ -23741,11 +24031,6 @@ msgstr "Mở bản ghi trong"
 msgid "Open records on a dedicated page"
 msgstr "Mở bản ghi trên một trang riêng"
 
-#. js-lingui-id: q170S2
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Open Replit with the Twenty remote server config."
-#~ msgstr "Mở Replit với cấu hình máy chủ từ xa Twenty."
-
 #. js-lingui-id: Sakhg0
 #: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
 msgid "Open Replit with the Wilenny remote server config."
@@ -23780,11 +24065,6 @@ msgstr "Mở ngăn bên"
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
 msgid "Open system settings"
 msgstr "Mở cài đặt hệ thống"
-
-#. js-lingui-id: sBd/cl
-#: src/modules/settings/mcp/utils/buildMcpSetupCategories.tsx
-#~ msgid "Open Twenty's official ChatGPT integration for your workspace."
-#~ msgstr "Mở tích hợp ChatGPT chính thức của Twenty cho không gian làm việc của bạn."
 
 #. js-lingui-id: tirDue
 #: src/modules/log-console/constants/LogConsoleSources.tsx
@@ -23883,11 +24163,13 @@ msgid "Option"
 msgstr "Tùy chọn"
 
 #. js-lingui-id: liCRBs
+#. placeholder {0}: values.length + iteration
 #: src/modules/settings/data-model/fields/forms/select/utils/generateNewSelectOptionLabel.ts
 msgid "Option {0}"
 msgstr "Tùy chọn {0}"
 
 #. js-lingui-id: fgY76O
+#. placeholder {0}: index + 1
 #: src/modules/workflow/workflow-steps/workflow-actions/classify-action/components/WorkflowClassifyQuestionCriteria.tsx
 msgid "Option {0} name"
 msgstr "Tên tùy chọn {0}"
@@ -23996,7 +24278,12 @@ msgid "ordered"
 msgstr ""
 
 #. js-lingui-id: Uci+Ph
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Ordered List"
 msgstr ""
 
@@ -24305,12 +24592,19 @@ msgid "page"
 msgstr ""
 
 #. js-lingui-id: 6WdDG7
+#: src/modules/log-console/constants/LogConsolePageViewColumns.tsx
+#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
+#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemTypeTooltip.tsx
+#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemAddOptions.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobsTable.tsx
+#: src/modules/side-panel/pages/email-block-settings/components/EmailPageStyleSection.tsx
 msgid "Page"
 msgstr "Trang"
 
 #. js-lingui-id: 9PPBpT
+#. placeholder {0}: page + 1
 #: src/modules/settings/components/SettingsPaginationControls.tsx
 msgid "Page {0} of {pageCount}"
 msgstr "Trang {0} trên {pageCount}"
@@ -24378,11 +24672,6 @@ msgstr "Tên trang"
 msgid "Page not found"
 msgstr ""
 
-#. js-lingui-id: NRvxzv
-#: src/pages/not-found/NotFound.tsx
-#~ msgid "Page Not Found | Twenty"
-#~ msgstr "Không tìm thấy trang | Twenty"
-
 #. js-lingui-id: 70F69T
 #: src/pages/not-found/NotFound.tsx
 msgid "Page Not Found | Wilenny"
@@ -24409,7 +24698,11 @@ msgid "Page Views"
 msgstr "Lượt xem trang"
 
 #. js-lingui-id: wRR604
+#: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/settings/layout/components/SettingsLayoutItemsStats.tsx
+#: src/pages/pages/PagesPage.tsx
+#: src/pages/pages/PagesPage.tsx
 msgid "Pages"
 msgstr "Trang"
 
@@ -24447,11 +24740,6 @@ msgstr "Người tham gia"
 #: src/pages/settings/billing/SettingsPartner.tsx
 msgid "Partner"
 msgstr "Đối tác"
-
-#. js-lingui-id: gHz5zY
-#: src/utils/title-utils.ts
-msgid "Partner - Settings"
-msgstr "Cài đặt - Đối tác"
 
 #. js-lingui-id: Bv0t+0
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
@@ -24615,7 +24903,9 @@ msgid "Pending"
 msgstr "Đang chờ xử lý"
 
 #. js-lingui-id: 1wdjme
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
+#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
 msgid "People"
 msgstr "Người"
 
@@ -24811,6 +25101,8 @@ msgid "Phones"
 msgstr "Điện thoại"
 
 #. js-lingui-id: DLlQEh
+#. placeholder {0}: displayedSubStepObjectDisplay?.label
+#. placeholder {0}: subStepObjectDisplay?.label
 #: src/modules/workflow/workflow-steps/components/WorkflowDropdownStepOutputItems.tsx
 #: src/modules/workflow/workflow-variables/components/WorkflowVariablesDropdownStepItems.tsx
 msgid "Pick a {0} record"
@@ -24963,6 +25255,7 @@ msgid "Placements"
 msgstr "Vị trí"
 
 #. js-lingui-id: fQtTho
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Plain text paragraph"
 msgstr ""
@@ -25170,6 +25463,7 @@ msgid "Prefilling your <0>workspace data</0>..."
 msgstr "Đang điền trước <0>dữ liệu không gian làm việc</0> của bạn..."
 
 #. js-lingui-id: rNqTKZ
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/side-panel/pages/page-layout/constants/settings/ChartConfigurationSettingLabels.ts
 msgid "Prefix"
 msgstr "Tiền tố"
@@ -25266,6 +25560,11 @@ msgstr "Tệp trước"
 #: src/modules/workflow/workflow-steps/workflow-actions/iterator-action/components/WorkflowIteratorSubStepSwitcher.tsx
 msgid "Previous iteration"
 msgstr "Lần lặp trước"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.calendarPrev"
+msgstr ""
 
 #. js-lingui-id: 1xwZj/
 #: src/modules/ai-chat/tool-calls/components/AiChatTimePickerCard.tsx
@@ -25375,6 +25674,7 @@ msgid "Priority support"
 msgstr "Hỗ trợ ưu tiên"
 
 #. js-lingui-id: +3Qbcm
+#. placeholder {0}: record.priority
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Priority: {0}"
 msgstr "Ưu tiên: {0}"
@@ -25524,11 +25824,13 @@ msgid "Provider"
 msgstr "Nhà cung cấp"
 
 #. js-lingui-id: d7tyJ/
+#. placeholder {0}: values.label.trim()
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "Provider \"{0}\" added"
 msgstr "Đã thêm nhà cung cấp \"{0}\""
 
 #. js-lingui-id: Bkg47g
+#. placeholder {0}: provider?.label ?? providerName
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Provider \"{0}\" removed"
 msgstr "Đã xóa nhà cung cấp \"{0}\""
@@ -25745,9 +26047,26 @@ msgid "quote"
 msgstr "trích dẫn"
 
 #. js-lingui-id: ZhhOwV
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/empty-block-hint/EmptyBlockHint.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Quote"
 msgstr "Trích dẫn"
+
+#. js-lingui-id: SymynD
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "Raise level"
+msgstr ""
+
+#. js-lingui-id: bm48UZ
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "Raising the level gives this key more power. The change is recorded."
+msgstr ""
 
 #. js-lingui-id: 4JbV5W
 #: src/modules/ai/utils/tool-display/getToolDisplayMessage.ts
@@ -25873,6 +26192,11 @@ msgstr "Đọc tài liệu"
 msgid "Read emails"
 msgstr "Đọc email"
 
+#. js-lingui-id: trEraV
+#: src/modules/settings/developers/wilenny-api-keys/utils/wilennyApiKeyLevel.ts
+msgid "Read only. The key can read data but cannot change anything."
+msgstr ""
+
 #. js-lingui-id: U26cMX
 #: src/pages/settings/ai/components/SettingsAiSystemPromptsSection.tsx
 msgid "Read system prompts"
@@ -25910,6 +26234,7 @@ msgid "Read the system prompts to understand how the AI works"
 msgstr "Đọc các lời nhắc hệ thống để hiểu cách AI hoạt động"
 
 #. js-lingui-id: 0URVx8
+#. placeholder {0}: formatNumber( systemPromptTokenCount, { abbreviate: true, decimals: 1 }, )
 #: src/pages/settings/ai/components/SettingsAiSystemPromptsSection.tsx
 msgid "Read the system prompts to understand how the AI works (~{0} tokens)"
 msgstr "Đọc các lời nhắc hệ thống để hiểu cách AI hoạt động (~{0} token)"
@@ -25965,6 +26290,7 @@ msgid "Reasoning"
 msgstr "Lập luận"
 
 #. js-lingui-id: PG5XPp
+#. placeholder {0}: getAiModelEffortLabel(availableEffort)
 #: src/modules/ai/components/AiModelPinSelect.tsx
 msgid "Reasoning: {0}"
 msgstr "Lập luận: {0}"
@@ -26294,6 +26620,8 @@ msgstr "Đã lên lịch ghi âm"
 
 #. js-lingui-id: ECgtG5
 #: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/settings/billing/constants/UsageLimitUnitLabels.ts
+#: src/modules/views/utils/computeRelationFilterDisplayValue.ts
 msgid "records"
 msgstr "bản ghi"
 
@@ -26325,10 +26653,10 @@ msgstr "Bản ghi theo ngày"
 msgid "Records selected"
 msgstr "Bản ghi đã chọn"
 
-#. js-lingui-id: 3Ei5fd
+#. js-lingui-explicit-id
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/constants/pageSlashCommands.ts
-msgid "Records table"
+msgid "database.description"
 msgstr ""
 
 #. js-lingui-id: TZIC1Z
@@ -26462,11 +26790,6 @@ msgstr "Đăng ký các máy chủ MCP bên ngoài trong phần cài đặt Nhà
 msgid "Registered as a development instance. This instance will not be billed."
 msgstr "Đã đăng ký làm môi trường phát triển. Môi trường này sẽ không bị tính phí."
 
-#. js-lingui-id: 5k0oOn
-#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-#~ msgid "Registered with Twenty as the official {appName}"
-#~ msgstr "Đã đăng ký với Twenty là {appName} chính thức"
-
 #. js-lingui-id: pv2x7S
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
 msgid "Registered with Wilenny as the official {appName}"
@@ -26593,11 +26916,6 @@ msgstr "Tín dụng còn lại"
 msgid "Remote"
 msgstr "Từ xa"
 
-#. js-lingui-explicit-id
-#: src/modules/pages/extensions/DatabaseNodeView.tsx
-msgid "database.removeConfirmAction"
-msgstr ""
-
 #. js-lingui-id: t/YqKh
 #: src/modules/activities/emails/recipients/components/EmailRecipientChipMenuContent.tsx
 #: src/modules/object-record/record-group/components/RecordGroupReorderConfirmationModal.tsx
@@ -26614,7 +26932,15 @@ msgstr ""
 msgid "Remove"
 msgstr "Loại bỏ"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.removeConfirmAction"
+msgstr ""
+
 #. js-lingui-id: w61W3L
+#. placeholder {0}: aiChatChannel.name
+#. placeholder {0}: file.name
+#. placeholder {0}: recipient.address
 #: src/modules/activities/emails/recipients/components/EmailRecipientChip.tsx
 #: src/modules/ai-chat/composer/components/AiChatNewThreadRecipientField.tsx
 #: src/modules/file/components/AttachmentChip.tsx
@@ -26622,11 +26948,13 @@ msgid "Remove {0}"
 msgstr "Xóa {0}"
 
 #. js-lingui-id: UG0bdD
+#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu item?"
 msgstr "Xóa {0} mục menu điều hướng?"
 
 #. js-lingui-id: XABoh4
+#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "Remove {0} navigation menu items?"
 msgstr "Xóa {0} mục menu điều hướng?"
@@ -26686,6 +27014,11 @@ msgstr "Xóa tất cả"
 #: src/modules/settings/data-model/fields/forms/select/components/SettingsDataModelFieldSelectFormOptionRow.tsx
 msgid "Remove as default"
 msgstr "Xóa mặc định"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/PageColumns.ts
+msgid "page.columnsRemove"
+msgstr ""
 
 #. js-lingui-id: 4Mr2CF
 #: src/modules/settings/app-preferences/components/SettingsAppPreferencesRemoveConnectionDialog.tsx
@@ -26782,6 +27115,7 @@ msgid "Remove model"
 msgstr "Xóa mô hình"
 
 #. js-lingui-id: FeQ/sf
+#. placeholder {0}: modelToRemove?.label ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove model \"{0}\""
 msgstr "Xóa mô hình \"{0}\""
@@ -26813,6 +27147,7 @@ msgid "Remove provider"
 msgstr "Xóa nhà cung cấp"
 
 #. js-lingui-id: hJ4+Zq
+#. placeholder {0}: provider?.label ?? providerName ?? ''
 #: src/pages/settings/admin-panel/SettingsAdminAiProviderDetail.tsx
 msgid "Remove provider \"{0}\""
 msgstr "Xóa nhà cung cấp \"{0}\""
@@ -26927,6 +27262,11 @@ msgstr "Đổi tên cho tất cả ngôn ngữ"
 msgid "Rename group"
 msgstr "Đổi tên nhóm"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.renameView"
+msgstr ""
+
 #. js-lingui-id: CdbMM0
 #: src/modules/settings/admin-panel/constants/SettingsAdminFeatureFlagMetadata.ts
 msgid "Render app front components in a sandboxed iframe instead of a worker. Camera and microphone capture is not available there yet."
@@ -26954,6 +27294,7 @@ msgid "Reopen"
 msgstr "Mở lại"
 
 #. js-lingui-id: co4jwi
+#. placeholder {0}: tab.title
 #: src/modules/page-layout/components/PageLayoutTabMenuItemSelectAvatar.tsx
 msgid "Reorder {0} tab"
 msgstr "Sắp xếp lại tab {0}"
@@ -27031,11 +27372,6 @@ msgstr "Báo cáo vấn đề"
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
 msgid "Reports"
 msgstr "Báo cáo"
-
-#. js-lingui-id: egpsdu
-#: src/modules/pages/components/PageCover.tsx
-#~ msgid "Reposition"
-#~ msgstr ""
 
 #. js-lingui-id: OlFf9i
 #: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/WorkflowRunStepLogsHttpRequestDetail.tsx
@@ -27337,15 +27673,28 @@ msgstr "Tiếp tục"
 msgid "Retention"
 msgstr "Thời gian lưu giữ"
 
+#. js-lingui-id: 6gRgw8
+#: src/modules/activities/emails/components/ChatThreadPendingMessage.tsx
+#: src/modules/ai-chat/components/AiChatErrorMessage.tsx
+#: src/modules/ai-chat/tool-calls/components/AiChatFrontComponentPreviewContent.tsx
+#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingAudioPlayer.tsx
+#: src/modules/page-layout/widgets/call-recording-transcript/components/CallRecordingVideoPlayer.tsx
+#: src/modules/pages/components/PageSaveStatus.tsx
+#: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobRowDropdownMenu.tsx
+#: src/modules/settings/admin-panel/health-status/components/SettingsAdminRetryJobsConfirmationModal.tsx
+#: src/modules/settings/applications/components/SettingsApplicationLoadErrorBanner.tsx
+#: src/modules/settings/security/components/SettingsSecurityIframeOrigins.tsx
+#: src/pages/object-core/WorkflowCoreShowPage.tsx
+#: src/pages/object-core/WorkflowCoreShowPage.tsx
+#: src/pages/onboarding/PaymentSuccess.tsx
+#: src/pages/onboarding/WorkspaceActivation.tsx
+msgid "Retry"
+msgstr "Thử lại"
+
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.retry"
 msgstr ""
-
-#. js-lingui-id: 6gRgw8
-#: src/modules/pages/components/PageSaveStatus.tsx
-msgid "Retry"
-msgstr "Thử lại"
 
 #. js-lingui-id: ex8PR1
 #: src/modules/settings/admin-panel/health-status/components/SettingsAdminQueueJobsTable.tsx
@@ -27419,6 +27768,7 @@ msgstr "Xem xét quyền truy cập phương tiện"
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminRevokeSigningKeyConfirmationModal.tsx
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/settings/members/components/MemberTwoFactorAuthenticationRecoverySection.tsx
 msgid "Revoke"
 msgstr "Thu hồi"
@@ -27434,10 +27784,20 @@ msgstr "Thu hồi quyền truy cập"
 msgid "Revoke admin panel access"
 msgstr "Thu hồi quyền truy cập bảng điều khiển quản trị"
 
+#. js-lingui-id: Ahezc2
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Revoke API key"
+msgstr ""
+
 #. js-lingui-id: CCR+qC
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 msgid "Revoke credit grant"
 msgstr "Thu hồi khoản tín dụng đã cấp"
+
+#. js-lingui-id: xiFJv3
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Revoke key"
+msgstr ""
 
 #. js-lingui-id: rJrWw4
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminRevokeSigningKeyConfirmationModal.tsx
@@ -27448,6 +27808,7 @@ msgstr "Thu hồi khóa ký"
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
 #: src/modules/settings/admin-panel/signing-keys/components/SettingsAdminSigningKeysTable.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysTableRow.tsx
 msgid "Revoked"
 msgstr "Đã thu hồi"
 
@@ -27887,10 +28248,20 @@ msgstr "Lưu dưới dạng chế độ xem mới"
 msgid "Save campaign"
 msgstr "Lưu chiến dịch"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saveCurrentView"
+msgstr ""
+
 #. js-lingui-id: VenpPu
 #: src/modules/object-record/record-field/ui/meta-types/input/components/MultiItemFieldSaveButton.tsx
 msgid "Save item"
 msgstr "Lưu mục"
+
+#. js-lingui-id: J62lPp
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "Save level"
+msgstr ""
 
 #. js-lingui-id: 7byqGp
 #: src/modules/layout-customization/hooks/useEnterLayoutCustomizationMode.ts
@@ -27907,6 +28278,11 @@ msgstr "Lưu cài đặt"
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationBackupCodesDisplay.tsx
 msgid "Save these codes somewhere safe, like a password manager. Each code works once. You won't be able to see them again."
 msgstr "Lưu các mã này ở nơi an toàn, chẳng hạn như trình quản lý mật khẩu. Mỗi mã chỉ dùng được một lần. Bạn sẽ không thể xem lại chúng."
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.saveView"
+msgstr ""
 
 #. js-lingui-id: kv9Dnn
 #: src/modules/settings/translations/components/SettingsTranslationsCard.tsx
@@ -27961,13 +28337,9 @@ msgid "Saving assistant settings..."
 msgstr "Đang lưu cài đặt trợ lý..."
 
 #. js-lingui-explicit-id
+#: src/modules/pages/components/PageSaveStatus.tsx
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.saving"
-msgstr ""
-
-#. js-lingui-id: K/F6pa
-#: src/modules/pages/components/PageSaveStatus.tsx
-msgid "Saving…"
 msgstr ""
 
 #. js-lingui-id: w9O5DJ
@@ -28434,11 +28806,13 @@ msgid "Search or ask..."
 msgstr "Tìm kiếm hoặc hỏi..."
 
 #. js-lingui-id: MKIM3K
+#: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Search pages"
 msgstr ""
 
 #. js-lingui-id: S8nps9
+#: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Search pages by name"
 msgstr ""
@@ -28667,8 +29041,14 @@ msgstr "Bí mật (tùy chọn)"
 msgid "Secret Access Key"
 msgstr "Khóa truy cập bí mật"
 
+#. js-lingui-id: 9PI0CL
+#: src/pages/settings/developers/SettingsDevelopers.tsx
+msgid "Secret keys for programs and integrations. A key is shown once when you create it, and it never has more power than you."
+msgstr ""
+
 #. js-lingui-id: YTsmM8
 #: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "section"
 msgstr "phần"
 
@@ -28837,6 +29217,7 @@ msgid "Select"
 msgstr "Chọn"
 
 #. js-lingui-id: 02ePaq
+#. placeholder {0}: record.label
 #: src/modules/ai-chat/tool-calls/components/AiChatApprovalRecordReview.tsx
 msgid "Select {0}"
 msgstr "Chọn {0}"
@@ -29743,11 +30124,6 @@ msgstr "Chia sẻ"
 msgid "Share record"
 msgstr "Chia sẻ hồ sơ"
 
-#. js-lingui-id: S1jlER
-#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-#~ msgid "Share session replays and AI conversations to help us improve Twenty"
-#~ msgstr "Chia sẻ bản phát lại phiên và cuộc trò chuyện AI để giúp chúng tôi cải thiện Twenty"
-
 #. js-lingui-id: Ec+qyr
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
 msgid "Share session replays and AI conversations to help us improve Wilenny"
@@ -29808,11 +30184,6 @@ msgstr "Đang chia sẻ bản ghi"
 msgid "Sharing settings could not be loaded."
 msgstr "Không thể tải cài đặt chia sẻ."
 
-#. js-lingui-id: K8Q+iX
-#: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
-#~ msgid "Sharing with Twenty"
-#~ msgstr "Chia sẻ với Twenty"
-
 #. js-lingui-id: JTGBfL
 #: src/modules/settings/privacy/components/SettingsPrivacySharingWithTwenty.tsx
 msgid "Sharing with Wilenny"
@@ -29863,6 +30234,7 @@ msgid "Show"
 msgstr "Hiển thị"
 
 #. js-lingui-id: h8lzfw
+#. placeholder {0}: fieldMetadataItem.label
 #: src/modules/side-panel/pages/page-layout/components/record-table-settings/RecordTableFieldsDropdownHiddenFieldsContent.tsx
 #: src/modules/side-panel/pages/record-creation-form-settings/components/SidePanelRecordCreationFormSettingsPage.tsx
 msgid "Show {0}"
@@ -29943,6 +30315,7 @@ msgid "Show front components inside AI clients that support MCP Apps, such as Cl
 msgstr "Hiển thị các thành phần giao diện bên trong các ứng dụng AI hỗ trợ Ứng dụng MCP, chẳng hạn như Claude và ChatGPT, khi một công cụ hiển thị thành phần đó."
 
 #. js-lingui-id: JObkI8
+#. placeholder {0}: groupValue ?? ''
 #: src/modules/object-record/record-group/components/RecordGroupVisibilityRow.tsx
 msgid "Show group {0}"
 msgstr "Hiện nhóm {0}"
@@ -30020,6 +30393,7 @@ msgid "Show this activity type in record timelines"
 msgstr "Hiển thị loại hoạt động này trong dòng thời gian của bản ghi"
 
 #. js-lingui-id: IzcYIg
+#. placeholder {0}: formatShortcut({ shortcut: ['Mod', 'K'] })
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectSearchSection.tsx
 msgid "Show this object's records in the command menu ({0})."
 msgstr "Hiển thị các bản ghi của đối tượng này trong menu lệnh ({0})."
@@ -30043,6 +30417,11 @@ msgstr ""
 #: src/modules/workflow/workflow-steps/workflow-actions/form-action/components/WorkflowEditActionFormBuilder.tsx
 msgid "Shown above the fields, for example what to fill in and why"
 msgstr "Hiển thị phía trên các trường, ví dụ như nội dung cần điền và lý do"
+
+#. js-lingui-id: DqaCTU
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "side by side"
+msgstr ""
 
 #. js-lingui-id: P7rcbf
 #: src/modules/navigation/constants/OpenRecordInOptions.ts
@@ -30294,6 +30673,7 @@ msgid "Small heading that hides its content"
 msgstr "Tiêu đề nhỏ ẩn nội dung"
 
 #. js-lingui-id: Ik7fz5
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Small section heading"
 msgstr ""
@@ -30408,6 +30788,8 @@ msgid "Some layout changes could not be saved"
 msgstr "Một số thay đổi về bố cục không thể được lưu"
 
 #. js-lingui-id: VOOhW/
+#. placeholder {0}: stepLog.truncated.droppedEntries
+#. placeholder {1}: stepLog.truncated.droppedBytes
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowRunStepLogsDetail.tsx
 msgid "Some log data was dropped to fit the size limit ({0} entries, {1} bytes)."
 msgstr "Một số dữ liệu nhật ký đã bị loại bỏ để phù hợp với giới hạn kích thước ({0} bản ghi, {1} byte)."
@@ -30547,11 +30929,6 @@ msgstr "Sắp xếp"
 #: src/pages/settings/applications/components/SettingsApplicationRegistrationGeneralInfo.tsx
 msgid "Source"
 msgstr "Nguồn"
-
-#. js-lingui-id: joolK7
-#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-msgid "Source code"
-msgstr "Mã nguồn"
 
 #. js-lingui-id: 5f1fxa
 #: src/pages/settings/accounts/SettingsAccountsNewEmailGroupChannel.tsx
@@ -30864,6 +31241,7 @@ msgstr "Thống kê"
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
 #: src/modules/settings/components/SettingsDnsRecordsTable.tsx
 #: src/modules/settings/data-model/object-details/components/tabs/SettingsObjectValidationRulesSection.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
 #: src/modules/settings/mcp-servers/components/SettingsMcpServersTable.tsx
 #: src/modules/side-panel/pages/ai-chat-tool-call/components/SidePanelAiChatToolCallPageContent.tsx
 #: src/modules/views/utils/getViewPresetFilterLabel.ts
@@ -30996,11 +31374,13 @@ msgid "String is not a valid currencyCode"
 msgstr "Chuỗi không phải là currencyCode hợp lệ"
 
 #. js-lingui-id: Z49rkP
+#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/multiSelectFieldDefaultValueSchema.ts
 msgid "String is not a valid multi-select option, available options are: {0}"
 msgstr "Chuỗi không phải là tùy chọn chọn nhiều hợp lệ, các tùy chọn khả dụng là: {0}"
 
 #. js-lingui-id: 8/uzZY
+#. placeholder {0}: optionValues.join( ', ', )
 #: src/modules/object-record/record-field/ui/validation-schemas/selectFieldDefaultValueSchema.ts
 msgid "String is not a valid select option, available options are: {0}"
 msgstr "Chuỗi không phải là tùy chọn chọn hợp lệ, các tùy chọn khả dụng là: {0}"
@@ -31064,11 +31444,6 @@ msgstr ""
 #: src/modules/settings/domains/components/SettingsWorkspaceDomainCard.tsx
 msgid "Subdomain"
 msgstr "Tên miền phụ"
-
-#. js-lingui-id: Sv4BSp
-#: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
-#~ msgid "Subdomain (yourco.twenty.com)"
-#~ msgstr "Tên miền phụ (yourco.twenty.com)"
 
 #. js-lingui-id: p41dSQ
 #: src/modules/settings/billing/constants/SettingsBillingPlanComparisonRows.ts
@@ -31182,14 +31557,6 @@ msgstr "Đăng ký"
 msgid "Subscription activated."
 msgstr "Đã kích hoạt đăng ký."
 
-#. js-lingui-id: 0okvpx
-#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
-#: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
-#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
-#: src/modules/settings/billing/hooks/useSubmitSubscriptionPayment.ts
-#~ msgid "Subscription error. Please retry or contact Twenty team"
-#~ msgstr "Lỗi đăng ký. Vui lòng thử lại hoặc liên hệ nhóm Twenty"
-
 #. js-lingui-id: BdKqRs
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
 #: src/modules/settings/billing/components/AddPaymentMethodForm.tsx
@@ -31219,11 +31586,13 @@ msgid "Subscription has been switched to monthly billing."
 msgstr "Gói đăng ký đã được chuyển sang thanh toán hàng tháng."
 
 #. js-lingui-id: q2Qf76
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to {planLabel} Plan the {0}."
 msgstr "Gói đăng ký sẽ được chuyển sang gói {planLabel} vào {0}."
 
 #. js-lingui-id: jV9sB2
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useApplyBillingSubscriptionChange.ts
 msgid "Subscription will be switched to monthly billing the {0}."
 msgstr "Gói đăng ký sẽ chuyển sang thanh toán hàng tháng vào {0}."
@@ -31586,11 +31955,13 @@ msgid "Tab"
 msgstr "Tab"
 
 #. js-lingui-id: 6kUFOP
+#. placeholder {0}: tabsLength + 1
 #: src/modules/page-layout/hooks/useCreatePageLayoutTab.ts
 msgid "Tab {0}"
 msgstr "Thẻ {0}"
 
 #. js-lingui-id: eDW3Jm
+#. placeholder {0}: tab.title
 #: src/pages/settings/layout/SettingsLayoutPageLayoutDetail.tsx
 msgid "Tab {tabNumber}: {0}"
 msgstr "Tab {tabNumber}: {0}"
@@ -31618,19 +31989,42 @@ msgid "Tab Settings"
 msgstr "Cài đặt Tab"
 
 #. js-lingui-id: cFGrCP
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/pages/constants/pageSlashCommands.ts
 msgid "table"
 msgstr "bảng"
+
+#. js-lingui-id: 4hJhzz
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/keyboard-shortcut-menu/components/KeyboardShortcutMenuOpenContent.tsx
+#: src/modules/page-layout/widgets/record-table/types/RecordTableWidgetLayoutViewType.ts
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/settings/event-logs/components/EventLogTableSelector.tsx
+#: src/modules/side-panel/pages/page-layout/components/record-page/SidePanelRecordPageFieldSettings.tsx
+#: src/modules/views/types/ViewType.ts
+#: src/pages/settings/layout/SettingsLayoutViewDetail.tsx
+msgid "Table"
+msgstr "Bảng"
 
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
 msgid "database.viewTable"
 msgstr ""
 
-#. js-lingui-id: 4hJhzz
+#. js-lingui-id: jRVLAn
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "table of contents"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
-msgid "Table"
-msgstr "Bảng"
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/extensions/TableOfContentsNodeView.tsx
+msgid "page.tableOfContents"
+msgstr ""
 
 #. js-lingui-id: xCJzJn
 #: src/modules/views/types/ViewType.ts
@@ -31718,6 +32112,7 @@ msgid "Teammate email {emailNumber}"
 msgstr "Email đồng đội {emailNumber}"
 
 #. js-lingui-id: GEkQWt
+#. placeholder {0}: index + 1
 #: src/pages/onboarding/InviteTeam.tsx
 msgid "Teammate's email {0}"
 msgstr "Email của đồng đội {0}"
@@ -31777,6 +32172,7 @@ msgid "Test Agent"
 msgstr "Kiểm tra tác nhân"
 
 #. js-lingui-id: 1QHjf8
+#. placeholder {0}: params.toAddress
 #: src/modules/activities/emails/hooks/useSendMessageCampaignTest.ts
 msgid "Test email sent to {0}"
 msgstr "Email thử nghiệm đã được gửi tới {0}"
@@ -31807,11 +32203,25 @@ msgid "text"
 msgstr "văn bản"
 
 #. js-lingui-id: xeiujy
+#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorBlockCatalog.ts
+#: src/modules/advanced-text-editor/constants/AdvancedTextEditorTextInsertionItems.ts
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
+#: src/modules/advanced-text-editor/hooks/useTurnIntoBlockOptions.ts
+#: src/modules/pages/components/PageBlockContextMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/constants/pageBlockMenuItems.ts
+#: src/modules/side-panel/pages/email-block-settings/components/EmailBlockInsertList.tsx
+#: src/modules/side-panel/pages/email-block-settings/constants/EmailBodyThemeFields.ts
+#: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/constants/OutputFieldTypeOptions.ts
+#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormFieldDefaultTexts.ts
+#: src/modules/workflow/workflow-steps/workflow-actions/form-action/constants/FormSelectFieldTypeOptions.ts
+#: src/modules/workflow/workflow-steps/workflow-actions/http-request-action/components/BodyInput.tsx
 msgid "Text"
 msgstr "Văn bản"
 
@@ -31854,6 +32264,11 @@ msgstr "Trình chỉnh sửa văn bản"
 msgid "Text formatting"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.nameAlreadyUsed"
+msgstr ""
+
 #. js-lingui-id: kv9l5H
 #: src/modules/ai-chat/tool-calls/components/AiChatSchedulingSlots.tsx
 msgid "That time is no longer available. Choose another time."
@@ -31894,6 +32309,21 @@ msgstr "Không thể tải tác nhân mà bước này chạy. Có thể tác nh
 msgid "The API endpoint for your OpenAI-compatible provider"
 msgstr "API endpoint cho nhà cung cấp tương thích OpenAI của bạn"
 
+#. js-lingui-id: Y/qwKv
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "The API key could not be created."
+msgstr ""
+
+#. js-lingui-id: vbMRSN
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "The API key could not be revoked."
+msgstr ""
+
+#. js-lingui-id: g+aG8F
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysLevelDialog.tsx
+msgid "The API key level could not be updated."
+msgstr ""
+
 #. js-lingui-id: FZYeVf
 #: src/modules/settings/applications/components/SettingsApplicationPendingPermissionsSection.tsx
 msgid "The app keeps running with its current access until an admin approves."
@@ -31915,11 +32345,6 @@ msgstr "Giá trị trung bình của một trường số trên các bản ghi l
 #: src/pages/settings/admin-panel/SettingsAdminNewAiProvider.tsx
 msgid "The AWS region for Bedrock"
 msgstr "Khu vực AWS cho Bedrock"
-
-#. js-lingui-id: bEyeZg
-#: src/modules/applications/utils/getStandardApplicationDescription.ts
-#~ msgid "The base data model every Twenty workspace runs on."
-#~ msgstr "Mô hình dữ liệu cơ sở mà mọi không gian làm việc Twenty đều vận hành trên đó."
 
 #. js-lingui-id: E/Dg/C
 #: src/modules/applications/utils/getStandardApplicationDescription.ts
@@ -31955,11 +32380,6 @@ msgstr "Bản ghi cuộc gọi đang được xử lý…"
 #: src/modules/settings/two-factor-authentication/components/TwoFactorAuthenticationRecoveryCodeConfirmationDialog.tsx
 msgid "The code lets {memberName} sign in to this workspace once without their authenticator app. Using it removes their current authenticator and signs them out of their other sessions here. They will be notified by email."
 msgstr "Mã này cho phép {memberName} đăng nhập vào không gian làm việc này một lần mà không cần ứng dụng xác thực của họ. Việc sử dụng mã sẽ xóa trình xác thực hiện tại của họ và đăng xuất họ khỏi các phiên khác tại đây. Họ sẽ được thông báo qua email."
-
-#. js-lingui-id: G3XY+D
-#: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
-#~ msgid "The code of the Twenty partner who referred you"
-#~ msgstr "Mã của đối tác Twenty đã giới thiệu bạn"
 
 #. js-lingui-id: NKRBAr
 #: src/modules/settings/billing/components/SettingsBillingPartnerCodeForm.tsx
@@ -32086,6 +32506,11 @@ msgstr "Số lớn nhất hoặc ngày muộn nhất trong các bản ghi liên 
 msgid "The largest of the numbers. Values that are not numbers are ignored."
 msgstr "Giá trị lớn nhất trong các số. Các giá trị không phải là số sẽ bị bỏ qua."
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.lastViewCannotBeDeleted"
+msgstr ""
+
 #. js-lingui-id: RYl4Q1
 #: src/modules/settings/app-preferences/components/SettingsConnectedAccountSyncStatus.tsx
 msgid "The mail server certificate is invalid"
@@ -32192,11 +32617,6 @@ msgstr "Không thể tải các tùy chọn"
 #: src/pages/not-found/NotFound.tsx
 msgid "The page you're seeking is either gone or never was. Let's get you back on track"
 msgstr "Trang mà bạn đang tìm kiếm hoặc không còn tồn tại hoặc chưa bao giờ có. Chúng ta hãy quay lại đúng hướng"
-
-#. js-lingui-id: Ya1wb4
-#: src/pages/settings/legal/SettingsLegalDpaNew.tsx
-#~ msgid "The PDF is pre-signed by Twenty and executed with your legal entity and authorized signatory."
-#~ msgstr "PDF được Twenty ký trước và được thực hiện với pháp nhân và người ký được ủy quyền của bạn."
 
 #. js-lingui-id: jR7kS3
 #: src/pages/settings/legal/SettingsLegalDpaNew.tsx
@@ -32538,6 +32958,7 @@ msgid "This action no longer takes this argument. Clear it to remove it."
 msgstr "Thao tác này không còn nhận đối số này. Hãy xóa đối số đó để loại bỏ."
 
 #. js-lingui-id: muD0kr
+#. placeholder {0}: favoritesEdit.navigationMenuItemCount
 #: src/modules/navigation-menu-item/display/folder/components/NavigationMenuItemFolderDnd.tsx
 msgid "This action will delete this folder and all {0} navigation menu items inside. Do you want to continue?"
 msgstr "Hành động này sẽ xóa thư mục này và toàn bộ {0} mục menu điều hướng bên trong. Bạn có muốn tiếp tục không?"
@@ -32602,11 +33023,6 @@ msgstr "Tác nhân này dùng chung vai trò với các thành viên hoặc tác
 msgid "This agent shares its role with other members or agents. Change its tools in Settings > Roles."
 msgstr "Tác nhân này dùng chung vai trò với các thành viên hoặc tác nhân khác. Hãy thay đổi công cụ của tác nhân trong Cài đặt > Vai trò."
 
-#. js-lingui-id: Debhph
-#: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
-#~ msgid "This app calls itself {appName}, but Twenty could not confirm it is. Only continue if you started this connection from {appName}."
-#~ msgstr "Ứng dụng này tự gọi mình là {appName}, nhưng Twenty không thể xác nhận điều đó. Chỉ tiếp tục nếu bạn đã bắt đầu kết nối này từ {appName}."
-
 #. js-lingui-id: YIJcm/
 #: src/modules/applications/components/AuthorizeClientIdentityNotice.tsx
 msgid "This app calls itself {appName}, but Wilenny could not confirm it is. Only continue if you started this connection from {appName}."
@@ -32663,12 +33079,6 @@ msgstr "Ứng dụng này không có trên chợ ứng dụng. Có thể ứng d
 msgid "This application is not installed on this workspace. It may have been uninstalled or the link is incorrect."
 msgstr "Ứng dụng này chưa được cài đặt trong không gian làm việc này. Có thể ứng dụng đã bị gỡ cài đặt hoặc liên kết không đúng."
 
-#. js-lingui-id: +EhakQ
-#: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
-#: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
-#~ msgid "This application is not listed on the marketplace and has not been reviewed by Twenty. Use at your own risk."
-#~ msgstr "Ứng dụng này không được niêm yết trên chợ ứng dụng và chưa được Twenty xem xét. Hãy tự chịu rủi ro khi sử dụng."
-
 #. js-lingui-id: 7urOU+
 #: src/modules/marketplace/components/SettingsApplicationInstallPermissionValidationModal.tsx
 #: src/pages/settings/applications/SettingsAvailableApplicationDetails.tsx
@@ -32687,6 +33097,8 @@ msgstr "Chu kỳ thanh toán này"
 
 #. js-lingui-id: 8IimgT
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "This block has nested blocks inside it. Deleting it will also delete all of them."
 msgstr ""
 
@@ -32706,14 +33118,21 @@ msgid "This call is being recorded…"
 msgstr "Cuộc gọi này đang được ghi âm…"
 
 #. js-lingui-id: C7AzHv
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingIntervalAdjective} billing on {0}."
 msgstr "Thao tác này hủy việc chuyển theo lịch sang thanh toán {upcomingIntervalAdjective} vào {0}."
 
 #. js-lingui-id: +iT8xP
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "This cancels the scheduled switch to {upcomingPlanLabel} on {0}."
 msgstr "Thao tác này hủy việc chuyển theo lịch sang {upcomingPlanLabel} vào {0}."
+
+#. js-lingui-id: U5GbhU
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "This cannot be undone. You can create a new key at any time."
+msgstr ""
 
 #. js-lingui-id: kcwAVF
 #: src/modules/side-panel/pages/search-ai-chats/components/SidePanelAiChatPickerList.tsx
@@ -32866,6 +33285,11 @@ msgstr "Tên này đã được sử dụng."
 #: src/modules/command-menu-item/display/components/SidePanelCommandMenuItemDisplayPage.tsx
 msgid "This object"
 msgstr "Đối tượng này"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.noDateField"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/modules/pages/extensions/DatabaseNodeView.tsx
@@ -33039,6 +33463,7 @@ msgid "This subdomain is reserved"
 msgstr "Tên miền phụ này đã được dành riêng"
 
 #. js-lingui-id: ddMLFL
+#. placeholder {0}: formatCredits(grantPendingRevocation.amount)
 #: src/modules/settings/admin-panel/components/SettingsAdminWorkspaceCreditGrantsTable.tsx
 msgid "This takes {0} credits back off this workspace straight away. Revoking cannot be undone."
 msgstr "Thao tác này sẽ ngay lập tức thu hồi {0} tín dụng khỏi workspace này. Việc thu hồi không thể hoàn tác."
@@ -33059,11 +33484,14 @@ msgid "This video could not be loaded. Please download the file to view it."
 msgstr "Không thể tải video này. Vui lòng tải tệp xuống để xem."
 
 #. js-lingui-id: esVnxk
+#. placeholder {0}: nonReadableViewFieldInfo.fieldLabel
+#. placeholder {1}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on field \"{0}\" on \"{1}\" which is not accessible."
 msgstr "Chế độ xem này sử dụng {usageLabel} trên trường \"{0}\" của \"{1}\" mà không thể truy cập được."
 
 #. js-lingui-id: IbwUNd
+#. placeholder {0}: nonReadableViewFieldInfo.objectLabel
 #: src/modules/object-record/record-index/utils/getNonReadableViewFieldSubTitle.ts
 msgid "This view uses {usageLabel} on object \"{0}\" which is not accessible."
 msgstr "Chế độ xem này sử dụng {usageLabel} trên đối tượng \"{0}\" mà không thể truy cập được."
@@ -33117,6 +33545,7 @@ msgid "This will disconnect all models from this provider. Models will no longer
 msgstr "Thao tác này sẽ ngắt kết nối tất cả các mô hình khỏi nhà cung cấp này. Các mô hình sẽ không còn khả dụng cho đến khi một nhà cung cấp mới được cấu hình."
 
 #. js-lingui-id: XZWXeK
+#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will grant {0} to {userLabel}."
 msgstr "Thao tác này sẽ cấp {0} cho {userLabel}."
@@ -33142,6 +33571,7 @@ msgid "This will permanently delete your two factor authentication method.<0/>Si
 msgstr "Thao tác này sẽ xóa vĩnh viễn phương thức xác thực hai yếu tố của bạn.<0/>Vì 2FA là bắt buộc trong không gian làm việc của bạn, bạn sẽ bị đăng xuất sau khi xóa và sẽ được yêu cầu cấu hình lại khi đăng nhập. <1/>Vui lòng nhập email của bạn để xác nhận."
 
 #. js-lingui-id: Dg+3bR
+#. placeholder {0}: pendingChange?.description ?? ''
 #: src/modules/settings/admin-panel/components/SettingsAdminServerAdminAccess.tsx
 msgid "This will revoke {0} for {userLabel}."
 msgstr "Thao tác này sẽ thu hồi {0} của {userLabel}."
@@ -33299,6 +33729,16 @@ msgstr "đến"
 msgid "To"
 msgstr "Đến"
 
+#. js-lingui-id: oph44U
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "toc"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.today"
+msgstr ""
+
 #. js-lingui-id: ecUA8p
 #: src/modules/chat/utils/getChatMessageDayLabel.ts
 #: src/modules/inbox/utils/groupInboxThreadsByDate.ts
@@ -33324,15 +33764,22 @@ msgstr "việc cần làm"
 #. js-lingui-id: ltWtmj
 #: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
 msgid "toggle"
 msgstr "chuyển đổi"
 
-#. js-lingui-id: JFciKP
+#. js-lingui-explicit-id
 #: src/modules/advanced-text-editor/extensions/toggle/createToggleNodeView.ts
-msgid "Toggle"
-msgstr "Chuyển đổi"
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/components/PageBlockInsertMenu.tsx
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+#: src/modules/pages/constants/pageSlashCommands.ts
+msgid "page.toggle"
+msgstr ""
 
 #. js-lingui-id: L3b7Bm
+#. placeholder {0}: recordGroupDefinition.title
 #: src/modules/object-record/record-group/components/RecordGroupSectionHeader.tsx
 msgid "Toggle {0} group"
 msgstr "Chuyển đổi nhóm {0}"
@@ -33366,6 +33813,16 @@ msgstr "Chuyển đổi Tiêu đề 3"
 #: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 msgid "Toggle List"
 msgstr "Chuyển đổi Danh sách"
+
+#. js-lingui-explicit-id
+#: src/modules/advanced-text-editor/extensions/toggle/createToggleNodeView.ts
+msgid "page.toggleClosed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/modules/advanced-text-editor/extensions/toggle/createToggleNodeView.ts
+msgid "page.toggleOpen"
+msgstr ""
 
 #. js-lingui-id: IHtFjq
 #: src/pages/settings/admin-panel/SettingsAdminNewAiModel.tsx
@@ -33412,6 +33869,8 @@ msgid "Too many guests"
 msgstr "Quá nhiều khách"
 
 #. js-lingui-id: x+3/CM
+#. placeholder {0}: composerState.recipientCount
+#. placeholder {1}: composerState.maxRecipients
 #: src/modules/activities/emails/components/EmailComposerFields.tsx
 msgid "Too many recipients ({0}/{1})."
 msgstr "Quá nhiều người nhận ({0}/{1})."
@@ -33442,6 +33901,7 @@ msgid "Tool calls"
 msgstr "Lệnh gọi công cụ"
 
 #. js-lingui-id: XfXfry
+#. placeholder {0}: toolCalls.length
 #: src/modules/workflow/workflow-steps/workflow-actions/ai-agent-action/components/WorkflowRunStepLogsAiAgentDetail.tsx
 msgid "Tool calls ({0})"
 msgstr "Lệnh gọi công cụ ({0})"
@@ -33492,6 +33952,7 @@ msgid "Top errors and warnings"
 msgstr "Các lỗi và cảnh báo hàng đầu"
 
 #. js-lingui-id: 45pL0a
+#: src/modules/pages/components/PageHeaderMenu.tsx
 #: src/modules/pages/components/PagesNavigationDrawerSection.tsx
 msgid "Top level"
 msgstr ""
@@ -33863,6 +34324,10 @@ msgstr "Tiếng Thổ Nhĩ Kỳ"
 #. js-lingui-id: M4zYAl
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
 #: src/modules/advanced-text-editor/components/AdvancedTextEditorBlockHandleMenu.tsx
+#: src/modules/advanced-text-editor/components/TurnIntoBlockDropdown.tsx
+#: src/modules/pages/components/PageBlockContextMenu.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
+#: src/modules/pages/components/PageSelectionBar.tsx
 msgid "Turn into"
 msgstr "Chuyển thành"
 
@@ -33906,37 +34371,6 @@ msgstr "Chuyển true thành false và false thành true."
 #: src/modules/ui/input/hooks/useColorLabels.ts
 msgid "Turquoise"
 msgstr "Ngọc lam"
-
-#. js-lingui-id: 8pmRvi
-#: src/pages/onboarding/SyncEmails.tsx
-#~ msgid "Twenty adds the people you email and meet, and keeps them up to date without manual data entry."
-#~ msgstr "Twenty thêm những người bạn gửi email và gặp gỡ, đồng thời tự động cập nhật họ mà không cần nhập dữ liệu thủ công."
-
-#. js-lingui-id: UXtQTZ
-#: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
-#~ msgid "Twenty Cloud"
-#~ msgstr "Đám mây Twenty"
-
-#. js-lingui-id: JnaRPe
-#: src/modules/getting-started/components/step-preview/GettingStartedImportPreview.tsx
-#: src/modules/spreadsheet-import/steps/components/MatchColumnsStep/components/ColumnGrid.tsx
-#~ msgid "Twenty fields"
-#~ msgstr "Các trường của Twenty"
-
-#. js-lingui-id: pNo8xt
-#: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
-#~ msgid "Twenty fills each level with the best model that meets your requirements"
-#~ msgstr "Twenty điền vào mỗi cấp mô hình tốt nhất đáp ứng yêu cầu của bạn"
-
-#. js-lingui-id: WGKXUo
-#: src/modules/getting-started/components/GettingStartedBookCallSummary.tsx
-#~ msgid "Twenty team"
-#~ msgstr "Đội ngũ Twenty"
-
-#. js-lingui-id: qUadjH
-#: src/modules/onboarding/components/OnboardingInviteTeamSkipDialog.tsx
-#~ msgid "Twenty works better with your team"
-#~ msgstr "Twenty hoạt động hiệu quả hơn cùng nhóm của bạn"
 
 #. js-lingui-id: 0F2sI+
 #: src/modules/settings/community/constants/SettingsCommunityPage.ts
@@ -34020,11 +34454,6 @@ msgstr "Xác thực hai yếu tố đã được đặt lại cho không gian l�
 msgid "Type"
 msgstr "Loại"
 
-#. js-lingui-id: 3W8n10
-#: src/modules/pages/components/PageEditor.tsx
-#~ msgid "Type '/' for blocks"
-#~ msgstr ""
-
 #. js-lingui-id: SKD2e4
 #: src/modules/object-record/record-field/ui/form-types/components/FormRecordRichTextFieldInput.tsx
 #: src/modules/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor.tsx
@@ -34053,6 +34482,7 @@ msgid "Type anything..."
 msgstr "Gõ bất cứ thứ gì..."
 
 #. js-lingui-id: CzFF8d
+#. placeholder {0}: record.type
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Type: {0}"
 msgstr "Loại: {0}"
@@ -34451,6 +34881,7 @@ msgid "unordered"
 msgstr ""
 
 #. js-lingui-id: 9dX/SD
+#: src/modules/advanced-text-editor/extensions/slash-command/DefaultSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Unordered list with bullets"
 msgstr ""
@@ -34549,6 +34980,20 @@ msgid "Until {snoozedUntilDay}"
 msgstr "Đến {snoozedUntilDay}"
 
 #. js-lingui-id: wja8aL
+#: src/modules/ai-chat/threads/components/AiChatThreadTitle.tsx
+#: src/modules/inbox/components/InboxThreadListItem.tsx
+#: src/modules/log-console/components/LogConsoleDetailPanel.tsx
+#: src/modules/log-console/components/LogConsoleRecordCell.tsx
+#: src/modules/navigation-menu-item/display/automation/hooks/useAutomationNavigationMenuItemTarget.ts
+#: src/modules/navigation-menu-item/edit/hooks/useNavigationMenuItemWorkflowOptions.tsx
+#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
+#: src/modules/object-core/agents/components/CoreAgentFormContent.tsx
+#: src/modules/object-core/agents/components/CoreAgentNameCell.tsx
+#: src/modules/object-core/commands/hooks/useCoreAgentSectionContexts.tsx
+#: src/modules/object-core/components/cells/CoreObjectNameCell.tsx
+#: src/modules/object-record/record-title-cell/components/RecordTitleCellTextFieldDisplay.tsx
+#: src/modules/object-record/record-title-cell/components/RecordTitleFullNameFieldDisplay.tsx
+#: src/modules/page-layout/hooks/usePageLayoutAddTabStrategy.ts
 #: src/modules/pages/components/PageEditor.tsx
 #: src/modules/pages/components/PageEditor.tsx
 #: src/modules/pages/components/PageEditor.tsx
@@ -34556,6 +35001,16 @@ msgstr "Đến {snoozedUntilDay}"
 #: src/modules/pages/components/PageEditor.tsx
 #: src/modules/pages/components/PageEditor.tsx
 #: src/modules/pages/components/PageEditor.tsx
+#: src/modules/pages/components/PageHeaderMenu.tsx
+#: src/modules/pages/components/PagesNavigationDrawerSection.tsx
+#: src/modules/pages/extensions/SubPageNodeView.tsx
+#: src/modules/ui/field/display/components/GlobalFilePreviewModal.tsx
+#: src/modules/ui/field/display/utils/getChipLabel.tsx
+#: src/pages/object-core/WorkflowCoreShowPage.tsx
+#: src/pages/object-core/WorkflowCoreShowPage.tsx
+#: src/pages/pages/PagesPage.tsx
+#: src/pages/settings/admin-panel/SettingsAdminWorkspaceChatThread.tsx
+#: src/pages/settings/admin-panel/SettingsAdminWorkspaceDetail.tsx
 msgid "Untitled"
 msgstr "Chưa đặt tên"
 
@@ -34658,6 +35113,7 @@ msgid "Update"
 msgstr "Cập nhật"
 
 #. js-lingui-id: L/gNNk
+#. placeholder {0}: objectMetadataItem.labelSingular
 #: src/modules/object-record/record-form/components/RecordUpdateFormProvider.tsx
 #: src/modules/side-panel/pages/record-update-form/components/SidePanelRecordUpdateFormPage.tsx
 msgid "Update {0}"
@@ -34831,11 +35287,15 @@ msgid "Upgrade status refreshed"
 msgstr "Đã làm mới trạng thái nâng cấp"
 
 #. js-lingui-id: doMiaH
+#. placeholder {0}: latestAvailableVersion ?? ''
 #: src/pages/settings/applications/tabs/SettingsApplicationDetailGeneralTab.tsx
 msgid "Upgrade to {0}"
 msgstr "Nâng cấp lên {0}"
 
 #. js-lingui-id: nCRRVY
+#. placeholder {0}: nextResourceCreditsAmount ?? ''
+#. placeholder {1}: nextResourceCreditPrice ?? ''
+#. placeholder {2}: nextTierInterval ?? ''
 #: src/modules/ai-chat/usage/components/AiChatWorkspaceCreditsExhaustedBanner.tsx
 #: src/modules/information-banner/components/billing/InformationBannerNoMoreCredits.tsx
 msgid "Upgrade to {0} credits for ${1}/{2}."
@@ -34954,6 +35414,7 @@ msgid "Upload .xlsx, .xls or .csv file"
 msgstr "Tải lên tệp .xlsx, .xls hoặc .csv"
 
 #. js-lingui-id: RWfTPd
+#: src/modules/advanced-text-editor/constants/RichTextBlockSlashCommands.ts
 #: src/modules/pages/components/PageBlockInsertMenu.tsx
 msgid "Upload a file or an image"
 msgstr "Tải lên tệp hoặc hình ảnh"
@@ -35482,6 +35943,7 @@ msgid "Value is set in the server environment, it may be a different value on th
 msgstr "Giá trị được đặt trong môi trường máy chủ, nó có thể là một giá trị khác trên công nhân."
 
 #. js-lingui-id: bY9j31
+#. placeholder {0}: record.value
 #: src/modules/settings/emailing-domains/utils/buildEmailingDomainAiSetupPrompt.ts
 msgid "Value: {0}"
 msgstr "Giá trị: {0}"
@@ -35650,6 +36112,11 @@ msgstr "xem"
 msgid "View"
 msgstr "Xem"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.defaultViewName"
+msgstr ""
+
 #. js-lingui-id: noHthC
 #: src/modules/settings/usage/components/SettingsUsageAnalyticsSection.tsx
 msgid "View AI usage breakdown"
@@ -35728,6 +36195,11 @@ msgstr "Xem Công việc"
 msgid "View monitoring"
 msgstr "Xem giám sát"
 
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.viewName"
+msgstr ""
+
 #. js-lingui-id: sAPirx
 #: src/modules/object-record/record-index/components/RecordIndexEmptyStateNotShared.tsx
 msgid "View not shared"
@@ -35787,6 +36259,11 @@ msgstr "Xem không gian làm việc"
 #: src/modules/object-record/record-sharing/constants/RecordShareAccessLevelOptions.ts
 msgid "Viewer"
 msgstr "Người xem"
+
+#. js-lingui-explicit-id
+#: src/modules/pages/extensions/DatabaseNodeView.tsx
+msgid "database.views"
+msgstr ""
 
 #. js-lingui-id: 1I6UoR
 #: src/modules/navigation-menu-item/edit/components/NavigationMenuItemAddDropdownContent.tsx
@@ -35921,16 +36398,6 @@ msgstr "Đang chờ bạn phê duyệt"
 msgid "Wake now"
 msgstr "Đánh thức ngay"
 
-#. js-lingui-id: THYlSm
-#: src/pages/settings/ai/SettingsAI.tsx
-#: src/pages/settings/applications/SettingsApplications.tsx
-#: src/pages/settings/data-model/SettingsObjects.tsx
-#: src/pages/settings/developers/SettingsDevelopers.tsx
-#: src/pages/settings/layout/SettingsLayout.tsx
-#: src/pages/settings/members/SettingsWorkspaceMembers.tsx
-msgid "Walkthrough"
-msgstr "Hướng dẫn"
-
 #. js-lingui-id: r6y+jM
 #: src/modules/log-console/constants/LogConsoleLevels.ts
 #: src/modules/ui/feedback/toast/utils/getLocalizedToastProps.ts
@@ -35957,21 +36424,6 @@ msgstr "đã bị xóa bởi"
 msgid "was restored by"
 msgstr "đã được khôi phục bởi"
 
-#. js-lingui-id: 0WPnTI
-#: src/pages/settings/ai/SettingsAI.tsx
-msgid "Watch AI demo"
-msgstr "Xem bản demo AI"
-
-#. js-lingui-id: 5qU4Mu
-#: src/pages/settings/developers/SettingsDevelopers.tsx
-msgid "Watch API demo"
-msgstr "Xem bản demo API"
-
-#. js-lingui-id: inpQ46
-#: src/pages/settings/applications/SettingsApplications.tsx
-msgid "Watch apps demo"
-msgstr "Xem bản demo ứng dụng"
-
 #. js-lingui-id: uIrZTC
 #: src/pages/settings/layout/SettingsLayout.tsx
 msgid "Watch customization demo"
@@ -35986,11 +36438,6 @@ msgstr "Xem bản demo mô hình dữ liệu"
 #: src/modules/settings/components/SettingsDiscoveryHeroCard.tsx
 msgid "Watch demo"
 msgstr "Xem bản demo"
-
-#. js-lingui-id: 6ZDYQy
-#: src/pages/settings/members/SettingsWorkspaceMembers.tsx
-msgid "Watch members demo"
-msgstr "Xem bản demo thành viên"
 
 #. js-lingui-id: jZOJVH
 #: src/modules/settings/applications/constants/ApplicationContentTypeConfigs.ts
@@ -36060,6 +36507,7 @@ msgid "We just sent one. It shows up in a corner of your screen."
 msgstr "Chúng tôi vừa gửi một thông báo. Thông báo này sẽ xuất hiện ở một góc màn hình của bạn."
 
 #. js-lingui-id: 4x3zRh
+#. placeholder {0}: objectLabelSingular ?? ''
 #: src/modules/workflow/workflow-steps/workflow-actions/components/WorkflowEditActionUpsertRecord.tsx
 msgid "We match on these fields. If a {0} already exists, we update it. Otherwise, we create a new one."
 msgstr "Chúng tôi so khớp trên các trường này. Nếu một {0} đã tồn tại, chúng tôi cập nhật nó. Ngược lại, chúng tôi tạo một cái mới."
@@ -36255,11 +36703,6 @@ msgstr "Đã đạt giới hạn sử dụng AI cá nhân hằng tuần. Hiện 
 #: src/modules/side-panel/pages/page-layout/utils/getDateGranularityPluralLabel.ts
 msgid "weeks"
 msgstr ""
-
-#. js-lingui-id: nTuObL
-#: src/pages/auth/SignInUp.tsx
-#~ msgid "Welcome to Twenty"
-#~ msgstr "Chào mừng đến với Twenty"
 
 #. js-lingui-id: kQpGSc
 #: src/pages/auth/SignInUp.tsx
@@ -36515,6 +36958,11 @@ msgstr "Chiều rộng"
 msgid "Wilenny adds the people you email and meet, and keeps them up to date without manual data entry."
 msgstr ""
 
+#. js-lingui-id: sYjoC7
+#: src/pages/settings/developers/SettingsDevelopers.tsx
+msgid "Wilenny API keys"
+msgstr ""
+
 #. js-lingui-id: yYHCpN
 #: src/modules/settings/privacy/components/SettingsPrivacySafeguards.tsx
 msgid "Wilenny Cloud"
@@ -36529,6 +36977,11 @@ msgstr ""
 #. js-lingui-id: L6Qvfa
 #: src/pages/settings/ai/components/SettingsAiModelsTab.tsx
 msgid "Wilenny fills each level with the best model that meets your requirements"
+msgstr ""
+
+#. js-lingui-id: SzoJdZ
+#: src/pages/help/HelpPage.tsx
+msgid "Wilenny help will be available here soon."
 msgstr ""
 
 #. js-lingui-id: 7LJHYb
@@ -36555,11 +37008,6 @@ msgstr "Sẽ thất bại"
 #: src/modules/side-panel/pages/send-campaign/components/SendCampaignRecipientsCard.tsx
 msgid "Will get this email"
 msgstr "Sẽ nhận được email này"
-
-#. js-lingui-id: BQiUZ6
-#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-#~ msgid "Windows can block {browserLabel} even when Twenty is allowed. Open Notifications, turn on {settingsEntryLabel} and turn off Do not disturb. Then send a test."
-#~ msgstr "Windows có thể chặn {browserLabel} ngay cả khi Twenty được cho phép. Mở Thông báo, bật {settingsEntryLabel} và tắt Không làm phiền. Sau đó gửi thử nghiệm."
 
 #. js-lingui-id: EW8yan
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
@@ -37325,6 +37773,17 @@ msgstr "Bạn đã đạt đến giới hạn sử dụng AI."
 msgid "Your AI assistant"
 msgstr "Trợ lý AI của bạn"
 
+#. js-lingui-id: sKjhfu
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysCreateDialog.tsx
+msgid "Your API key is ready"
+msgstr ""
+
+#. js-lingui-id: tu7yje
+#: src/modules/settings/developers/wilenny-api-keys/components/SettingsWilennyApiKeysSection.tsx
+msgid "Your API keys could not be loaded. Check your connection and try again."
+msgstr ""
+
 #. js-lingui-id: tOPGvO
 #: src/modules/apollo/services/ApolloFactory.ts
 msgid "Your app version is out of date. Please refresh the page."
@@ -37341,6 +37800,7 @@ msgid "Your billing switches to annual immediately. A new annual period starts t
 msgstr "Thanh toán của bạn chuyển sang hàng năm ngay lập tức. Một kỳ thanh toán hàng năm mới bắt đầu hôm nay và phần chưa sử dụng của kỳ hiện tại sẽ được ghi có."
 
 #. js-lingui-id: aeKOPV
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your billing switches to monthly on {0}, at the end of your current billing period."
 msgstr "Thanh toán của bạn chuyển sang hàng tháng vào {0}, khi kết thúc kỳ thanh toán hiện tại."
@@ -37354,11 +37814,6 @@ msgstr "trình duyệt của bạn"
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
 msgid "Your browser closed the request or showed it as an icon in the address bar. Click that icon and choose Allow, then continue."
 msgstr "Trình duyệt của bạn đã đóng yêu cầu hoặc hiển thị yêu cầu dưới dạng biểu tượng trên thanh địa chỉ. Nhấp vào biểu tượng đó và chọn Cho phép, rồi tiếp tục."
-
-#. js-lingui-id: o3PWYJ
-#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-#~ msgid "Your browser will ask to show notifications from Twenty. Choose Allow."
-#~ msgstr "Trình duyệt của bạn sẽ hỏi có cho phép hiển thị thông báo từ Twenty hay không. Chọn Cho phép."
 
 #. js-lingui-id: E9LUia
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
@@ -37485,6 +37940,7 @@ msgid "Your plan switches to {planLabel} immediately, with a prorated charge for
 msgstr "Gói của bạn chuyển sang {planLabel} ngay lập tức, với khoản phí tính theo tỷ lệ cho phần còn lại của kỳ thanh toán hiện tại."
 
 #. js-lingui-id: /9gM4u
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your plan switches to {planLabel} on {0}, at the end of your current billing period."
 msgstr "Gói của bạn chuyển sang {planLabel} vào {0}, khi kết thúc kỳ thanh toán hiện tại."
@@ -37515,11 +37971,13 @@ msgid "Your provider API key for authentication"
 msgstr "Khóa API của nhà cung cấp của bạn dùng để xác thực"
 
 #. js-lingui-id: H0ItDq
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingIntervalAdjective} billing on {0} is kept."
 msgstr "Việc chuyển theo lịch của bạn sang thanh toán {upcomingIntervalAdjective} vào {0} được giữ nguyên."
 
 #. js-lingui-id: NOJYn4
+#. placeholder {0}: getBeautifiedRenewDate()
 #: src/modules/settings/billing/hooks/useBillingSubscriptionChangeWording.ts
 msgid "Your scheduled switch to {upcomingPlanLabel} on {0} is kept."
 msgstr "Việc chuyển theo lịch của bạn sang {upcomingPlanLabel} vào {0} được giữ nguyên."
@@ -37548,11 +38006,6 @@ msgstr "Thiết lập đăng ký của bạn chưa hoàn tất."
 #: src/pages/settings/enterprise/SettingsEnterprise.tsx
 msgid "Your subscription status is: {statusLabel}"
 msgstr "Trạng thái đăng ký của bạn là: {statusLabel}"
-
-#. js-lingui-id: nH1nrf
-#: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
-#~ msgid "Your system can block {browserLabel} even when Twenty is allowed. Allow notifications for {browserLabel} in your system settings, then send a test."
-#~ msgstr "Hệ thống của bạn có thể chặn {browserLabel} ngay cả khi Twenty được cho phép. Cho phép thông báo cho {browserLabel} trong cài đặt hệ thống, rồi gửi thử nghiệm."
 
 #. js-lingui-id: IvNdv0
 #: src/modules/settings/experience/components/BrowserNotificationSetupDialog.tsx
