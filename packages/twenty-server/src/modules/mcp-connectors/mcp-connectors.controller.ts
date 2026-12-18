@@ -30,6 +30,7 @@ import {
   McpConnectorExceptionCode,
 } from 'src/modules/mcp-connectors/mcp-connector.exception';
 import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
+import { type McpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-provider.type';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
 import { McpConnectorOAuthStateService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth-state.service';
@@ -73,6 +74,7 @@ export class McpConnectorsController {
     @AuthUser() user: UserEntity,
     @Param('appId') appId: string,
     @Query('returnTo') returnToQuery: string | undefined,
+    @Query('write') writeQuery: string | undefined,
     @Req() req: Request,
   ): { authorizationUrl: string; appId: string } {
     const provider = getMcpConnectorProvider(appId);
@@ -91,7 +93,7 @@ export class McpConnectorsController {
       this.resolveReturnTo(req.headers.origin ?? req.headers.referer);
 
     const authorizationUrl = this.oauthService.buildAuthorizeUrl({
-      provider,
+      provider: this.withRequestedScopes(provider, writeQuery),
       redirectUri: this.buildRedirectUri(appId),
       userId: user.id,
       workspaceId: workspace.id,
@@ -196,6 +198,22 @@ export class McpConnectorsController {
     }
 
     res.status(204).send();
+  }
+
+  private withRequestedScopes(
+    provider: McpConnectorProvider,
+    writeQuery: string | undefined,
+  ): McpConnectorProvider {
+    const wantsWrite = writeQuery === 'true' || writeQuery === '1';
+
+    if (!wantsWrite || !isDefined(provider.writeScopes) || provider.writeScopes.length === 0) {
+      return provider;
+    }
+
+    return {
+      ...provider,
+      scopes: Array.from(new Set([...provider.scopes, ...provider.writeScopes])),
+    };
   }
 
   private buildRedirectUri(appId: string): string {
