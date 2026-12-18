@@ -12,13 +12,18 @@ import { McpOAuthCallbackAliasController } from 'src/modules/mcp-connectors/mcp-
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
 import { McpConnectorOAuthStateService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth-state.service';
+import { CanvaApiService } from 'src/modules/mcp-connectors/services/canva-api.service';
+import { CursorApiService } from 'src/modules/mcp-connectors/services/cursor-api.service';
 import { GmailApiService } from 'src/modules/mcp-connectors/services/gmail-api.service';
 import { GoogleCalendarApiService } from 'src/modules/mcp-connectors/services/google-calendar-api.service';
 import { GoogleContactsApiService } from 'src/modules/mcp-connectors/services/google-contacts-api.service';
 import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google-docs-api.service';
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
+import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
 import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
+import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
+import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api.service';
 
 @Module({
   imports: [
@@ -39,6 +44,11 @@ import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remo
     GoogleDocsApiService,
     GoogleDriveApiService,
     GoogleSheetsApiService,
+    CanvaApiService,
+    VercelApiService,
+    CursorApiService,
+    SupabaseApiService,
+    LinearApiService,
     RemoteMcpClientService,
     JwtAuthGuard,
   ],
@@ -51,6 +61,11 @@ import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remo
     GoogleDocsApiService,
     GoogleDriveApiService,
     GoogleSheetsApiService,
+    CanvaApiService,
+    VercelApiService,
+    CursorApiService,
+    SupabaseApiService,
+    LinearApiService,
   ],
 })
 export class McpConnectorsModule {}
