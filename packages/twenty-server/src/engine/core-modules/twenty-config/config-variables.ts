@@ -2006,6 +2006,56 @@ export class ConfigVariables {
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'Legacy OAuth client id for the Vercel connector. Used as a fallback when VERCEL_MCP_CLIENT_ID is unset.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  VERCEL_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Supabase connector (per-user connections). Leave unset to disable the Supabase connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SUPABASE_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Supabase connector (per-user connections). Leave unset to disable the Supabase connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SUPABASE_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Linear connector (per-user connections). Leave unset to disable the Linear connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  LINEAR_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Linear connector (per-user connections). Leave unset to disable the Linear connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  LINEAR_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
     isSensitive: true,
     description:
       'Verification-only fallback key. During rotation, set this to the previous ENCRYPTION_KEY so rows encrypted with the old key remain decryptable and session cookies signed under it still verify.',

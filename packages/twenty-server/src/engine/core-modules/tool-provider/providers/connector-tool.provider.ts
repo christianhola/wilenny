@@ -21,6 +21,8 @@ import { toToolJsonSchema } from 'src/engine/core-modules/record-crud/utils/to-t
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
 import { fromCallToolResultToToolOutput } from 'src/engine/metadata-modules/mcp-server/utils/from-call-tool-result-to-tool-output.util';
 import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
+import { CanvaApiService } from 'src/modules/mcp-connectors/services/canva-api.service';
+import { CursorApiService } from 'src/modules/mcp-connectors/services/cursor-api.service';
 import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
 import { GmailApiService } from 'src/modules/mcp-connectors/services/gmail-api.service';
 import { GoogleCalendarApiService } from 'src/modules/mcp-connectors/services/google-calendar-api.service';
@@ -28,7 +30,10 @@ import { GoogleContactsApiService } from 'src/modules/mcp-connectors/services/go
 import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google-docs-api.service';
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
+import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
 import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
+import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
+import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api.service';
 import { type ConnectorToolDefinition } from 'src/modules/mcp-connectors/services/rest-mcp-provider.service';
 
 const CONNECTOR_TOOL_ID_PREFIX = 'connector:';
@@ -89,6 +94,11 @@ export class ConnectorToolProvider implements ToolProvider {
     private readonly googleDocsApiService: GoogleDocsApiService,
     private readonly googleSheetsApiService: GoogleSheetsApiService,
     private readonly googleContactsApiService: GoogleContactsApiService,
+    private readonly canvaApiService: CanvaApiService,
+    private readonly vercelApiService: VercelApiService,
+    private readonly cursorApiService: CursorApiService,
+    private readonly supabaseApiService: SupabaseApiService,
+    private readonly linearApiService: LinearApiService,
   ) {}
 
   async isAvailable(context: ToolContext): Promise<boolean> {
@@ -408,6 +418,11 @@ export class ConnectorToolProvider implements ToolProvider {
       ...this.googleDocsApiService.getToolDefinitions(),
       ...this.googleSheetsApiService.getToolDefinitions(),
       ...this.googleContactsApiService.getToolDefinitions(),
+      ...this.canvaApiService.getToolDefinitions(),
+      ...this.vercelApiService.getToolDefinitions(),
+      ...this.cursorApiService.getToolDefinitions(),
+      ...this.supabaseApiService.getToolDefinitions(),
+      ...this.linearApiService.getToolDefinitions(),
     ];
   }
 }

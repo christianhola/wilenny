@@ -30,6 +30,8 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'canva',
   'vercel',
   'cursor',
+  'supabase',
+  'linear',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>

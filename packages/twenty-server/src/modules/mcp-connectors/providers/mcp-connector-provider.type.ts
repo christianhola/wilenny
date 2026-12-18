@@ -19,8 +19,15 @@ export type McpConnectorProvider = {
   authorizationEndpoint: string;
   tokenEndpoint: string;
   clientIdEnvVar: string;
+  // Extra env vars accepted when the primary client id variable is unset.
+  clientIdFallbackEnvVars?: string[];
   clientSecretEnvVar: string;
   scopes: string[];
   writeScopes?: string[];
+  // Some providers (Linear) expect comma-separated scopes instead of spaces.
+  scopeSeparator?: string;
+  // Default is HTTP Basic on the token endpoint; "body" sends client_id and
+  // client_secret in the form body instead (Linear documents this style).
+  tokenEndpointAuth?: 'basic' | 'body';
   extraAuthorizeParams?: Record<string, string>;
 };
