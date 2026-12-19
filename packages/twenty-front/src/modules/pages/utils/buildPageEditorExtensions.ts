@@ -15,6 +15,8 @@ import { EmptyBlockHint } from '@/advanced-text-editor/extensions/empty-block-hi
 import { SlashCommand } from '@/advanced-text-editor/extensions/slash-command/SlashCommand';
 import { PAGE_SLASH_COMMANDS } from '@/pages/constants/pageSlashCommands';
 import { type AnyExtension } from '@tiptap/core';
+import { MentionTag } from '@/mention/extensions/MentionTag';
+import { MentionSuggestion } from '@/mention/extensions/MentionSuggestion';
 import { type AdvancedTextEditorExtensionContext } from '@/advanced-text-editor/types/AdvancedTextEditorExtensionContext';
 import { PageImage } from '@/pages/extensions/PageImage';
 import { UploadExtension } from '@/advanced-text-editor/extensions/upload/UploadExtension';
@@ -67,6 +69,8 @@ export const buildPageEditorExtensions = (
   PageSelection,
   PagePaste,
   PageImage,
+  MentionTag,
+  MentionSuggestion,
   UploadExtension.configure({
     onImageUpload: context.onImageUpload,
     onImageUploadError: context.onImageUploadError,

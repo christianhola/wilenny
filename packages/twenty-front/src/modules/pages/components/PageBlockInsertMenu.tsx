@@ -23,6 +23,8 @@ import {
   insertSubPageBlockBelowCurrent,
 } from '@/pages/utils/insertBlockAtPosition';
 import { type Editor } from '@tiptap/core';
+import { EditorContent, useEditor } from '@tiptap/react';
+import { buildPageEditorExtensions } from '@/pages/utils/buildPageEditorExtensions';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
 import { FileFolder } from '~/generated-metadata/graphql';
 import { insertUploadingImage } from '@/advanced-text-editor/utils/insertUploadingImage';
@@ -266,6 +268,27 @@ export const PageBlockInsertMenu = ({
   const clampedIndex =
     entries.length > 0 ? Math.min(selectedIndex, entries.length - 1) : 0;
 
+  const selectedItem = entries[clampedIndex]
+    ? PAGE_BLOCK_MENU_ITEMS.find(
+        (candidate) => candidate.id === entries[clampedIndex].itemId,
+      )
+    : undefined;
+  const previewContent = selectedItem
+    ? { type: 'doc', content: [selectedItem.createNode()] }
+    : { type: 'doc', content: [{ type: 'paragraph' }] };
+
+  const previewEditor = useEditor({
+    extensions: buildPageEditorExtensions({}),
+    content: previewContent as never,
+    editable: false,
+    immediatelyRender: false,
+  });
+
+  useEffect(() => {
+    if (!previewEditor) return;
+    previewEditor.commands.setContent(previewContent as never);
+  }, [previewEditor, previewContent]);
+
   const close = useCallback(() => {
     setIsOpen(false);
     setQuery('');
@@ -422,6 +445,20 @@ export const PageBlockInsertMenu = ({
           )}
           {entries.length === 0 && (
             <StyledEmptyRow>{t`No results`}</StyledEmptyRow>
+          )}
+          {previewEditor && (
+            <div
+              style={{
+                borderTop: '1px solid var(--t-border-color-light, #ddd)',
+                margin: '4px 0',
+                padding: '8px',
+              }}
+            >
+              <div style={{ fontSize: 12, opacity: 0.7, marginBottom: 4 }}>
+                {t`Preview`}
+              </div>
+              <EditorContent editor={previewEditor} />
+            </div>
           )}
           {grouped.map(({ category, items }) => (
             <div key={category}>

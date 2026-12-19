@@ -53,10 +53,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
-import { IconEye, IconEyeOff, IconLock } from 'twenty-ui/icon';
+import { IconArrowLeft, IconArrowRight, IconEye, IconEyeOff, IconLock, IconSearch } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
+import { useMentionSearch } from '@/mention/hooks/useMentionSearch';
 import { FileFolder } from '~/generated-metadata/graphql';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -739,6 +740,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const { openDialog, closeDialog } = useDialog();
   const theme = useTheme();
   const { uploadFile } = useDirectFileUpload();
+  const { searchMentionRecords } = useMentionSearch();
   const navigate = useNavigate();
   const { pages, updatePage, deletePage, createPage } = usePages();
   const {
@@ -753,6 +755,9 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const [title, setTitle] = useState(page.title ?? '');
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
   const [isReadMode, setIsReadMode] = useState(false);
+  const [pageSearchQuery, setPageSearchQuery] = useState('');
+  const [pageSearchMatches, setPageSearchMatches] = useState<number[]>([]);
+  const [pageSearchIndex, setPageSearchIndex] = useState(0);
   const [isCustomizeCoverOpen, setIsCustomizeCoverOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [isCrumbMenuOpen, setIsCrumbMenuOpen] = useState(false);
@@ -1054,6 +1059,50 @@ export const PageEditor = ({ page }: PageEditorProps) => {
     },
     [page.id, isLocked, isReadMode],
   );
+
+  useEffect(() => {
+    if (isDefined(editor)) {
+      editor.extensionStorage['mention-suggestion'].searchMentionRecords =
+        searchMentionRecords;
+    }
+  }, [editor, searchMentionRecords]);
+
+  useEffect(() => {
+    if (!isDefined(editor)) return;
+    const query = pageSearchQuery.trim().toLowerCase();
+    if (!query) {
+      setPageSearchMatches([]);
+      setPageSearchIndex(0);
+      return;
+    }
+    const text = editor.state.doc.textContent.toLowerCase();
+    const matches: number[] = [];
+    let pos = 0;
+    while (true) {
+      const index = text.indexOf(query, pos);
+      if (index === -1) break;
+      matches.push(index);
+      pos = index + query.length;
+    }
+    setPageSearchMatches(matches);
+    setPageSearchIndex(0);
+    if (matches.length > 0) {
+      const first = matches[0];
+      editor.commands.setTextSelection({
+        from: first + 1,
+        to: first + query.length + 1,
+      });
+      editor.view.focus();
+    }
+  }, [editor, pageSearchQuery]);
+
+  useEffect(() => {
+    if (!isDefined(editor) || pageSearchMatches.length === 0) return;
+    const pos = pageSearchMatches[pageSearchIndex];
+    const len = pageSearchQuery.trim().length;
+    editor.commands.setTextSelection({ from: pos + 1, to: pos + len + 1 });
+    editor.view.focus();
+  }, [editor, pageSearchIndex]);
 
   useEffect(() => {
     if (!isDefined(editor) || blocks.length === 0 || initializedRef.current) {
@@ -1623,6 +1672,60 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           <PageSaveStatus saveState={saveState} onRetry={handleRetrySave} />
         </StyledBreadcrumbs>
         <StyledHeaderActions>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <IconSearch size={theme.icon.size.sm} />
+            <input
+              type="search"
+              value={pageSearchQuery}
+              onChange={(event) => setPageSearchQuery(event.target.value)}
+              placeholder={t`Find in page`}
+              aria-label={t`Find in page`}
+              style={{
+                border: '1px solid var(--t-border-color-light, #ddd)',
+                borderRadius: 4,
+                padding: '2px 6px',
+                width: 140,
+              }}
+            />
+            <span aria-live="polite" style={{ fontSize: 12, minWidth: 40 }}>
+              {pageSearchMatches.length > 0
+                ? `${pageSearchIndex + 1}/${pageSearchMatches.length}`
+                : pageSearchQuery.trim()
+                  ? t`0/0`
+                  : ''}
+            </span>
+            <LightIconButton
+              size="sm"
+              emphasis="subtle"
+              aria-label={t`Previous match`}
+              disabled={pageSearchMatches.length === 0}
+              onClick={() =>
+                setPageSearchIndex((current) =>
+                  pageSearchMatches.length === 0
+                    ? 0
+                    : (current - 1 + pageSearchMatches.length) %
+                      pageSearchMatches.length,
+                )
+              }
+            >
+              <IconArrowLeft size={theme.icon.size.sm} />
+            </LightIconButton>
+            <LightIconButton
+              size="sm"
+              emphasis="subtle"
+              aria-label={t`Next match`}
+              disabled={pageSearchMatches.length === 0}
+              onClick={() =>
+                setPageSearchIndex((current) =>
+                  pageSearchMatches.length === 0
+                    ? 0
+                    : (current + 1) % pageSearchMatches.length,
+                )
+              }
+            >
+              <IconArrowRight size={theme.icon.size.sm} />
+            </LightIconButton>
+          </div>
           <LightIconButton
             size="sm"
             emphasis="subtle"
