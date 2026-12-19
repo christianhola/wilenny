@@ -1459,13 +1459,30 @@ const StyledCalendar = styled.div`
 
 const StyledWeekGrid = styled.div`
   display: grid;
-  gap: ${themeCssVariables.spacing[2]};
-  grid-template-columns: repeat(7, 1fr);
+  gap: ${themeCssVariables.spacing[1]};
+  grid-template-columns: 56px repeat(7, 1fr);
   width: 100%;
 `;
 
-const StyledWeekHeader = styled.div`
-  display: contents;
+const StyledWeekTimeColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+const StyledWeekTimeLabel = styled.div`
+  color: ${themeCssVariables.font.color.tertiary};
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.xs};
+  height: 40px;
+  line-height: 40px;
+  text-align: right;
+  padding-right: ${themeCssVariables.spacing[1]};
+`;
+
+const StyledWeekDayColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 `;
 
 const StyledWeekDayHead = styled.div<{ $isToday?: boolean }>`
@@ -1479,14 +1496,19 @@ const StyledWeekDayHead = styled.div<{ $isToday?: boolean }>`
   text-align: center;
 `;
 
-const StyledWeekColumn = styled.div`
+const StyledWeekDayBody = styled.div`
   border: 1px solid ${themeCssVariables.border.color.light};
   border-radius: ${themeCssVariables.border.radius.md};
-  display: flex;
-  flex-direction: column;
-  gap: ${themeCssVariables.spacing[1]};
-  min-height: 120px;
-  padding: ${themeCssVariables.spacing[1]};
+  height: 960px;
+  position: relative;
+`;
+
+const StyledWeekHourCell = styled.div`
+  border-bottom: 1px solid ${themeCssVariables.border.color.light};
+  box-sizing: border-box;
+  height: 40px;
+  width: 100%;
+  cursor: pointer;
 `;
 
 const StyledWeekEvent = styled.button`
@@ -1497,8 +1519,20 @@ const StyledWeekEvent = styled.button`
   cursor: pointer;
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.xs};
+  left: 2px;
   padding: ${themeCssVariables.spacing[1]};
+  position: absolute;
+  right: 2px;
   text-align: left;
+`;
+
+const StyledWeekNowLine = styled.div`
+  background: ${themeCssVariables.color.red};
+  height: 2px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  z-index: 2;
 `;
 
 const StyledCalendarLayout = styled.div`
@@ -4388,25 +4422,59 @@ export const DatabaseNodeView = ({
             </>
             ) : (
             <StyledWeekGrid data-testid="database-calendar-week">
-              <StyledWeekHeader>
-                {weekDays.map((day) => (
-                  <StyledWeekDayHead key={day.toISOString()} $isToday={day.toDateString() === new Date().toDateString()}>
-                    {day.toLocaleDateString('en-GB', { weekday: 'short' })} {day.getDate()}
-                  </StyledWeekDayHead>
+              <StyledWeekTimeColumn>
+                {Array.from({ length: 24 }, (_, hour) => (
+                  <StyledWeekTimeLabel key={hour}>{String(hour).padStart(2, '0')}:00</StyledWeekTimeLabel>
                 ))}
-              </StyledWeekHeader>
-              {weekDays.map((day) => (
-                <StyledWeekColumn key={day.toISOString()}>
-                  {recordsForDay(day).map((record) => (
-                    <StyledWeekEvent key={record.id} type="button" onClick={() => openRecord(record.id)}>
-                      {cardTitleOf(record)}
-                    </StyledWeekEvent>
-                  ))}
-                  {recordsForDay(day).length === 0 ? (
-                    <StyledCalendarSideEmpty>Sin eventos</StyledCalendarSideEmpty>
-                  ) : null}
-                </StyledWeekColumn>
-              ))}
+              </StyledWeekTimeColumn>
+              {weekDays.map((day) => {
+                const isToday = day.toDateString() === new Date().toDateString();
+                const dayRecords = recordsForDay(day).filter((record) => {
+                  const raw = (record as Record<string, unknown>)[calendarField?.name ?? ''];
+                  return typeof raw === 'string' && /T\d{2}:\d{2}/.test(raw);
+                });
+                const now = new Date();
+                const currentHour = now.getHours() + now.getMinutes() / 60;
+                return (
+                  <StyledWeekDayColumn key={day.toISOString()}>
+                    <StyledWeekDayHead $isToday={isToday}>
+                      {day.toLocaleDateString('en-GB', { weekday: 'short' })} {day.getDate()}
+                    </StyledWeekDayHead>
+                    <StyledWeekDayBody>
+                      {Array.from({ length: 24 }, (_, hour) => (
+                        <StyledWeekHourCell
+                          key={hour}
+                          data-testid="database-week-hour-cell"
+                          onClick={() => {
+                            if (!firstField) return;
+                            startEdit(ghostKey, firstField.name, firstField.type, null);
+                          }}
+                        />
+                      ))}
+                      {dayRecords.map((record) => {
+                        const raw = String((record as Record<string, unknown>)[calendarField!.name]);
+                        const m = raw.match(/T(\d{2}):(\d{2})/);
+                        const startHour = m ? parseInt(m[1], 10) + parseInt(m[2], 10) / 60 : 0;
+                        const top = startHour * 40;
+                        const height = 40;
+                        return (
+                          <StyledWeekEvent
+                            key={record.id}
+                            type="button"
+                            style={{ top: `${top}px`, height: `${height}px` }}
+                            onClick={() => openRecord(record.id)}
+                          >
+                            {cardTitleOf(record)}
+                          </StyledWeekEvent>
+                        );
+                      })}
+                      {isToday ? (
+                        <StyledWeekNowLine style={{ top: `${currentHour * 40}px` }} />
+                      ) : null}
+                    </StyledWeekDayBody>
+                  </StyledWeekDayColumn>
+                );
+              })}
             </StyledWeekGrid>
             )}
           </StyledCalendar>
