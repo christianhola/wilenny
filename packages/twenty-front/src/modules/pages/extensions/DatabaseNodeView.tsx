@@ -25,6 +25,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { isDefined } from 'twenty-shared/utils';
 import { FieldMetadataType } from '~/generated-metadata/graphql';
 import { IconCheck, IconChevronDown, IconChevronLeft, IconChevronRight, IconDotsVertical, IconEye, IconSearch, IconUsers } from 'twenty-ui/icon';
+import { Tag } from 'twenty-ui/primitives/data-display';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import {
   getDefaultSelectField,
@@ -4494,6 +4495,24 @@ columnLabel={group.title}
                                 <StyledSaveErrorText data-testid="database-save-error">
                                   {t(DATABASE_SAVE_ERROR)}
                                 </StyledSaveErrorText>
+                              ) : field.type === FieldMetadataType.SELECT ? (
+                                <StyledCell>
+                                  {(() => {
+                                    const opt = field.options.find(
+                                      (option) => option.value === rawValue,
+                                    );
+                                    const color =
+                                      (opt as { color?: string } | undefined)?.color ??
+                                      'transparent';
+                                    const label = opt?.label ?? text;
+                                    if (!label) return null;
+                                    return (
+                                      <Tag color={color as any}>
+                                        {label}
+                                      </Tag>
+                                    );
+                                  })()}
+                                </StyledCell>
                               ) : (
                                 <StyledCell>
                                   {showAvatar && (
