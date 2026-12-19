@@ -50,11 +50,11 @@ import { useApolloCoreClient } from '@/object-metadata/hooks/useApolloCoreClient
 import { type Editor } from '@tiptap/core';
 import { useLingui } from '@lingui/react/macro';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
-import { IconArrowLeft, IconArrowRight, IconComment, IconEye, IconEyeOff, IconHistory, IconLock, IconSearch } from 'twenty-ui/icon';
+import { IconArrowLeft, IconArrowRight, IconComment, IconEye, IconEyeOff, IconHistory, IconLock, IconSearch, IconSparkles } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
@@ -62,6 +62,10 @@ import { useMentionSearch } from '@/mention/hooks/useMentionSearch';
 import { usePageVersions } from '@/pages/hooks/usePageVersions';
 import { usePageComments } from '@/pages/hooks/usePageComments';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { AiChatSurfaceView } from '@/ai-chat/instance/components/AiChatSurfaceView';
+import { newAiChatThreadIdState } from '@/ai-chat/states/newAiChatThreadIdState';
+import { useSelectAiChatThreadFromNewChat } from '@/ai-chat/hooks/useSelectAiChatThreadFromNewChat';
+import { AI_CHAT_SURFACE } from '@/ai-chat/constants/AiChatSurface';
 import { currentUserState } from '@/auth/states/currentUserState';
 import { FileFolder } from '~/generated-metadata/graphql';
 import { useDebouncedCallback } from 'use-debounce';
@@ -757,6 +761,10 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   } = usePageComments(page.id);
   const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
+  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
+  const aiChatInstanceId = useId();
+  const newAiChatThreadId = useAtomStateValue(newAiChatThreadIdState.atom);
+  const { selectAiChatThreadFromNewChat } = useSelectAiChatThreadFromNewChat();
   const lastVersionDocumentRef = useRef<string | null>(null);
   const navigate = useNavigate();
   const { pages, updatePage, deletePage, createPage } = usePages();
@@ -1773,6 +1781,14 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           <LightIconButton
             size="sm"
             emphasis="subtle"
+            aria-label={t`AI chat`}
+            onClick={() => setIsAiChatOpen((value) => !value)}
+          >
+            <IconSparkles size={theme.icon.size.sm} />
+          </LightIconButton>
+          <LightIconButton
+            size="sm"
+            emphasis="subtle"
             aria-label={isReadMode ? t`Edit page` : t`Read mode`}
             aria-pressed={isReadMode}
             onClick={() => setIsReadMode((value) => !value)}
@@ -1945,6 +1961,37 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             await reopenComment(commentId);
           }}
         />
+      )}
+      {isAiChatOpen && (
+        <div
+          style={{
+            background: 'var(--t-background-primary)',
+            border: '1px solid var(--t-border-color-light, #ddd)',
+            borderRadius: 8,
+            boxShadow: 'var(--t-box-shadow-strong)',
+            margin: '16px auto',
+            maxWidth: 420,
+            padding: 12,
+            minHeight: 400,
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+            <strong>{t`AI chat`}</strong>
+            <button type="button" onClick={() => setIsAiChatOpen(false)}>
+              {t`Close`}
+            </button>
+          </div>
+          <div style={{ flex: 1, minHeight: 300 }}>
+            <AiChatSurfaceView
+              surface={AI_CHAT_SURFACE.PAGE}
+              instanceId={aiChatInstanceId}
+              threadId={newAiChatThreadId}
+              onThreadChange={selectAiChatThreadFromNewChat}
+            />
+          </div>
+        </div>
       )}
       {isVersionHistoryOpen && (
         <div

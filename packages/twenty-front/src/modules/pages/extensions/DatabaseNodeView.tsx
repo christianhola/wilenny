@@ -2054,6 +2054,7 @@ type BoardCardData = {
   title: string;
   secondLine: string;
   dateLine: string;
+  tags: { label: string; color: string }[];
 };
 
 const BoardCard = ({
@@ -2112,6 +2113,15 @@ const BoardCard = ({
       ) : null}
       {card.dateLine ? (
         <StyledBoardCardLine>{card.dateLine}</StyledBoardCardLine>
+      ) : null}
+      {card.tags.length > 0 ? (
+        <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 4 }}>
+          {card.tags.map((tag, i) => (
+            <Tag key={i} color={tag.color as any}>
+              {tag.label}
+            </Tag>
+          ))}
+        </div>
       ) : null}
     </StyledBoardCard>
   );
@@ -4292,6 +4302,23 @@ export const DatabaseNodeView = ({
                         <StyledGalleryCardTitle>{title}</StyledGalleryCardTitle>
                         {secondLine ? <StyledGalleryCardLine>{secondLine}</StyledGalleryCardLine> : null}
                         {dateLine ? <StyledGalleryCardLine>{dateLine}</StyledGalleryCardLine> : null}
+                        <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 4 }}>
+                          {fields
+                            .filter((f) => f.type === FieldMetadataType.SELECT)
+                            .map((f) => {
+                              const raw = (record as Record<string, unknown>)[f.name];
+                              const opt = (f.options ?? []).find(
+                                (o: { value: string; label?: string; color?: string }) =>
+                                  o.value === raw,
+                              );
+                              if (!opt) return null;
+                              return (
+                                <Tag key={f.name} color={(opt.color ?? 'transparent') as any}>
+                                  {opt.label ?? String(raw)}
+                                </Tag>
+                              );
+                            })}
+                        </div>
                       </StyledGalleryCardBody>
                     </StyledGalleryCard>
                   );
@@ -4617,6 +4644,21 @@ export const DatabaseNodeView = ({
                             title: cardTitleOf(record),
                             secondLine: cardSecondLineOf(record),
                             dateLine: cardDateLineOf(record),
+                            tags: fields
+                              .filter((f) => f.type === FieldMetadataType.SELECT)
+                              .map((f) => {
+                                const raw = (record as Record<string, unknown>)[f.name];
+                                const opt = (f.options ?? []).find(
+                                  (o: { value: string; label?: string; color?: string }) =>
+                                    o.value === raw,
+                                );
+                                if (!opt) return null;
+                                return {
+                                  label: opt.label ?? String(raw),
+                                  color: opt.color ?? 'transparent',
+                                };
+                              })
+                              .filter(Boolean) as { label: string; color: string }[],
                           }}
 columnLabel={group.title}
                           moveHint={(title, column) =>
