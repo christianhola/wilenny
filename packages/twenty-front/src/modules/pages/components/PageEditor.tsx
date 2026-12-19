@@ -56,6 +56,8 @@ import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
 import { IconEye, IconEyeOff, IconLock } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
+import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
+import { FileFolder } from '~/generated-metadata/graphql';
 import { useDebouncedCallback } from 'use-debounce';
 
 const StyledPageShell = styled.div`
@@ -736,6 +738,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const { t } = useLingui();
   const { openDialog, closeDialog } = useDialog();
   const theme = useTheme();
+  const { uploadFile } = useDirectFileUpload();
   const navigate = useNavigate();
   const { pages, updatePage, deletePage, createPage } = usePages();
   const {
@@ -1038,6 +1041,16 @@ export const PageEditor = ({ page }: PageEditorProps) => {
       content: initialContent,
       onUpdate: handleUpdate,
       onBlur: handleBlur,
+      onImageUpload: async (file) => {
+        const uploaded = await uploadFile(file, {
+          fileFolder: FileFolder.FilesField,
+        });
+        return { fileId: uploaded.id, url: uploaded.url };
+      },
+      onImageUploadError: (error) => {
+        // eslint-disable-next-line no-console
+        console.error('Page image upload failed', error);
+      },
     },
     [page.id, isLocked, isReadMode],
   );

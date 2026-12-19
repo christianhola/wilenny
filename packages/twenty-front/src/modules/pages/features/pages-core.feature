@@ -50,6 +50,20 @@ Feature: Create and edit a page end to end
     And then shows "saved"
     And shows an error when saving fails
 
+  Scenario: Image block uploads a real image with caption
+    Given an editable page
+    When the user inserts an image block and selects a file
+    Then the image uploads and is shown
+    And a caption can be edited below it
+    And the page can be reloaded with the image still there
+    And a failed upload shows a real error
+
+  Scenario: Code block keeps language and supports copy
+    Given an editable page
+    When the user inserts a code block and chooses TypeScript
+    Then the code is saved with that language
+    And the copy button copies the code
+
   Scenario: Read mode toggles editing off and on
     Given an editable page
     When the user turns on read mode

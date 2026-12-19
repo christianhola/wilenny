@@ -23,6 +23,9 @@ import {
   insertSubPageBlockBelowCurrent,
 } from '@/pages/utils/insertBlockAtPosition';
 import { type Editor } from '@tiptap/core';
+import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
+import { FileFolder } from '~/generated-metadata/graphql';
+import { insertUploadingImage } from '@/advanced-text-editor/utils/insertUploadingImage';
 
 /* Menú de inserción del botón “+”: buscador arriba, categorías
    (Texto, Listas, Medios, Avanzado), icono de línea fina por tipo y
@@ -183,6 +186,17 @@ export const PageBlockInsertMenu = ({
   const { t, i18n } = useLingui();
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [imageError, setImageError] = useState<string | null>(null);
+  const { uploadFile } = useDirectFileUpload();
+  const uploadImage = useCallback(
+    async (file: File) => {
+      const uploaded = await uploadFile(file, {
+        fileFolder: FileFolder.FilesField,
+      });
+      return { fileId: uploaded.id, url: uploaded.url };
+    },
+    [uploadFile],
+  );
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -260,6 +274,38 @@ export const PageBlockInsertMenu = ({
 
   const choose = useCallback(
     (itemId: string) => {
+      if (itemId === 'image') {
+        setImageError(null);
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = () => {
+          const file = input.files?.[0];
+          if (!file) return;
+          try {
+            insertUploadingImage({
+              editor,
+              file,
+              pos: isDefined(afterPos) ? afterPos : undefined,
+              onImageUpload: uploadImage,
+              onImageUploadError: (error) => {
+                setImageError(
+                  error instanceof Error
+                    ? error.message
+                    : t`Could not upload image.`,
+                );
+              },
+            });
+          } catch (error) {
+            setImageError(
+              error instanceof Error ? error.message : t`Could not upload image.`,
+            );
+          }
+        };
+        input.click();
+        close();
+        return;
+      }
       if (itemId === 'subPage') {
         void (async () => {
           const createdId = await insertSubPageBlockBelowCurrent(
@@ -371,6 +417,9 @@ export const PageBlockInsertMenu = ({
               aria-label={t`Search block types`}
             />
           </StyledSearchRow>
+          {imageError && (
+            <StyledEmptyRow role="alert">{imageError}</StyledEmptyRow>
+          )}
           {entries.length === 0 && (
             <StyledEmptyRow>{t`No results`}</StyledEmptyRow>
           )}

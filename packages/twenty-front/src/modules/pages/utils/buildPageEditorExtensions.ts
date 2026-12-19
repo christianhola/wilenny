@@ -15,6 +15,9 @@ import { EmptyBlockHint } from '@/advanced-text-editor/extensions/empty-block-hi
 import { SlashCommand } from '@/advanced-text-editor/extensions/slash-command/SlashCommand';
 import { PAGE_SLASH_COMMANDS } from '@/pages/constants/pageSlashCommands';
 import { type AnyExtension } from '@tiptap/core';
+import { type AdvancedTextEditorExtensionContext } from '@/advanced-text-editor/types/AdvancedTextEditorExtensionContext';
+import { ResizableImage } from '@/advanced-text-editor/extensions/resizable-image/ResizableImage';
+import { UploadExtension } from '@/advanced-text-editor/extensions/upload/UploadExtension';
 import { Bold } from '@tiptap/extension-bold';
 import { Code } from '@tiptap/extension-code';
 import { CodeBlock } from '@tiptap/extension-code-block';
@@ -28,7 +31,9 @@ import { TextStyle } from '@tiptap/extension-text-style';
 import { Underline } from '@tiptap/extension-underline';
 import { isStorableRichTextUrl } from 'twenty-shared/utils';
 
-export const buildPageEditorExtensions = (): AnyExtension[] => [
+export const buildPageEditorExtensions = (
+  context: AdvancedTextEditorExtensionContext = {},
+): AnyExtension[] => [
   Bold,
   Italic,
   Strike,
@@ -61,5 +66,12 @@ export const buildPageEditorExtensions = (): AnyExtension[] => [
   PageShortcuts,
   PageSelection,
   PagePaste,
+  ResizableImage,
+  UploadExtension.configure({
+    onImageUpload: context.onImageUpload,
+    onImageUploadError: context.onImageUploadError,
+    onFileUpload: context.onFileUpload,
+    onFileUploadError: context.onFileUploadError,
+  }),
   EmptyBlockHint,
 ];
