@@ -86,6 +86,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     family: 'resto',
     isVerified: true,
     logoFile: 'linear-icon.svg',
+    logoNeedsLightTile: true,
   },
   {
     id: 'github',
@@ -616,7 +617,8 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://vercel.com/legal/terms',
     family: 'resto',
     isVerified: false,
-    logoFile: null,
+    logoFile: 'vercel-icon.svg',
+    logoNeedsLightTile: true,
   },
   {
     id: 'gmail',

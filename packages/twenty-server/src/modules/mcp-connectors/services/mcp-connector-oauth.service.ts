@@ -68,9 +68,13 @@ export class McpConnectorOAuthService {
       );
     }
 
-    // PKCE (S256) — supported by Google, Vercel, Canva and others.
-    const codeVerifier = this.generateCodeVerifier();
-    const codeChallenge = this.codeChallengeFor(codeVerifier);
+    // PKCE (S256) — used only when the provider supports it. Slack's
+    // classic OAuth v2 flow rejects code_challenge.
+    const usePkce = provider.usePkce !== false;
+    const codeVerifier = usePkce ? this.generateCodeVerifier() : undefined;
+    const codeChallenge = codeVerifier
+      ? this.codeChallengeFor(codeVerifier)
+      : undefined;
 
     const state = this.oauthStateService.create({
       userId,
@@ -85,10 +89,13 @@ export class McpConnectorOAuthService {
       client_id: clientId,
       redirect_uri: redirectUri,
       state,
-      code_challenge: codeChallenge,
-      code_challenge_method: 'S256',
       ...provider.extraAuthorizeParams,
     });
+
+    if (usePkce && codeChallenge) {
+      params.set('code_challenge', codeChallenge);
+      params.set('code_challenge_method', 'S256');
+    }
 
     if (provider.scopes.length > 0) {
       params.set('scope', provider.scopes.join(provider.scopeSeparator ?? ' '));

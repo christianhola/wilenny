@@ -8,6 +8,7 @@ import {
   UseFilters,
 } from '@nestjs/common';
 
+import { Logger } from '@nestjs/common';
 import { type Response } from 'express';
 import { isDefined } from 'twenty-shared/utils';
 
@@ -37,6 +38,8 @@ import {
 @Controller('mcp-connectors')
 @UseFilters(RestApiExceptionFilter, AuthRestApiExceptionFilter)
 export class McpOAuthCallbackController {
+  private readonly logger = new Logger(McpOAuthCallbackController.name);
+
   constructor(
     private readonly accountService: McpConnectorAccountService,
     private readonly oauthService: McpConnectorOAuthService,
@@ -51,6 +54,8 @@ export class McpOAuthCallbackController {
     @Param('appId') appId: string,
     @Query('code') code: string | undefined,
     @Query('state') state: string | undefined,
+    @Query('error') oauthError: string | undefined,
+    @Query('error_description') oauthErrorDescription: string | undefined,
     @Res() res: Response,
   ): Promise<void> {
     try {
@@ -60,6 +65,13 @@ export class McpOAuthCallbackController {
         throw new McpConnectorException(
           `App "${appId}" is not connectable yet`,
           McpConnectorExceptionCode.APP_NOT_CONNECTABLE,
+        );
+      }
+
+      if (isDefined(oauthError)) {
+        throw new McpConnectorException(
+          `OAuth provider returned error "${oauthError}"${isDefined(oauthErrorDescription) ? `: ${oauthErrorDescription}` : ''}`,
+          McpConnectorExceptionCode.OAUTH_TOKEN_EXCHANGE_FAILED,
         );
       }
 
@@ -107,7 +119,14 @@ export class McpOAuthCallbackController {
           ),
         }),
       );
-    } catch {
+    } catch (error) {
+      // Log the real cause server-side (provider, OAuth error code and message)
+      // without ever logging the code, state or tokens.
+      this.logger.error(
+        `MCP OAuth callback failed for app "${appId}": ${
+          error instanceof Error ? error.message : String(error)
+        } (oauthError=${oauthError ?? 'none'}, hasDescription=${isDefined(oauthErrorDescription)})`,
+      );
       // Never expose raw exception JSON/stack traces to the user: redirect
       // back to the connectors UI with a generic error status instead.
       res.redirect(

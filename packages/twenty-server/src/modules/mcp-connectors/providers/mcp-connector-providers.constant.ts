@@ -131,7 +131,7 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     tokenEndpoint: 'https://api.supabase.com/v1/oauth/token',
     clientIdEnvVar: 'SUPABASE_MCP_CLIENT_ID',
     clientSecretEnvVar: 'SUPABASE_MCP_CLIENT_SECRET',
-    scopes: ['projects:read', 'database:read', 'organizations:read'],
+    scopes: [],
     writeScopes: ['database:write'],
     extraAuthorizeParams: {},
   },
@@ -155,6 +155,7 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     clientSecretEnvVar: 'SLACK_MCP_CLIENT_SECRET',
     scopes: ['channels:read', 'chat:write'],
     tokenEndpointAuth: 'body',
+    usePkce: false,
     extraAuthorizeParams: {},
   },
   twitter: {

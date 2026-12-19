@@ -29,4 +29,7 @@ export type McpConnectorProvider = {
   // client_secret in the form body instead (Linear documents this style).
   tokenEndpointAuth?: 'basic' | 'body';
   extraAuthorizeParams?: Record<string, string>;
+  // Whether to use PKCE (S256) on the authorization request. Defaults to true.
+  // Slack's classic OAuth v2 flow does not support code_challenge.
+  usePkce?: boolean;
 };
