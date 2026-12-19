@@ -1,7 +1,7 @@
 import {
   PAGE_VERSION_OBJECT_NAME_SINGULAR,
-} from '@/modules/pages/constants/pageBlockTypes';
-import { type PageVersionRecord } from '@/modules/pages/types/PageBlockRecord';
+} from '@/pages/constants/pageBlockTypes';
+import { type PageVersionRecord } from '@/pages/types/PageBlockRecord';
 import { useCreateOneRecord } from '@/object-record/hooks/useCreateOneRecord';
 import { useFindManyRecords } from '@/object-record/hooks/useFindManyRecords';
 import { useCallback } from 'react';

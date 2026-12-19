@@ -78,6 +78,12 @@ const PagesPage = lazy(() =>
   })),
 );
 
+const SkillsPage = lazy(() =>
+  import('~/pages/skills/SkillsPage').then((module) => ({
+    default: module.SkillsPage,
+  })),
+);
+
 const HelpPage = lazy(() =>
   import('~/pages/help/HelpPage').then((module) => ({
     default: module.HelpPage,
@@ -224,6 +230,15 @@ export const createWorkspaceRouteObjects = ({
       element: (
         <LazyRoute fallback={<RecordIndexSkeletonLoader />}>
           <PagesPage />
+        </LazyRoute>
+      ),
+      handle: { workspaceSurfaces: MAIN_AND_SIDE_PANEL },
+    },
+    {
+      path: AppPath.Skills,
+      element: (
+        <LazyRoute fallback={<RecordIndexSkeletonLoader />}>
+          <SkillsPage />
         </LazyRoute>
       ),
       handle: { workspaceSurfaces: MAIN_AND_SIDE_PANEL },

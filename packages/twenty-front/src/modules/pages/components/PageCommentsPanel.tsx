@@ -2,7 +2,7 @@ import React from 'react';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
 import { themeCssVariables } from 'twenty-ui/theme';
-import { type PageCommentRecord } from '@/modules/pages/types/PageBlockRecord';
+import { type PageCommentRecord } from '@/pages/types/PageBlockRecord';
 import { LightButton } from 'twenty-ui/components/input';
 import { IconCheck, IconMessage } from 'twenty-ui/icon';
 

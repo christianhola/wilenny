@@ -397,6 +397,7 @@ import { BackfillPageLayoutWidthSlowInstanceCommand } from 'src/database/command
 import { AddNoneChannelVisibilityFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-fast-1797008996038-add-none-channel-visibility';
 
 import { CreateWilennyApiKeyCoreTableFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-fast-1797303623895-create-wilenny-api-key-core-table';
+import { CreateCatalogCoreTablesFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-76/2-76-instance-command-fast-1797500000000-create-catalog-core-tables';
 
 export const INSTANCE_COMMANDS = [
   AddViewFieldGroupIdIndexOnViewFieldFastInstanceCommand,
@@ -795,4 +796,5 @@ export const INSTANCE_COMMANDS = [
   BackfillPageLayoutWidthSlowInstanceCommand,
   AddNoneChannelVisibilityFastInstanceCommand,
   CreateWilennyApiKeyCoreTableFastInstanceCommand,
+  CreateCatalogCoreTablesFastInstanceCommand,
 ];

@@ -1,7 +1,7 @@
 import {
   PAGE_COMMENT_OBJECT_NAME_SINGULAR,
-} from '@/modules/pages/constants/pageBlockTypes';
-import { type PageCommentRecord } from '@/modules/pages/types/PageBlockRecord';
+} from '@/pages/constants/pageBlockTypes';
+import { type PageCommentRecord } from '@/pages/types/PageBlockRecord';
 import { useCreateOneRecord } from '@/object-record/hooks/useCreateOneRecord';
 import { useDeleteOneRecord } from '@/object-record/hooks/useDeleteOneRecord';
 import { useFindManyRecords } from '@/object-record/hooks/useFindManyRecords';
