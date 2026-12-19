@@ -8,6 +8,7 @@ import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-cate
 import { CatalogItemEntity } from 'src/modules/catalog/entities/catalog-item.entity';
 import { UserInstalledItemEntity } from 'src/modules/catalog/entities/user-installed-item.entity';
 import { UserSkillPreferenceEntity } from 'src/modules/catalog/entities/user-skill-preference.entity';
+import { CatalogItemToolEntity } from 'src/modules/catalog/entities/catalog-item-tool.entity';
 
 import { CatalogController } from 'src/modules/catalog/controllers/catalog.controller';
 import { AdminCatalogController } from 'src/modules/catalog/controllers/admin-catalog.controller';
@@ -22,6 +23,7 @@ import { CatalogService } from 'src/modules/catalog/services/catalog.service';
       CatalogItemEntity,
       UserInstalledItemEntity,
       UserSkillPreferenceEntity,
+      CatalogItemToolEntity,
     ]),
     ConnectedAccountTokenEncryptionModule,
   ],

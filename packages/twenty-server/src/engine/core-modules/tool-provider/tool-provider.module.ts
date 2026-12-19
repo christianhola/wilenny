@@ -41,6 +41,7 @@ import { WorkspaceCacheModule } from 'src/engine/workspace-cache/workspace-cache
 import { DashboardToolsModule } from 'src/modules/dashboard/tools/dashboard-tools.module';
 import { EmailingModule } from 'src/modules/emailing/emailing.module';
 import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
+import { CatalogModule } from 'src/modules/catalog/catalog.module';
 
 import { ToolIndexResolver } from './resolvers/tool-index.resolver';
 import { ToolRegistryService } from './services/tool-registry.service';
@@ -63,6 +64,7 @@ import { ToolRegistryService } from './services/tool-registry.service';
     WorkspaceManyOrAllFlatEntityMapsCacheModule,
     McpServerClientModule,
     McpConnectorsModule,
+    CatalogModule,
     NavigationMenuItemToolsModule,
     WebhookToolsModule,
     RoleToolsModule,

@@ -52,9 +52,40 @@ const StyledGrid = styled.div`
 
 const StyledCard = styled.div`
   border: 1px solid ${themeCssVariables.border.color.light};
-  border-radius: ${themeCssVariables.border.radius.md};
-  padding: ${themeCssVariables.spacing[3]};
+  border-radius: ${themeCssVariables.border.radius.lg};
   background: ${themeCssVariables.background.primary};
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+`;
+
+const StyledCardHeader = styled.div`
+  height: 88px;
+  background: linear-gradient(135deg, ${themeCssVariables.background.secondary}, ${themeCssVariables.background.tertiary});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const StyledLogoCircle = styled.div`
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: ${themeCssVariables.background.primary};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+`;
+
+const StyledCardBody = styled.div`
+  padding: ${themeCssVariables.spacing[3]};
   display: flex;
   flex-direction: column;
   gap: ${themeCssVariables.spacing[2]};
@@ -187,15 +218,28 @@ export const SkillsPage = () => {
           ))}
         </div>
         {error && <div style={{ color: 'red' }}>{error}</div>}
-        {loading && <div>{t`Cargando…`}</div>}
+        {loading && (
+          <StyledGrid>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <StyledCard key={i}>
+                <StyledCardHeader />
+                <StyledCardBody>
+                  <div style={{ height: 16, width: '60%', background: themeCssVariables.background.secondary, borderRadius: 4 }} />
+                  <div style={{ height: 12, width: '40%', background: themeCssVariables.background.secondary, borderRadius: 4 }} />
+                  <div style={{ height: 12, width: '80%', background: themeCssVariables.background.secondary, borderRadius: 4 }} />
+                </StyledCardBody>
+              </StyledCard>
+            ))}
+          </StyledGrid>
+        )}
         {!loading && items.length === 0 && <div>{t`Sin resultados.`}</div>}
         <StyledGrid>
           {items.map((item) => {
             const inst = installedMap.get(item.id);
             return (
               <StyledCard key={item.id}>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <StyledIcon>
+                <StyledCardHeader>
+                  <StyledLogoCircle>
                     {item.iconUrl ? (
                       <img
                         src={item.iconUrl}
@@ -208,46 +252,45 @@ export const SkillsPage = () => {
                     ) : (
                       <StyledMonogram>{item.name.charAt(0).toUpperCase()}</StyledMonogram>
                     )}
-                  </StyledIcon>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, display: 'flex', gap: 4, alignItems: 'center' }}>
-                      {item.name}
-                      {item.verified && <Tag color="green">✓</Tag>}
-                    </div>
-                    <div style={{ fontSize: 12, color: themeCssVariables.font.color.secondary }}>
-                      {item.type} · {item.publisherName}
-                    </div>
+                  </StyledLogoCircle>
+                </StyledCardHeader>
+                <StyledCardBody>
+                  <div style={{ fontWeight: 600, display: 'flex', gap: 4, alignItems: 'center' }}>
+                    {item.name}
+                    {item.verified && <Tag color="green">✓</Tag>}
                   </div>
-                </div>
-                {item.description && (
-                  <div style={{ fontSize: 13, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                    {item.description}
+                  <div style={{ fontSize: 12, color: themeCssVariables.font.color.secondary }}>
+                    {item.type} · {item.publisherName}
                   </div>
-                )}
-                <div style={{ fontSize: 12 }}>
-                  {item.authType === 'none' ? t`Sin login` : t`Requiere conexión al usar`}
-                  {item.status === 'retiring' && <Tag color="orange">{t`Retiring`}</Tag>}
-                </div>
-                {inst ? (
-                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <Tag>{statusLabel(inst)}</Tag>
-                    <LightButton title={t`Desinstalar`} onClick={() => void handleUninstall(inst)}>
-                      {t`Agregado`}
-                    </LightButton>
-                    {inst.connectionStatus !== 'connected' && inst.connectionStatus !== 'not_required' && (
-                      <LightButton
-                        title={t`Conectar`}
-                        onClick={() => void patchUserItem(inst.id, { enabled: true })}
-                      >
-                        {t`Conectar`}
+                  {item.description && (
+                    <div style={{ fontSize: 13, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                      {item.description}
+                    </div>
+                  )}
+                  <div style={{ fontSize: 12, color: themeCssVariables.font.color.secondary }}>
+                    {item.authType === 'none' ? t`Sin login` : t`Requiere conexión al usar`}
+                  </div>
+                  {inst ? (
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <Tag>{statusLabel(inst)}</Tag>
+                      <LightButton title={t`Desinstalar`} onClick={() => void handleUninstall(inst)}>
+                        {t`Agregado`}
                       </LightButton>
-                    )}
-                  </div>
-                ) : (
-                  <LightButton title={t`Agregar`} onClick={() => void handleInstall(item)}>
-                    <IconPlus size={14} /> {t`Agregar`}
-                  </LightButton>
-                )}
+                      {inst.connectionStatus !== 'connected' && inst.connectionStatus !== 'not_required' && (
+                        <LightButton
+                          title={t`Conectar`}
+                          onClick={() => void connectUserItem(inst.id, inst.authType === 'oauth' ? 'oauth' : 'api_key').then(() => load())}
+                        >
+                          {t`Conectar`}
+                        </LightButton>
+                      )}
+                    </div>
+                  ) : (
+                    <LightButton title={t`Agregar`} onClick={() => void handleInstall(item)}>
+                      <IconPlus size={14} /> {t`Agregar`}
+                    </LightButton>
+                  )}
+                </StyledCardBody>
               </StyledCard>
             );
           })}

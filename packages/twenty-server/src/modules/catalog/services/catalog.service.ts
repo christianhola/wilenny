@@ -13,6 +13,7 @@ import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-cate
 import { CatalogItemEntity } from 'src/modules/catalog/entities/catalog-item.entity';
 import { UserInstalledItemEntity } from 'src/modules/catalog/entities/user-installed-item.entity';
 import { UserSkillPreferenceEntity } from 'src/modules/catalog/entities/user-skill-preference.entity';
+import { CatalogItemToolEntity } from 'src/modules/catalog/entities/catalog-item-tool.entity';
 
 const OFFICIAL_REPOS = [
   { owner: 'anthropics', repo: 'skills', provider: 'Anthropic', verified: true },
@@ -66,6 +67,8 @@ export class CatalogService {
     private readonly installedRepository: Repository<UserInstalledItemEntity>,
     @InjectRepository(UserSkillPreferenceEntity)
     private readonly preferenceRepository: Repository<UserSkillPreferenceEntity>,
+    @InjectRepository(CatalogItemToolEntity)
+    private readonly toolRepository: Repository<CatalogItemToolEntity>,
     private readonly tokenEncryptionService: ConnectedAccountTokenEncryptionService,
   ) {}
 
@@ -585,6 +588,26 @@ export class CatalogService {
       credentialValid: installed.connectionStatus === 'connected' || installed.authType === 'none',
       itemName: item?.name,
     };
+  }
+
+  async findCatalogItemByToolName(toolName: string) {
+    const tool = await this.toolRepository.findOne({ where: { toolName }, relations: ['catalogItem'] });
+    return tool?.catalogItem ?? null;
+  }
+
+  async getUserInstalledItemForCatalogItem(workspaceId: string, userId: string, catalogItemId: string) {
+    return this.installedRepository.findOne({ where: { workspaceId, userId, catalogItemId } });
+  }
+
+  private pendingCalls = new Map<string, { toolName: string; args: any }>();
+  savePendingToolCall(key: string, toolName: string, args: any) {
+    this.pendingCalls.set(key, { toolName, args });
+  }
+  getPendingToolCall(key: string) {
+    return this.pendingCalls.get(key);
+  }
+  clearPendingToolCall(key: string) {
+    this.pendingCalls.delete(key);
   }
 
   async getPreferences(workspaceId: string, userId: string) {

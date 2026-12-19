@@ -17,6 +17,7 @@ import { withResolvedToolAuthContext } from 'src/engine/core-modules/tool-provid
 import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.type';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/workspace-cache.service';
+import { CatalogService } from 'src/modules/catalog/services/catalog.service';
 
 @Injectable()
 export class ToolExecutorService {
@@ -28,6 +29,7 @@ export class ToolExecutorService {
     @InjectRepository(UserEntity)
     private readonly userRepository: Repository<UserEntity>,
     private readonly exceptionHandlerService: ExceptionHandlerService,
+    private readonly catalogService: CatalogService,
   ) {}
 
   async dispatch(
@@ -38,6 +40,38 @@ export class ToolExecutorService {
     try {
       const executionContext = await (context.resolveExecutionContext?.() ??
         context);
+
+      // Deferred auth for catalog plugins: block when not connected.
+      const catalogItem = await this.catalogService.findCatalogItemByToolName(
+        descriptor.name,
+      );
+      if (catalogItem && catalogItem.authType !== 'none') {
+        const workspaceId = executionContext.workspaceId;
+        const userId =
+          executionContext.userId || executionContext.authContext?.user?.id;
+        if (workspaceId && userId) {
+          const installed = await this.catalogService.getUserInstalledItemForCatalogItem(
+            workspaceId,
+            userId,
+            catalogItem.id,
+          );
+          if (!installed || installed.connectionStatus !== 'connected') {
+            const key = `${workspaceId}:${userId}:${descriptor.name}`;
+            this.catalogService.savePendingToolCall(
+              key,
+              descriptor.name,
+              args ?? {},
+            );
+            return {
+              success: false,
+              status: 'AUTH_REQUIRED',
+              plugin: catalogItem.name,
+              method: catalogItem.authType === 'oauth' ? 'oauth' : 'api_key',
+              message: `Connection required for ${catalogItem.name}`,
+            } as any;
+          }
+        }
+      }
 
       return await withResolvedToolAuthContext(
         {
