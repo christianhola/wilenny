@@ -18,6 +18,7 @@ import { getPageHistoryState, savePageHistoryState } from '@/pages/utils/pageHis
 import { setCreateSubPageHandler, setOpenSubPageHandler } from '@/pages/utils/pageSubPageRegistry';
 import { PageCover } from '@/pages/components/PageCover';
 import { PageBlockInsertMenu } from '@/pages/components/PageBlockInsertMenu';
+import { PageCommentsPanel } from '@/pages/components/PageCommentsPanel';
 import { PageHeaderMenu } from '@/pages/components/PageHeaderMenu';
 import { PageIconPicker } from '@/pages/components/PageIconPicker';
 import { type PageRecord } from '@/pages/types/PageBlockRecord';
@@ -53,11 +54,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
-import { IconArrowLeft, IconArrowRight, IconEye, IconEyeOff, IconLock, IconSearch } from 'twenty-ui/icon';
+import { IconArrowLeft, IconArrowRight, IconComment, IconEye, IconEyeOff, IconHistory, IconLock, IconSearch } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
 import { useMentionSearch } from '@/mention/hooks/useMentionSearch';
+import { usePageVersionHistory } from '@/pages/hooks/usePageVersionHistory';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { currentUserState } from '@/auth/states/currentUserState';
 import { FileFolder } from '~/generated-metadata/graphql';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -741,6 +745,11 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const theme = useTheme();
   const { uploadFile } = useDirectFileUpload();
   const { searchMentionRecords } = useMentionSearch();
+  const currentUser = useAtomStateValue(currentUserState.atom);
+  const { versions, saveVersion } = usePageVersionHistory(page.id);
+  const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
+  const lastVersionDocumentRef = useRef<string | null>(null);
   const navigate = useNavigate();
   const { pages, updatePage, deletePage, createPage } = usePages();
   const {
@@ -852,6 +861,20 @@ export const PageEditor = ({ page }: PageEditorProps) => {
       } else {
         latestDraftsRef.current = null;
         dirtyRef.current = false;
+        try {
+          const versionDoc = JSON.stringify(
+            getStorableEditorDocument(lastEditorRef.current ?? editor),
+          );
+          if (versionDoc !== lastVersionDocumentRef.current) {
+            lastVersionDocumentRef.current = versionDoc;
+            saveVersion(
+              versionDoc,
+              (currentUser as { email?: string } | null)?.email ?? t`You`,
+            );
+          }
+        } catch {
+          // Ignore version history errors.
+        }
         setSaveState({ status: 'saved', lastSavedAt: Date.now(), retryCount: 0 });
       }
     } catch (error) {
@@ -1729,6 +1752,22 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           <LightIconButton
             size="sm"
             emphasis="subtle"
+            aria-label={t`Comments`}
+            onClick={() => setIsCommentsOpen((value) => !value)}
+          >
+            <IconComment size={theme.icon.size.sm} />
+          </LightIconButton>
+          <LightIconButton
+            size="sm"
+            emphasis="subtle"
+            aria-label={t`Version history`}
+            onClick={() => setIsVersionHistoryOpen((value) => !value)}
+          >
+            <IconHistory size={theme.icon.size.sm} />
+          </LightIconButton>
+          <LightIconButton
+            size="sm"
+            emphasis="subtle"
             aria-label={isReadMode ? t`Edit page` : t`Read mode`}
             aria-pressed={isReadMode}
             onClick={() => setIsReadMode((value) => !value)}
@@ -1886,6 +1925,81 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             </>
           )}
         </StyledEditorContainer>
+      {isCommentsOpen && <PageCommentsPanel />}
+      {isVersionHistoryOpen && (
+        <div
+          style={{
+            background: 'var(--t-background-primary)',
+            border: '1px solid var(--t-border-color-light, #ddd)',
+            borderRadius: 8,
+            boxShadow: 'var(--t-box-shadow-strong)',
+            margin: '16px auto',
+            maxWidth: 720,
+            padding: 12,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+            <strong>{t`Version history`}</strong>
+            <button type="button" onClick={() => setIsVersionHistoryOpen(false)}>
+              {t`Close`}
+            </button>
+          </div>
+          {versions.length === 0 && <div>{t`No saved versions yet.`}</div>}
+          <ul style={{ listStyle: 'none', padding: 0 }}>
+            {versions.map((version) => (
+              <li key={version.id} style={{ marginBottom: 8 }}>
+                <div style={{ fontSize: 12, opacity: 0.7 }}>
+                  {new Date(version.createdAt).toLocaleString()} · {version.author}
+                </div>
+                <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const editorInstance = lastEditorRef.current;
+                      if (!editorInstance) return;
+                      try {
+                        editorInstance.commands.setContent(
+                          JSON.parse(version.document),
+                          { emitUpdate: false },
+                        );
+                      } catch {
+                        // Ignore parse errors.
+                      }
+                    }}
+                  >
+                    {t`View`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (
+                        !window.confirm(
+                          t`Restore this version? Current changes may be lost.`,
+                        )
+                      ) {
+                        return;
+                      }
+                      const editorInstance = lastEditorRef.current;
+                      if (!editorInstance) return;
+                      try {
+                        editorInstance.commands.setContent(
+                          JSON.parse(version.document),
+                          { emitUpdate: false },
+                        );
+                        void flushPendingSaveRef.current?.();
+                      } catch {
+                        // Ignore parse errors.
+                      }
+                    }}
+                  >
+                    {t`Restore`}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       </StyledPage>
       </StyledPageShell>
       {isConflictDialogOpen && (

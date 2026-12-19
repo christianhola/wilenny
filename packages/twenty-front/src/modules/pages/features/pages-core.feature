@@ -64,6 +64,17 @@ Feature: Create and edit a page end to end
     Then the code is saved with that language
     And the copy button copies the code
 
+  Scenario: Version history saves and restores a snapshot
+    Given an editable page
+    When the page is saved
+    Then a version is stored with date and author
+    And restoring a version asks for confirmation
+
+  Scenario: Comments panel is available but disabled until backend approval
+    Given a page
+    When the user opens comments
+    Then the panel explains that a backend table is required
+
   Scenario: Read mode toggles editing off and on
     Given an editable page
     When the user turns on read mode
