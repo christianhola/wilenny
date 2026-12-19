@@ -82,6 +82,21 @@ Feature: Create and edit a page end to end
     And a comment can be resolved and reopened
     And only users with page access can read or write comments
 
+  Scenario: Slash menu groups blocks by section
+    Given an editable page
+    When the user types "/"
+    Then sections Text, Lists, Media and Advanced are shown
+    And navigation with arrows and Enter still works
+
+  Scenario: Database shows colored select tags
+    Given a database with a select field
+    When the table view renders
+    Then each value shows as a rounded tag with its color
+
+  Scenario: Database calendar shows a side panel
+    Given a database in calendar view
+    Then the right panel shows Upcoming, Quick meetings and Shortcuts
+
   Scenario: Slash menu offers Notion-style blocks
     Given an editable page
     When the user types "/"
