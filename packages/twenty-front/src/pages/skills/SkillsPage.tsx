@@ -14,6 +14,8 @@ import {
   installUserItem,
   deleteUserItem,
   patchUserItem,
+  connectUserItem,
+  doctorUserItem,
   importCatalogGithub,
   type CatalogItem,
   type CatalogCategory,
@@ -117,7 +119,9 @@ export const SkillsPage = () => {
     void load();
   }, [load]);
 
-  const installedMap = new Map(installed.map((i) => [i.catalogItemId, i]));
+  const installedMap = new Map<string, UserInstalledItem>(
+    installed.map((i) => [i.catalogItemId, i]),
+  );
 
   const handleInstall = async (item: CatalogItem) => {
     try {
@@ -262,9 +266,33 @@ export const SkillsPage = () => {
         {installed.length === 0 && <div>{t`Sin instalados.`}</div>}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {installed.map((i) => (
-            <div key={i.id} style={{ border: '1px solid', padding: 8, borderRadius: 8, display: 'flex', justifyContent: 'space-between' }}>
+            <div key={i.id} style={{ border: '1px solid', padding: 8, borderRadius: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>{i.item?.name || i.catalogItemId}</span>
-              <span>{statusLabel(i)}</span>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <Tag>{statusLabel(i)}</Tag>
+                {i.connectionStatus !== 'not_required' && i.connectionStatus !== 'connected' && (
+                  <LightButton
+                    title={t`Conectar`}
+                    onClick={() => void connectUserItem(i.id, i.authType === 'oauth' ? 'oauth' : 'api_key').then(() => load())}
+                  >
+                    {t`Conectar`}
+                  </LightButton>
+                )}
+                {i.connectionStatus === 'connected' && i.authType !== 'none' && (
+                  <LightButton
+                    title={t`Desconectar`}
+                    onClick={() => void patchUserItem(i.id, { enabled: false }).then(() => load())}
+                  >
+                    {t`Desconectar`}
+                  </LightButton>
+                )}
+                <LightButton
+                  title={t`Doctor`}
+                  onClick={() => void doctorUserItem(i.id).then((r) => alert(JSON.stringify(r)))}
+                >
+                  {t`Doctor`}
+                </LightButton>
+              </div>
             </div>
           ))}
         </div>

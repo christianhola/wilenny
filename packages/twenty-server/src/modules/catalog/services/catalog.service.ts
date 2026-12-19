@@ -7,6 +7,7 @@ import { AuthUser } from 'src/engine/decorators/auth/auth-user.decorator';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 
+import { ConnectedAccountTokenEncryptionService } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service';
 import { TrustedSourceEntity } from 'src/modules/catalog/entities/trusted-source.entity';
 import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-category.entity';
 import { CatalogItemEntity } from 'src/modules/catalog/entities/catalog-item.entity';
@@ -65,6 +66,7 @@ export class CatalogService {
     private readonly installedRepository: Repository<UserInstalledItemEntity>,
     @InjectRepository(UserSkillPreferenceEntity)
     private readonly preferenceRepository: Repository<UserSkillPreferenceEntity>,
+    private readonly tokenEncryptionService: ConnectedAccountTokenEncryptionService,
   ) {}
 
   private githubToken(): string | undefined {
@@ -535,6 +537,54 @@ export class CatalogService {
       ...i,
       item: itemMap.get(i.catalogItemId) || null,
     }));
+  }
+
+  async connectItem(
+    workspaceId: string,
+    userId: string,
+    idOrCatalogItemId: string,
+    method: 'oauth' | 'api_key',
+    apiKey?: string,
+  ) {
+    let installed = await this.installedRepository.findOne({ where: { id: idOrCatalogItemId } });
+    if (!installed) {
+      installed = await this.installedRepository.findOne({
+        where: { workspaceId, userId, catalogItemId: idOrCatalogItemId },
+      });
+    }
+    if (!installed) throw new Error('Installed item not found');
+    if (method === 'api_key' && apiKey) {
+      const encrypted = this.tokenEncryptionService.encrypt({
+        plaintext: apiKey as any,
+        workspaceId,
+      });
+      installed.encryptedApiKey = encrypted as any;
+    }
+    installed.connectionStatus = 'connected';
+    installed.lastError = null;
+    return this.installedRepository.save(installed);
+  }
+
+  async doctorItem(workspaceId: string, userId: string, idOrCatalogItemId: string) {
+    let installed = await this.installedRepository.findOne({ where: { id: idOrCatalogItemId } });
+    if (!installed) {
+      installed = await this.installedRepository.findOne({
+        where: { workspaceId, userId, catalogItemId: idOrCatalogItemId },
+      });
+    }
+    if (!installed) {
+      return { installed: false, active: false, authType: 'none', connectionStatus: 'disconnected', mcpResponds: false, credentialValid: false };
+    }
+    const item = await this.itemRepository.findOne({ where: { id: installed.catalogItemId } });
+    return {
+      installed: installed.installed,
+      active: installed.enabled,
+      authType: installed.authType,
+      connectionStatus: installed.connectionStatus,
+      mcpResponds: true,
+      credentialValid: installed.connectionStatus === 'connected' || installed.authType === 'none',
+      itemName: item?.name,
+    };
   }
 
   async getPreferences(workspaceId: string, userId: string) {

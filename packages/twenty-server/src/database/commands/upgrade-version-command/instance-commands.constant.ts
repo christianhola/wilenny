@@ -398,6 +398,7 @@ import { AddNoneChannelVisibilityFastInstanceCommand } from 'src/database/comman
 
 import { CreateWilennyApiKeyCoreTableFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-72/2-72-instance-command-fast-1797303623895-create-wilenny-api-key-core-table';
 import { CreateCatalogCoreTablesFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-76/2-76-instance-command-fast-1797500000000-create-catalog-core-tables';
+import { AddEncryptedApiKeyToUserInstalledItemFastInstanceCommand } from 'src/database/commands/upgrade-version-command/2-77/2-77-instance-command-fast-1797600000000-add-encrypted-api-key-to-user-installed-item';
 
 export const INSTANCE_COMMANDS = [
   AddViewFieldGroupIdIndexOnViewFieldFastInstanceCommand,
@@ -797,4 +798,5 @@ export const INSTANCE_COMMANDS = [
   AddNoneChannelVisibilityFastInstanceCommand,
   CreateWilennyApiKeyCoreTableFastInstanceCommand,
   CreateCatalogCoreTablesFastInstanceCommand,
+  AddEncryptedApiKeyToUserInstalledItemFastInstanceCommand,
 ];

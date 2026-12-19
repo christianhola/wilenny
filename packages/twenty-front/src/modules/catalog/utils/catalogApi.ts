@@ -152,5 +152,14 @@ export const patchUserItem = (id: string, dto: { enabled?: boolean }) =>
     body: JSON.stringify(dto),
   });
 
+export const connectUserItem = (id: string, method: 'oauth' | 'api_key', apiKey?: string) =>
+  requestUser(`/${id}/connect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ method, apiKey }),
+  });
+
+export const doctorUserItem = (id: string) => requestUser<any>(`/${id}/doctor`);
+
 export const deleteUserItem = (id: string) =>
   requestUser(`/${id}`, { method: 'DELETE' });

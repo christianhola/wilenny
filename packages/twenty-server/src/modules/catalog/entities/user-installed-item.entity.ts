@@ -36,6 +36,9 @@ export class UserInstalledItemEntity extends WorkspaceRelatedEntity {
   connectionStatus: string;
 
   @Column({ type: 'text', nullable: true })
+  encryptedApiKey: string | null;
+
+  @Column({ type: 'text', nullable: true })
   lastError: string | null;
 
   @Column({ type: 'varchar', nullable: true })

@@ -75,4 +75,30 @@ export class UserItemsController {
   ) {
     return this.catalogService.uninstallItem(workspace.id, user.id, id);
   }
+
+  @Post(':id/connect')
+  async connect(
+    @AuthWorkspace() workspace: WorkspaceEntity,
+    @AuthUser() user: UserEntity,
+    @Param('id') id: string,
+    @Body() body: { method: 'oauth' | 'api_key'; apiKey?: string },
+  ) {
+    const updated = await this.catalogService.connectItem(
+      workspace.id,
+      user.id,
+      id,
+      body.method,
+      body.apiKey,
+    );
+    return { connectionStatus: updated.connectionStatus };
+  }
+
+  @Get(':id/doctor')
+  async doctor(
+    @AuthWorkspace() workspace: WorkspaceEntity,
+    @AuthUser() user: UserEntity,
+    @Param('id') id: string,
+  ) {
+    return this.catalogService.doctorItem(workspace.id, user.id, id);
+  }
 }

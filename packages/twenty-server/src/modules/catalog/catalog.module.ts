@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { ConnectedAccountTokenEncryptionModule } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.module';
 import { JwtAuthGuard } from 'src/engine/guards/jwt-auth.guard';
 import { TrustedSourceEntity } from 'src/modules/catalog/entities/trusted-source.entity';
 import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-category.entity';
@@ -22,6 +23,7 @@ import { CatalogService } from 'src/modules/catalog/services/catalog.service';
       UserInstalledItemEntity,
       UserSkillPreferenceEntity,
     ]),
+    ConnectedAccountTokenEncryptionModule,
   ],
   controllers: [CatalogController, AdminCatalogController, UserItemsController],
   providers: [CatalogService, JwtAuthGuard],
