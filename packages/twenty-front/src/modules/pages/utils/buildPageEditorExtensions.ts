@@ -16,7 +16,7 @@ import { SlashCommand } from '@/advanced-text-editor/extensions/slash-command/Sl
 import { PAGE_SLASH_COMMANDS } from '@/pages/constants/pageSlashCommands';
 import { type AnyExtension } from '@tiptap/core';
 import { type AdvancedTextEditorExtensionContext } from '@/advanced-text-editor/types/AdvancedTextEditorExtensionContext';
-import { ResizableImage } from '@/advanced-text-editor/extensions/resizable-image/ResizableImage';
+import { PageImage } from '@/pages/extensions/PageImage';
 import { UploadExtension } from '@/advanced-text-editor/extensions/upload/UploadExtension';
 import { Bold } from '@tiptap/extension-bold';
 import { Code } from '@tiptap/extension-code';
@@ -66,7 +66,7 @@ export const buildPageEditorExtensions = (
   PageShortcuts,
   PageSelection,
   PagePaste,
-  ResizableImage,
+  PageImage,
   UploadExtension.configure({
     onImageUpload: context.onImageUpload,
     onImageUploadError: context.onImageUploadError,
