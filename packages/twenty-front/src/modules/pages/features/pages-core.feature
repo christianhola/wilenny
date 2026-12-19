@@ -93,6 +93,12 @@ Feature: Create and edit a page end to end
     When the table view renders
     Then each value shows as a rounded tag with its color
 
+  Scenario: Database calendar week view supports time, duration and overlap
+    Given a database in calendar view with a date-time field
+    When two events overlap
+    Then each event shows its real time and duration
+    And the column width is split between them
+
   Scenario: Database calendar week view is an hourly grid
     Given a database in calendar view
     When the user switches to Week
