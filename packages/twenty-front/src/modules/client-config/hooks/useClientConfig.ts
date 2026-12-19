@@ -181,8 +181,11 @@ export const useClientConfig = (): UseClientConfigResult => {
           microsoft: clientConfig.authProviders.microsoft,
           password: clientConfig.authProviders.password,
           magicLink: false,
+          github: (clientConfig.authProviders as any).github ?? false,
+          notion: (clientConfig.authProviders as any).notion ?? false,
+          twitter: (clientConfig.authProviders as any).twitter ?? false,
           sso: clientConfig.authProviders.sso,
-        });
+        } as any);
         setAiModels(clientConfig.aiModels ?? []);
         setAiEvaluationModels(clientConfig.aiEvaluationModels ?? []);
         setAiModelTiers(clientConfig.aiModelTiers ?? []);

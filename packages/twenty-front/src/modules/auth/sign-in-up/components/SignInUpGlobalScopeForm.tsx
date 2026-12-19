@@ -10,8 +10,11 @@ import { Button } from 'twenty-ui/primitives/input';
 
 import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboardingContentContainer';
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
+import { SignInUpWithGithub } from '@/auth/sign-in-up/components/internal/SignInUpWithGithub';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
+import { SignInUpWithNotion } from '@/auth/sign-in-up/components/internal/SignInUpWithNotion';
+import { SignInUpWithTwitter } from '@/auth/sign-in-up/components/internal/SignInUpWithTwitter';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
 import { useSignInUpForm } from '@/auth/sign-in-up/hooks/useSignInUpForm';
 import {
@@ -248,6 +251,15 @@ export const SignInUpGlobalScopeForm = () => {
           )}
           {authProviders.microsoft && (
             <SignInUpWithMicrosoft action={socialSsoAction} isGlobalScope />
+          )}
+          {(authProviders as any)?.github && (
+            <SignInUpWithGithub action={socialSsoAction} isGlobalScope />
+          )}
+          {(authProviders as any)?.notion && (
+            <SignInUpWithNotion action={socialSsoAction} isGlobalScope />
+          )}
+          {(authProviders as any)?.twitter && (
+            <SignInUpWithTwitter action={socialSsoAction} isGlobalScope />
           )}
           {(authProviders.google || authProviders.microsoft) && (
             <Separator style={{ marginBlock: themeCssVariables.spacing[3] }} />

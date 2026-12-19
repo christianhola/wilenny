@@ -42,6 +42,15 @@ export class AuthProvidersDTO {
 
   @Field(() => Boolean)
   microsoft: boolean;
+
+  @Field(() => Boolean)
+  github: boolean;
+
+  @Field(() => Boolean)
+  notion: boolean;
+
+  @Field(() => Boolean)
+  twitter: boolean;
 }
 
 @ObjectType('AuthBypassProviders')

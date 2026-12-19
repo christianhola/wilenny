@@ -54,13 +54,15 @@ export class GithubAuthController {
 
   @Get()
   async start(@Req() req: Request, @Res() res: Response) {
-    const clientId = this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID' as any);
+    const clientId =
+      this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID' as any) ||
+      this.twentyConfigService.get('GITHUB_CLIENT_ID' as any);
     if (!isNonEmptyString(clientId)) {
       return res.status(503).send('GitHub auth is not configured');
     }
-    const clientSecret = this.twentyConfigService.get(
-      'AUTH_GITHUB_CLIENT_SECRET' as any,
-    );
+    const clientSecret =
+      this.twentyConfigService.get('AUTH_GITHUB_CLIENT_SECRET' as any) ||
+      this.twentyConfigService.get('GITHUB_CLIENT_SECRET' as any);
     if (!isNonEmptyString(clientSecret)) {
       return res.status(503).send('GitHub auth is not configured');
     }
@@ -94,10 +96,12 @@ export class GithubAuthController {
       }
 
       const state = decodeState(stateRaw);
-      const clientId = this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID' as any);
-      const clientSecret = this.twentyConfigService.get(
-        'AUTH_GITHUB_CLIENT_SECRET' as any,
-      );
+      const clientId =
+      this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID' as any) ||
+      this.twentyConfigService.get('GITHUB_CLIENT_ID' as any);
+      const clientSecret =
+      this.twentyConfigService.get('AUTH_GITHUB_CLIENT_SECRET' as any) ||
+      this.twentyConfigService.get('GITHUB_CLIENT_SECRET' as any);
       const redirectUri = `${this.twentyConfigService.get('SERVER_URL')}/auth/github/redirect`;
 
       const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
@@ -207,10 +211,12 @@ export class NotionAuthController {
 
   @Get()
   async start(@Req() req: Request, @Res() res: Response) {
-    const clientId = this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID' as any);
-    const clientSecret = this.twentyConfigService.get(
-      'AUTH_NOTION_CLIENT_SECRET' as any,
-    );
+    const clientId =
+      this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID' as any) ||
+      this.twentyConfigService.get('NOTION_CLIENT_ID' as any);
+    const clientSecret =
+      this.twentyConfigService.get('AUTH_NOTION_CLIENT_SECRET' as any) ||
+      this.twentyConfigService.get('NOTION_CLIENT_SECRET' as any);
     if (!isNonEmptyString(clientId) || !isNonEmptyString(clientSecret)) {
       return res.status(503).send('Notion auth is not configured');
     }
@@ -245,10 +251,12 @@ export class NotionAuthController {
       }
       const state = decodeState(stateRaw);
 
-      const clientId = this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID' as any);
-      const clientSecret = this.twentyConfigService.get(
-        'AUTH_NOTION_CLIENT_SECRET' as any,
-      );
+      const clientId =
+      this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID' as any) ||
+      this.twentyConfigService.get('NOTION_CLIENT_ID' as any);
+      const clientSecret =
+      this.twentyConfigService.get('AUTH_NOTION_CLIENT_SECRET' as any) ||
+      this.twentyConfigService.get('NOTION_CLIENT_SECRET' as any);
       const redirectUri = `${this.twentyConfigService.get('SERVER_URL')}/auth/notion/redirect`;
 
       const tokenRes = await fetch('https://api.notion.com/v1/oauth/token', {

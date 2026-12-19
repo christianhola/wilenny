@@ -31,6 +31,9 @@ export const getAuthProvidersByWorkspace = ({
       workspace.isPasswordAuthEnabled && systemEnabledProviders.password,
     microsoft:
       workspace.isMicrosoftAuthEnabled && systemEnabledProviders.microsoft,
+    github: systemEnabledProviders.github,
+    notion: systemEnabledProviders.notion,
+    twitter: systemEnabledProviders.twitter,
     sso: workspace.workspaceSsoIdentityProviders
       .map((identityProvider) =>
         identityProvider.status === SsoIdentityProviderStatus.Active

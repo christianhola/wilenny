@@ -624,6 +624,42 @@ export const useAuth = () => {
     [buildRedirectUrl, redirect],
   );
 
+  const handleGithubLogin = useCallback(
+    (params: {
+      workspacePersonalInviteToken?: string;
+      workspaceInviteHash?: string;
+      billingCheckoutSession?: BillingCheckoutSession;
+      action: string;
+    }) => {
+      redirect(buildRedirectUrl('/auth/github', params));
+    },
+    [buildRedirectUrl, redirect],
+  );
+
+  const handleNotionLogin = useCallback(
+    (params: {
+      workspacePersonalInviteToken?: string;
+      workspaceInviteHash?: string;
+      billingCheckoutSession?: BillingCheckoutSession;
+      action: string;
+    }) => {
+      redirect(buildRedirectUrl('/auth/notion', params));
+    },
+    [buildRedirectUrl, redirect],
+  );
+
+  const handleTwitterLogin = useCallback(
+    (params: {
+      workspacePersonalInviteToken?: string;
+      workspaceInviteHash?: string;
+      billingCheckoutSession?: BillingCheckoutSession;
+      action: string;
+    }) => {
+      redirect(buildRedirectUrl('/auth/twitter', params));
+    },
+    [buildRedirectUrl, redirect],
+  );
+
   const handleGetAuthTokensFromOTP = useCallback(
     async (otp: string, loginToken: string, captchaToken?: string) => {
       const getAuthTokensFromOtpResult = await getAuthTokensFromOtp({
@@ -712,6 +748,9 @@ export const useAuth = () => {
     signInWithCredentials: handleCredentialsSignIn,
     signInWithGoogle: handleGoogleLogin,
     signInWithMicrosoft: handleMicrosoftLogin,
+    signInWithGithub: handleGithubLogin,
+    signInWithNotion: handleNotionLogin,
+    signInWithTwitter: handleTwitterLogin,
     getAuthTokensFromOTP: handleGetAuthTokensFromOTP,
     getAuthTokensFromTwoFactorAuthenticationRecoveryCode:
       handleGetAuthTokensFromTwoFactorAuthenticationRecoveryCode,

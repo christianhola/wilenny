@@ -1,7 +1,10 @@
 import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboardingContentContainer';
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
+import { SignInUpWithGithub } from '@/auth/sign-in-up/components/internal/SignInUpWithGithub';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
+import { SignInUpWithNotion } from '@/auth/sign-in-up/components/internal/SignInUpWithNotion';
+import { SignInUpWithTwitter } from '@/auth/sign-in-up/components/internal/SignInUpWithTwitter';
 import { SignInUpWithSso } from '@/auth/sign-in-up/components/internal/SignInUpWithSso';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
 import { useSignInUp } from '@/auth/sign-in-up/hooks/useSignInUp';
@@ -49,6 +52,16 @@ export const SignInUpWorkspaceScopeForm = () => {
 
         {providers.microsoft && (
           <SignInUpWithMicrosoft action="join-workspace" />
+        )}
+
+        {(providers as any)?.github && (
+          <SignInUpWithGithub action="join-workspace" />
+        )}
+        {(providers as any)?.notion && (
+          <SignInUpWithNotion action="join-workspace" />
+        )}
+        {(providers as any)?.twitter && (
+          <SignInUpWithTwitter action="join-workspace" />
         )}
 
         {providers.sso.length > 0 && <SignInUpWithSso />}

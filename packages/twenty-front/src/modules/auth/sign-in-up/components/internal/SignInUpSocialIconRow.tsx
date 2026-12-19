@@ -1,4 +1,7 @@
 import { styled } from '@linaria/react';
+import { useAuth } from '@/auth/hooks/useAuth';
+import { authProvidersState } from '@/client-config/states/authProvidersState';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { themeCssVariables } from 'twenty-ui/theme';
 
 const StyledRowContainer = styled.div`
@@ -118,20 +121,55 @@ const PROVIDERS = [
   { name: 'Notion', Icon: NotionIcon },
 ];
 
-export const SignInUpSocialIconRow = () => (
+export const SignInUpSocialIconRow = () => {
+  const authProviders = useAtomStateValue(authProvidersState);
+  const { signInWithGoogle, signInWithGithub, signInWithTwitter, signInWithNotion } =
+    useAuth();
+
+  const availableProviders = PROVIDERS.filter(({ name }) => {
+    const ap = authProviders as any;
+    if (name === 'Google') return ap?.google ?? true;
+    if (name === 'GitHub') return ap?.github ?? false;
+    if (name === 'X') return ap?.twitter ?? false;
+    if (name === 'Notion') return ap?.notion ?? false;
+    return true;
+  });
+
+  const handleClick = (name: string) => {
+    switch (name) {
+      case 'Google':
+        signInWithGoogle({ action: 'list-available-workspaces' });
+        break;
+      case 'GitHub':
+        signInWithGithub({ action: 'list-available-workspaces' });
+        break;
+      case 'X':
+        signInWithTwitter({ action: 'list-available-workspaces' });
+        break;
+      case 'Notion':
+        signInWithNotion({ action: 'list-available-workspaces' });
+        break;
+      default:
+        break;
+    }
+  };
+
+  return (
   <StyledRowContainer>
     <StyledDivider>Or continue with</StyledDivider>
     <StyledIconsRow>
-      {PROVIDERS.map(({ name, Icon }) => (
+      {availableProviders.map(({ name, Icon }) => (
         <StyledIconButton
           key={name}
           type="button"
           title={name}
           aria-label={name}
+          onClick={() => handleClick(name)}
         >
           <Icon />
         </StyledIconButton>
       ))}
     </StyledIconsRow>
   </StyledRowContainer>
-);
+  );
+};

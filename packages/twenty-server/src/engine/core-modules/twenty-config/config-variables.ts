@@ -334,6 +334,9 @@ export class ConfigVariables {
     type: ConfigVariableType.STRING,
   })
   @IsOptional()
+  GITHUB_CLIENT_ID?: string;
+
+  @IsOptional()
   AUTH_GITHUB_CLIENT_ID?: string;
 
   @ConfigVariablesMetadata({
@@ -342,6 +345,9 @@ export class ConfigVariables {
     description: 'Client secret for GitHub social login',
     type: ConfigVariableType.STRING,
   })
+  @IsOptional()
+  GITHUB_CLIENT_SECRET?: string;
+
   @IsOptional()
   AUTH_GITHUB_CLIENT_SECRET?: string;
 
@@ -352,6 +358,9 @@ export class ConfigVariables {
     type: ConfigVariableType.STRING,
   })
   @IsOptional()
+  NOTION_CLIENT_ID?: string;
+
+  @IsOptional()
   AUTH_NOTION_CLIENT_ID?: string;
 
   @ConfigVariablesMetadata({
@@ -360,6 +369,9 @@ export class ConfigVariables {
     description: 'Client secret for Notion social login',
     type: ConfigVariableType.STRING,
   })
+  @IsOptional()
+  NOTION_CLIENT_SECRET?: string;
+
   @IsOptional()
   AUTH_NOTION_CLIENT_SECRET?: string;
 
