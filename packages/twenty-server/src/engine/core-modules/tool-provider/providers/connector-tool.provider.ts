@@ -337,15 +337,15 @@ export class ConnectorToolProvider implements ToolProvider {
 
     return [
       ...(allowed('gmail') ? this.gmailApiService.getToolDefinitions() : []),
-      ...(allowed('gcalendar')
+      ...(allowed('google-calendar')
         ? this.googleCalendarApiService.getToolDefinitions()
         : []),
       ...(allowed('gdrive') ? this.googleDriveApiService.getToolDefinitions() : []),
-      ...(allowed('gdocs') ? this.googleDocsApiService.getToolDefinitions() : []),
-      ...(allowed('gsheets')
+      ...(allowed('google-docs') ? this.googleDocsApiService.getToolDefinitions() : []),
+      ...(allowed('google-sheets')
         ? this.googleSheetsApiService.getToolDefinitions()
         : []),
-      ...(allowed('gcontacts')
+      ...(allowed('google-contacts')
         ? this.googleContactsApiService.getToolDefinitions()
         : []),
       ...(allowed('canva') ? this.canvaApiService.getToolDefinitions() : []),

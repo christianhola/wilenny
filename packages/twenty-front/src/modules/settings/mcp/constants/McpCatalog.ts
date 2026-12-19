@@ -28,13 +28,15 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'notion',
   'gdrive',
   'gmail',
-  'gcalendar',
-  'gdocs',
-  'gsheets',
-  'gcontacts',
+  'google-calendar',
+  'google-docs',
+  'google-sheets',
+  'google-contacts',
   'canva',
   'vercel',
   'cursor',
+  'supabase',
+  'linear',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>
@@ -506,7 +508,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     logoFile: 'google-drive.svg',
   },
   {
-    id: 'gdocs',
+    id: 'google-docs',
     name: 'Google Docs',
     tagline: 'Lee y busca documentos de Docs',
     description:
@@ -524,7 +526,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     logoFile: 'google-drive.svg',
   },
   {
-    id: 'gsheets',
+    id: 'google-sheets',
     name: 'Google Sheets',
     tagline: 'Lee hojas de cálculo de Sheets',
     description:
@@ -542,7 +544,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     logoFile: 'google-drive.svg',
   },
   {
-    id: 'gcontacts',
+    id: 'google-contacts',
     name: 'Google Contacts',
     tagline: 'Sincroniza contactos de Google',
     description:
@@ -614,7 +616,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     logoFile: 'google-gmail.svg',
   },
   {
-    id: 'gcalendar',
+    id: 'google-calendar',
     name: 'Google Calendar',
     tagline: 'Sincroniza eventos con tu calendario',
     description:

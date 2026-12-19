@@ -53,58 +53,69 @@ export class McpOAuthCallbackController {
     @Query('state') state: string | undefined,
     @Res() res: Response,
   ): Promise<void> {
-    const provider = getMcpConnectorProvider(appId);
+    try {
+      const provider = getMcpConnectorProvider(appId);
 
-    if (!provider) {
-      throw new McpConnectorException(
-        `App "${appId}" is not connectable yet`,
-        McpConnectorExceptionCode.APP_NOT_CONNECTABLE,
-      );
-    }
+      if (!provider) {
+        throw new McpConnectorException(
+          `App "${appId}" is not connectable yet`,
+          McpConnectorExceptionCode.APP_NOT_CONNECTABLE,
+        );
+      }
 
-    if (!isDefined(code) || !isDefined(state)) {
-      throw new McpConnectorException(
-        'Missing OAuth code or state',
-        McpConnectorExceptionCode.INVALID_OAUTH_STATE,
-      );
-    }
+      if (!isDefined(code) || !isDefined(state)) {
+        throw new McpConnectorException(
+          'Missing OAuth code or state',
+          McpConnectorExceptionCode.INVALID_OAUTH_STATE,
+        );
+      }
 
-    const parsedState = this.oauthStateService.verifyForApp({
-      state,
-      appId,
-    });
-
-    const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
-      workspaceId: parsedState.workspaceId,
-      userId: parsedState.userId,
-      source: 'mcp-connector',
-    });
-
-    const tokens = await this.oauthService.exchangeCodeForTokens({
-      provider,
-      code,
-      redirectUri: buildMcpConnectorRedirectUri(this.twentyConfigService),
-      httpClient,
-      workspaceId: parsedState.workspaceId,
-      codeVerifier: parsedState.codeVerifier,
-    });
-
-    await this.accountService.saveTokensForUser({
-      workspaceId: parsedState.workspaceId,
-      userId: parsedState.userId,
-      appId,
-      tokens,
-    });
-
-    res.redirect(
-      buildMcpConnectorFrontRedirect(this.twentyConfigService, {
+      const parsedState = this.oauthStateService.verifyForApp({
+        state,
         appId,
-        connected: true,
-        origin: resolveMcpConnectorReturnTo(
-          this.twentyConfigService,
-          parsedState.returnTo,
-        ),
-      }),
-    );
+      });
+
+      const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
+        workspaceId: parsedState.workspaceId,
+        userId: parsedState.userId,
+        source: 'mcp-connector',
+      });
+
+      const tokens = await this.oauthService.exchangeCodeForTokens({
+        provider,
+        code,
+        redirectUri: buildMcpConnectorRedirectUri(this.twentyConfigService),
+        httpClient,
+        workspaceId: parsedState.workspaceId,
+        codeVerifier: parsedState.codeVerifier,
+      });
+
+      await this.accountService.saveTokensForUser({
+        workspaceId: parsedState.workspaceId,
+        userId: parsedState.userId,
+        appId,
+        tokens,
+      });
+
+      res.redirect(
+        buildMcpConnectorFrontRedirect(this.twentyConfigService, {
+          appId,
+          connected: true,
+          origin: resolveMcpConnectorReturnTo(
+            this.twentyConfigService,
+            parsedState.returnTo,
+          ),
+        }),
+      );
+    } catch {
+      // Never expose raw exception JSON/stack traces to the user: redirect
+      // back to the connectors UI with a generic error status instead.
+      res.redirect(
+        buildMcpConnectorFrontRedirect(this.twentyConfigService, {
+          appId,
+          connected: false,
+        }),
+      );
+    }
   }
 }
