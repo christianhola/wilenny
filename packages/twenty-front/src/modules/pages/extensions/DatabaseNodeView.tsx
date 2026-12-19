@@ -1457,6 +1457,47 @@ const StyledCalendar = styled.div`
   width: 100%;
 `;
 
+const StyledCalendarLayout = styled.div`
+  display: flex;
+  gap: ${themeCssVariables.spacing[3]};
+  width: 100%;
+`;
+
+const StyledCalendarSide = styled.aside`
+  display: flex;
+  flex-direction: column;
+  gap: ${themeCssVariables.spacing[3]};
+  min-width: 220px;
+  width: 260px;
+`;
+
+const StyledCalendarSideSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: ${themeCssVariables.spacing[1]};
+`;
+
+const StyledCalendarSideTitle = styled.h3`
+  color: ${themeCssVariables.font.color.primary};
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  font-weight: ${themeCssVariables.font.weight.medium};
+  margin: 0;
+`;
+
+const StyledCalendarSideEmpty = styled.p`
+  color: ${themeCssVariables.font.color.tertiary};
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  margin: 0;
+`;
+
+const StyledCalendarShortcut = styled.div`
+  color: ${themeCssVariables.font.color.secondary};
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+`;
+
 const StyledCalendarHead = styled.div`
   align-items: center;
   display: flex;
@@ -4110,6 +4151,7 @@ export const DatabaseNodeView = ({
             </StyledRetryButton>
           </StyledStateBox>
         ) : isCalendarView ? (
+          <StyledCalendarLayout>
           <StyledCalendar data-testid="database-calendar">
             <StyledCalendarHead>
               <StyledCalendarTitle>{calendarMonthTitle}</StyledCalendarTitle>
@@ -4208,6 +4250,23 @@ export const DatabaseNodeView = ({
               </StyledCalendarDayList>
             ) : null}
           </StyledCalendar>
+          <StyledCalendarSide data-testid="database-calendar-side">
+            <StyledCalendarSideSection>
+              <StyledCalendarSideTitle>Próximos</StyledCalendarSideTitle>
+              <StyledCalendarSideEmpty>Sin eventos próximos.</StyledCalendarSideEmpty>
+            </StyledCalendarSideSection>
+            <StyledCalendarSideSection>
+              <StyledCalendarSideTitle>Reuniones rápidas</StyledCalendarSideTitle>
+              <StyledCalendarSideEmpty>Sin reuniones rápidas.</StyledCalendarSideEmpty>
+            </StyledCalendarSideSection>
+            <StyledCalendarSideSection>
+              <StyledCalendarSideTitle>Atajos</StyledCalendarSideTitle>
+              <StyledCalendarShortcut>⌘K Menú de comandos</StyledCalendarShortcut>
+              <StyledCalendarShortcut>. Ir a fecha</StyledCalendarShortcut>
+              <StyledCalendarShortcut>? Todos los atajos</StyledCalendarShortcut>
+            </StyledCalendarSideSection>
+          </StyledCalendarSide>
+          </StyledCalendarLayout>
         ) : isBoardView ? (
           <>
             {cellError &&
