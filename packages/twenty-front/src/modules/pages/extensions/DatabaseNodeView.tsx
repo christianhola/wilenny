@@ -426,6 +426,21 @@ const StyledHeadSpacer = styled.span`
   min-width: 0;
 `;
 
+const StyledNewButton = styled.button`
+  align-items: center;
+  background: ${themeCssVariables.color.blue};
+  border: none;
+  border-radius: ${themeCssVariables.border.radius.md};
+  color: ${themeCssVariables.font.color.inverted};
+  cursor: pointer;
+  display: inline-flex;
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  font-weight: ${themeCssVariables.font.weight.medium};
+  gap: ${themeCssVariables.spacing[1]};
+  padding: ${themeCssVariables.spacing[1]} ${themeCssVariables.spacing[3]};
+`;
+
 const StyledNameButton = styled.button`
   align-items: center;
   background: transparent;
@@ -3908,6 +3923,17 @@ export const DatabaseNodeView = ({
             </StyledSaving>
           )}
           <StyledHeadSpacer />
+          <StyledNewButton
+            type="button"
+            data-testid="database-new-row-button"
+            onClick={() => {
+              if (!firstField) return;
+              startEdit(ghostKey, firstField.name, firstField.type, null);
+            }}
+          >
+            New
+            <IconChevronDown size={theme.icon.size.sm} />
+          </StyledNewButton>
           <StyledHeadActions ref={removeWrapRef}>
             <StyledDotsButton
               ref={removeButtonRef}
