@@ -93,6 +93,12 @@ Feature: Create and edit a page end to end
     When the table view renders
     Then each value shows as a rounded tag with its color
 
+  Scenario: Database calendar week view is an hourly grid
+    Given a database in calendar view
+    When the user switches to Week
+    Then 24 hour rows and 7 day columns are shown
+    And the current time is marked with a red line
+
   Scenario: Database calendar supports week view
     Given a database in calendar view
     When the user switches to Week
