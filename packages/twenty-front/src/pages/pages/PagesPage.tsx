@@ -44,7 +44,7 @@ export const PagesPage = () => {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const { pageId } = useParams<{ pageId: string }>();
-  const { pages, isLoadingPages } = usePages();
+  const { pages, isLoadingPages, pagesError } = usePages();
   const [isMobileTreeOpen, setIsMobileTreeOpen] = useState(false);
 
   useEffect(() => {
@@ -81,6 +81,15 @@ export const PagesPage = () => {
         <StyledMessage>
           {isLoadingPages ? t`Loading pages…` : t`Create a page to get started`}
         </StyledMessage>
+      </>
+    );
+  }
+
+  if (isDefined(pagesError)) {
+    return (
+      <>
+        <PageTitle title={t`Pages`} />
+        <StyledMessage>{pagesError.message || t`Could not load pages.`}</StyledMessage>
       </>
     );
   }

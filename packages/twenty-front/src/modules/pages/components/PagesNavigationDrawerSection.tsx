@@ -171,6 +171,7 @@ export const PagesNavigationDrawerSection = ({
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [pageToDelete, setPageToDelete] = useState<{ id: string; label: string; hasChildren: boolean } | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
   const dragPointerRef = useRef<{ x: number; y: number } | null>(null);
 
   const visiblePages = useMemo(
@@ -186,9 +187,16 @@ export const PagesNavigationDrawerSection = ({
   };
 
   const handleCreatePage = async (parentPageId?: string | null) => {
-    const created = await createPage(parentPageId ?? null);
-    if (isDefined(created?.id)) {
-      openPage(created.id);
+    setCreateError(null);
+    try {
+      const created = await createPage(parentPageId ?? null);
+      if (isDefined(created?.id)) {
+        openPage(created.id);
+      }
+    } catch (error) {
+      setCreateError(
+        error instanceof Error ? error.message : t`Could not create page.`,
+      );
     }
   };
 
@@ -267,6 +275,11 @@ export const PagesNavigationDrawerSection = ({
         placeholder={isSearchFocused ? t`Search pages…` : t`Search pages`}
         aria-label={t`Search pages by name`}
       />
+      {createError && (
+        <div role="alert" style={{ color: 'var(--t-color-red9, #d00)', fontSize: '0.8rem' }}>
+          {createError}
+        </div>
+      )}
       <DragDropProvider
         onDragStart={(event) => {
           dragPointerRef.current = {

@@ -77,6 +77,7 @@ export const usePages = () => {
   const {
     records: pages,
     loading: isLoadingPages,
+    error: pagesError,
     refetch: refetchPages,
   } = useFindManyRecords<PageRecord>({
     objectNameSingular: PAGE_OBJECT_NAME_SINGULAR,
@@ -149,6 +150,7 @@ export const usePages = () => {
   return {
     pages: pages as PageRecord[],
     isLoadingPages,
+    pagesError,
     refetchPages,
     createPage,
     updatePage,

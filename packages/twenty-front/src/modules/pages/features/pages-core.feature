@@ -1,0 +1,57 @@
+# language: en
+Feature: Create and edit a page end to end
+  As a workspace member
+  I want to create and edit a page with real blocks
+  So that my content is saved and restored
+
+  Background:
+    Given the user is signed in to a workspace
+
+  Scenario: Create a page from the sidebar
+    When the user clicks "New page" in the sidebar
+    Then a new page appears in the list right away
+    And the page is saved in the backend
+    And the user is taken to the page editor
+
+  Scenario: A failed save shows the real error
+    Given the backend rejects the page creation
+    When the user clicks "New page"
+    Then an error message is shown
+    And no fake page is added to the list
+
+  Scenario: Load a page shows loading, empty and error states
+    Given a page that exists in the backend
+    When the user opens the page
+    Then a loading state is shown while blocks load
+    And an empty state is shown when the page has no blocks
+    And an error state is shown when loading fails
+
+  Scenario: Add blocks from the slash and plus menus
+    Given an editable page
+    When the user types "/" and chooses a block type
+    Then the block is inserted
+    When the user picks a block type from the "+" menu
+    Then the block is inserted
+
+  Scenario: Supported block types
+    Given an editable page
+    When the user inserts blocks
+    Then paragraph, headings, lists, task lists, quote, divider, code and image blocks work
+
+  Scenario: Block actions work
+    Given an editable page with blocks
+    When the user adds, deletes, moves or changes a block type
+    Then the change is applied and saved
+
+  Scenario: Autosave shows its state
+    Given an editable page
+    When the user types
+    Then the status shows "saving"
+    And then shows "saved"
+    And shows an error when saving fails
+
+  Scenario: Icon and cover can be changed
+    Given an editable page
+    When the user picks an icon or uploads a cover
+    Then the page shows the new icon or cover
+    And the change is saved in the backend
