@@ -144,7 +144,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://x.com/tos',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'x-icon.svg',
   },
   {
     id: 'stripe',

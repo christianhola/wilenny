@@ -12,7 +12,7 @@ type LogoProps = {
 export const Logo = ({ i18n }: LogoProps) => {
   return (
     <Img
-      src="/images/branding/wilenny-creature-512.png"
+      src="https://nexviro.art/images/branding/wilenny-creature-512.png"
       alt={i18n._('Wilenny logo')}
       width="40"
       height="40"
