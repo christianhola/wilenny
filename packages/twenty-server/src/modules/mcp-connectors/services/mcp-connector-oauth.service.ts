@@ -97,7 +97,7 @@ export class McpConnectorOAuthService {
       params.set('code_challenge_method', 'S256');
     }
 
-    if (provider.scopes.length > 0) {
+    if (provider.sendScopeParam !== false && provider.scopes.length > 0) {
       params.set('scope', provider.scopes.join(provider.scopeSeparator ?? ' '));
     }
 

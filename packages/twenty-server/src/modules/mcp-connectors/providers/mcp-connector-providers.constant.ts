@@ -133,6 +133,7 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     clientSecretEnvVar: 'SUPABASE_MCP_CLIENT_SECRET',
     scopes: [],
     writeScopes: ['database:write'],
+    sendScopeParam: false,
     extraAuthorizeParams: {},
   },
   figma: {

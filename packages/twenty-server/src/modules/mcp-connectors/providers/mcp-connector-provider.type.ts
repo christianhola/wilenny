@@ -32,4 +32,7 @@ export type McpConnectorProvider = {
   // Whether to use PKCE (S256) on the authorization request. Defaults to true.
   // Slack's classic OAuth v2 flow does not support code_challenge.
   usePkce?: boolean;
+  // Whether to send the `scope` query parameter. Supabase configures scopes
+  // when the OAuth app is created and treats the parameter as deprecated.
+  sendScopeParam?: boolean;
 };

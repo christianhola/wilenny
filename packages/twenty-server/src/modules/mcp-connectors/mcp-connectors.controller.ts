@@ -150,7 +150,12 @@ export class McpConnectorsController {
   ): McpConnectorProvider {
     const wantsWrite = writeQuery === 'true' || writeQuery === '1';
 
-    if (!wantsWrite || !isDefined(provider.writeScopes) || provider.writeScopes.length === 0) {
+    if (
+      provider.sendScopeParam === false ||
+      !wantsWrite ||
+      !isDefined(provider.writeScopes) ||
+      provider.writeScopes.length === 0
+    ) {
       return provider;
     }
 
