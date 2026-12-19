@@ -93,6 +93,16 @@ Feature: Create and edit a page end to end
     When the table view renders
     Then each value shows as a rounded tag with its color
 
+  Scenario: Database board and gallery show select chips
+    Given a database with a select field
+    When viewed as board or gallery
+    Then each card shows the select value as a colored chip
+
+  Scenario: Page editor shows an AI chat panel
+    Given a page is open
+    When the user opens the AI chat panel
+    Then the real Wilenny chat is shown
+
   Scenario: Database calendar week view supports time, duration and overlap
     Given a database in calendar view with a date-time field
     When two events overlap
