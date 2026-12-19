@@ -17,8 +17,16 @@ import { CanvaApiService } from 'src/modules/mcp-connectors/services/canva-api.s
 import { CursorApiService } from 'src/modules/mcp-connectors/services/cursor-api.service';
 import { GmailApiService } from 'src/modules/mcp-connectors/services/gmail-api.service';
 import { GoogleCalendarApiService } from 'src/modules/mcp-connectors/services/google-calendar-api.service';
+import { GoogleAdminApiService } from 'src/modules/mcp-connectors/services/google-admin-api.service';
+import { GoogleAnalyticsApiService } from 'src/modules/mcp-connectors/services/google-analytics-api.service';
+import { GoogleAppsScriptApiService } from 'src/modules/mcp-connectors/services/google-apps-script-api.service';
+import { GoogleBusinessProfileApiService } from 'src/modules/mcp-connectors/services/google-business-profile-api.service';
+import { GoogleChatApiService } from 'src/modules/mcp-connectors/services/google-chat-api.service';
 import { GoogleContactsApiService } from 'src/modules/mcp-connectors/services/google-contacts-api.service';
 import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google-docs-api.service';
+import { GoogleFormsApiService } from 'src/modules/mcp-connectors/services/google-forms-api.service';
+import { GoogleMeetApiService } from 'src/modules/mcp-connectors/services/google-meet-api.service';
+import { GoogleSlidesApiService } from 'src/modules/mcp-connectors/services/google-slides-api.service';
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
 import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
@@ -50,6 +58,14 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
     GoogleDocsApiService,
     GoogleDriveApiService,
     GoogleSheetsApiService,
+    GoogleAdminApiService,
+    GoogleAnalyticsApiService,
+    GoogleAppsScriptApiService,
+    GoogleBusinessProfileApiService,
+    GoogleChatApiService,
+    GoogleFormsApiService,
+    GoogleMeetApiService,
+    GoogleSlidesApiService,
     CanvaApiService,
     VercelApiService,
     CursorApiService,
@@ -70,6 +86,14 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
     GoogleDocsApiService,
     GoogleDriveApiService,
     GoogleSheetsApiService,
+    GoogleAdminApiService,
+    GoogleAnalyticsApiService,
+    GoogleAppsScriptApiService,
+    GoogleBusinessProfileApiService,
+    GoogleChatApiService,
+    GoogleFormsApiService,
+    GoogleMeetApiService,
+    GoogleSlidesApiService,
     CanvaApiService,
     VercelApiService,
     CursorApiService,

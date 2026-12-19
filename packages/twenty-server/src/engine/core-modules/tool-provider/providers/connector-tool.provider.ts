@@ -22,7 +22,15 @@ import { GoogleCalendarApiService } from 'src/modules/mcp-connectors/services/go
 import { GoogleContactsApiService } from 'src/modules/mcp-connectors/services/google-contacts-api.service';
 import { GoogleDocsApiService } from 'src/modules/mcp-connectors/services/google-docs-api.service';
 import { GoogleDriveApiService } from 'src/modules/mcp-connectors/services/google-drive-api.service';
+import { GoogleAdminApiService } from 'src/modules/mcp-connectors/services/google-admin-api.service';
+import { GoogleAnalyticsApiService } from 'src/modules/mcp-connectors/services/google-analytics-api.service';
+import { GoogleAppsScriptApiService } from 'src/modules/mcp-connectors/services/google-apps-script-api.service';
+import { GoogleBusinessProfileApiService } from 'src/modules/mcp-connectors/services/google-business-profile-api.service';
+import { GoogleChatApiService } from 'src/modules/mcp-connectors/services/google-chat-api.service';
+import { GoogleFormsApiService } from 'src/modules/mcp-connectors/services/google-forms-api.service';
+import { GoogleMeetApiService } from 'src/modules/mcp-connectors/services/google-meet-api.service';
 import { GoogleSheetsApiService } from 'src/modules/mcp-connectors/services/google-sheets-api.service';
+import { GoogleSlidesApiService } from 'src/modules/mcp-connectors/services/google-slides-api.service';
 import { LinearApiService } from 'src/modules/mcp-connectors/services/linear-api.service';
 import { NotionApiService } from 'src/modules/mcp-connectors/services/notion-api.service';
 import { SupabaseApiService } from 'src/modules/mcp-connectors/services/supabase-api.service';
@@ -75,7 +83,15 @@ export class ConnectorToolProvider implements ToolProvider {
     private readonly googleCalendarApiService: GoogleCalendarApiService,
     private readonly googleDriveApiService: GoogleDriveApiService,
     private readonly googleDocsApiService: GoogleDocsApiService,
+    private readonly googleAdminApiService: GoogleAdminApiService,
+    private readonly googleAnalyticsApiService: GoogleAnalyticsApiService,
+    private readonly googleAppsScriptApiService: GoogleAppsScriptApiService,
+    private readonly googleBusinessProfileApiService: GoogleBusinessProfileApiService,
+    private readonly googleChatApiService: GoogleChatApiService,
+    private readonly googleFormsApiService: GoogleFormsApiService,
+    private readonly googleMeetApiService: GoogleMeetApiService,
     private readonly googleSheetsApiService: GoogleSheetsApiService,
+    private readonly googleSlidesApiService: GoogleSlidesApiService,
     private readonly googleContactsApiService: GoogleContactsApiService,
     private readonly canvaApiService: CanvaApiService,
     private readonly vercelApiService: VercelApiService,
@@ -348,6 +364,20 @@ export class ConnectorToolProvider implements ToolProvider {
       ...(allowed('google-contacts')
         ? this.googleContactsApiService.getToolDefinitions()
         : []),
+      ...(allowed('google-admin') ? this.googleAdminApiService.getToolDefinitions() : []),
+      ...(allowed('google-analytics')
+        ? this.googleAnalyticsApiService.getToolDefinitions()
+        : []),
+      ...(allowed('google-apps-script')
+        ? this.googleAppsScriptApiService.getToolDefinitions()
+        : []),
+      ...(allowed('google-business-profile')
+        ? this.googleBusinessProfileApiService.getToolDefinitions()
+        : []),
+      ...(allowed('google-chat') ? this.googleChatApiService.getToolDefinitions() : []),
+      ...(allowed('google-forms') ? this.googleFormsApiService.getToolDefinitions() : []),
+      ...(allowed('google-meet') ? this.googleMeetApiService.getToolDefinitions() : []),
+      ...(allowed('google-slides') ? this.googleSlidesApiService.getToolDefinitions() : []),
       ...(allowed('canva') ? this.canvaApiService.getToolDefinitions() : []),
       ...(allowed('vercel') ? this.vercelApiService.getToolDefinitions() : []),
       ...(allowed('cursor') ? this.cursorApiService.getToolDefinitions() : []),
