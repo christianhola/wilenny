@@ -19,19 +19,11 @@ type EmailDisplayProps = {
 
 export const EmailDisplay = ({ value }: EmailDisplayProps) => {
   if (!isDefined(value)) {
-    return (
-      <TextLink dir="ltr" href="#">
-        {value}
-      </TextLink>
-    );
+    return <span dir="ltr">{value}</span>;
   }
 
   if (!validateEmail(value)) {
-    return (
-      <TextLink dir="ltr" href="#">
-        {value}
-      </TextLink>
-    );
+    return <span dir="ltr">{value}</span>;
   }
 
   return (

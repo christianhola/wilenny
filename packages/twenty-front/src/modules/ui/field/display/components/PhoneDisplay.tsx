@@ -15,11 +15,7 @@ export const PhoneDisplay = ({
   value: { number, callingCode },
 }: PhoneDisplayProps) => {
   if (!isDefined(number)) {
-    return (
-      <TextLink dir="ltr" href="#">
-        {number}
-      </TextLink>
-    );
+    return <span dir="ltr">{number}</span>;
   }
 
   const callingCodeSanitized = callingCode?.replace('+', '');
@@ -32,22 +28,12 @@ export const PhoneDisplay = ({
     });
   } catch (error) {
     if (!(error instanceof Error)) {
-      return (
-        <TextLink dir="ltr" href="#">
-          {number}
-        </TextLink>
-      );
+      return <span dir="ltr">{number}</span>;
     }
     if (error.message === 'NOT_A_NUMBER') {
-      return (
-        <TextLink dir="ltr" href="#">{`+${callingCodeSanitized}`}</TextLink>
-      );
+      return <span dir="ltr">{`+${callingCodeSanitized}`}</span>;
     }
-    return (
-      <TextLink dir="ltr" href="#">
-        {number}
-      </TextLink>
-    );
+    return <span dir="ltr">{number}</span>;
   }
 
   const URI = parsedPhoneNumber.getURI();
