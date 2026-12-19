@@ -39,6 +39,7 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'linear',
   'figma',
   'slack',
+  'twitter',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>
@@ -126,6 +127,24 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     family: 'resto',
     isVerified: true,
     logoFile: 'slack-icon.svg',
+  },
+  {
+    id: 'twitter',
+    name: 'X (Twitter)',
+    tagline: 'Lee y publica en X',
+    description:
+      'Lee tu timeline y publica tweets. Cada acción pasa por los permisos de tu cuenta.',
+    functions: 'Lee timeline y publica tweets',
+    features: 'Leer timeline, publicar tweets, buscar usuarios',
+    developer: 'X Corp.',
+    version: '1.0.0',
+    websiteLabel: 'www.x.com',
+    websiteUrl: 'https://x.com',
+    privacyUrl: 'https://x.com/privacy',
+    termsUrl: 'https://x.com/tos',
+    family: 'resto',
+    isVerified: true,
+    logoFile: null,
   },
   {
     id: 'stripe',

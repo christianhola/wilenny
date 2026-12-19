@@ -157,6 +157,17 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     tokenEndpointAuth: 'body',
     extraAuthorizeParams: {},
   },
+  twitter: {
+    appId: 'twitter',
+    kind: 'remote-mcp',
+    mcpUrl: 'https://api.x.com/mcp',
+    authorizationEndpoint: 'https://twitter.com/i/oauth2/authorize',
+    tokenEndpoint: 'https://api.twitter.com/2/oauth2/token',
+    clientIdEnvVar: 'AUTH_TWITTER_CLIENT_ID',
+    clientSecretEnvVar: 'AUTH_TWITTER_CLIENT_SECRET',
+    scopes: ['tweet.read', 'users.read', 'offline.access'],
+    extraAuthorizeParams: {},
+  },
   linear: {
     appId: 'linear',
     kind: 'rest-api',

@@ -75,6 +75,7 @@ import { CalendarCommonModule } from 'src/modules/calendar/common/calendar-commo
 import { ConnectedAccountModule } from 'src/modules/connected-account/connected-account.module';
 import { EmailAliasManagerModule } from 'src/modules/connected-account/email-alias-manager/email-alias-manager.module';
 import { MessagingCommonModule } from 'src/modules/messaging/common/messaging-common.module';
+import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
 import { OnboardingRecentMessagesImportModule } from 'src/modules/onboarding-recent-messages-import/onboarding-recent-messages-import.module';
 import { MessagingFolderSyncManagerModule } from 'src/modules/messaging/message-folder-manager/messaging-folder-sync-manager.module';
 
@@ -127,6 +128,7 @@ import { AuthService } from './services/auth.service';
     ApplicationConnectionsModule,
     WorkspaceCacheModule,
     SecureHttpClientModule,
+    McpConnectorsModule,
     EnterpriseModule,
     BillingModule,
     FileModule,

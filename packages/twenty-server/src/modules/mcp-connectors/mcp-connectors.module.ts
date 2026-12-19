@@ -61,6 +61,8 @@ import { VercelApiService } from 'src/modules/mcp-connectors/services/vercel-api
   ],
   exports: [
     McpConnectorAccountService,
+    McpConnectorOAuthService,
+    McpConnectorOAuthStateService,
     RemoteMcpClientService,
     GmailApiService,
     GoogleCalendarApiService,

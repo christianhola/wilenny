@@ -11,6 +11,12 @@ import { AppPath } from 'twenty-shared/types';
 import { isNonEmptyString } from '@sniptt/guards';
 
 import { AuthService } from 'src/engine/core-modules/auth/services/auth.service';
+import { SecureHttpClientService } from 'src/engine/core-modules/secure-http-client/secure-http-client.service';
+import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
+import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
+import { McpConnectorOAuthStateService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth-state.service';
+import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
+import { buildMcpConnectorFrontRedirect } from 'src/modules/mcp-connectors/utils/mcp-connector-redirect.util';
 import { AuthProviderEnum } from 'src/engine/core-modules/workspace/types/workspace.type';
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { DomainServerConfigService } from 'src/engine/core-modules/domain/domain-server-config/services/domain-server-config.service';
@@ -18,11 +24,15 @@ import { DomainServerConfigService } from 'src/engine/core-modules/domain/domain
 const encodeState = (value: Record<string, unknown>): string =>
   Buffer.from(JSON.stringify(value)).toString('base64url');
 
-const decodeState = (value: string): Record<string, unknown> => {
+const decodeState = (value: string): Record<string, unknown> | null => {
   try {
-    return JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+    const parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return null;
+    }
+    return parsed as Record<string, unknown>;
   } catch {
-    return {};
+    return null;
   }
 };
 
@@ -89,6 +99,16 @@ export class GithubAuthController {
   @Get('redirect')
   async callback(@Req() req: Request, @Res() res: Response) {
     try {
+      const providerError = req.query.error as string | undefined;
+      if (isNonEmptyString(providerError)) {
+        const description = req.query.error_description as string | undefined;
+        throw new Error(
+          isNonEmptyString(description)
+            ? description
+            : 'Login was cancelled or denied',
+        );
+      }
+
       const code = req.query.code as string | undefined;
       const stateRaw = req.query.state as string | undefined;
       if (!isNonEmptyString(code) || !isNonEmptyString(stateRaw)) {
@@ -96,6 +116,9 @@ export class GithubAuthController {
       }
 
       const state = decodeState(stateRaw);
+      if (!state) {
+        throw new Error('Invalid OAuth state');
+      }
       const clientId =
       this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID' as any) ||
       this.twentyConfigService.get('GITHUB_CLIENT_ID' as any);
@@ -340,6 +363,10 @@ export class TwitterAuthController {
     private readonly twentyConfigService: TwentyConfigService,
     private readonly authService: AuthService,
     private readonly domainServerConfigService: DomainServerConfigService,
+    private readonly mcpOAuthService: McpConnectorOAuthService,
+    private readonly mcpOAuthStateService: McpConnectorOAuthStateService,
+    private readonly mcpConnectorAccountService: McpConnectorAccountService,
+    private readonly secureHttpClientService: SecureHttpClientService,
   ) {}
 
   @Get()
@@ -381,12 +408,70 @@ export class TwitterAuthController {
   @Get('redirect')
   async callback(@Req() req: Request, @Res() res: Response) {
     try {
+      const providerError = req.query.error as string | undefined;
+      if (isNonEmptyString(providerError)) {
+        const description = req.query.error_description as string | undefined;
+        throw new Error(
+          isNonEmptyString(description)
+            ? description
+            : 'Login was cancelled or denied',
+        );
+      }
+
       const code = req.query.code as string | undefined;
       const stateRaw = req.query.state as string | undefined;
       if (!isNonEmptyString(code) || !isNonEmptyString(stateRaw)) {
         throw new Error('Missing OAuth code or state');
       }
+
+      // Distinguish a signed connector state from a normal login state.
+      let connectorState: any;
+      try {
+        connectorState = this.mcpOAuthStateService?.verifyForApp?.({
+          state: stateRaw,
+          appId: 'twitter',
+        });
+      } catch {
+        connectorState = undefined;
+      }
+
+      if (connectorState) {
+        const provider = getMcpConnectorProvider('twitter');
+        const redirectUri = `${this.twentyConfigService.get('SERVER_URL')}/auth/twitter/redirect`;
+        const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
+          workspaceId: connectorState.workspaceId,
+          userId: connectorState.userId,
+          source: 'mcp-connector',
+        });
+        const tokens = await this.mcpOAuthService.exchangeCodeForTokens({
+          provider,
+          code,
+          redirectUri,
+          httpClient,
+          workspaceId: connectorState.workspaceId,
+          codeVerifier: connectorState.codeVerifier,
+        });
+        await this.mcpConnectorAccountService.saveTokensForUser({
+          workspaceId: connectorState.workspaceId,
+          userId: connectorState.userId,
+          appId: 'twitter',
+          tokens,
+        });
+        const frontRedirect = buildMcpConnectorFrontRedirect(
+          this.twentyConfigService,
+          {
+            appId: 'twitter',
+            connected: true,
+            origin: connectorState.returnTo,
+          },
+        );
+        return res.redirect(frontRedirect);
+      }
+
       const state = decodeState(stateRaw);
+      if (!state) {
+        throw new Error('Invalid OAuth state');
+      }
       const codeVerifier = state.codeVerifier as string | undefined;
       if (!isNonEmptyString(codeVerifier)) {
         throw new Error('Missing PKCE code verifier');

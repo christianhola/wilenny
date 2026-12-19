@@ -215,7 +215,9 @@ export class ClientConfigService {
         github:
           !!this.twentyConfigService.get('AUTH_GITHUB_CLIENT_ID') ||
           !!this.twentyConfigService.get('GITHUB_CLIENT_ID'),
-        notion: !!this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID'),
+        notion:
+          !!this.twentyConfigService.get('AUTH_NOTION_CLIENT_ID') ||
+          !!this.twentyConfigService.get('NOTION_CLIENT_ID'),
         twitter: !!this.twentyConfigService.get('AUTH_TWITTER_CLIENT_ID'),
         sso: [],
       },
