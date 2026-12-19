@@ -262,6 +262,50 @@ export class ConnectorToolProvider implements ToolProvider {
     }
   }
 
+  // Maps a connector tool name to the appId of the connector that owns it.
+  // Used by the deferred-auth gateway to decide whether a tool call needs a
+  // connection before execution. Returns undefined for non-connector tools.
+  getConnectorAppIdForTool(toolName: string): string | undefined {
+    if (
+      this.notionApiService.getToolDefinitions().some((d) => d.name === toolName)
+    ) {
+      return NOTION_CONNECTOR;
+    }
+
+    const restChecks: Array<[
+      string,
+      { getToolDefinitions(): ConnectorToolDefinition[] },
+    ]> = [
+      ['gmail', this.gmailApiService],
+      ['google-calendar', this.googleCalendarApiService],
+      ['gdrive', this.googleDriveApiService],
+      ['google-docs', this.googleDocsApiService],
+      ['google-sheets', this.googleSheetsApiService],
+      ['google-contacts', this.googleContactsApiService],
+      ['google-admin', this.googleAdminApiService],
+      ['google-analytics', this.googleAnalyticsApiService],
+      ['google-apps-script', this.googleAppsScriptApiService],
+      ['google-business-profile', this.googleBusinessProfileApiService],
+      ['google-chat', this.googleChatApiService],
+      ['google-forms', this.googleFormsApiService],
+      ['google-meet', this.googleMeetApiService],
+      ['google-slides', this.googleSlidesApiService],
+      ['canva', this.canvaApiService],
+      ['vercel', this.vercelApiService],
+      ['cursor', this.cursorApiService],
+      ['supabase', this.supabaseApiService],
+      ['linear', this.linearApiService],
+    ];
+
+    for (const [appId, service] of restChecks) {
+      if (service.getToolDefinitions().some((d) => d.name === toolName)) {
+        return appId;
+      }
+    }
+
+    return undefined;
+  }
+
   private buildConnectorDescriptor({
     definition,
     includeSchemas,

@@ -18,6 +18,8 @@ import { type ToolOutput } from 'src/engine/core-modules/tool/types/tool-output.
 import { UserEntity } from 'src/engine/core-modules/user/user.entity';
 import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/workspace-cache.service';
 import { CatalogService } from 'src/modules/catalog/services/catalog.service';
+import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
+import { ConnectorToolProvider } from 'src/engine/core-modules/tool-provider/providers/connector-tool.provider';
 
 @Injectable()
 export class ToolExecutorService {
@@ -30,6 +32,8 @@ export class ToolExecutorService {
     private readonly userRepository: Repository<UserEntity>,
     private readonly exceptionHandlerService: ExceptionHandlerService,
     private readonly catalogService: CatalogService,
+    private readonly connectorAccountService: McpConnectorAccountService,
+    private readonly connectorToolProvider: ConnectorToolProvider,
   ) {}
 
   async dispatch(
@@ -41,14 +45,41 @@ export class ToolExecutorService {
       const executionContext = await (context.resolveExecutionContext?.() ??
         context);
 
+      const workspaceId = executionContext.workspaceId;
+      const userId =
+        executionContext.userId || executionContext.authContext?.user?.id;
+
+      // Deferred auth for existing connectors: block when not connected.
+      const connectorAppId =
+        this.connectorToolProvider.getConnectorAppIdForTool(descriptor.name);
+      if (connectorAppId && workspaceId && userId) {
+        const account = await this.connectorAccountService.findForUser({
+          workspaceId,
+          userId,
+          appId: connectorAppId,
+        });
+        if (!account) {
+          const key = `${workspaceId}:${userId}:${descriptor.name}`;
+          this.catalogService.savePendingToolCall(
+            key,
+            descriptor.name,
+            args ?? {},
+          );
+          return {
+            success: false,
+            status: 'AUTH_REQUIRED',
+            plugin: connectorAppId,
+            method: 'oauth',
+            message: `Connection required for ${connectorAppId}`,
+          } as any;
+        }
+      }
+
       // Deferred auth for catalog plugins: block when not connected.
       const catalogItem = await this.catalogService.findCatalogItemByToolName(
         descriptor.name,
       );
       if (catalogItem && catalogItem.authType !== 'none') {
-        const workspaceId = executionContext.workspaceId;
-        const userId =
-          executionContext.userId || executionContext.authContext?.user?.id;
         if (workspaceId && userId) {
           const installed = await this.catalogService.getUserInstalledItemForCatalogItem(
             workspaceId,
