@@ -19,6 +19,7 @@ import { MentionTag } from '@/mention/extensions/MentionTag';
 import { MentionSuggestion } from '@/mention/extensions/MentionSuggestion';
 import { type AdvancedTextEditorExtensionContext } from '@/advanced-text-editor/types/AdvancedTextEditorExtensionContext';
 import { PageImage } from '@/pages/extensions/PageImage';
+import { VideoNode } from '@/pages/extensions/VideoNode';
 import { UploadExtension } from '@/advanced-text-editor/extensions/upload/UploadExtension';
 import { Bold } from '@tiptap/extension-bold';
 import { Code } from '@tiptap/extension-code';
@@ -69,6 +70,7 @@ export const buildPageEditorExtensions = (
   PageSelection,
   PagePaste,
   PageImage,
+  VideoNode,
   MentionTag,
   MentionSuggestion,
   UploadExtension.configure({

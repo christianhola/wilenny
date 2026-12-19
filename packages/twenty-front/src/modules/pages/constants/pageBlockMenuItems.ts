@@ -12,6 +12,7 @@ import {
   IconListNumbers,
   IconMinus,
   IconPhoto,
+  IconVideo,
   IconDatabase,
   IconTable,
   IconTextSize,
@@ -61,6 +62,7 @@ const codeBlockNode = () => ({ type: 'codeBlock' });
 const dividerNode = () => ({ type: 'divider' });
 const tableNode = () => ({ type: 'paragraph' });
 const imageNode = () => ({ type: 'paragraph' });
+const videoNode = () => ({ type: 'video', attrs: { url: '', title: '' } });
 const fileNode = () => ({ type: 'paragraph' });
 
 export const PAGE_BLOCK_MENU_ITEMS: PageBlockMenuItem[] = [
@@ -76,6 +78,7 @@ export const PAGE_BLOCK_MENU_ITEMS: PageBlockMenuItem[] = [
   { id: 'divider', category: 'advanced', icon: IconMinus, createNode: dividerNode },
   { id: 'table', category: 'media', icon: IconTable, createNode: tableNode },
   { id: 'image', category: 'media', icon: IconPhoto, createNode: imageNode },
+  { id: 'video', category: 'media', icon: IconVideo, createNode: videoNode },
   { id: 'file', category: 'media', icon: IconFile, createNode: fileNode },
   { id: 'subPage', category: 'advanced', icon: IconFile, createNode: () => ({ type: 'subPage', attrs: { pageId: null } }) },
   { id: 'database', category: 'advanced', icon: IconDatabase, createNode: () => ({ type: 'database', attrs: { objectMetadataId: null, viewId: null } }) },
