@@ -1,4 +1,34 @@
+const readEnvUrl = (): string | undefined => {
+  try {
+    const fromWindow = (window as any)?._env_?.REACT_APP_SERVER_BASE_URL;
+    if (typeof fromWindow === 'string' && fromWindow.length > 0) {
+      return fromWindow;
+    }
+  } catch {
+    // ignore
+  }
+
+  try {
+    const fromVite = import.meta.env?.REACT_APP_SERVER_BASE_URL;
+    if (typeof fromVite === 'string' && fromVite.length > 0) {
+      // Only honor the build-time value when it points at the same origin we
+      // are actually served from. Otherwise (e.g. a preview deployment whose
+      // build baked in the production domain) fall back to the current origin,
+      // whose Vercel rewrites route to the matching backend.
+      try {
+        if (new URL(fromVite).origin === window.location.origin) {
+          return fromVite;
+        }
+      } catch {
+        return fromVite;
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  return undefined;
+};
+
 export const REACT_APP_SERVER_BASE_URL =
-  window._env_?.REACT_APP_SERVER_BASE_URL ||
-  import.meta.env.REACT_APP_SERVER_BASE_URL ||
-  window.location.origin;
+  readEnvUrl() || window.location.origin;
