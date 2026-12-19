@@ -327,6 +327,60 @@ export class ConfigVariables {
   @ValidateIf((env) => env.AUTH_MICROSOFT_ENABLED)
   AUTH_MICROSOFT_APIS_CALLBACK_URL: string;
 
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: false,
+    description: 'Client ID for GitHub social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_GITHUB_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: true,
+    description: 'Client secret for GitHub social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_GITHUB_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: false,
+    description: 'Client ID for Notion social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_NOTION_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: true,
+    description: 'Client secret for Notion social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_NOTION_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: false,
+    description: 'Client ID for X/Twitter social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_TWITTER_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.ADVANCED_SETTINGS,
+    isSensitive: true,
+    description: 'Client secret for X/Twitter social login',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_TWITTER_CLIENT_SECRET?: string;
+
   /**
    * @deprecated Use is now GA - record page layouts are always seeded
    */
@@ -2003,6 +2057,86 @@ export class ConfigVariables {
   })
   @IsOptional()
   CURSOR_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Supabase connector (per-user connections). Leave unset to disable the Supabase connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SUPABASE_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Supabase connector (per-user connections). Leave unset to disable the Supabase connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SUPABASE_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Linear connector (per-user connections). Leave unset to disable the Linear connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  LINEAR_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Linear connector (per-user connections). Leave unset to disable the Linear connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  LINEAR_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Figma connector (per-user connections). Leave unset to disable the Figma connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  FIGMA_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Figma connector (per-user connections). Leave unset to disable the Figma connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  FIGMA_MCP_CLIENT_SECRET?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: false,
+    description:
+      'OAuth client id for the Slack connector (per-user connections). Leave unset to disable the Slack connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SLACK_MCP_CLIENT_ID?: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.SERVER_CONFIG,
+    isSensitive: true,
+    description:
+      'OAuth client secret for the Slack connector (per-user connections). Leave unset to disable the Slack connector.',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  SLACK_MCP_CLIENT_SECRET?: string;
 
   @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.SERVER_CONFIG,

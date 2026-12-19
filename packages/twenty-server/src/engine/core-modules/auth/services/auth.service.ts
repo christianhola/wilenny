@@ -300,6 +300,14 @@ export class AuthService {
     authParams: AuthProviderWithPasswordType['authParams'],
     workspace: WorkspaceEntity | undefined | null,
   ) {
+    if (
+      authParams.provider === AuthProviderEnum.GitHub ||
+      authParams.provider === AuthProviderEnum.Notion ||
+      authParams.provider === AuthProviderEnum.Twitter
+    ) {
+      return;
+    }
+
     if (authParams.provider === AuthProviderEnum.Password) {
       await this.validatePassword(userData, authParams);
     }
@@ -1054,7 +1062,12 @@ export class AuthService {
       returnToPath,
       action,
     }: MicrosoftRequest['user'] | GoogleRequest['user'],
-    authProvider: AuthProviderEnum.Google | AuthProviderEnum.Microsoft,
+    authProvider:
+      | AuthProviderEnum.Google
+      | AuthProviderEnum.Microsoft
+      | AuthProviderEnum.GitHub
+      | AuthProviderEnum.Notion
+      | AuthProviderEnum.Twitter,
   ): Promise<string> {
     const email = rawEmail.toLowerCase();
 
@@ -1144,12 +1157,17 @@ export class AuthService {
         billingCheckoutSessionState,
       });
 
-      await this.createSsoConnectedAccountIfFeatureFlagIsOn({
-        workspaceId: workspace.id,
-        userId: user.id,
-        handle: email,
-        authProvider,
-      });
+      if (
+        authProvider === AuthProviderEnum.Google ||
+        authProvider === AuthProviderEnum.Microsoft
+      ) {
+        await this.createSsoConnectedAccountIfFeatureFlagIsOn({
+          workspaceId: workspace.id,
+          userId: user.id,
+          handle: email,
+          authProvider,
+        });
+      }
 
       const loginToken = await this.loginTokenService.generateLoginToken(
         user.email,

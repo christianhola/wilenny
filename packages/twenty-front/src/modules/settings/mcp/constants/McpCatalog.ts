@@ -37,6 +37,8 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'cursor',
   'supabase',
   'linear',
+  'figma',
+  'slack',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>
