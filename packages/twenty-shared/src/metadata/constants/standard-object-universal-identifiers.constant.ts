@@ -48,6 +48,8 @@ export const STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS = {
   messageThreadTarget: '378ad1b0-592d-4084-80ee-86fef44725b9',
   page: 'ebf14cf2-6c5d-4fcd-9048-bee1e37aec48',
   block: '2f8bba2d-fe8f-4978-8c60-3466bc0d33f5',
+  pageComment: '3150ff43-2bcb-4b80-9555-9fb7156590e1',
+  pageVersion: '6808114a-a62e-44cc-a8d3-9615da91cf92',
 } as const;
 
 export type StandardObjectWithUniversalIdentifierName =

@@ -332,6 +332,60 @@ export const buildPageStandardFlatFieldMetadatas = (
     twentyStandardApplicationId: args.twentyStandardApplicationId,
     now: args.now,
   }),
+  pageComments: createStandardRelationFieldFlatMetadata({
+    objectName: args.objectName,
+    workspaceId: args.workspaceId,
+    context: {
+      type: FieldMetadataType.RELATION,
+      morphId: null,
+      fieldName: 'pageComments',
+      label: i18nLabel(
+        msg({ message: `Page comments`, context: 'fieldMetadata.label' }),
+      ),
+      description: i18nLabel(
+        msg({ message: `Page comments`, context: 'fieldMetadata.description' }),
+      ),
+      icon: 'IconMessage',
+      isNullable: true,
+      targetObjectName: 'pageComment',
+      targetFieldName: 'page',
+      settings: {
+        relationType: RelationType.ONE_TO_MANY,
+      },
+    },
+    standardObjectMetadataRelatedEntityIds:
+      args.standardObjectMetadataRelatedEntityIds,
+    dependencyFlatEntityMaps: args.dependencyFlatEntityMaps,
+    twentyStandardApplicationId: args.twentyStandardApplicationId,
+    now: args.now,
+  }),
+  pageVersions: createStandardRelationFieldFlatMetadata({
+    objectName: args.objectName,
+    workspaceId: args.workspaceId,
+    context: {
+      type: FieldMetadataType.RELATION,
+      morphId: null,
+      fieldName: 'pageVersions',
+      label: i18nLabel(
+        msg({ message: `Page versions`, context: 'fieldMetadata.label' }),
+      ),
+      description: i18nLabel(
+        msg({ message: `Page versions`, context: 'fieldMetadata.description' }),
+      ),
+      icon: 'IconHistory',
+      isNullable: true,
+      targetObjectName: 'pageVersion',
+      targetFieldName: 'page',
+      settings: {
+        relationType: RelationType.ONE_TO_MANY,
+      },
+    },
+    standardObjectMetadataRelatedEntityIds:
+      args.standardObjectMetadataRelatedEntityIds,
+    dependencyFlatEntityMaps: args.dependencyFlatEntityMaps,
+    twentyStandardApplicationId: args.twentyStandardApplicationId,
+    now: args.now,
+  }),
   blocks: createStandardRelationFieldFlatMetadata({
     objectName: args.objectName,
     workspaceId: args.workspaceId,

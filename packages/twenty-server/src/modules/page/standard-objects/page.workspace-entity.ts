@@ -15,6 +15,8 @@ export class PageWorkspaceEntity extends BaseWorkspaceEntity {
   parentPageId: string | null;
   subPages: EntityRelation<PageWorkspaceEntity[]>;
   blocks: EntityRelation<BlockWorkspaceEntity[]>;
+  pageComments: EntityRelation<any[]>;
+  pageVersions: EntityRelation<any[]>;
   createdBy: ActorMetadata;
   updatedBy: ActorMetadata;
   searchVector: string;

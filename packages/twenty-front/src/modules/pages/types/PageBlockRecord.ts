@@ -22,3 +22,18 @@ export type BlockRecord = ObjectRecord & {
   content: RichTextValue | null;
   position?: string;
 };
+
+export type PageCommentRecord = ObjectRecord & {
+  pageId: string | null;
+  blockId: string | null;
+  parentCommentId: string | null;
+  body: string | null;
+  status: string | null;
+  resolvedByUserId: string | null;
+  resolvedAt: string | null;
+};
+
+export type PageVersionRecord = ObjectRecord & {
+  pageId: string | null;
+  document: string | null;
+};

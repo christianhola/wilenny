@@ -1301,6 +1301,8 @@ export const STANDARD_OBJECT_FIELDS = {
     parentPage: { universalIdentifier: '8789c863-1a7e-47fb-ba4e-88358b9e3369' },
     subPages: { universalIdentifier: '6c18cd32-57f6-40dc-b570-152c2278d9f9' },
     blocks: { universalIdentifier: '360b13ad-ca0a-40e7-a3ee-fc80ad43b6a8' },
+    pageComments: { universalIdentifier: '11111111-2222-3333-4444-55555555555d' },
+    pageVersions: { universalIdentifier: '22222222-3333-4444-5555-666666666668' },
   },
   block: {
     ...buildStandardObjectSystemFields(
@@ -1309,6 +1311,26 @@ export const STANDARD_OBJECT_FIELDS = {
     page: { universalIdentifier: '1975e427-287a-4fd8-aac5-3de38c836815' },
     type: { universalIdentifier: '8bedec6c-3246-4b4e-b672-3277dab1ad12' },
     content: { universalIdentifier: '66074097-0c44-488e-8ef0-4e268f0374f6' },
+  },
+  pageComment: {
+    ...buildStandardObjectSystemFields(
+      STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageComment,
+    ),
+    page: { universalIdentifier: '11111111-2222-3333-4444-555555555555' },
+    blockId: { universalIdentifier: '11111111-2222-3333-4444-555555555556' },
+    parentComment: { universalIdentifier: '11111111-2222-3333-4444-555555555557' },
+    childComments: { universalIdentifier: '11111111-2222-3333-4444-55555555555c' },
+    body: { universalIdentifier: '11111111-2222-3333-4444-555555555558' },
+    status: { universalIdentifier: '11111111-2222-3333-4444-555555555559' },
+    resolvedByUserId: { universalIdentifier: '11111111-2222-3333-4444-55555555555a' },
+    resolvedAt: { universalIdentifier: '11111111-2222-3333-4444-55555555555b' },
+  },
+  pageVersion: {
+    ...buildStandardObjectSystemFields(
+      STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageVersion,
+    ),
+    page: { universalIdentifier: '22222222-3333-4444-5555-666666666666' },
+    document: { universalIdentifier: '22222222-3333-4444-5555-666666666667' },
   },
   noteTarget: {
     target: { universalIdentifier: '20202020-f635-435d-ab8d-e1168b375c70' },

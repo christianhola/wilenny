@@ -67,13 +67,20 @@ Feature: Create and edit a page end to end
   Scenario: Version history saves and restores a snapshot
     Given an editable page
     When the page is saved
-    Then a version is stored with date and author
+    Then a version is stored in the backend with date and author
+    And the version list shows date and author
+    And viewing a version opens it in read mode
     And restoring a version asks for confirmation
+    And restoring creates a new version of the current state first
 
-  Scenario: Comments panel is available but disabled until backend approval
-    Given a page
-    When the user opens comments
-    Then the panel explains that a backend table is required
+  Scenario: Comments can be created resolved and reopened
+    Given a page with access
+    When the user adds a comment to the page or a block
+    Then the comment is saved with author and date
+    And replies can be added in a thread
+    And open comments are listed
+    And a comment can be resolved and reopened
+    And only users with page access can read or write comments
 
   Scenario: Read mode toggles editing off and on
     Given an editable page

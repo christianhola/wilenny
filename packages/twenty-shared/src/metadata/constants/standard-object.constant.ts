@@ -1191,6 +1191,18 @@ export const STANDARD_OBJECTS = {
     indexes: {},
     views: {},
   },
+  pageComment: {
+    universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageComment,
+    fields: STANDARD_OBJECT_FIELDS.pageComment,
+    indexes: {},
+    views: {},
+  },
+  pageVersion: {
+    universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageVersion,
+    fields: STANDARD_OBJECT_FIELDS.pageVersion,
+    indexes: {},
+    views: {},
+  },
   accessGroup: {
     universalIdentifier: STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.accessGroup,
     fields: STANDARD_OBJECT_FIELDS.accessGroup,

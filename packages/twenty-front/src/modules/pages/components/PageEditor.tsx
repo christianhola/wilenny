@@ -59,7 +59,8 @@ import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
 import { useMentionSearch } from '@/mention/hooks/useMentionSearch';
-import { usePageVersionHistory } from '@/pages/hooks/usePageVersionHistory';
+import { usePageVersions } from '@/pages/hooks/usePageVersions';
+import { usePageComments } from '@/pages/hooks/usePageComments';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { currentUserState } from '@/auth/states/currentUserState';
 import { FileFolder } from '~/generated-metadata/graphql';
@@ -746,7 +747,14 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const { uploadFile } = useDirectFileUpload();
   const { searchMentionRecords } = useMentionSearch();
   const currentUser = useAtomStateValue(currentUserState.atom);
-  const { versions, saveVersion } = usePageVersionHistory(page.id);
+  const { versions, saveVersion, isLoadingVersions } = usePageVersions(page.id);
+  const {
+    comments,
+    isLoadingComments,
+    createComment,
+    resolveComment,
+    reopenComment,
+  } = usePageComments(page.id);
   const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const lastVersionDocumentRef = useRef<string | null>(null);
@@ -867,10 +875,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           );
           if (versionDoc !== lastVersionDocumentRef.current) {
             lastVersionDocumentRef.current = versionDoc;
-            saveVersion(
-              versionDoc,
-              (currentUser as { email?: string } | null)?.email ?? t`You`,
-            );
+            void saveVersion(versionDoc);
           }
         } catch {
           // Ignore version history errors.
@@ -1925,7 +1930,22 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             </>
           )}
         </StyledEditorContainer>
-      {isCommentsOpen && <PageCommentsPanel />}
+      {isCommentsOpen && (
+        <PageCommentsPanel
+          pageId={page.id}
+          comments={comments}
+          isLoading={isLoadingComments}
+          onCreate={async (body) => {
+            await createComment({ body });
+          }}
+          onResolve={async (commentId) => {
+            await resolveComment(commentId, currentUser?.id ?? null);
+          }}
+          onReopen={async (commentId) => {
+            await reopenComment(commentId);
+          }}
+        />
+      )}
       {isVersionHistoryOpen && (
         <div
           style={{
@@ -1944,12 +1964,22 @@ export const PageEditor = ({ page }: PageEditorProps) => {
               {t`Close`}
             </button>
           </div>
-          {versions.length === 0 && <div>{t`No saved versions yet.`}</div>}
+          {isLoadingVersions && <div aria-live="polite">{t`Loading versions…`}</div>}
+          {!isLoadingVersions && versions.length === 0 && (
+            <div>{t`No saved versions yet.`}</div>
+          )}
           <ul style={{ listStyle: 'none', padding: 0 }}>
-            {versions.map((version) => (
+            {versions.map((version) => {
+              const author =
+                (version.createdBy as { name?: string } | null)?.name ??
+                t`Unknown`;
+              return (
               <li key={version.id} style={{ marginBottom: 8 }}>
                 <div style={{ fontSize: 12, opacity: 0.7 }}>
-                  {new Date(version.createdAt).toLocaleString()} · {version.author}
+                  {version.createdAt
+                    ? new Date(version.createdAt).toLocaleString()
+                    : ''}{' '}
+                  · {author}
                 </div>
                 <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
                   <button
@@ -1959,9 +1989,10 @@ export const PageEditor = ({ page }: PageEditorProps) => {
                       if (!editorInstance) return;
                       try {
                         editorInstance.commands.setContent(
-                          JSON.parse(version.document),
+                          JSON.parse(version.document ?? '{}'),
                           { emitUpdate: false },
                         );
+                        setIsReadMode(true);
                       } catch {
                         // Ignore parse errors.
                       }
@@ -1982,8 +2013,13 @@ export const PageEditor = ({ page }: PageEditorProps) => {
                       const editorInstance = lastEditorRef.current;
                       if (!editorInstance) return;
                       try {
+                        // Save current state as a new version before restoring.
+                        const currentDoc = JSON.stringify(
+                          getStorableEditorDocument(editorInstance),
+                        );
+                        void saveVersion(currentDoc);
                         editorInstance.commands.setContent(
-                          JSON.parse(version.document),
+                          JSON.parse(version.document ?? '{}'),
                           { emitUpdate: false },
                         );
                         void flushPendingSaveRef.current?.();
@@ -1996,7 +2032,8 @@ export const PageEditor = ({ page }: PageEditorProps) => {
                   </button>
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       )}
