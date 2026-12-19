@@ -50,6 +50,13 @@ Feature: Create and edit a page end to end
     And then shows "saved"
     And shows an error when saving fails
 
+  Scenario: Read mode toggles editing off and on
+    Given an editable page
+    When the user turns on read mode
+    Then the editor is read-only
+    When the user turns off read mode
+    Then the editor is editable again
+
   Scenario: Icon and cover can be changed
     Given an editable page
     When the user picks an icon or uploads a cover

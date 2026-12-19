@@ -53,7 +53,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
-import { IconLock } from 'twenty-ui/icon';
+import { IconEye, IconEyeOff, IconLock } from 'twenty-ui/icon';
+import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDebouncedCallback } from 'use-debounce';
 
@@ -748,6 +749,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const { createBlock } = useBlocksForPage(page.id);
   const [title, setTitle] = useState(page.title ?? '');
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
+  const [isReadMode, setIsReadMode] = useState(false);
   const [isCustomizeCoverOpen, setIsCustomizeCoverOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [isCrumbMenuOpen, setIsCrumbMenuOpen] = useState(false);
@@ -1031,13 +1033,13 @@ export const PageEditor = ({ page }: PageEditorProps) => {
     {
       profile: PAGE_EDITOR_PROFILE,
       placeholder: t`Write something, or press "/" for commands`,
-      readonly: isLocked,
+      readonly: isLocked || isReadMode,
       defaultValue: undefined,
       content: initialContent,
       onUpdate: handleUpdate,
       onBlur: handleBlur,
     },
-    [page.id, isLocked],
+    [page.id, isLocked, isReadMode],
   );
 
   useEffect(() => {
@@ -1608,6 +1610,15 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           <PageSaveStatus saveState={saveState} onRetry={handleRetrySave} />
         </StyledBreadcrumbs>
         <StyledHeaderActions>
+          <LightIconButton
+            size="sm"
+            emphasis="subtle"
+            aria-label={isReadMode ? t`Edit page` : t`Read mode`}
+            aria-pressed={isReadMode}
+            onClick={() => setIsReadMode((value) => !value)}
+          >
+            {isReadMode ? <IconEyeOff size={theme.icon.size.md} /> : <IconEye size={theme.icon.size.md} />}
+          </LightIconButton>
           <PageHeaderMenu
             pageId={page.id}
             pageTitle={page.title ?? ''}
@@ -1673,7 +1684,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             value={title}
             placeholder={t`Untitled`}
             aria-label={t`Page title`}
-            disabled={isLocked}
+            disabled={isLocked || isReadMode}
             onChange={(event) => handleTitleChange(event.target.value)}
             onBlur={saveTitleIfChanged}
             onKeyDown={(event) => {
