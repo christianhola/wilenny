@@ -161,8 +161,3 @@ export const VideoNode = Node.create({
     return ReactNodeViewRenderer(VideoNodeView);
   },
 });
-```
-Need import deleteNode type? Fine.
-
-Now add to buildPageEditorExtensions. Add import VideoNode and include in array. Also add menu item 'video'. Let's edit.<|end|><|start|>start|> assistants to=str_replace<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-wilenny-edit/packages/twenty-front/src/modules/pages/utils/buildPageEditorExtensions.ts

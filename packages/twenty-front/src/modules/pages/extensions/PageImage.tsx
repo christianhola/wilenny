@@ -74,36 +74,3 @@ export const PageImageView = ({
     </NodeViewWrapper>
   );
 };
-
-export const PageImage = ResizableImage.extend({
-  addAttributes() {
-    return {
-      ...this.parent?.(),
-      caption: {
-        default: '',
-        parseHTML: (element) => element.getAttribute('data-caption') ?? '',
-        renderHTML: (attributes) =>
-          attributes.caption ? { 'data-caption': attributes.caption } : {},
-      },
-    };
-  },
-
-  addNodeView() {
-    return ReactNodeViewRenderer(PageImageView);
-  },
-});
-```
-Wait extending ResizableImage and overriding node view loses resize. But okay. However PageImageView uses img not resizable. Fine.
-
-But the upload inserts TIPTAP_NODE_TYPES.IMAGE and PageImage name is 'image'. Good. But ResizableImage node view had resize; we override. Fine.
-
-Now update buildPageEditorExtensions: replace `ResizableImage` with `PageImage` and import. Also keep PageCodeBlock. Let's edit.<|end|><|start|>start|> assistants to=run_terminal_command<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="command">
-cd /c/Users/Christian/Desktop/Wilenny\ mcp\ y\ mas/wilenny-edit && python3 - <<'PY'
-p='packages/twenty-front/src/modules/pages/utils/buildPageEditorExtensions.ts'
-s=open(p).read()
-s=s.replace("import { ResizableImage } from '@/advanced-text-editor/extensions/resizable-image/ResizableImage';\n","import { PageImage } from '@/pages/extensions/PageImage';\n")
-s=s.replace("  ResizableImage,\n","  PageImage,\n")
-open(p,'w').write(s)
-print('done')
-PY
-grep -n "PageImage\|ResizableImage" packages/twenty-front/src/modules/pages/utils/buildPageEditorExtensions.ts

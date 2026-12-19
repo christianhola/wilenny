@@ -115,27 +115,3 @@ export const PageCodeBlockView = ({
     </NodeViewWrapper>
   );
 };
-
-export const PageCodeBlock = CodeBlock.extend({
-  addNodeView() {
-    return ReactNodeViewRenderer(PageCodeBlockView);
-  },
-});
-```
-Need NodeViewContent accepts `as` styled component? It should accept element or component. Use `as="pre"` and className. But StyledCode is styled.pre; passing as={StyledCode} may work. Let's use `NodeViewContent as="pre" className="..."` and wrap? Simpler:
-```
-<NodeViewContent as="pre" className={`...`} />
-```
-with inline style? We want styling. Use `NodeViewContent as={StyledCode}`. Should be okay.
-
-Now update buildPageEditorExtensions to use PageCodeBlock instead of CodeBlock. Need import PageCodeBlock and remove CodeBlock import? CodeBlock still used? Only in array. Replace `CodeBlock,` with `PageCodeBlock,`. And import. Let's edit.<|end|><|start|> assistants to=run_terminal_command<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="command">
-cd /c/Users/Christian/Desktop/Wilenny\ mcp\ y\ mas/wilenny-edit && python3 - <<'PY'
-import re
-p='packages/twenty-front/src/modules/pages/utils/buildPageEditorExtensions.ts'
-s=open(p).read()
-s=s.replace("import { CodeBlock } from '@tiptap/extension-code-block';\n","import { CodeBlock } from '@tiptap/extension-code-block';\nimport { PageCodeBlock } from '@/pages/extensions/PageCodeBlock';\n")
-s=s.replace("  CodeBlock,\n","  PageCodeBlock,\n")
-open(p,'w').write(s)
-print('done')
-PY
-grep -n "PageCodeBlock\|CodeBlock" packages/twenty-front/src/modules/pages/utils/buildPageEditorExtensions.ts
