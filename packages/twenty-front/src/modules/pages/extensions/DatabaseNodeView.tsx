@@ -1457,6 +1457,50 @@ const StyledCalendar = styled.div`
   width: 100%;
 `;
 
+const StyledWeekGrid = styled.div`
+  display: grid;
+  gap: ${themeCssVariables.spacing[2]};
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+`;
+
+const StyledWeekHeader = styled.div`
+  display: contents;
+`;
+
+const StyledWeekDayHead = styled.div<{ $isToday?: boolean }>`
+  color: ${({ $isToday }) => ($isToday ? themeCssVariables.font.color.inverted : themeCssVariables.font.color.primary)};
+  background: ${({ $isToday }) => ($isToday ? themeCssVariables.color.blue : 'transparent')};
+  border-radius: ${themeCssVariables.border.radius.md};
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  font-weight: ${themeCssVariables.font.weight.medium};
+  padding: ${themeCssVariables.spacing[1]};
+  text-align: center;
+`;
+
+const StyledWeekColumn = styled.div`
+  border: 1px solid ${themeCssVariables.border.color.light};
+  border-radius: ${themeCssVariables.border.radius.md};
+  display: flex;
+  flex-direction: column;
+  gap: ${themeCssVariables.spacing[1]};
+  min-height: 120px;
+  padding: ${themeCssVariables.spacing[1]};
+`;
+
+const StyledWeekEvent = styled.button`
+  background: ${themeCssVariables.color.blue};
+  border: none;
+  border-radius: ${themeCssVariables.border.radius.sm};
+  color: ${themeCssVariables.font.color.inverted};
+  cursor: pointer;
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.xs};
+  padding: ${themeCssVariables.spacing[1]};
+  text-align: left;
+`;
+
 const StyledCalendarLayout = styled.div`
   display: flex;
   gap: ${themeCssVariables.spacing[3]};
@@ -1490,6 +1534,29 @@ const StyledCalendarSideEmpty = styled.p`
   font-family: ${themeCssVariables.font.family};
   font-size: ${themeCssVariables.font.size.sm};
   margin: 0;
+`;
+
+const StyledCalendarSideEvent = styled.button`
+  background: transparent;
+  border: 1px solid ${themeCssVariables.border.color.light};
+  border-radius: ${themeCssVariables.border.radius.sm};
+  color: ${themeCssVariables.font.color.primary};
+  cursor: pointer;
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  padding: ${themeCssVariables.spacing[1]} ${themeCssVariables.spacing[2]};
+  text-align: left;
+`;
+
+const StyledCalendarSideButton = styled.button`
+  background: ${themeCssVariables.color.blue};
+  border: none;
+  border-radius: ${themeCssVariables.border.radius.md};
+  color: ${themeCssVariables.font.color.inverted};
+  cursor: pointer;
+  font-family: ${themeCssVariables.font.family};
+  font-size: ${themeCssVariables.font.size.sm};
+  padding: ${themeCssVariables.spacing[1]} ${themeCssVariables.spacing[3]};
 `;
 
 const StyledCalendarShortcut = styled.div`
@@ -2306,6 +2373,13 @@ export const DatabaseNodeView = ({
     return { year: now.getFullYear(), month: now.getMonth() };
   });
   const [calendarSelectedDay, setCalendarSelectedDay] = useState<string | null>(null);
+  const [calendarViewMode, setCalendarViewMode] = useState<'month' | 'week'>('month');
+  const [calendarWeekStart, setCalendarWeekStart] = useState<Date>(() => {
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d;
+  });
   const [galleryVisibleCount, setGalleryVisibleCount] = useState(30);
   const boardScrollRef = useRef<HTMLDivElement | null>(null);
   const [boardOptimisticMove, setBoardOptimisticMove] = useState<{
@@ -2673,7 +2747,59 @@ export const DatabaseNodeView = ({
   const goToToday = () => {
     const now = new Date();
     setCalendarMonth({ year: now.getFullYear(), month: now.getMonth() });
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    setCalendarWeekStart(d);
   };
+  const weekDays = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, index) => {
+        const d = new Date(calendarWeekStart);
+        d.setDate(calendarWeekStart.getDate() + index);
+        return d;
+      }),
+    [calendarWeekStart],
+  );
+  const weekTitle = useMemo(() => {
+    const first = weekDays[0];
+    const last = weekDays[6];
+    return `${first.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${last.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  }, [weekDays]);
+  const goToPreviousWeek = () => {
+    setCalendarWeekStart((current) => {
+      const d = new Date(current);
+      d.setDate(current.getDate() - 7);
+      return d;
+    });
+  };
+  const goToNextWeek = () => {
+    setCalendarWeekStart((current) => {
+      const d = new Date(current);
+      d.setDate(current.getDate() + 7);
+      return d;
+    });
+  };
+  const recordsForDay = (date: Date) => {
+    if (!calendarField) return [];
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    return calendarRecordsByDay.get(key) ?? [];
+  };
+  const upcomingCalendarRecords = useMemo(() => {
+    if (!calendarField || !records) return [];
+    const todayKey = calendarTodayKey;
+    return records
+      .filter((record) => {
+        const raw = (record as Record<string, unknown>)[calendarField.name];
+        const dateOnly = parseDateOnly(typeof raw === 'string' ? raw : null);
+        return !!dateOnly && dateOnly >= todayKey;
+      })
+      .sort((a, b) => {
+        const ra = String((a as Record<string, unknown>)[calendarField.name] ?? '');
+        const rb = String((b as Record<string, unknown>)[calendarField.name] ?? '');
+        return ra.localeCompare(rb);
+      })
+      .slice(0, 5);
+  }, [calendarField, records, calendarTodayKey]);
   const moveRecordToGroup = async (
     recordId: string,
     nextOptionValue: string | null,
@@ -4154,18 +4280,28 @@ export const DatabaseNodeView = ({
           <StyledCalendarLayout>
           <StyledCalendar data-testid="database-calendar">
             <StyledCalendarHead>
-              <StyledCalendarTitle>{calendarMonthTitle}</StyledCalendarTitle>
+              <StyledCalendarTitle>{calendarViewMode === 'week' ? weekTitle : calendarMonthTitle}</StyledCalendarTitle>
+              <StyledViewSwitch data-testid="database-calendar-mode-switch">
+                <StyledViewButton type="button" $active={calendarViewMode === 'month'} aria-pressed={calendarViewMode === 'month'} onClick={() => setCalendarViewMode('month')}>
+                  Month
+                </StyledViewButton>
+                <StyledViewButton type="button" $active={calendarViewMode === 'week'} aria-pressed={calendarViewMode === 'week'} onClick={() => setCalendarViewMode('week')}>
+                  Week
+                </StyledViewButton>
+              </StyledViewSwitch>
               <StyledCalendarSpacer />
-              <StyledCalendarNavButton type="button" data-testid="database-calendar-prev" aria-label={t(DATABASE_CALENDAR_PREV)} onClick={goToPreviousMonth}>
+              <StyledCalendarNavButton type="button" data-testid="database-calendar-prev" aria-label={t(DATABASE_CALENDAR_PREV)} onClick={calendarViewMode === 'week' ? goToPreviousWeek : goToPreviousMonth}>
                 <IconChevronLeft size={theme.icon.size.md} />
               </StyledCalendarNavButton>
-              <StyledCalendarNavButton type="button" data-testid="database-calendar-next" aria-label={t(DATABASE_CALENDAR_NEXT)} onClick={goToNextMonth}>
+              <StyledCalendarNavButton type="button" data-testid="database-calendar-next" aria-label={t(DATABASE_CALENDAR_NEXT)} onClick={calendarViewMode === 'week' ? goToNextWeek : goToNextMonth}>
                 <IconChevronRight size={theme.icon.size.md} />
               </StyledCalendarNavButton>
               <StyledCalendarTodayButton type="button" data-testid="database-calendar-today" onClick={goToToday}>
                 {t(DATABASE_TODAY)}
               </StyledCalendarTodayButton>
             </StyledCalendarHead>
+            {calendarViewMode === 'month' ? (
+            <>
             <StyledCalendarWeekdays aria-hidden="true">
               {calendarWeekdayNames.map((name) => (
                 <StyledCalendarWeekday key={name}>{name}</StyledCalendarWeekday>
@@ -4249,21 +4385,53 @@ export const DatabaseNodeView = ({
                 ))}
               </StyledCalendarDayList>
             ) : null}
+            </>
+            ) : (
+            <StyledWeekGrid data-testid="database-calendar-week">
+              <StyledWeekHeader>
+                {weekDays.map((day) => (
+                  <StyledWeekDayHead key={day.toISOString()} $isToday={day.toDateString() === new Date().toDateString()}>
+                    {day.toLocaleDateString('en-GB', { weekday: 'short' })} {day.getDate()}
+                  </StyledWeekDayHead>
+                ))}
+              </StyledWeekHeader>
+              {weekDays.map((day) => (
+                <StyledWeekColumn key={day.toISOString()}>
+                  {recordsForDay(day).map((record) => (
+                    <StyledWeekEvent key={record.id} type="button" onClick={() => openRecord(record.id)}>
+                      {cardTitleOf(record)}
+                    </StyledWeekEvent>
+                  ))}
+                  {recordsForDay(day).length === 0 ? (
+                    <StyledCalendarSideEmpty>Sin eventos</StyledCalendarSideEmpty>
+                  ) : null}
+                </StyledWeekColumn>
+              ))}
+            </StyledWeekGrid>
+            )}
           </StyledCalendar>
           <StyledCalendarSide data-testid="database-calendar-side">
             <StyledCalendarSideSection>
               <StyledCalendarSideTitle>Próximos</StyledCalendarSideTitle>
-              <StyledCalendarSideEmpty>Sin eventos próximos.</StyledCalendarSideEmpty>
+              {upcomingCalendarRecords.length === 0 ? (
+                <StyledCalendarSideEmpty>Sin eventos próximos.</StyledCalendarSideEmpty>
+              ) : (
+                upcomingCalendarRecords.map((record) => (
+                  <StyledCalendarSideEvent key={record.id} type="button" onClick={() => openRecord(record.id)}>
+                    {cardTitleOf(record)}
+                  </StyledCalendarSideEvent>
+                ))
+              )}
             </StyledCalendarSideSection>
             <StyledCalendarSideSection>
               <StyledCalendarSideTitle>Reuniones rápidas</StyledCalendarSideTitle>
-              <StyledCalendarSideEmpty>Sin reuniones rápidas.</StyledCalendarSideEmpty>
+              <StyledCalendarSideButton type="button" onClick={() => { if (firstField) startEdit(ghostKey, firstField.name, firstField.type, null); }}>
+                Crear evento
+              </StyledCalendarSideButton>
             </StyledCalendarSideSection>
             <StyledCalendarSideSection>
               <StyledCalendarSideTitle>Atajos</StyledCalendarSideTitle>
-              <StyledCalendarShortcut>⌘K Menú de comandos</StyledCalendarShortcut>
-              <StyledCalendarShortcut>. Ir a fecha</StyledCalendarShortcut>
-              <StyledCalendarShortcut>? Todos los atajos</StyledCalendarShortcut>
+              <StyledCalendarSideEmpty>Sin atajos disponibles.</StyledCalendarSideEmpty>
             </StyledCalendarSideSection>
           </StyledCalendarSide>
           </StyledCalendarLayout>
