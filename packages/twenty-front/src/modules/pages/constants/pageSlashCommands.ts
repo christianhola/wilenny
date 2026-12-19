@@ -2,7 +2,29 @@ import { type SlashCommandConfig } from '@/advanced-text-editor/extensions/slash
 import { DEFAULT_SLASH_COMMANDS } from '@/advanced-text-editor/extensions/slash-command/DefaultSlashCommands';
 import { msg } from '@lingui/core/macro';
 import { NodeSelection, TextSelection } from '@tiptap/pm/state';
-import { IconFile, IconDatabase, IconColumns, IconCaretRight, IconListDetails } from 'twenty-ui/icon';
+import {
+  IconFile,
+  IconDatabase,
+  IconColumns,
+  IconCaretRight,
+  IconListDetails,
+  IconText,
+  IconH1,
+  IconH2,
+  IconH3,
+  IconCreditCard,
+  IconMathXy,
+  IconCalendar,
+  IconCalendarTime,
+  IconTable,
+  IconPhoto,
+  IconVideo,
+  IconCode,
+  IconBlockquote,
+  IconListNumbers,
+  IconHistoryToggle,
+  IconFileText,
+} from 'twenty-ui/icon';
 import { savePageHistoryState } from '@/pages/utils/pageHistory';
 import { getCreateSubPageHandler, getOpenSubPageHandler } from '@/pages/utils/pageSubPageRegistry';
 import { AppPath } from 'twenty-shared/types';
@@ -137,6 +159,30 @@ export const PAGE_TABLE_OF_CONTENTS_SLASH_COMMAND: SlashCommandConfig = {
   },
 };
 
+const comingSoonCommand = (
+  id: string,
+  title: string,
+  icon: any,
+  keywords: string[],
+  label: string,
+): SlashCommandConfig => ({
+  id,
+  title: msg({ id, message: title }),
+  description: msg({ id: `${id}.desc`, message: 'Próximamente' }),
+  icon,
+  keywords: keywords.map((keyword) => msg({ id: `${id}.${keyword}`, message: keyword })),
+  getIsActive: () => false,
+  getIsVisible: () => true,
+  getOnSelect: (editor, range) => () => {
+    const type = editor.schema.nodes.comingSoon;
+    if (!type) return;
+    const node = type.create({ label });
+    const tr = editor.state.tr.replaceWith(range.from, range.to, node);
+    editor.view.focus();
+    editor.view.dispatch(tr.scrollIntoView());
+  },
+});
+
 export const PAGE_SLASH_COMMANDS: SlashCommandConfig[] = [
   ...DEFAULT_SLASH_COMMANDS.filter((command) =>
     [
@@ -150,6 +196,8 @@ export const PAGE_SLASH_COMMANDS: SlashCommandConfig[] = [
       'blockquote',
       'codeBlock',
       'divider',
+      'table',
+      'image',
     ].includes(command.id),
   ),
   PAGE_SUBPAGE_SLASH_COMMAND,
@@ -157,4 +205,22 @@ export const PAGE_SLASH_COMMANDS: SlashCommandConfig[] = [
   PAGE_COLUMNS_SLASH_COMMAND,
   PAGE_TOGGLE_SLASH_COMMAND,
   PAGE_TABLE_OF_CONTENTS_SLASH_COMMAND,
+  comingSoonCommand('card', 'Card', IconCreditCard, ['card', 'board'], 'Card'),
+  comingSoonCommand('whiteboard', 'Whiteboard', IconColumns, ['whiteboard', 'canvas'], 'Whiteboard'),
+  comingSoonCommand('section', 'Section', IconColumns, ['section', 'container'], 'Section'),
+  comingSoonCommand('highlight', 'Highlight', IconText, ['highlight', 'callout'], 'Highlight'),
+  comingSoonCommand('mathBlock', 'Math block', IconMathXy, ['math', 'equation', 'latex'], 'Math block'),
+  comingSoonCommand('inlineMath', 'Inline math', IconMathXy, ['inline math', 'equation'], 'Inline math'),
+  comingSoonCommand('date', 'Date', IconCalendar, ['date', 'calendar'], 'Date'),
+  comingSoonCommand('now', 'Now', IconCalendarTime, ['now', 'current date'], 'Now'),
+  comingSoonCommand('toggleHeading1', 'Toggle heading 1', IconH1, ['toggle heading', 'collapsible'], 'Toggle heading 1'),
+  comingSoonCommand('toggleHeading2', 'Toggle heading 2', IconH2, ['toggle heading', 'collapsible'], 'Toggle heading 2'),
+  comingSoonCommand('toggleHeading3', 'Toggle heading 3', IconH3, ['toggle heading', 'collapsible'], 'Toggle heading 3'),
+  comingSoonCommand('template', 'Template', IconFileText, ['template', 'button'], 'Template'),
+  comingSoonCommand('studio', 'Studio', IconVideo, ['studio', 'video', 'meeting'], 'Studio'),
+  comingSoonCommand('meeting', 'Meeting', IconCalendarEvent ?? IconCalendar, ['meeting', 'call'], 'Meeting'),
+  comingSoonCommand('transcription', 'Transcription', IconFileText, ['transcription', 'transcript'], 'Transcription'),
+  comingSoonCommand('voice', 'Voice', IconFileText, ['voice', 'audio'], 'Voice'),
+  comingSoonCommand('files', 'Files', IconFile, ['files', 'attachment'], 'Files'),
+  comingSoonCommand('automations', 'Automations', IconCaretRight, ['automation', 'workflow'], 'Automations'),
 ];

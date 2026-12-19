@@ -82,6 +82,12 @@ Feature: Create and edit a page end to end
     And a comment can be resolved and reopened
     And only users with page access can read or write comments
 
+  Scenario: Slash menu offers Notion-style blocks
+    Given an editable page
+    When the user types "/"
+    Then text, headings, lists, quote, code, table, image and toggle are available
+    And unimplemented blocks show a real "Próximamente" state
+
   Scenario: Read mode toggles editing off and on
     Given an editable page
     When the user turns on read mode
