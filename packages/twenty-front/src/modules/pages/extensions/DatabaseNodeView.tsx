@@ -2300,6 +2300,15 @@ const parseDateOnly = (value: string | null): string | null => {
   return match ? match[1] : null;
 };
 
+const toDateTimeLocal = (value: unknown): string => {
+  if (typeof value !== 'string' || !value) return '';
+  const match = value.match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?/);
+  if (!match) return '';
+  const date = match[1];
+  const time = match[2] ?? '00:00';
+  return `${date}T${time}`;
+};
+
 const NON_EDITABLE_TYPES = new Set<string>([
   FieldMetadataType.RELATION,
   FieldMetadataType.MORPH_RELATION,
@@ -3423,11 +3432,7 @@ export const DatabaseNodeView = ({
       );
       draft = plain;
     } else if (fieldType === FieldMetadataType.DATE_TIME) {
-      // DateInput/DatePicker no parsea el ISO completo con hora:
-      // se le pasa solo la parte de fecha (yyyy-MM-dd).
-      draft = parseDateOnly(
-        typeof initialValue === 'string' ? initialValue : null,
-      );
+      draft = toDateTimeLocal(initialValue);
     } else if (fieldType === FieldMetadataType.SELECT) {
       draft = typeof initialValue === 'string' ? initialValue : null;
       if (draft === null || draft === '') {
@@ -4330,6 +4335,9 @@ export const DatabaseNodeView = ({
               <StyledCalendarNavButton type="button" data-testid="database-calendar-next" aria-label={t(DATABASE_CALENDAR_NEXT)} onClick={calendarViewMode === 'week' ? goToNextWeek : goToNextMonth}>
                 <IconChevronRight size={theme.icon.size.md} />
               </StyledCalendarNavButton>
+              {calendarField && calendarField.type === FieldMetadataType.DATE ? (
+                <StyledCalendarSideEmpty>Campo de fecha sin hora.</StyledCalendarSideEmpty>
+              ) : null}
               <StyledCalendarTodayButton type="button" data-testid="database-calendar-today" onClick={goToToday}>
                 {t(DATABASE_TODAY)}
               </StyledCalendarTodayButton>
@@ -4446,28 +4454,73 @@ export const DatabaseNodeView = ({
                           key={hour}
                           data-testid="database-week-hour-cell"
                           onClick={() => {
-                            if (!firstField) return;
-                            startEdit(ghostKey, firstField.name, firstField.type, null);
+                            const dateField =
+                              fields.find(
+                                (f) =>
+                                  f.type === FieldMetadataType.DATE ||
+                                  f.type === FieldMetadataType.DATE_TIME,
+                              ) ?? firstField;
+                            if (!dateField) return;
+                            const dayKey = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+                            const iso = `${dayKey}T${String(hour).padStart(2, '0')}:00`;
+                            startEdit(ghostKey, dateField.name, dateField.type, iso);
                           }}
                         />
                       ))}
-                      {dayRecords.map((record) => {
-                        const raw = String((record as Record<string, unknown>)[calendarField!.name]);
-                        const m = raw.match(/T(\d{2}):(\d{2})/);
-                        const startHour = m ? parseInt(m[1], 10) + parseInt(m[2], 10) / 60 : 0;
-                        const top = startHour * 40;
-                        const height = 40;
-                        return (
+                      {(() => {
+                        const events = dayRecords.map((record) => {
+                          const raw = String((record as Record<string, unknown>)[calendarField!.name]);
+                          const m = raw.match(/T(\d{2}):(\d{2})/);
+                          const startHour = m ? parseInt(m[1], 10) + parseInt(m[2], 10) / 60 : 0;
+                          const endField = fields.find(
+                            (f) =>
+                              /end/i.test(f.name) &&
+                              (f.type === FieldMetadataType.DATE ||
+                                f.type === FieldMetadataType.DATE_TIME),
+                          );
+                          let duration = 1;
+                          if (endField) {
+                            const endRaw = (record as Record<string, unknown>)[endField.name];
+                            if (typeof endRaw === 'string') {
+                              const em = endRaw.match(/T(\d{2}):(\d{2})/);
+                              if (em) {
+                                const endHour =
+                                  parseInt(em[1], 10) + parseInt(em[2], 10) / 60;
+                                if (endHour > startHour) duration = endHour - startHour;
+                              }
+                            }
+                          }
+                          return { record, startHour, duration };
+                        });
+                        const columns: { end: number }[] = [];
+                        const laid = events.map((ev) => {
+                          let col = columns.findIndex((c) => c.end <= ev.startHour);
+                          if (col === -1) {
+                            col = columns.length;
+                            columns.push({ end: ev.startHour + ev.duration });
+                          } else {
+                            columns[col].end = ev.startHour + ev.duration;
+                          }
+                          return { ...ev, col };
+                        });
+                        const numCols = Math.max(1, columns.length);
+                        return laid.map((ev) => (
                           <StyledWeekEvent
-                            key={record.id}
+                            key={ev.record.id}
                             type="button"
-                            style={{ top: `${top}px`, height: `${height}px` }}
-                            onClick={() => openRecord(record.id)}
+                            style={{
+                              top: `${ev.startHour * 40}px`,
+                              height: `${ev.duration * 40}px`,
+                              left: `${(ev.col / numCols) * 100}%`,
+                              width: `${100 / numCols}%`,
+                              right: 'auto',
+                            }}
+                            onClick={() => openRecord(ev.record.id)}
                           >
-                            {cardTitleOf(record)}
+                            {cardTitleOf(ev.record)}
                           </StyledWeekEvent>
-                        );
-                      })}
+                        ));
+                      })()}
                       {isToday ? (
                         <StyledWeekNowLine style={{ top: `${currentHour * 40}px` }} />
                       ) : null}
@@ -4766,7 +4819,7 @@ columnLabel={group.title}
                                       data-cell-editor="true"
                                       data-testid="database-cell-editor"
                                       data-field-type={field.type}
-                                      type="text"
+                                      type={field.type === FieldMetadataType.DATE_TIME ? 'datetime-local' : 'text'}
                                       inputMode={
                                         field.type === FieldMetadataType.NUMBER
                                           ? 'decimal'
