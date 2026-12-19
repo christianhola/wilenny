@@ -20,7 +20,7 @@ import {
   type CatalogItem,
   type CatalogCategory,
   type UserInstalledItem,
-} from '@/modules/catalog/utils/catalogApi';
+} from '@/catalog/utils/catalogApi';
 
 const StyledWrap = styled.div`
   padding: ${themeCssVariables.spacing[4]};
