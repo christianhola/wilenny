@@ -35,6 +35,15 @@ const StyledCaption = styled.input`
   }
 `;
 
+export const PageImage = ResizableImage.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      caption: { default: '' },
+    };
+  },
+});
+
 export const PageImageView = ({
   node,
   updateAttributes,
