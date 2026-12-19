@@ -93,6 +93,11 @@ Feature: Create and edit a page end to end
     When the table view renders
     Then each value shows as a rounded tag with its color
 
+  Scenario: Database calendar supports week view
+    Given a database in calendar view
+    When the user switches to Week
+    Then seven day columns are shown with their events
+
   Scenario: Database calendar shows a side panel
     Given a database in calendar view
     Then the right panel shows Upcoming, Quick meetings and Shortcuts
