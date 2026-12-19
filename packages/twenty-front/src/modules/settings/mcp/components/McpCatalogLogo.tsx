@@ -58,12 +58,18 @@ export const McpCatalogLogo = ({
         src={`/images/providers/${entry.logoFile}`}
         alt=""
         aria-hidden="true"
+        width={size}
+        height={size}
+        decoding="async"
       />
     ) : (
       <StyledFallbackImage
         src={`${window.location.origin}/images/branding/wilenny-creature-512.png`}
         alt=""
         aria-hidden="true"
+        width={size}
+        height={size}
+        decoding="async"
       />
     )}
   </StyledLogoTile>

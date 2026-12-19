@@ -96,6 +96,11 @@ const StyledSecondaryButton = styled.button`
     background: ${themeCssVariables.background.transparent.lighter};
   }
 
+  &:focus-visible {
+    outline: 2px solid ${themeCssVariables.font.color.primary};
+    outline-offset: 2px;
+  }
+
   @media (max-width: ${MOBILE_VIEWPORT}px) {
     display: none;
   }

@@ -30,6 +30,10 @@ const styles = {
         opacity: 1;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   `,
 };
 

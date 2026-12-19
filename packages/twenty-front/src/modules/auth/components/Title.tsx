@@ -16,6 +16,7 @@ const StyledTitle = styled.div<Pick<TitleProps, 'noMarginTop'>>`
   margin-top: ${({ noMarginTop }) =>
     !noMarginTop ? themeCssVariables.spacing[4] : '0'};
   text-align: center;
+  text-wrap: balance;
 `;
 
 export const Title = ({

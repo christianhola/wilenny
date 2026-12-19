@@ -49,6 +49,7 @@ const StyledIconButton = styled.button`
   height: 52px;
   justify-content: center;
   padding: 0;
+  touch-action: manipulation;
   transition:
     border-color 160ms ease,
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -66,6 +67,14 @@ const StyledIconButton = styled.button`
   &:focus-visible {
     outline: 2px solid ${themeCssVariables.font.color.primary};
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
   }
 `;
 
