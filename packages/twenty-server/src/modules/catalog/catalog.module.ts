@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { TokenModule } from 'src/engine/core-modules/auth/token/token.module';
 import { ConnectedAccountTokenEncryptionModule } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.module';
+import { WorkspaceCacheStorageModule } from 'src/engine/workspace-cache-storage/workspace-cache-storage.module';
 import { JwtAuthGuard } from 'src/engine/guards/jwt-auth.guard';
 import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
 import { TrustedSourceEntity } from 'src/modules/catalog/entities/trusted-source.entity';
@@ -28,6 +30,8 @@ import { CatalogService } from 'src/modules/catalog/services/catalog.service';
     ]),
     ConnectedAccountTokenEncryptionModule,
     McpConnectorsModule,
+    TokenModule,
+    WorkspaceCacheStorageModule,
   ],
   controllers: [CatalogController, AdminCatalogController, UserItemsController],
   providers: [CatalogService, JwtAuthGuard],
