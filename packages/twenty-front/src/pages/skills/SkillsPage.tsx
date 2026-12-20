@@ -1804,7 +1804,7 @@ export const SkillsStoreContent = () => {
     setError(null);
     setDetailError(null);
     try {
-      await installUserItem(item.id);
+      await installUserItem(item.slug);
       await loadInstalled();
     } catch (caught) {
       if (isAuthError(caught)) {

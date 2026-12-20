@@ -1348,18 +1348,30 @@ export class CatalogService {
     }));
   }
 
-  async installItem(workspaceId: string, userId: string, catalogItemId: string) {
+  async installItem(workspaceId: string, userId: string, catalogItemIdOrSlug: string) {
     await this.ensureTablesExist();
-    const item = await this.itemRepository.findOne({ where: { id: catalogItemId } });
+    // Accept either a catalog item id (uuid) or its slug, so a stale cached
+    // list (after a re-seed) can still resolve the item instead of failing.
+    const looksLikeUuid =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        catalogItemIdOrSlug,
+      );
+    let item: CatalogItemEntity | null = null;
+    if (looksLikeUuid) {
+      item = await this.itemRepository.findOne({ where: { id: catalogItemIdOrSlug } });
+    }
+    if (!item) {
+      item = await this.itemRepository.findOne({ where: { slug: catalogItemIdOrSlug } });
+    }
     if (!item) throw new BadRequestException('Catalog item not found');
     let installed = await this.installedRepository.findOne({
-      where: { workspaceId, userId, catalogItemId },
+      where: { workspaceId, userId, catalogItemId: item.id },
     });
     if (!installed) {
       installed = this.installedRepository.create({
         workspaceId,
         userId,
-        catalogItemId,
+        catalogItemId: item.id,
         installed: true,
         enabled: true,
         authType: item.authType,
