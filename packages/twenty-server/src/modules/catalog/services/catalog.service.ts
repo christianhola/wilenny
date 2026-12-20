@@ -1120,6 +1120,7 @@ export class CatalogService {
     type?: string;
     category?: string;
     provider?: string;
+    runtime?: string;
     verifiedOnly?: boolean;
     trending?: boolean;
     sort?: string;
@@ -1140,6 +1141,11 @@ export class CatalogService {
     }
     if (params.provider) {
       qb.andWhere('i.publisherName = :provider', { provider: params.provider });
+    }
+    if (params.runtime && params.runtime !== 'all') {
+      qb.andWhere("i.manifestJson ->> 'runtime' = :runtime", {
+        runtime: params.runtime,
+      });
     }
     if (params.verifiedOnly) {
       qb.andWhere('i.verified = true');

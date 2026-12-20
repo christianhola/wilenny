@@ -1455,7 +1455,7 @@ const ItemRow = ({
           </StyledNameRow>
           {availability && <StyledRetiring>{availability}</StyledRetiring>}
           {description && <StyledDescription>{description}</StyledDescription>}
-          <StyledMeta>{metaLabel(item)}</StyledMeta>
+          <StyledMeta>{metaLabel(item)} · {item.manifestJson?.runtime === 'local' ? 'Solo Local' : 'Web / Nube'}</StyledMeta>
         </StyledCardBody>
       </StyledCardButton>
       <StyledRowActions>
@@ -1544,7 +1544,7 @@ const GridItemCard = ({
           </StyledNameRow>
           {availability && <StyledRetiring>{availability}</StyledRetiring>}
           {description && <StyledDescription>{description}</StyledDescription>}
-          <StyledMeta>{metaLabel(item)}</StyledMeta>
+          <StyledMeta>{metaLabel(item)} · {item.manifestJson?.runtime === 'local' ? 'Solo Local' : 'Web / Nube'}</StyledMeta>
         </StyledCardBody>
       </StyledCardButton>
       <StyledGridCardActions>
@@ -1594,6 +1594,9 @@ export const SkillsStoreContent = () => {
   const [query, setQuery] = React.useState('');
   const [debouncedQuery, setDebouncedQuery] = React.useState('');
   const [tab, setTab] = React.useState<TabKey>('all');
+  const [runtimeFilter, setRuntimeFilter] = React.useState<
+    'all' | 'web' | 'local'
+  >('all');
   const [sort, setSort] = React.useState<SortKey>('popular');
   const [provider, setProvider] = React.useState('');
   const [category, setCategory] = React.useState('');
@@ -1646,11 +1649,12 @@ export const SkillsStoreContent = () => {
       type: tab === 'all' ? 'all' : tab,
       ...(category ? { category } : {}),
       ...(provider ? { provider } : {}),
+      ...(runtimeFilter !== 'all' ? { runtime: runtimeFilter } : {}),
       sort,
       page: targetPage,
       limit: PAGE_SIZE,
     }),
-    [debouncedQuery, tab, category, provider, sort],
+    [debouncedQuery, tab, category, provider, runtimeFilter, sort],
   );
 
   const loadInstalled = React.useCallback(async () => {
@@ -1677,6 +1681,7 @@ export const SkillsStoreContent = () => {
         listCatalogItems({
           type: tab === 'all' ? 'all' : tab,
           ...(provider ? { provider } : {}),
+          ...(runtimeFilter !== 'all' ? { runtime: runtimeFilter } : {}),
           trending: true,
           limit: 12,
         }),
@@ -2080,6 +2085,27 @@ export const SkillsStoreContent = () => {
           </StyledSelectWrap>
         )}
       </StyledHeaderRow>
+
+      <StyledSearchRow>
+        {(['all', 'web', 'local'] as const).map((key) => (
+          <StyledLinkButton
+            key={key}
+            type="button"
+            onClick={() => setRuntimeFilter(key)}
+            style={
+              runtimeFilter === key
+                ? { fontWeight: 600, textDecoration: 'underline' }
+                : undefined
+            }
+          >
+            {key === 'all'
+              ? t`Todos`
+              : key === 'web'
+                ? t`Compatibles con Web`
+                : t`Solo Local`}
+          </StyledLinkButton>
+        ))}
+      </StyledSearchRow>
 
       {(isGuest || authNotice) && (
         <StyledAuthBanner role="status">
