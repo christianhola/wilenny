@@ -1,6 +1,8 @@
+import { gunzipSync } from 'node:zlib';
+
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { ConnectedAccountTokenEncryptionService } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service';
@@ -103,6 +105,10 @@ const isAllowedIconExtension = (value: string): boolean =>
 export class CatalogService {
   private readonly logger = new Logger(CatalogService.name);
   private tablesEnsurePromise: Promise<void> | null = null;
+  private seedsEnsurePromise: Promise<void> | null = null;
+  private initialSyncPromise: Promise<void> | null = null;
+  private initialSyncDone = false;
+  private lastInitialSyncAttempt = 0;
 
   constructor(
     @InjectDataSource()
@@ -355,10 +361,23 @@ export class CatalogService {
   }
 
   async ensureSeeds(): Promise<void> {
-    await this.ensureTablesExist();
-    await this.seedCategories();
-    await this.seedTrustedSources();
-    await this.seedConnectors();
+    if (this.seedsEnsurePromise) {
+      return this.seedsEnsurePromise;
+    }
+
+    this.seedsEnsurePromise = (async () => {
+      try {
+        await this.ensureTablesExist();
+        await this.seedCategories();
+        await this.seedTrustedSources();
+        await this.seedConnectors();
+      } catch (error) {
+        this.seedsEnsurePromise = null;
+        throw error;
+      }
+    })();
+
+    return this.seedsEnsurePromise;
   }
 
   private parseFrontmatter(markdown: string): { name?: string; description?: string } {
@@ -396,237 +415,586 @@ export class CatalogService {
     return `https://github.com/${owner}.png?size=128`;
   }
 
+  private async fetchRawGithub(
+    owner: string,
+    repo: string,
+    branch: string,
+    path: string,
+  ): Promise<string | null> {
+    const encodedPath = path
+      .split('/')
+      .map((segment) => encodeURIComponent(segment))
+      .join('/');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(
+        `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/${encodedPath}`,
+        {
+          headers: { 'User-Agent': 'wilenny-catalog' },
+          signal: controller.signal,
+        },
+      );
+      if (!response.ok) return null;
+      return await response.text();
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private async mapWithConcurrency<T, R>(
+    items: T[],
+    limit: number,
+    fn: (item: T) => Promise<R>,
+  ): Promise<R[]> {
+    const results = new Array<R>(items.length);
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < items.length) {
+        const index = cursor;
+        cursor += 1;
+        results[index] = await fn(items[index]);
+      }
+    };
+    await Promise.all(
+      Array.from({ length: Math.min(limit, items.length) }, () => worker()),
+    );
+    return results;
+  }
+
+  private normalizeRepoPath(value: string): string {
+    return value
+      .trim()
+      .replace(/^\.?\//, '')
+      .replace(/\/+$/, '');
+  }
+
+  private async fetchRawMarketplace(
+    owner: string,
+    repo: string,
+    branch: string,
+  ): Promise<{ path: string; text: string } | null> {
+    for (const candidate of [
+      '.claude-plugin/marketplace.json',
+      '.agents/plugins/marketplace.json',
+      'marketplace.json',
+    ]) {
+      const text = await this.fetchRawGithub(owner, repo, branch, candidate);
+      if (!text) continue;
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed && Array.isArray(parsed.plugins)) {
+          return { path: candidate, text };
+        }
+      } catch {
+        // try next candidate
+      }
+    }
+    return null;
+  }
+
+  private async fetchTarball(
+    owner: string,
+    repo: string,
+    branch: string,
+  ): Promise<Buffer | null> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      const response = await fetch(
+        `https://codeload.github.com/${owner}/${repo}/tar.gz/refs/heads/${encodeURIComponent(branch)}`,
+        {
+          headers: { 'User-Agent': 'wilenny-catalog' },
+          signal: controller.signal,
+        },
+      );
+      if (!response.ok) return null;
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (buffer.length > 50 * 1024 * 1024) return null;
+      return buffer;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private parseRepoTarball(tarGz: Buffer): {
+    marketplaces: { path: string; text: string }[];
+    pluginManifests: { path: string; text: string }[];
+    skillFiles: { path: string; text: string }[];
+  } {
+    const tar = gunzipSync(tarGz, {
+      maxOutputLength: 128 * 1024 * 1024,
+    });
+    const marketplaces: { path: string; text: string }[] = [];
+    const pluginManifests: { path: string; text: string }[] = [];
+    const skillFiles: { path: string; text: string }[] = [];
+    let offset = 0;
+    while (offset + 512 <= tar.length) {
+      const header = tar.subarray(offset, offset + 512);
+      if (header.every((byte) => byte === 0)) break;
+      const name = header
+        .subarray(0, 100)
+        .toString('utf8')
+        .replace(/\0.*$/, '');
+      const prefix = header
+        .subarray(345, 500)
+        .toString('utf8')
+        .replace(/\0.*$/, '');
+      const fullName = prefix ? `${prefix}/${name}` : name;
+      const sizeText = header
+        .subarray(124, 136)
+        .toString('utf8')
+        .replace(/\0.*$/, '')
+        .trim();
+      const size = parseInt(sizeText || '0', 8) || 0;
+      const typeFlag = header[156];
+      const contentStart = offset + 512;
+      const relativePath = fullName.split('/').slice(1).join('/');
+      if ((typeFlag === 0 || typeFlag === 48) && relativePath) {
+        const baseName = relativePath.split('/').pop() || '';
+        if (
+          baseName === 'marketplace.json' ||
+          baseName === 'plugin.json' ||
+          baseName === 'SKILL.md'
+        ) {
+          const content = tar
+            .subarray(contentStart, contentStart + size)
+            .toString('utf8');
+          if (baseName === 'marketplace.json') {
+            marketplaces.push({ path: relativePath, text: content });
+          } else if (baseName === 'plugin.json') {
+            pluginManifests.push({ path: relativePath, text: content });
+          } else {
+            skillFiles.push({ path: relativePath, text: content });
+          }
+        }
+      }
+      offset = contentStart + Math.ceil(size / 512) * 512;
+    }
+    return { marketplaces, pluginManifests, skillFiles };
+  }
+
   private async scanRepo(
     owner: string,
     repo: string,
     provider: string,
     verified: boolean,
   ): Promise<Partial<CatalogItemEntity>[]> {
-    const results: Partial<CatalogItemEntity>[] = [];
+    const results = new Map<string, Partial<CatalogItemEntity>>();
     let branch = 'main';
     let stars = 0;
     let commitSha: string | null = null;
+    let apiAvailable = false;
 
     try {
       const repoInfo = await this.githubFetch(`/repos/${owner}/${repo}`);
+      apiAvailable = true;
       branch = repoInfo.default_branch || 'main';
       stars = repoInfo.stargazers_count || 0;
       try {
-        const commit = await this.githubFetch(`/repos/${owner}/${repo}/commits/${branch}`);
+        const commit = await this.githubFetch(
+          `/repos/${owner}/${repo}/commits/${branch}`,
+        );
         commitSha = commit?.sha ?? null;
       } catch {
         commitSha = null;
       }
-    } catch (error) {
-      this.logger.warn(`sync repo ${owner}/${repo} failed: ${error}`);
-      return results;
+    } catch {
+      // The public GitHub API can be rate limited (or unavailable). Raw files
+      // and repository tarballs still work, so keep the sync running.
     }
 
-    const tryDir = async (dirPath: string) => {
-      let contents: any;
-      try {
-        contents = await this.githubFetch(
-          `/repos/${owner}/${repo}/contents/${dirPath}?ref=${branch}`,
-        );
-      } catch {
-        return;
-      }
-      if (!Array.isArray(contents)) return;
-      const skillMd = contents.find((c: any) => c.name === 'SKILL.md');
-      const pluginJson = contents.find((c: any) => c.name === 'plugin.json');
-      const marketplace = contents.find((c: any) => c.name === 'marketplace.json');
-      if (skillMd) {
-        try {
-          const file = await this.githubFetch(
-            `/repos/${owner}/${repo}/contents/${skillMd.path}?ref=${branch}`,
-          );
-          const markdown = Buffer.from(file.content, 'base64').toString('utf8');
-          const meta = this.parseFrontmatter(markdown);
-          const name = meta.name || dirPath.split('/').pop() || repo;
-          results.push({
-            slug: slugify(`${owner}-${repo}-${name}`),
-            name,
-            description: meta.description || null,
-            type: 'skill',
-            publisherName: provider,
-            publisherDomain: null,
-            iconUrl: `https://github.com/${owner}.png?size=128`,
-            sourceRepo: `${owner}/${repo}`,
-            sourcePath: dirPath || '/',
-            sourceRef: branch,
-            commitSha,
-            manifestJson: null,
-            verified,
-            verificationMethod: verified ? 'github_org' : 'none',
-            verifiedAt: verified ? new Date() : null,
-            status: 'active',
-            trendingScore: stars,
-            installCount: 0,
-            authType: 'none',
-            installCommand: `npx skills add ${owner}/${repo}@${name}`,
-            rawMarkdown: markdown,
-            starsCount: stars,
-          });
-        } catch {
-          // ignore unreadable skill
-        }
-      }
-      if (pluginJson) {
-        try {
-          const file = await this.githubFetch(
-            `/repos/${owner}/${repo}/contents/${pluginJson.path}?ref=${branch}`,
-          );
-          const manifest = JSON.parse(
-            Buffer.from(file.content, 'base64').toString('utf8'),
-          );
-          const name = manifest.name || dirPath.split('/').pop() || repo;
-          results.push({
-            slug: slugify(`${owner}-${repo}-${name}`),
-            name,
-            description: manifest.description || null,
-            type: 'plugin',
-            publisherName: provider,
-            publisherDomain: null,
-            iconUrl: this.resolveIconUrl(owner, repo, branch, manifest.icon, dirPath),
-            sourceRepo: `${owner}/${repo}`,
-            sourcePath: dirPath || '/',
-            sourceRef: branch,
-            commitSha,
-            manifestJson: manifest,
-            verified,
-            verificationMethod: verified ? 'github_org' : 'none',
-            verifiedAt: verified ? new Date() : null,
-            status: manifest.deprecated ? 'deprecated' : manifest.retiring ? 'retiring' : 'active',
-            trendingScore: stars,
-            installCount: 0,
-            authType: manifest.auth_type === 'api_key' || manifest.auth_type === 'oauth' ? manifest.auth_type : 'none',
-            installCommand: manifest.install_command || null,
-            rawMarkdown: null,
-            starsCount: stars,
-            category: manifest.category || null,
-          });
-        } catch {
-          // ignore unreadable plugin manifest
-        }
-      }
-      if (marketplace) {
-        try {
-          const file = await this.githubFetch(
-            `/repos/${owner}/${repo}/contents/${marketplace.path}?ref=${branch}`,
-          );
-          const data = JSON.parse(
-            Buffer.from(file.content, 'base64').toString('utf8'),
-          );
-          const plugins = Array.isArray(data.plugins) ? data.plugins : [];
-          for (const p of plugins) {
-            const name = p.name || 'plugin';
-            results.push({
-              slug: slugify(`${owner}-${repo}-${name}`),
-              name,
-              description: p.description || null,
-              type: p.type === 'skill' || p.type === 'connector' ? p.type : 'plugin',
-              publisherName: provider,
-              publisherDomain: null,
-              iconUrl: this.resolveIconUrl(owner, repo, branch, p.icon, p.source || ''),
-              sourceRepo: `${owner}/${repo}`,
-              sourcePath: p.source || '/',
-              sourceRef: branch,
-              commitSha,
-              manifestJson: p,
-              verified,
-              verificationMethod: verified ? 'github_org' : 'none',
-              verifiedAt: verified ? new Date() : null,
-              status: 'active',
-              trendingScore: stars,
-              installCount: 0,
-              authType: p.auth_type === 'api_key' || p.auth_type === 'oauth' ? p.auth_type : 'none',
-              installCommand: p.install_command || null,
-              rawMarkdown: null,
-              starsCount: stars,
-              category: p.category || null,
-            });
-          }
-        } catch {
-          // ignore unreadable marketplace
-        }
-      }
+    const baseFields: Partial<CatalogItemEntity> = {
+      publisherName: provider,
+      publisherDomain: null,
+      sourceRepo: `${owner}/${repo}`,
+      sourceRef: branch,
+      commitSha,
+      verified,
+      verificationMethod: verified ? 'github_org' : 'none',
+      verifiedAt: verified ? new Date() : null,
+      status: 'active',
+      installCount: 0,
+      ...(apiAvailable ? { starsCount: stars, trendingScore: stars } : {}),
     };
 
-    await tryDir('');
-    for (const subdir of ['.claude-plugin', 'skills', 'plugins']) {
-      let listing: any;
-      try {
-        listing = await this.githubFetch(
-          `/repos/${owner}/${repo}/contents/${subdir}?ref=${branch}`,
-        );
-      } catch {
-        continue;
+    const branchCandidates = Array.from(new Set([branch, 'master']));
+    let resolvedBranch = branch;
+    let marketplaces: { path: string; text: string }[] = [];
+    let pluginManifests: { path: string; text: string }[] = [];
+    let skillFiles: { path: string; text: string }[] = [];
+
+    for (const candidateBranch of branchCandidates) {
+      resolvedBranch = candidateBranch;
+      const rawMarketplace = await this.fetchRawMarketplace(
+        owner,
+        repo,
+        candidateBranch,
+      );
+      if (rawMarketplace) {
+        marketplaces = [rawMarketplace];
+        break;
       }
-      if (!Array.isArray(listing)) continue;
-      for (const entry of listing) {
-        if (entry.type === 'dir') {
-          await tryDir(entry.path);
-        }
+      const tarball = await this.fetchTarball(owner, repo, candidateBranch);
+      if (tarball) {
+        const parsed = this.parseRepoTarball(tarball);
+        marketplaces = parsed.marketplaces;
+        pluginManifests = parsed.pluginManifests;
+        skillFiles = parsed.skillFiles;
+        break;
       }
     }
-    return results;
+
+    const pendingSkills = new Map<
+      string,
+      { path: string; fallbackDescription?: string | null; text?: string }
+    >();
+
+    for (const marketplace of marketplaces) {
+      try {
+        const data = JSON.parse(marketplace.text);
+        const plugins = Array.isArray(data?.plugins) ? data.plugins : [];
+        for (const p of plugins) {
+          if (!p || typeof p !== 'object') continue;
+          const name =
+            typeof p.name === 'string' && p.name.trim().length > 0
+              ? p.name.trim()
+              : null;
+          if (!name) continue;
+          const slug = slugify(`${owner}-${repo}-${name}`);
+          const sourceValue =
+            typeof p.source === 'string'
+              ? p.source
+              : p.source && typeof p.source === 'object'
+                ? p.source.path || p.source.repo || p.source.url || null
+                : null;
+          results.set(slug, {
+            ...baseFields,
+            slug,
+            name,
+            description:
+              typeof p.description === 'string'
+                ? p.description
+                : p.description
+                  ? JSON.stringify(p.description)
+                  : null,
+            type:
+              p.type === 'skill' || p.type === 'connector'
+                ? p.type
+                : 'plugin',
+            category:
+              typeof p.category === 'string' && p.category.trim().length > 0
+                ? p.category.trim()
+                : null,
+            iconUrl: this.resolveIconUrl(
+              owner,
+              repo,
+              resolvedBranch,
+              p.icon ?? p.logo ?? null,
+              typeof p.source === 'string' ? p.source : '',
+            ),
+            sourcePath: typeof sourceValue === 'string' ? sourceValue : null,
+            sourceRef: resolvedBranch,
+            manifestJson: p,
+            authType:
+              p.auth_type === 'api_key' || p.auth_type === 'oauth'
+                ? p.auth_type
+                : 'none',
+            installCommand:
+              typeof p.install_command === 'string'
+                ? p.install_command
+                : null,
+            rawMarkdown: null,
+          });
+
+          if (Array.isArray(p.skills) && typeof p.source === 'string') {
+            const base = this.normalizeRepoPath(p.source);
+            for (const skillRef of p.skills) {
+              if (
+                typeof skillRef !== 'string' ||
+                skillRef.trim().length === 0
+              ) {
+                continue;
+              }
+              const skillDir = this.normalizeRepoPath(
+                base ? `${base}/${skillRef}` : skillRef,
+              );
+              const skillFile = `${skillDir ? `${skillDir}/` : ''}SKILL.md`;
+              if (!pendingSkills.has(skillFile)) {
+                pendingSkills.set(skillFile, {
+                  path: skillFile,
+                  fallbackDescription:
+                    typeof p.description === 'string'
+                      ? p.description
+                      : null,
+                });
+              }
+            }
+          }
+        }
+      } catch (error) {
+        this.logger.warn(`invalid marketplace in ${owner}/${repo}: ${error}`);
+      }
+    }
+
+    for (const pluginFile of pluginManifests) {
+      try {
+        const manifest = JSON.parse(pluginFile.text);
+        const dir = pluginFile.path.replace(/\/?plugin\.json$/, '');
+        const name =
+          typeof manifest.name === 'string' && manifest.name.trim().length > 0
+            ? manifest.name.trim()
+            : dir.split('/').filter(Boolean).pop() || repo;
+        const slug = slugify(`${owner}-${repo}-${name}`);
+        if (!results.has(slug)) {
+          results.set(slug, {
+            ...baseFields,
+            slug,
+            name,
+            description:
+              typeof manifest.description === 'string'
+                ? manifest.description
+                : null,
+            type: 'plugin',
+            category:
+              typeof manifest.category === 'string'
+                ? manifest.category
+                : null,
+            iconUrl: this.resolveIconUrl(
+              owner,
+              repo,
+              resolvedBranch,
+              manifest.icon,
+              dir,
+            ),
+            sourcePath: dir || '/',
+            sourceRef: resolvedBranch,
+            manifestJson: manifest,
+            authType:
+              manifest.auth_type === 'api_key' ||
+              manifest.auth_type === 'oauth'
+                ? manifest.auth_type
+                : 'none',
+            installCommand:
+              typeof manifest.install_command === 'string'
+                ? manifest.install_command
+                : null,
+            rawMarkdown: null,
+          });
+        }
+      } catch {
+        // ignore unreadable plugin manifest
+      }
+    }
+
+    const ignoredSkillDirs = [
+      '.git',
+      '.github',
+      '.automations',
+      '.vc',
+      'node_modules',
+    ];
+    for (const skillFile of skillFiles) {
+      const ignored = skillFile.path
+        .split('/')
+        .slice(0, -1)
+        .some((segment) => ignoredSkillDirs.includes(segment));
+      if (ignored) continue;
+      if (!pendingSkills.has(skillFile.path)) {
+        pendingSkills.set(skillFile.path, {
+          path: skillFile.path,
+          text: skillFile.text,
+        });
+      }
+    }
+
+    const fetchedSkills = await this.mapWithConcurrency(
+      [...pendingSkills.values()],
+      8,
+      async (entry) => {
+        const markdown =
+          entry.text ??
+          (await this.fetchRawGithub(
+            owner,
+            repo,
+            resolvedBranch,
+            entry.path,
+          ));
+        if (!markdown) return null;
+        const meta = this.parseFrontmatter(markdown);
+        const dir = entry.path.replace(/\/?SKILL\.md$/, '');
+        const fallbackName =
+          dir
+            .split('/')
+            .filter(Boolean)
+            .filter((segment) => !segment.startsWith('.'))
+            .pop() || repo;
+        const name = (meta.name || fallbackName).trim();
+        if (!name) return null;
+        const slug = slugify(`${owner}-${repo}-${name}`);
+        return {
+          ...baseFields,
+          slug,
+          name,
+          description: meta.description || entry.fallbackDescription || null,
+          type: 'skill',
+          category: null,
+          iconUrl: `https://github.com/${owner}.png?size=128`,
+          sourcePath: dir || '/',
+          sourceRef: resolvedBranch,
+          manifestJson: null,
+          authType: 'none',
+          installCommand: `npx skills add ${owner}/${repo}@${name}`,
+          rawMarkdown: markdown,
+        } as Partial<CatalogItemEntity>;
+      },
+    );
+
+    for (const skill of fetchedSkills) {
+      if (skill?.slug && !results.has(skill.slug)) {
+        results.set(skill.slug, skill);
+      }
+    }
+
+    return [...results.values()];
   }
 
-  private async upsertItem(item: Partial<CatalogItemEntity>): Promise<void> {
-    if (!item.slug) return;
-    const existing = await this.itemRepository.findOne({ where: { slug: item.slug } });
-    if (existing) {
-      existing.name = item.name || existing.name;
-      existing.description = item.description ?? existing.description;
-      existing.type = item.type || existing.type;
-      existing.category = item.category ?? existing.category;
-      existing.publisherName = item.publisherName || existing.publisherName;
-      existing.publisherDomain = item.publisherDomain ?? existing.publisherDomain;
-      existing.iconUrl = item.iconUrl || existing.iconUrl;
-      existing.sourceRepo = item.sourceRepo || existing.sourceRepo;
-      existing.sourcePath = item.sourcePath || existing.sourcePath;
-      existing.sourceRef = item.sourceRef || existing.sourceRef;
-      existing.commitSha = item.commitSha ?? existing.commitSha;
-      existing.manifestJson = item.manifestJson ?? existing.manifestJson;
-      existing.rawMarkdown = item.rawMarkdown ?? existing.rawMarkdown;
-      existing.starsCount = item.starsCount ?? existing.starsCount;
-      existing.trendingScore = item.trendingScore ?? existing.trendingScore;
-      existing.installCommand = item.installCommand || existing.installCommand;
-      existing.status = item.status || existing.status;
-      if (!existing.verified && item.verified) {
-        existing.verified = true;
-        existing.verificationMethod = item.verificationMethod || 'github_org';
-        existing.verifiedAt = item.verifiedAt || new Date();
+  private async upsertItems(
+    items: Partial<CatalogItemEntity>[],
+  ): Promise<number> {
+    let saved = 0;
+    const chunkSize = 100;
+    for (let index = 0; index < items.length; index += chunkSize) {
+      const chunk = items
+        .slice(index, index + chunkSize)
+        .filter((item) => Boolean(item.slug));
+      if (chunk.length === 0) continue;
+      const slugs = chunk.map((item) => item.slug as string);
+      const existingItems = await this.itemRepository.find({
+        where: { slug: In(slugs) },
+      });
+      const existingBySlug = new Map(
+        existingItems.map((existing) => [existing.slug, existing]),
+      );
+      const toSave: CatalogItemEntity[] = [];
+      for (const item of chunk) {
+        const existing = existingBySlug.get(item.slug as string);
+        if (existing) {
+          existing.name = item.name || existing.name;
+          existing.description = item.description ?? existing.description;
+          existing.type = item.type || existing.type;
+          existing.category = item.category ?? existing.category;
+          existing.publisherName = item.publisherName || existing.publisherName;
+          existing.publisherDomain =
+            item.publisherDomain ?? existing.publisherDomain;
+          existing.iconUrl = item.iconUrl || existing.iconUrl;
+          existing.sourceRepo = item.sourceRepo || existing.sourceRepo;
+          existing.sourcePath = item.sourcePath || existing.sourcePath;
+          existing.sourceRef = item.sourceRef || existing.sourceRef;
+          existing.commitSha = item.commitSha ?? existing.commitSha;
+          existing.manifestJson = item.manifestJson ?? existing.manifestJson;
+          existing.rawMarkdown = item.rawMarkdown ?? existing.rawMarkdown;
+          existing.starsCount = item.starsCount ?? existing.starsCount;
+          existing.trendingScore = item.trendingScore ?? existing.trendingScore;
+          existing.installCommand = item.installCommand || existing.installCommand;
+          existing.status = item.status || existing.status;
+          if (!existing.verified && item.verified) {
+            existing.verified = true;
+            existing.verificationMethod =
+              item.verificationMethod || 'github_org';
+            existing.verifiedAt = item.verifiedAt || new Date();
+          }
+          if (item.authType && existing.authType === 'none') {
+            existing.authType = item.authType;
+          }
+          toSave.push(existing);
+        } else {
+          toSave.push(this.itemRepository.create(item as any));
+        }
       }
-      if (item.authType && existing.authType === 'none') existing.authType = item.authType;
-      await this.itemRepository.save(existing);
-    } else {
-      await this.itemRepository.save(this.itemRepository.create(item as any));
+      await this.itemRepository.save(toSave);
+      saved += toSave.length;
+    }
+    return saved;
+  }
+
+  private async syncOfficialRepos(): Promise<{
+    synced: number;
+    byProvider: Record<string, number>;
+  }> {
+    const byProvider: Record<string, number> = {};
+    let synced = 0;
+    const scans = await this.mapWithConcurrency(
+      OFFICIAL_REPOS,
+      4,
+      async (repo) => ({
+        repo,
+        items: await this.scanRepo(
+          repo.owner,
+          repo.repo,
+          repo.provider,
+          repo.verified,
+        ),
+      }),
+    );
+    for (const { repo, items } of scans) {
+      const unique = new Map<string, Partial<CatalogItemEntity>>();
+      for (const item of items) {
+        if (item.slug) unique.set(item.slug, item);
+      }
+      const saved = await this.upsertItems([...unique.values()]);
+      byProvider[repo.provider] = (byProvider[repo.provider] || 0) + saved;
+      synced += saved;
+    }
+    return { synced, byProvider };
+  }
+
+  private ensureInitialSkillsSynced(): Promise<void> {
+    if (this.initialSyncDone) return Promise.resolve();
+    if (this.initialSyncPromise) return this.initialSyncPromise;
+    this.initialSyncPromise = this.runInitialSkillsSync().finally(() => {
+      this.initialSyncPromise = null;
+    });
+    return this.initialSyncPromise;
+  }
+
+  private async runInitialSkillsSync(): Promise<void> {
+    try {
+      await this.ensureTablesExist();
+      const [skillCount, pluginCount] = await Promise.all([
+        this.itemRepository.count({ where: { type: 'skill' } }),
+        this.itemRepository.count({ where: { type: 'plugin' } }),
+      ]);
+      if (skillCount > 0 && pluginCount > 0) {
+        this.initialSyncDone = true;
+        return;
+      }
+      if (Date.now() - this.lastInitialSyncAttempt < 60_000) return;
+      this.lastInitialSyncAttempt = Date.now();
+      const result = await this.syncOfficialRepos();
+      this.logger.log(
+        `Initial catalog sync loaded ${result.synced} skills/plugins from official repositories`,
+      );
+      if (result.synced > 0) {
+        this.initialSyncDone = true;
+      }
+    } catch (error) {
+      this.logger.warn(`Initial catalog sync failed: ${error}`);
     }
   }
 
   async syncGithub(): Promise<{ synced: number; byProvider: Record<string, number> }> {
     await this.ensureSeeds();
-    const byProvider: Record<string, number> = {};
-    let synced = 0;
-    for (const repo of OFFICIAL_REPOS) {
-      const items = await this.scanRepo(
-        repo.owner,
-        repo.repo,
-        repo.provider,
-        repo.verified,
-      );
-      byProvider[repo.provider] = (byProvider[repo.provider] || 0) + items.length;
-      for (const item of items) {
-        await this.upsertItem(item);
-        synced += 1;
-      }
-    }
-    return { synced, byProvider };
+    return this.syncOfficialRepos();
   }
 
   async listCategories() {
     await this.ensureSeeds();
+    await this.ensureInitialSkillsSynced();
     const categories = await this.categoryRepository.find({ order: { sortOrder: 'ASC' } });
     const counts = await this.itemRepository
       .createQueryBuilder('i')
@@ -652,6 +1020,7 @@ export class CatalogService {
     limit?: number;
   }) {
     await this.ensureSeeds();
+    await this.ensureInitialSkillsSynced();
     const qb = this.itemRepository.createQueryBuilder('i');
     if (params.q) {
       qb.andWhere('(i.name ILIKE :q OR i.description ILIKE :q)', { q: `%${params.q}%` });
@@ -683,6 +1052,7 @@ export class CatalogService {
 
   async getItem(slug: string) {
     await this.ensureSeeds();
+    await this.ensureInitialSkillsSynced();
     return this.itemRepository.findOne({ where: { slug } });
   }
 
