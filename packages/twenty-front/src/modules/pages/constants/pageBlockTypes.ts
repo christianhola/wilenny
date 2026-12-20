@@ -1,9 +1,11 @@
 import { TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
 
-export const PAGE_OBJECT_NAME_SINGULAR = 'page';
-export const BLOCK_OBJECT_NAME_SINGULAR = 'block';
-export const PAGE_COMMENT_OBJECT_NAME_SINGULAR = 'pageComment';
-export const PAGE_VERSION_OBJECT_NAME_SINGULAR = 'pageVersion';
+export {
+  BLOCK_OBJECT_NAME_SINGULAR,
+  PAGE_COMMENT_OBJECT_NAME_SINGULAR,
+  PAGE_OBJECT_NAME_SINGULAR,
+  PAGE_VERSION_OBJECT_NAME_SINGULAR,
+} from '@/pages/constants/pageObjectNames';
 
 export const PAGE_BLOCK_TYPES = {
   PARAGRAPH: TIPTAP_NODE_TYPES.PARAGRAPH,

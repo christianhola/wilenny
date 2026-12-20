@@ -7,11 +7,33 @@ Feature: Create and edit a page end to end
   Background:
     Given the user is signed in to a workspace
 
+  Scenario: Missing page objects show a readable in-page error
+    Given the backend does not have the page or block objects
+    When the user opens /pages or /pages/:pageId
+    Then the page area shows a readable error with the missing object names
+    And the app navigation stays usable
+
+  Scenario: Missing comment and version objects do not crash the page
+    Given the backend has page and block but not pageComment or pageVersion
+    When the user opens a page
+    Then the editor still loads
+    And a readable notice lists the missing optional objects
+    And comments and version history buttons are disabled
+
   Scenario: Create a page from the sidebar
     When the user clicks "New page" in the sidebar
     Then a new page appears in the list right away
     And the page is saved in the backend
     And the user is taken to the page editor
+
+  Scenario: Back to pages and create page from the tree and slash menu
+    Given a page is open
+    When the user clicks "Back to pages" on mobile
+    Then the page tree is shown
+    When the user creates a page from the tree
+    Then the new page opens without the global error screen
+    When the user types "/" and chooses Page
+    Then a new sub-page is created and opened without the global error screen
 
   Scenario: A failed save shows the real error
     Given the backend rejects the page creation

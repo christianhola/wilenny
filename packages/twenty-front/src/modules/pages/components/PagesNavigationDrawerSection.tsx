@@ -166,7 +166,7 @@ export const PagesNavigationDrawerSection = ({
   const navigate = useNavigate();
   const { openDialog, closeDialog } = useDialog();
   const { pageId: activePageId } = useParams<{ pageId: string }>();
-  const { pages, createPage, updatePage, deletePage } = usePages();
+  const { pages, pagesError, createPage, updatePage, deletePage } = usePages();
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -275,9 +275,9 @@ export const PagesNavigationDrawerSection = ({
         placeholder={isSearchFocused ? t`Search pages…` : t`Search pages`}
         aria-label={t`Search pages by name`}
       />
-      {createError && (
+      {(createError || pagesError) && (
         <div role="alert" style={{ color: 'var(--t-color-red9, #d00)', fontSize: '0.8rem' }}>
-          {createError}
+          {createError || pagesError?.message}
         </div>
       )}
       <DragDropProvider

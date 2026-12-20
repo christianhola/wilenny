@@ -1,12 +1,16 @@
 import { PageEditor } from '@/pages/components/PageEditor';
 import { PagesNavigationDrawerSection } from '@/pages/components/PagesNavigationDrawerSection';
 import { usePages } from '@/pages/hooks/usePages';
+import { PageObjectsErrorState } from '@/pages/components/PageObjectsErrorState';
+import { getMissingObjectNames, PAGE_CORE_OBJECT_NAMES } from '@/pages/utils/pageObjectAvailability';
+import { isMinimalMetadataReadyState } from '@/metadata-store/states/isMinimalMetadataReadyState';
+import { useObjectMetadataItems } from '@/object-metadata/hooks/useObjectMetadataItems';
+import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { AppPath } from 'twenty-shared/types';
-import { getAppPath, isDefined } from 'twenty-shared/utils';
+import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { isDefined } from 'twenty-shared/utils';
 import { IconArrowLeft } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
@@ -38,13 +42,12 @@ const StyledMessage = styled.div`
   text-align: center;
 `;
 
-export const PagesPage = () => {
+const PagesPageContent = () => {
   const { t } = useLingui();
   const theme = useTheme();
   const isMobile = useIsMobile();
-  const navigate = useNavigate();
   const { pageId } = useParams<{ pageId: string }>();
-  const { pages, isLoadingPages, pagesError } = usePages();
+  const { pages, isLoadingPages, pagesError, refetchPages } = usePages();
   const [isMobileTreeOpen, setIsMobileTreeOpen] = useState(false);
 
   useEffect(() => {
@@ -74,6 +77,34 @@ export const PagesPage = () => {
     );
   }
 
+  if (isDefined(pagesError)) {
+    return (
+      <>
+        <PageTitle title={t`Pages`} />
+        <StyledMessage role="alert" data-testid="pages-error">
+          {pagesError.message || t`Could not load pages.`}
+          <div style={{ marginTop: 12 }}>
+            <button
+              type="button"
+              onClick={() => void refetchPages()}
+              style={{
+                background: 'transparent',
+                border: '1px solid currentColor',
+                borderRadius: 4,
+                color: 'inherit',
+                cursor: 'pointer',
+                font: 'inherit',
+                padding: '4px 10px',
+              }}
+            >
+              {t`Retry`}
+            </button>
+          </div>
+        </StyledMessage>
+      </>
+    );
+  }
+
   if (!isDefined(pageId)) {
     return (
       <>
@@ -81,15 +112,6 @@ export const PagesPage = () => {
         <StyledMessage>
           {isLoadingPages ? t`Loading pages…` : t`Create a page to get started`}
         </StyledMessage>
-      </>
-    );
-  }
-
-  if (isDefined(pagesError)) {
-    return (
-      <>
-        <PageTitle title={t`Pages`} />
-        <StyledMessage>{pagesError.message || t`Could not load pages.`}</StyledMessage>
       </>
     );
   }
@@ -133,4 +155,38 @@ export const PagesPage = () => {
       </PageContainer>
     </>
   );
+};
+
+export const PagesPage = () => {
+  const { t } = useLingui();
+  const { objectMetadataItems } = useObjectMetadataItems();
+  const isMetadataReady = useAtomStateValue(isMinimalMetadataReadyState);
+  const availableSingularNames = useMemo(
+    () => objectMetadataItems.map((objectMetadataItem) => objectMetadataItem.nameSingular),
+    [objectMetadataItems],
+  );
+  const missingCoreObjects = useMemo(
+    () => getMissingObjectNames(availableSingularNames, PAGE_CORE_OBJECT_NAMES),
+    [availableSingularNames],
+  );
+
+  if (!isMetadataReady) {
+    return (
+      <>
+        <PageTitle title={t`Pages`} />
+        <StyledMessage>{t`Loading pages…`}</StyledMessage>
+      </>
+    );
+  }
+
+  if (missingCoreObjects.length > 0) {
+    return (
+      <>
+        <PageTitle title={t`Pages`} />
+        <PageObjectsErrorState missingObjects={missingCoreObjects} />
+      </>
+    );
+  }
+
+  return <PagesPageContent />;
 };

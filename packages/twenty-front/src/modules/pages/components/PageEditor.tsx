@@ -19,6 +19,17 @@ import { setCreateSubPageHandler, setOpenSubPageHandler } from '@/pages/utils/pa
 import { PageCover } from '@/pages/components/PageCover';
 import { PageBlockInsertMenu } from '@/pages/components/PageBlockInsertMenu';
 import { PageCommentsPanel } from '@/pages/components/PageCommentsPanel';
+import { PageObjectsErrorState } from '@/pages/components/PageObjectsErrorState';
+import { PAGE_COMMENT_OBJECT_NAME_SINGULAR, PAGE_VERSION_OBJECT_NAME_SINGULAR } from '@/pages/constants/pageBlockTypes';
+import { getPageObjectAvailability } from '@/pages/utils/pageObjectAvailability';
+import {
+  PageCommentsProvider,
+  PageVersionsProvider,
+  usePageCommentsContext,
+  usePageVersionsContext,
+} from '@/pages/utils/pageCollaborationContext';
+import { isMinimalMetadataReadyState } from '@/metadata-store/states/isMinimalMetadataReadyState';
+import { useObjectMetadataItems } from '@/object-metadata/hooks/useObjectMetadataItems';
 import { PageHeaderMenu } from '@/pages/components/PageHeaderMenu';
 import { PageIconPicker } from '@/pages/components/PageIconPicker';
 import { type PageRecord } from '@/pages/types/PageBlockRecord';
@@ -54,13 +65,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, useId } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { getAppPath, isDefined, TIPTAP_NODE_TYPES } from 'twenty-shared/utils';
-import { IconArrowLeft, IconArrowRight, IconComment, IconEye, IconEyeOff, IconHistory, IconLock, IconSearch, IconSparkles } from 'twenty-ui/icon';
+import { IconArrowLeft, IconArrowRight, IconComment, IconEye, IconEyeOff, IconHistory, IconInfoCircle, IconLock, IconSearch, IconSparkles } from 'twenty-ui/icon';
 import { LightIconButton } from 'twenty-ui/components/input';
 import { themeCssVariables, useTheme } from 'twenty-ui/theme';
 import { useDirectFileUpload } from '@/file/hooks/useDirectFileUpload';
 import { useMentionSearch } from '@/mention/hooks/useMentionSearch';
-import { usePageVersions } from '@/pages/hooks/usePageVersions';
-import { usePageComments } from '@/pages/hooks/usePageComments';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
 import { AiChatSurfaceView } from '@/ai-chat/instance/components/AiChatSurfaceView';
 import { newAiChatThreadIdState } from '@/ai-chat/states/newAiChatThreadIdState';
@@ -744,21 +753,26 @@ type PageEditorProps = {
   page: PageRecord;
 };
 
-export const PageEditor = ({ page }: PageEditorProps) => {
+const PageEditorContent = ({
+  page,
+  missingOptional,
+}: PageEditorProps & { missingOptional: string[] }) => {
   const { t } = useLingui();
   const { openDialog, closeDialog } = useDialog();
   const theme = useTheme();
   const { uploadFile } = useDirectFileUpload();
   const { searchMentionRecords } = useMentionSearch();
   const currentUser = useAtomStateValue(currentUserState.atom);
-  const { versions, saveVersion, isLoadingVersions } = usePageVersions(page.id);
+  const { versions, saveVersion, isLoadingVersions } = usePageVersionsContext();
   const {
     comments,
     isLoadingComments,
     createComment,
     resolveComment,
     reopenComment,
-  } = usePageComments(page.id);
+  } = usePageCommentsContext();
+  const canUseComments = !missingOptional.includes(PAGE_COMMENT_OBJECT_NAME_SINGULAR);
+  const canUseVersions = !missingOptional.includes(PAGE_VERSION_OBJECT_NAME_SINGULAR);
   const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
   const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [isAiChatOpen, setIsAiChatOpen] = useState(false);
@@ -771,6 +785,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
   const {
     blocks,
     isLoadingBlocks,
+    blocksError,
     persistDrafts,
     clearConflictBlock,
     fetchStoredBlocks,
@@ -1766,6 +1781,8 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             size="sm"
             emphasis="subtle"
             aria-label={t`Comments`}
+            tooltip={canUseComments ? t`Comments` : t`Comments need the pageComment object`}
+            disabled={!canUseComments}
             onClick={() => setIsCommentsOpen((value) => !value)}
           >
             <IconComment size={theme.icon.size.sm} />
@@ -1774,6 +1791,8 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             size="sm"
             emphasis="subtle"
             aria-label={t`Version history`}
+            tooltip={canUseVersions ? t`Version history` : t`Version history needs the pageVersion object`}
+            disabled={!canUseVersions}
             onClick={() => setIsVersionHistoryOpen((value) => !value)}
           >
             <IconHistory size={theme.icon.size.sm} />
@@ -1872,6 +1891,21 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             }}
           />
         </StyledTitleRow>
+        {missingOptional.length > 0 && (
+          <StyledLockedNotice role="status" data-testid="page-optional-objects-notice">
+            <IconInfoCircle size={theme.icon.size.md} />
+            <span>
+              {t`Some page features are unavailable because the backend is missing: ${missingOptional.join(', ')}.`}
+            </span>
+          </StyledLockedNotice>
+        )}
+        {isDefined(blocksError) && (
+          <StyledLockedNotice role="alert" data-testid="page-blocks-error">
+            <span>
+              {t`Could not load page blocks: ${blocksError.message}`}
+            </span>
+          </StyledLockedNotice>
+        )}
         {localDraftOffer && (
           <PageRecoveryBanner
             savedAt={localDraftOffer.savedAt}
@@ -1946,7 +1980,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
             </>
           )}
         </StyledEditorContainer>
-      {isCommentsOpen && (
+      {isCommentsOpen && canUseComments && (
         <PageCommentsPanel
           pageId={page.id}
           comments={comments}
@@ -1993,7 +2027,7 @@ export const PageEditor = ({ page }: PageEditorProps) => {
           </div>
         </div>
       )}
-      {isVersionHistoryOpen && (
+      {isVersionHistoryOpen && canUseVersions && (
         <div
           style={{
             background: 'var(--t-background-primary)',
@@ -2096,5 +2130,36 @@ export const PageEditor = ({ page }: PageEditorProps) => {
         />
       )}
     </PageEditorContext.Provider>
+  );
+};
+
+export const PageEditor = ({ page }: PageEditorProps) => {
+  const { t } = useLingui();
+  const { objectMetadataItems } = useObjectMetadataItems();
+  const isMetadataReady = useAtomStateValue(isMinimalMetadataReadyState);
+  const { missingCoreObjects, missingOptionalObjects } = getPageObjectAvailability(
+    objectMetadataItems,
+  );
+
+  if (!isMetadataReady) {
+    return <div>{t`Loading page…`}</div>;
+  }
+
+  if (missingCoreObjects.length > 0) {
+    return <PageObjectsErrorState missingObjects={missingCoreObjects} />;
+  }
+
+  return (
+    <PageVersionsProvider
+      pageId={page.id}
+      available={!missingOptionalObjects.includes(PAGE_VERSION_OBJECT_NAME_SINGULAR)}
+    >
+      <PageCommentsProvider
+        pageId={page.id}
+        available={!missingOptionalObjects.includes(PAGE_COMMENT_OBJECT_NAME_SINGULAR)}
+      >
+        <PageEditorContent page={page} missingOptional={missingOptionalObjects} />
+      </PageCommentsProvider>
+    </PageVersionsProvider>
   );
 };

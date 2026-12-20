@@ -205,6 +205,7 @@ export const usePageBlocks = (pageId: string | undefined) => {
   const {
     records: blocks,
     loading: isLoadingBlocks,
+    error: blocksError,
     refetch: refetchBlocks,
   } = useFindManyRecords<BlockRecord>({
     objectNameSingular: BLOCK_OBJECT_NAME_SINGULAR,
@@ -435,6 +436,7 @@ export const usePageBlocks = (pageId: string | undefined) => {
   return {
     blocks: blocks as BlockRecord[],
     isLoadingBlocks,
+    blocksError,
     refetchBlocks,
     persistDrafts,
     clearConflictBlock,
