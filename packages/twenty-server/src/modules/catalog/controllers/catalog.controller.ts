@@ -35,6 +35,7 @@ export class CatalogController {
     @Query('provider') provider?: string,
     @Query('verifiedOnly') verifiedOnly?: string,
     @Query('trending') trending?: string,
+    @Query('sort') sort?: string,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
   ) {
@@ -45,9 +46,15 @@ export class CatalogController {
       provider,
       verifiedOnly: verifiedOnly === 'true',
       trending: trending === 'true',
+      sort,
       page: page ? Number(page) : 1,
       limit: limit ? Number(limit) : 24,
     });
+  }
+
+  @Get('providers')
+  async providers() {
+    return this.catalogService.listProviders();
   }
 
   @Get('categories')

@@ -7,6 +7,12 @@ import { DataSource, In, Repository } from 'typeorm';
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { ConnectedAccountTokenEncryptionService } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service';
 
+import {
+  CATALOG_DIRECTORY_MCP_MATCHES,
+  CATALOG_DIRECTORY_SEED_ITEMS,
+  CATALOG_DIRECTORY_SEED_VERSION,
+  type CatalogDirectorySeedItem,
+} from 'src/modules/catalog/data/catalog-directory.seed';
 import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-category.entity';
 import { CatalogItemEntity } from 'src/modules/catalog/entities/catalog-item.entity';
 import { CatalogItemToolEntity } from 'src/modules/catalog/entities/catalog-item-tool.entity';
@@ -319,6 +325,18 @@ export class CatalogService {
       if (!getMcpConnectorProvider(seed.appId)) continue;
       const slug = `connector-${seed.appId}`;
       const existing = await this.itemRepository.findOne({ where: { slug } });
+      const directoryMatch = CATALOG_DIRECTORY_MCP_MATCHES[seed.appId];
+      const manifestJson = {
+        appId: seed.appId,
+        supported: true,
+        ...(directoryMatch
+          ? {
+              directoryListings: [
+                { source: 'SkillForAgents', ...directoryMatch },
+              ],
+            }
+          : {}),
+      };
       const values: Partial<CatalogItemEntity> = {
         slug,
         name: seed.name,
@@ -328,7 +346,7 @@ export class CatalogService {
         publisherName: seed.publisherName,
         publisherDomain: seed.publisherDomain,
         iconUrl: seed.logoFile ? `/images/providers/${seed.logoFile}` : null,
-        manifestJson: { appId: seed.appId, supported: true },
+        manifestJson,
         verified: true,
         verificationMethod: 'manual_review',
         verifiedAt: existing?.verifiedAt ?? new Date(),
@@ -349,6 +367,8 @@ export class CatalogService {
           existing.iconUrl !== (seed.logoFile ? `/images/providers/${seed.logoFile}` : null) ||
           existing.type !== 'connector' ||
           existing.authType !== 'oauth' ||
+          JSON.stringify(existing.manifestJson ?? null) !==
+            JSON.stringify(manifestJson) ||
           !existing.verified;
         if (changed) {
           Object.assign(existing, values);
@@ -922,6 +942,57 @@ export class CatalogService {
     return saved;
   }
 
+  private directorySeedToItem(
+    seed: CatalogDirectorySeedItem,
+  ): Partial<CatalogItemEntity> {
+    return {
+      slug: seed.slug,
+      name: seed.name,
+      description: seed.description,
+      type: seed.type,
+      category: seed.category,
+      publisherName: seed.publisherName,
+      publisherDomain: seed.publisherDomain,
+      iconUrl: seed.iconUrl,
+      sourceRepo: seed.sourceRepo,
+      sourcePath: seed.sourcePath,
+      sourceRef: seed.sourceRef,
+      commitSha: null,
+      manifestJson: seed.manifestJson,
+      verified: seed.verified,
+      verificationMethod: seed.verificationMethod,
+      verifiedAt: seed.verified ? new Date() : null,
+      status: 'active',
+      authType: 'none',
+      installCommand: seed.installCommand,
+      rawMarkdown: null,
+      starsCount: seed.starsCount,
+      trendingScore: seed.starsCount,
+    };
+  }
+
+  private async isDirectorySeedApplied(): Promise<boolean> {
+    const count = await this.itemRepository
+      .createQueryBuilder('i')
+      .where(`i."manifestJson" ->> 'seedVersion' = :version`, {
+        version: String(CATALOG_DIRECTORY_SEED_VERSION),
+      })
+      .getCount();
+    return count >= Math.max(1, Math.floor(CATALOG_DIRECTORY_SEED_ITEMS.length * 0.9));
+  }
+
+  private async seedDirectoryCatalog(): Promise<number> {
+    if (await this.isDirectorySeedApplied()) return 0;
+    const items = CATALOG_DIRECTORY_SEED_ITEMS.map((seed) =>
+      this.directorySeedToItem(seed),
+    );
+    const saved = await this.upsertItems(items);
+    this.logger.log(
+      `Directory catalog seed loaded ${saved} skills/plugins from skillforagents.com and skillsllm.com`,
+    );
+    return saved;
+  }
+
   private async syncOfficialRepos(): Promise<{
     synced: number;
     byProvider: Record<string, number>;
@@ -965,21 +1036,37 @@ export class CatalogService {
   private async runInitialSkillsSync(): Promise<void> {
     try {
       await this.ensureTablesExist();
-      const [skillCount, pluginCount] = await Promise.all([
-        this.itemRepository.count({ where: { type: 'skill' } }),
-        this.itemRepository.count({ where: { type: 'plugin' } }),
-      ]);
-      if (skillCount > 0 && pluginCount > 0) {
-        this.initialSyncDone = true;
-        return;
+      if (Date.now() - this.lastInitialSyncAttempt < 60_000 && !this.initialSyncDone) {
+        // Allow the first run, then wait before retrying a failed initial sync.
+        if (this.lastInitialSyncAttempt !== 0) return;
       }
-      if (Date.now() - this.lastInitialSyncAttempt < 60_000) return;
       this.lastInitialSyncAttempt = Date.now();
-      const result = await this.syncOfficialRepos();
-      this.logger.log(
-        `Initial catalog sync loaded ${result.synced} skills/plugins from official repositories`,
+
+      let seeded = 0;
+      try {
+        seeded = await this.seedDirectoryCatalog();
+      } catch (error) {
+        this.logger.warn(`Directory catalog seed failed: ${error}`);
+      }
+
+      const officialRepoIds = OFFICIAL_REPOS.map(
+        (repo) => `${repo.owner}/${repo.repo}`,
       );
-      if (result.synced > 0) {
+      const officialCount = await this.itemRepository
+        .createQueryBuilder('i')
+        .where('i.sourceRepo IN (:...repos)', { repos: officialRepoIds })
+        .getCount();
+
+      let synced = 0;
+      if (officialCount === 0) {
+        const result = await this.syncOfficialRepos();
+        synced = result.synced;
+        this.logger.log(
+          `Initial catalog sync loaded ${result.synced} skills/plugins from official repositories`,
+        );
+      }
+
+      if (seeded > 0 || synced > 0 || (await this.isDirectorySeedApplied())) {
         this.initialSyncDone = true;
       }
     } catch (error) {
@@ -1009,6 +1096,24 @@ export class CatalogService {
     return categories.map((c) => ({ ...c, count: countMap[c.name] || countMap[c.slug] || 0 }));
   }
 
+  async listProviders() {
+    await this.ensureSeeds();
+    await this.ensureInitialSkillsSynced();
+    const rows = await this.itemRepository
+      .createQueryBuilder('i')
+      .select('i.publisherName', 'provider')
+      .addSelect('COUNT(*)', 'count')
+      .where('i.type != :connector', { connector: 'connector' })
+      .groupBy('i.publisherName')
+      .orderBy('COUNT(*)', 'DESC')
+      .limit(18)
+      .getRawMany();
+    return rows.map((row) => ({
+      provider: row.provider as string,
+      count: Number(row.count),
+    }));
+  }
+
   async listItems(params: {
     q?: string;
     type?: string;
@@ -1016,6 +1121,7 @@ export class CatalogService {
     provider?: string;
     verifiedOnly?: boolean;
     trending?: boolean;
+    sort?: string;
     page?: number;
     limit?: number;
   }) {
@@ -1037,11 +1143,15 @@ export class CatalogService {
     if (params.verifiedOnly) {
       qb.andWhere('i.verified = true');
     }
-    if (params.trending) {
+    if (params.trending || params.sort === 'popular') {
       qb.orderBy('i.trendingScore', 'DESC');
       qb.addOrderBy('i.starsCount', 'DESC');
+      qb.addOrderBy('i.createdAt', 'DESC');
+    } else if (params.sort === 'name') {
+      qb.orderBy('i.name', 'ASC');
     } else {
       qb.orderBy('i.createdAt', 'DESC');
+      qb.addOrderBy('i.starsCount', 'DESC');
     }
     const page = Math.max(params.page || 1, 1);
     const limit = Math.min(Math.max(params.limit || 24, 1), 100);
@@ -1053,7 +1163,31 @@ export class CatalogService {
   async getItem(slug: string) {
     await this.ensureSeeds();
     await this.ensureInitialSkillsSynced();
-    return this.itemRepository.findOne({ where: { slug } });
+    const item = await this.itemRepository.findOne({ where: { slug } });
+    if (
+      item &&
+      item.type === 'skill' &&
+      !item.rawMarkdown &&
+      item.manifestJson?.directory &&
+      item.sourceRepo &&
+      item.sourcePath &&
+      item.sourcePath.toLowerCase().endsWith('skill.md')
+    ) {
+      const [owner, repo] = item.sourceRepo.split('/');
+      if (owner && repo) {
+        const markdown = await this.fetchRawGithub(
+          owner,
+          repo,
+          item.sourceRef || 'main',
+          item.sourcePath,
+        );
+        if (markdown) {
+          item.rawMarkdown = markdown;
+          await this.itemRepository.save(item);
+        }
+      }
+    }
+    return item;
   }
 
   async importGithub(url: string, category?: string) {

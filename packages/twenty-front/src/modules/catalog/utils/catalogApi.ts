@@ -131,7 +131,14 @@ export const listCatalogItems = (params: Record<string, string | boolean | numbe
   );
 };
 
+export type CatalogProvider = {
+  provider: string;
+  count: number;
+};
+
 export const listCatalogCategories = () => request<CatalogCategory[]>('/categories');
+
+export const listCatalogProviders = () => request<CatalogProvider[]>('/providers');
 
 export const getCatalogItem = (slug: string) =>
   request<CatalogItem>(`/items/${encodeURIComponent(slug)}`);
