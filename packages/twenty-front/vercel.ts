@@ -17,7 +17,11 @@ const apiBaseUrl =
 
 const apiRewrites: { source: string; destination: string }[] = [
   { source: '/admin-panel/:path*', destination: `${apiBaseUrl}/admin-panel/:path*` },
+  { source: '/admin/:path*', destination: `${apiBaseUrl}/admin/:path*` },
   { source: '/app/:path*', destination: `${apiBaseUrl}/app/:path*` },
+  { source: '/catalog/:path*', destination: `${apiBaseUrl}/catalog/:path*` },
+  { source: '/catalog', destination: `${apiBaseUrl}/catalog` },
+  { source: '/user/:path*', destination: `${apiBaseUrl}/user/:path*` },
   {
     source: '/application-registration-claim/:path*',
     destination: `${apiBaseUrl}/application-registration-claim/:path*`,

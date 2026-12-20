@@ -21,14 +21,19 @@ export type CatalogItem = {
   publisherDomain: string | null;
   iconUrl: string | null;
   sourceRepo: string | null;
+  sourcePath?: string | null;
+  commitSha?: string | null;
   verified: boolean;
   verificationMethod: string;
+  verifiedAt?: string | null;
   status: string;
   trendingScore: number;
   installCount: number;
   authType: string;
   installCommand: string | null;
   starsCount: number;
+  rawMarkdown?: string | null;
+  manifestJson?: any;
 };
 
 export type CatalogCategory = {
@@ -50,6 +55,23 @@ export type UserInstalledItem = {
   lastError: string | null;
   installedCommitSha: string | null;
   item: CatalogItem | null;
+};
+
+export type UserSkillPreference = {
+  connectorSuggestions: boolean;
+};
+
+export type DoctorResult = {
+  installed: boolean;
+  active: boolean;
+  authType: string;
+  connectionStatus: string;
+  mcpResponds: boolean;
+  credentialValid: boolean;
+  itemName?: string;
+  appId?: string | null;
+  providerConfigured?: boolean | null;
+  checks: { name: string; ok: boolean; detail?: string }[];
 };
 
 export class CatalogApiError extends Error {
@@ -115,7 +137,6 @@ export const syncCatalog = () =>
     method: 'POST',
   });
 
-// user items use different base
 export const buildUserItemsUrl = (path = ''): string =>
   `${baseUrl()}/user/items${path}`;
 
@@ -139,27 +160,41 @@ const requestUser = async <T>(path: string, init?: RequestInit): Promise<T> => {
 export const listUserItems = () => requestUser<UserInstalledItem[]>('');
 
 export const installUserItem = (catalogItemId: string) =>
-  requestUser('/' , {
+  requestUser('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ catalogItemId }),
   });
 
-export const patchUserItem = (id: string, dto: { enabled?: boolean }) =>
+export const patchUserItem = (id: string, dto: { enabled?: boolean; installed?: boolean }) =>
   requestUser(`/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(dto),
   });
 
-export const connectUserItem = (id: string, method: 'oauth' | 'api_key', apiKey?: string) =>
-  requestUser(`/${id}/connect`, {
+export const connectUserItem = (
+  id: string,
+  method: 'oauth' | 'api_key',
+  apiKey?: string,
+) =>
+  requestUser<{ connectionStatus: string; authorizationUrl?: string }>(`/${id}/connect`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ method, apiKey }),
   });
 
-export const doctorUserItem = (id: string) => requestUser<any>(`/${id}/doctor`);
+export const doctorUserItem = (id: string) => requestUser<DoctorResult>(`/${id}/doctor`);
 
 export const deleteUserItem = (id: string) =>
   requestUser(`/${id}`, { method: 'DELETE' });
+
+export const getUserPreferences = () =>
+  requestUser<UserSkillPreference>('/preferences');
+
+export const patchUserPreferences = (connectorSuggestions: boolean) =>
+  requestUser<UserSkillPreference>('/preferences', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ connectorSuggestions }),
+  });

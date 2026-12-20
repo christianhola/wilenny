@@ -1,8 +1,16 @@
+const isSameOrigin = (url: string): boolean => {
+  try {
+    return new URL(url).origin === window.location.origin;
+  } catch {
+    return true;
+  }
+};
+
 const readEnvUrl = (): string | undefined => {
   try {
     const fromWindow = (window as any)?._env_?.REACT_APP_SERVER_BASE_URL;
     if (typeof fromWindow === 'string' && fromWindow.length > 0) {
-      return fromWindow;
+      return isSameOrigin(fromWindow) ? fromWindow : undefined;
     }
   } catch {
     // ignore
@@ -15,13 +23,7 @@ const readEnvUrl = (): string | undefined => {
       // are actually served from. Otherwise (e.g. a preview deployment whose
       // build baked in the production domain) fall back to the current origin,
       // whose Vercel rewrites route to the matching backend.
-      try {
-        if (new URL(fromVite).origin === window.location.origin) {
-          return fromVite;
-        }
-      } catch {
-        return fromVite;
-      }
+      return isSameOrigin(fromVite) ? fromVite : undefined;
     }
   } catch {
     // ignore

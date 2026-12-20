@@ -1,11 +1,12 @@
-import {
-  Body,
-  Controller,
+import { type Request } from 'express';
+
+import { Body, Controller,
   Delete,
   Get,
   Param,
   Patch,
   Post,
+  Req,
   UseFilters,
   UseGuards,
   UsePipes,
@@ -56,6 +57,30 @@ export class UserItemsController {
     return this.catalogService.installItem(workspace.id, user.id, catalogItemId);
   }
 
+  @Get('preferences')
+  async getPreferences(
+    @AuthWorkspace() workspace: WorkspaceEntity,
+    @AuthUser() user: UserEntity,
+  ) {
+    return this.catalogService.getPreferences(workspace.id, user.id);
+  }
+
+  @Patch('preferences')
+  async patchPreferences(
+    @AuthWorkspace() workspace: WorkspaceEntity,
+    @AuthUser() user: UserEntity,
+    @Body() body: { connectorSuggestions: boolean },
+  ) {
+    if (typeof body?.connectorSuggestions !== 'boolean') {
+      return this.catalogService.getPreferences(workspace.id, user.id);
+    }
+    return this.catalogService.setPreferences(
+      workspace.id,
+      user.id,
+      body.connectorSuggestions,
+    );
+  }
+
   @Patch(':id')
   @UsePipes(new ValidationPipe())
   async patch(
@@ -82,15 +107,16 @@ export class UserItemsController {
     @AuthUser() user: UserEntity,
     @Param('id') id: string,
     @Body() body: { method: 'oauth' | 'api_key'; apiKey?: string },
+    @Req() req: Request,
   ) {
-    const updated = await this.catalogService.connectItem(
+    return this.catalogService.connectItem(
       workspace.id,
       user.id,
       id,
       body.method,
       body.apiKey,
+      req.headers.origin,
     );
-    return { connectionStatus: updated.connectionStatus };
   }
 
   @Get(':id/doctor')

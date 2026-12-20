@@ -1,19 +1,23 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { isDefined } from 'twenty-shared/utils';
 
-import { AuthUser } from 'src/engine/decorators/auth/auth-user.decorator';
-import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
-import { UserEntity } from 'src/engine/core-modules/user/user.entity';
-
+import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
 import { ConnectedAccountTokenEncryptionService } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service';
-import { TrustedSourceEntity } from 'src/modules/catalog/entities/trusted-source.entity';
+
 import { CatalogCategoryEntity } from 'src/modules/catalog/entities/catalog-category.entity';
 import { CatalogItemEntity } from 'src/modules/catalog/entities/catalog-item.entity';
+import { CatalogItemToolEntity } from 'src/modules/catalog/entities/catalog-item-tool.entity';
+import { TrustedSourceEntity } from 'src/modules/catalog/entities/trusted-source.entity';
 import { UserInstalledItemEntity } from 'src/modules/catalog/entities/user-installed-item.entity';
 import { UserSkillPreferenceEntity } from 'src/modules/catalog/entities/user-skill-preference.entity';
-import { CatalogItemToolEntity } from 'src/modules/catalog/entities/catalog-item-tool.entity';
+import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
+import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/mcp-connector-account.service';
+import { McpConnectorOAuthService } from 'src/modules/mcp-connectors/services/mcp-connector-oauth.service';
+import {
+  buildMcpConnectorRedirectUri,
+  resolveMcpConnectorReturnTo,
+} from 'src/modules/mcp-connectors/utils/mcp-connector-redirect.util';
 
 const OFFICIAL_REPOS = [
   { owner: 'anthropics', repo: 'skills', provider: 'Anthropic', verified: true },
@@ -27,22 +31,62 @@ const OFFICIAL_REPOS = [
 
 const CATEGORIES = [
   'Ingeniería',
+  'Archivos y documentos',
   'Código',
-  'Navegador y Automatización',
-  'Diseño y Multimedia',
   'API',
+  'Tickets y tareas',
+  'Marketing',
   'Bases de datos',
   'Servidores y nube',
+  'Diseño y multimedia',
   'Sitios web',
-  'Archivos y documentos',
-  'Marketing',
-  'Tickets y tareas',
+  'Contactos y clientes potenciales',
+  'Automatización y flujos de trabajo',
   'Finanzas',
+  'Registros y errores',
   'Modelos y agentes de IA',
-  'Seguridad',
-  'Referencia',
-  'Correo y mensajes',
+  'Documentos de referencia',
+  'Correo electrónico y mensajes',
   'Ventas',
+  'Servicios financieros',
+];
+
+type ConnectorSeed = {
+  appId: string;
+  name: string;
+  description: string;
+  category: string;
+  publisherName: string;
+  publisherDomain: string;
+  logoFile: string | null;
+};
+
+// Only connectors with a real per-user connector on the server are shown.
+// Keep this list in sync with MCP_CONNECTOR_PROVIDERS.
+const CONNECTOR_SEEDS: ConnectorSeed[] = [
+  { appId: 'notion', name: 'Notion', description: 'Lee y escribe páginas, busca en tu espacio y crea registros. Cada acción pasa por los permisos de tu cuenta.', category: 'Archivos y documentos', publisherName: 'Notion', publisherDomain: 'notion.so', logoFile: 'notion-icon.svg' },
+  { appId: 'gdrive', name: 'Google Drive', description: 'Busca y lee archivos de tu Drive. Cada acción pasa por los permisos de tu cuenta.', category: 'Archivos y documentos', publisherName: 'Google', publisherDomain: 'drive.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-docs', name: 'Google Docs', description: 'Lee documentos de Google Docs desde el agente.', category: 'Archivos y documentos', publisherName: 'Google', publisherDomain: 'docs.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-sheets', name: 'Google Sheets', description: 'Lee hojas de cálculo de Google Sheets.', category: 'Archivos y documentos', publisherName: 'Google', publisherDomain: 'sheets.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'gmail', name: 'Gmail', description: 'Lee, busca y redacta correos con Gmail.', category: 'Correo electrónico y mensajes', publisherName: 'Google', publisherDomain: 'mail.google.com', logoFile: 'google-gmail.svg' },
+  { appId: 'google-calendar', name: 'Google Calendar', description: 'Consulta y crea eventos en tu calendario de Google.', category: 'Tickets y tareas', publisherName: 'Google', publisherDomain: 'calendar.google.com', logoFile: 'google-calendar.svg' },
+  { appId: 'google-contacts', name: 'Google Contacts', description: 'Busca y lee tus contactos de Google.', category: 'Contactos y clientes potenciales', publisherName: 'Google', publisherDomain: 'contacts.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-analytics', name: 'Google Analytics', description: 'Consulta métricas y reportes de Google Analytics.', category: 'Marketing', publisherName: 'Google', publisherDomain: 'analytics.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-meet', name: 'Google Meet', description: 'Crea y consulta espacios de reunión de Google Meet.', category: 'Tickets y tareas', publisherName: 'Google', publisherDomain: 'meet.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-chat', name: 'Google Chat', description: 'Lee espacios y mensajes de Google Chat.', category: 'Correo electrónico y mensajes', publisherName: 'Google', publisherDomain: 'chat.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-forms', name: 'Google Forms', description: 'Lee formularios y respuestas de Google Forms.', category: 'Tickets y tareas', publisherName: 'Google', publisherDomain: 'docs.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-business-profile', name: 'Google Business Profile', description: 'Consulta la ficha de tu negocio en Google.', category: 'Marketing', publisherName: 'Google', publisherDomain: 'business.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-apps-script', name: 'Google Apps Script', description: 'Consulta proyectos de Apps Script.', category: 'Automatización y flujos de trabajo', publisherName: 'Google', publisherDomain: 'script.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-admin', name: 'Google Admin', description: 'Lee usuarios y grupos del directorio de Google Workspace.', category: 'Servidores y nube', publisherName: 'Google', publisherDomain: 'admin.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'google-slides', name: 'Google Slides', description: 'Lee presentaciones de Google Slides.', category: 'Diseño y multimedia', publisherName: 'Google', publisherDomain: 'slides.google.com', logoFile: 'google-drive.svg' },
+  { appId: 'canva', name: 'Canva', description: 'Lee tus diseños de Canva desde el agente.', category: 'Diseño y multimedia', publisherName: 'Canva', publisherDomain: 'canva.com', logoFile: null },
+  { appId: 'vercel', name: 'Vercel', description: 'Consulta proyectos, deploys y logs de Vercel.', category: 'Servidores y nube', publisherName: 'Vercel', publisherDomain: 'vercel.com', logoFile: 'vercel-icon.svg' },
+  { appId: 'cursor', name: 'Cursor', description: 'Consulta y controla tus agentes de Cursor.', category: 'Código', publisherName: 'Cursor', publisherDomain: 'cursor.com', logoFile: 'cursor-icon.svg' },
+  { appId: 'supabase', name: 'Supabase', description: 'Consulta esquemas, SQL y migraciones de Supabase.', category: 'Bases de datos', publisherName: 'Supabase', publisherDomain: 'supabase.com', logoFile: 'supabase-icon.svg' },
+  { appId: 'linear', name: 'Linear', description: 'Crea, clasifica y mueve incidencias de Linear.', category: 'Tickets y tareas', publisherName: 'Linear', publisherDomain: 'linear.app', logoFile: 'linear-icon.svg' },
+  { appId: 'figma', name: 'Figma', description: 'Lee archivos y comentarios de Figma.', category: 'Diseño y multimedia', publisherName: 'Figma', publisherDomain: 'figma.com', logoFile: 'figma.svg' },
+  { appId: 'slack', name: 'Slack', description: 'Manda mensajes y busca hilos en Slack.', category: 'Correo electrónico y mensajes', publisherName: 'Slack', publisherDomain: 'slack.com', logoFile: 'slack-icon.svg' },
+  { appId: 'twitter', name: 'X (Twitter)', description: 'Lee tu timeline y publica en X.', category: 'Marketing', publisherName: 'X Corp.', publisherDomain: 'x.com', logoFile: 'x-icon.svg' },
 ];
 
 const slugify = (value: string): string =>
@@ -51,6 +95,9 @@ const slugify = (value: string): string =>
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+const isAllowedIconExtension = (value: string): boolean =>
+  /\.(png|svg|webp)(\?.*)?$/i.test(value);
 
 @Injectable()
 export class CatalogService {
@@ -70,6 +117,9 @@ export class CatalogService {
     @InjectRepository(CatalogItemToolEntity)
     private readonly toolRepository: Repository<CatalogItemToolEntity>,
     private readonly tokenEncryptionService: ConnectedAccountTokenEncryptionService,
+    private readonly connectorAccountService: McpConnectorAccountService,
+    private readonly connectorOAuthService: McpConnectorOAuthService,
+    private readonly twentyConfigService: TwentyConfigService,
   ) {}
 
   private githubToken(): string | undefined {
@@ -99,6 +149,10 @@ export class CatalogService {
         await this.categoryRepository.save(
           this.categoryRepository.create({ slug, name, sortOrder: index }),
         );
+      } else if (existing.name !== name || existing.sortOrder !== index) {
+        existing.name = name;
+        existing.sortOrder = index;
+        await this.categoryRepository.save(existing);
       }
     }
   }
@@ -121,9 +175,56 @@ export class CatalogService {
     }
   }
 
+  private async seedConnectors(): Promise<void> {
+    for (const seed of CONNECTOR_SEEDS) {
+      if (!getMcpConnectorProvider(seed.appId)) continue;
+      const slug = `connector-${seed.appId}`;
+      const existing = await this.itemRepository.findOne({ where: { slug } });
+      const values: Partial<CatalogItemEntity> = {
+        slug,
+        name: seed.name,
+        description: seed.description,
+        type: 'connector',
+        category: seed.category,
+        publisherName: seed.publisherName,
+        publisherDomain: seed.publisherDomain,
+        iconUrl: seed.logoFile ? `/images/providers/${seed.logoFile}` : null,
+        manifestJson: { appId: seed.appId, supported: true },
+        verified: true,
+        verificationMethod: 'manual_review',
+        verifiedAt: existing?.verifiedAt ?? new Date(),
+        status: 'active',
+        authType: 'oauth',
+        sourceRepo: null,
+        sourcePath: null,
+        starsCount: 0,
+        trendingScore: existing?.trendingScore ?? 0,
+      };
+      if (existing) {
+        const changed =
+          existing.name !== seed.name ||
+          existing.description !== seed.description ||
+          existing.category !== seed.category ||
+          existing.publisherName !== seed.publisherName ||
+          existing.publisherDomain !== seed.publisherDomain ||
+          existing.iconUrl !== (seed.logoFile ? `/images/providers/${seed.logoFile}` : null) ||
+          existing.type !== 'connector' ||
+          existing.authType !== 'oauth' ||
+          !existing.verified;
+        if (changed) {
+          Object.assign(existing, values);
+          await this.itemRepository.save(existing);
+        }
+      } else {
+        await this.itemRepository.save(this.itemRepository.create(values as any));
+      }
+    }
+  }
+
   async ensureSeeds(): Promise<void> {
     await this.seedCategories();
     await this.seedTrustedSources();
+    await this.seedConnectors();
   }
 
   private parseFrontmatter(markdown: string): { name?: string; description?: string } {
@@ -141,15 +242,52 @@ export class CatalogService {
     return result;
   }
 
+  private resolveIconUrl(
+    owner: string,
+    repo: string,
+    branch: string,
+    manifestIcon: unknown,
+    dirPath: string,
+  ): string {
+    if (typeof manifestIcon === 'string' && manifestIcon.trim().length > 0) {
+      const raw = manifestIcon.trim();
+      if (/^https:\/\//i.test(raw) && isAllowedIconExtension(raw)) {
+        return raw;
+      }
+      if (!/^https?:\/\//i.test(raw) && isAllowedIconExtension(raw)) {
+        const base = dirPath ? `${dirPath.replace(/\/+$/, '')}/` : '';
+        return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${base}${raw.replace(/^\.?\//, '')}`;
+      }
+    }
+    return `https://github.com/${owner}.png?size=128`;
+  }
+
   private async scanRepo(
     owner: string,
     repo: string,
     provider: string,
     verified: boolean,
-    stars: number,
-    branch: string,
   ): Promise<Partial<CatalogItemEntity>[]> {
     const results: Partial<CatalogItemEntity>[] = [];
+    let branch = 'main';
+    let stars = 0;
+    let commitSha: string | null = null;
+
+    try {
+      const repoInfo = await this.githubFetch(`/repos/${owner}/${repo}`);
+      branch = repoInfo.default_branch || 'main';
+      stars = repoInfo.stargazers_count || 0;
+      try {
+        const commit = await this.githubFetch(`/repos/${owner}/${repo}/commits/${branch}`);
+        commitSha = commit?.sha ?? null;
+      } catch {
+        commitSha = null;
+      }
+    } catch (error) {
+      this.logger.warn(`sync repo ${owner}/${repo} failed: ${error}`);
+      return results;
+    }
+
     const tryDir = async (dirPath: string) => {
       let contents: any;
       try {
@@ -182,7 +320,7 @@ export class CatalogService {
             sourceRepo: `${owner}/${repo}`,
             sourcePath: dirPath || '/',
             sourceRef: branch,
-            commitSha: null,
+            commitSha,
             manifestJson: null,
             verified,
             verificationMethod: verified ? 'github_org' : 'none',
@@ -196,7 +334,7 @@ export class CatalogService {
             starsCount: stars,
           });
         } catch {
-          // ignore
+          // ignore unreadable skill
         }
       }
       if (pluginJson) {
@@ -215,28 +353,26 @@ export class CatalogService {
             type: 'plugin',
             publisherName: provider,
             publisherDomain: null,
-            iconUrl:
-              manifest.icon ||
-              `https://github.com/${owner}.png?size=128`,
+            iconUrl: this.resolveIconUrl(owner, repo, branch, manifest.icon, dirPath),
             sourceRepo: `${owner}/${repo}`,
             sourcePath: dirPath || '/',
             sourceRef: branch,
-            commitSha: null,
+            commitSha,
             manifestJson: manifest,
             verified,
             verificationMethod: verified ? 'github_org' : 'none',
             verifiedAt: verified ? new Date() : null,
-            status: 'active',
+            status: manifest.deprecated ? 'deprecated' : manifest.retiring ? 'retiring' : 'active',
             trendingScore: stars,
             installCount: 0,
-            authType: manifest.auth_type || 'none',
+            authType: manifest.auth_type === 'api_key' || manifest.auth_type === 'oauth' ? manifest.auth_type : 'none',
             installCommand: manifest.install_command || null,
             rawMarkdown: null,
             starsCount: stars,
             category: manifest.category || null,
           });
         } catch {
-          // ignore
+          // ignore unreadable plugin manifest
         }
       }
       if (marketplace) {
@@ -254,14 +390,14 @@ export class CatalogService {
               slug: slugify(`${owner}-${repo}-${name}`),
               name,
               description: p.description || null,
-              type: p.type || 'plugin',
+              type: p.type === 'skill' || p.type === 'connector' ? p.type : 'plugin',
               publisherName: provider,
               publisherDomain: null,
-              iconUrl: p.icon || `https://github.com/${owner}.png?size=128`,
+              iconUrl: this.resolveIconUrl(owner, repo, branch, p.icon, p.source || ''),
               sourceRepo: `${owner}/${repo}`,
               sourcePath: p.source || '/',
               sourceRef: branch,
-              commitSha: null,
+              commitSha,
               manifestJson: p,
               verified,
               verificationMethod: verified ? 'github_org' : 'none',
@@ -269,7 +405,7 @@ export class CatalogService {
               status: 'active',
               trendingScore: stars,
               installCount: 0,
-              authType: p.auth_type || 'none',
+              authType: p.auth_type === 'api_key' || p.auth_type === 'oauth' ? p.auth_type : 'none',
               installCommand: p.install_command || null,
               rawMarkdown: null,
               starsCount: stars,
@@ -277,43 +413,62 @@ export class CatalogService {
             });
           }
         } catch {
-          // ignore
+          // ignore unreadable marketplace
         }
       }
     };
 
-    try {
-      const repoInfo = await this.githubFetch(`/repos/${owner}/${repo}`);
-      const branch = repoInfo.default_branch || 'main';
-      const stars = repoInfo.stargazers_count || 0;
-      // root
-      await tryDir('');
-      // scan common subdirs
-      for (const subdir of ['skills', 'plugins']) {
-        let listing: any;
-        try {
-          listing = await this.githubFetch(
-            `/repos/${owner}/${repo}/contents/${subdir}?ref=${branch}`,
-          );
-        } catch {
-          continue;
-        }
-        if (!Array.isArray(listing)) continue;
-        for (const entry of listing) {
-          if (entry.type === 'dir') {
-            await tryDir(entry.path);
-          }
+    await tryDir('');
+    for (const subdir of ['.claude-plugin', 'skills', 'plugins']) {
+      let listing: any;
+      try {
+        listing = await this.githubFetch(
+          `/repos/${owner}/${repo}/contents/${subdir}?ref=${branch}`,
+        );
+      } catch {
+        continue;
+      }
+      if (!Array.isArray(listing)) continue;
+      for (const entry of listing) {
+        if (entry.type === 'dir') {
+          await tryDir(entry.path);
         }
       }
-      // attach stars if missing
-      results.forEach((r) => {
-        if (!r.starsCount) r.starsCount = stars;
-        if (!r.trendingScore) r.trendingScore = stars;
-      });
-    } catch (error) {
-      this.logger.warn(`sync repo ${owner}/${repo} failed: ${error}`);
     }
     return results;
+  }
+
+  private async upsertItem(item: Partial<CatalogItemEntity>): Promise<void> {
+    if (!item.slug) return;
+    const existing = await this.itemRepository.findOne({ where: { slug: item.slug } });
+    if (existing) {
+      existing.name = item.name || existing.name;
+      existing.description = item.description ?? existing.description;
+      existing.type = item.type || existing.type;
+      existing.category = item.category ?? existing.category;
+      existing.publisherName = item.publisherName || existing.publisherName;
+      existing.publisherDomain = item.publisherDomain ?? existing.publisherDomain;
+      existing.iconUrl = item.iconUrl || existing.iconUrl;
+      existing.sourceRepo = item.sourceRepo || existing.sourceRepo;
+      existing.sourcePath = item.sourcePath || existing.sourcePath;
+      existing.sourceRef = item.sourceRef || existing.sourceRef;
+      existing.commitSha = item.commitSha ?? existing.commitSha;
+      existing.manifestJson = item.manifestJson ?? existing.manifestJson;
+      existing.rawMarkdown = item.rawMarkdown ?? existing.rawMarkdown;
+      existing.starsCount = item.starsCount ?? existing.starsCount;
+      existing.trendingScore = item.trendingScore ?? existing.trendingScore;
+      existing.installCommand = item.installCommand || existing.installCommand;
+      existing.status = item.status || existing.status;
+      if (!existing.verified && item.verified) {
+        existing.verified = true;
+        existing.verificationMethod = item.verificationMethod || 'github_org';
+        existing.verifiedAt = item.verifiedAt || new Date();
+      }
+      if (item.authType && existing.authType === 'none') existing.authType = item.authType;
+      await this.itemRepository.save(existing);
+    } else {
+      await this.itemRepository.save(this.itemRepository.create(item as any));
+    }
   }
 
   async syncGithub(): Promise<{ synced: number; byProvider: Record<string, number> }> {
@@ -326,39 +481,10 @@ export class CatalogService {
         repo.repo,
         repo.provider,
         repo.verified,
-        0,
-        'main',
       );
-      // fetch stars already inside scan? scan fetches repo info; but we passed 0; scan overrides starsCount. ok.
       byProvider[repo.provider] = (byProvider[repo.provider] || 0) + items.length;
       for (const item of items) {
-        if (!item.slug) continue;
-        const existing = await this.itemRepository.findOne({ where: { slug: item.slug } });
-        if (existing) {
-          // do not overwrite verified if already verified; update metadata
-          existing.name = item.name || existing.name;
-          existing.description = item.description ?? existing.description;
-          existing.type = item.type || existing.type;
-          existing.category = item.category ?? existing.category;
-          existing.publisherName = item.publisherName || existing.publisherName;
-          existing.iconUrl = item.iconUrl || existing.iconUrl;
-          existing.sourceRepo = item.sourceRepo || existing.sourceRepo;
-          existing.sourcePath = item.sourcePath || existing.sourcePath;
-          existing.sourceRef = item.sourceRef || existing.sourceRef;
-          existing.manifestJson = item.manifestJson ?? existing.manifestJson;
-          existing.rawMarkdown = item.rawMarkdown ?? existing.rawMarkdown;
-          existing.starsCount = item.starsCount ?? existing.starsCount;
-          existing.trendingScore = item.trendingScore ?? existing.trendingScore;
-          existing.installCommand = item.installCommand || existing.installCommand;
-          if (!existing.verified && item.verified) {
-            existing.verified = true;
-            existing.verificationMethod = item.verificationMethod || existing.verificationMethod;
-            existing.verifiedAt = item.verifiedAt || new Date();
-          }
-          await this.itemRepository.save(existing);
-        } else {
-          await this.itemRepository.save(this.itemRepository.create(item as any));
-        }
+        await this.upsertItem(item);
         synced += 1;
       }
     }
@@ -410,32 +536,35 @@ export class CatalogService {
     }
     if (params.trending) {
       qb.orderBy('i.trendingScore', 'DESC');
+      qb.addOrderBy('i.starsCount', 'DESC');
     } else {
       qb.orderBy('i.createdAt', 'DESC');
     }
-    const page = params.page || 1;
-    const limit = Math.min(params.limit || 24, 100);
+    const page = Math.max(params.page || 1, 1);
+    const limit = Math.min(Math.max(params.limit || 24, 1), 100);
     qb.skip((page - 1) * limit).take(limit);
     const [items, total] = await qb.getManyAndCount();
     return { items, total, page, limit };
   }
 
   async getItem(slug: string) {
+    await this.ensureSeeds();
     return this.itemRepository.findOne({ where: { slug } });
   }
 
   async importGithub(url: string, category?: string) {
-    // parse owner/repo from url
-    const match = url.match(/github\.com\/([^\/]+)\/([^\/]+)/);
-    if (!match) throw new Error('Invalid GitHub URL');
+    const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
+    if (!match) throw new BadRequestException('Invalid GitHub URL');
     const owner = match[1];
     const repo = match[2].replace(/\.git$/, '');
-    const repoInfo = await this.githubFetch(`/repos/${owner}/${repo}`);
-    const branch = repoInfo.default_branch || 'main';
+    let repoInfo: any;
+    try {
+      repoInfo = await this.githubFetch(`/repos/${owner}/${repo}`);
+    } catch {
+      throw new BadRequestException('Repository not found on GitHub');
+    }
     const stars = repoInfo.stargazers_count || 0;
-    // scan root + skills/plugins
-    const items = await this.scanRepo(owner, repo, owner, false, stars, branch);
-    // if none, create a single item
+    const items = await this.scanRepo(owner, repo, owner, false);
     if (items.length === 0) {
       items.push({
         slug: slugify(`${owner}-${repo}`),
@@ -445,7 +574,7 @@ export class CatalogService {
         publisherName: owner,
         iconUrl: `https://github.com/${owner}.png?size=128`,
         sourceRepo: `${owner}/${repo}`,
-        sourceRef: branch,
+        sourceRef: repoInfo.default_branch || 'main',
         verified: false,
         verificationMethod: 'none',
         status: 'active',
@@ -454,14 +583,15 @@ export class CatalogService {
         authType: 'none',
       });
     }
-    const savedItems = [];
+    const savedItems: CatalogItemEntity[] = [];
     for (const item of items) {
       if (category) item.category = category;
+      item.verified = false;
+      item.verificationMethod = 'none';
+      item.verifiedAt = null;
       const existing = await this.itemRepository.findOne({ where: { slug: item.slug! } });
       if (existing) {
         Object.assign(existing, item);
-        existing.verified = false;
-        existing.verificationMethod = 'none';
         savedItems.push(await this.itemRepository.save(existing));
       } else {
         savedItems.push(await this.itemRepository.save(this.itemRepository.create(item as any)));
@@ -470,9 +600,22 @@ export class CatalogService {
     return savedItems;
   }
 
+  resolveConnectorAppId(item: CatalogItemEntity | null | undefined): string | undefined {
+    if (!item) return undefined;
+    const manifestAppId = item.manifestJson?.appId;
+    if (typeof manifestAppId === 'string' && manifestAppId.length > 0) {
+      return getMcpConnectorProvider(manifestAppId) ? manifestAppId : undefined;
+    }
+    if (item.type === 'connector' && item.slug.startsWith('connector-')) {
+      const appId = item.slug.slice('connector-'.length);
+      return getMcpConnectorProvider(appId) ? appId : undefined;
+    }
+    return undefined;
+  }
+
   async installItem(workspaceId: string, userId: string, catalogItemId: string) {
     const item = await this.itemRepository.findOne({ where: { id: catalogItemId } });
-    if (!item) throw new Error('Catalog item not found');
+    if (!item) throw new BadRequestException('Catalog item not found');
     let installed = await this.installedRepository.findOne({
       where: { workspaceId, userId, catalogItemId },
     });
@@ -520,7 +663,7 @@ export class CatalogService {
         where: { workspaceId, userId, catalogItemId: idOrCatalogItemId },
       });
     }
-    if (!installed) throw new Error('Installed item not found');
+    if (!installed) throw new BadRequestException('Installed item not found');
     if (typeof dto.enabled === 'boolean') installed.enabled = dto.enabled;
     if (typeof dto.installed === 'boolean') installed.installed = dto.installed;
     return this.installedRepository.save(installed);
@@ -536,10 +679,29 @@ export class CatalogService {
       ? await this.itemRepository.findByIds(itemIds)
       : [];
     const itemMap = new Map(items.map((i) => [i.id, i]));
-    return installed.map((i) => ({
-      ...i,
-      item: itemMap.get(i.catalogItemId) || null,
-    }));
+
+    let connectedAppIds = new Set<string>();
+    try {
+      const accounts = await this.connectorAccountService.listForUser({ workspaceId, userId });
+      connectedAppIds = new Set(accounts.map((a) => a.appId));
+    } catch {
+      // connector table may not exist yet; keep stored status
+    }
+
+    const result = [];
+    for (const installedItem of installed) {
+      const item = itemMap.get(installedItem.catalogItemId) || null;
+      const appId = this.resolveConnectorAppId(item);
+      if (item && appId && item.authType === 'oauth') {
+        const status = connectedAppIds.has(appId) ? 'connected' : 'disconnected';
+        if (installedItem.connectionStatus !== status) {
+          installedItem.connectionStatus = status;
+          await this.installedRepository.save(installedItem);
+        }
+      }
+      result.push({ ...installedItem, item });
+    }
+    return result;
   }
 
   async connectItem(
@@ -548,6 +710,7 @@ export class CatalogService {
     idOrCatalogItemId: string,
     method: 'oauth' | 'api_key',
     apiKey?: string,
+    returnTo?: string,
   ) {
     let installed = await this.installedRepository.findOne({ where: { id: idOrCatalogItemId } });
     if (!installed) {
@@ -555,17 +718,51 @@ export class CatalogService {
         where: { workspaceId, userId, catalogItemId: idOrCatalogItemId },
       });
     }
-    if (!installed) throw new Error('Installed item not found');
-    if (method === 'api_key' && apiKey) {
-      const encrypted = this.tokenEncryptionService.encrypt({
-        plaintext: apiKey as any,
+    if (!installed) throw new BadRequestException('Installed item not found');
+
+    const item = await this.itemRepository.findOne({ where: { id: installed.catalogItemId } });
+    const appId = this.resolveConnectorAppId(item);
+
+    if (method === 'oauth') {
+      if (!appId) {
+        throw new BadRequestException('OAuth is not available for this catalog item');
+      }
+      const provider = getMcpConnectorProvider(appId);
+      if (!provider) throw new BadRequestException('Connector is not supported by the backend');
+      if (!this.connectorOAuthService.isProviderConfigured(provider)) {
+        throw new BadRequestException(
+          `Connector ${appId} is not configured on the server: set ${provider.clientIdEnvVar} and ${provider.clientSecretEnvVar}.`,
+        );
+      }
+      const safeReturnTo = resolveMcpConnectorReturnTo(
+        this.twentyConfigService,
+        returnTo,
+      );
+      const authorizationUrl = this.connectorOAuthService.buildAuthorizeUrl({
+        provider,
+        redirectUri: buildMcpConnectorRedirectUri(this.twentyConfigService),
+        userId,
         workspaceId,
+        returnTo: safeReturnTo,
       });
-      installed.encryptedApiKey = encrypted as any;
+      installed.connectionStatus = 'disconnected';
+      installed.lastError = null;
+      await this.installedRepository.save(installed);
+      return { connectionStatus: 'disconnected', authorizationUrl };
     }
+
+    if (!apiKey || apiKey.trim().length === 0) {
+      throw new BadRequestException('API key is required');
+    }
+    const encrypted = this.tokenEncryptionService.encrypt({
+      plaintext: apiKey as any,
+      workspaceId,
+    });
+    installed.encryptedApiKey = encrypted as any;
     installed.connectionStatus = 'connected';
     installed.lastError = null;
-    return this.installedRepository.save(installed);
+    const saved = await this.installedRepository.save(installed);
+    return { connectionStatus: saved.connectionStatus };
   }
 
   async doctorItem(workspaceId: string, userId: string, idOrCatalogItemId: string) {
@@ -576,17 +773,69 @@ export class CatalogService {
       });
     }
     if (!installed) {
-      return { installed: false, active: false, authType: 'none', connectionStatus: 'disconnected', mcpResponds: false, credentialValid: false };
+      return {
+        installed: false,
+        active: false,
+        authType: 'none',
+        connectionStatus: 'disconnected',
+        mcpResponds: false,
+        credentialValid: false,
+        checks: [{ name: 'Installed', ok: false }],
+      };
     }
     const item = await this.itemRepository.findOne({ where: { id: installed.catalogItemId } });
+    const appId = this.resolveConnectorAppId(item);
+    const provider = appId ? getMcpConnectorProvider(appId) : undefined;
+
+    let connectionStatus = installed.connectionStatus;
+    let credentialValid = installed.authType === 'none';
+    let mcpResponds = false;
+    let accountConnected = false;
+
+    if (appId) {
+      try {
+        const account = await this.connectorAccountService.findForUser({
+          workspaceId,
+          userId,
+          appId,
+        });
+        accountConnected = !!account;
+      } catch {
+        accountConnected = false;
+      }
+      connectionStatus = accountConnected ? 'connected' : 'disconnected';
+      credentialValid = accountConnected;
+      mcpResponds = !!provider && accountConnected;
+      if (installed.connectionStatus !== connectionStatus) {
+        installed.connectionStatus = connectionStatus;
+        await this.installedRepository.save(installed);
+      }
+    } else if (installed.authType === 'api_key') {
+      credentialValid = !!installed.encryptedApiKey;
+      connectionStatus = credentialValid ? 'connected' : 'disconnected';
+      mcpResponds = false;
+    }
+
     return {
       installed: installed.installed,
       active: installed.enabled,
       authType: installed.authType,
-      connectionStatus: installed.connectionStatus,
-      mcpResponds: true,
-      credentialValid: installed.connectionStatus === 'connected' || installed.authType === 'none',
+      connectionStatus,
+      mcpResponds,
+      credentialValid,
       itemName: item?.name,
+      appId: appId ?? null,
+      providerConfigured: provider
+        ? this.connectorOAuthService.isProviderConfigured(provider)
+        : null,
+      checks: [
+        { name: 'Installed', ok: installed.installed },
+        { name: 'Active', ok: installed.enabled },
+        { name: 'Auth type', ok: true, detail: installed.authType },
+        { name: 'Connection', ok: connectionStatus === 'connected' || connectionStatus === 'not_required', detail: connectionStatus },
+        { name: 'Credentials', ok: credentialValid },
+        { name: 'MCP responds', ok: mcpResponds },
+      ],
     };
   }
 

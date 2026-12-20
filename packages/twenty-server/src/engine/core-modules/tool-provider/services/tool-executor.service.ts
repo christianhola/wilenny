@@ -69,6 +69,8 @@ export class ToolExecutorService {
             success: false,
             status: 'AUTH_REQUIRED',
             plugin: connectorAppId,
+            connectorAppId,
+            toolName: descriptor.name,
             method: 'oauth',
             message: `Connection required for ${connectorAppId}`,
           } as any;
@@ -97,6 +99,9 @@ export class ToolExecutorService {
               success: false,
               status: 'AUTH_REQUIRED',
               plugin: catalogItem.name,
+              catalogItemId: catalogItem.id,
+              connectorAppId: this.catalogService.resolveConnectorAppId(catalogItem),
+              toolName: descriptor.name,
               method: catalogItem.authType === 'oauth' ? 'oauth' : 'api_key',
               message: `Connection required for ${catalogItem.name}`,
             } as any;

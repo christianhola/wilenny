@@ -5,6 +5,10 @@ import {
 } from 'twenty-shared/ai';
 import { isDefined } from 'twenty-shared/utils';
 
+import {
+  AiChatAuthRequiredCard,
+  isAuthRequiredOutput,
+} from '@/ai-chat/tool-calls/components/AiChatAuthRequiredCard';
 import { AiChatFrontComponentToolPreview } from '@/ai-chat/tool-calls/components/AiChatFrontComponentToolPreview';
 import { AiChatPausingToolStatusRenderer } from '@/ai-chat/tool-calls/components/AiChatPausingToolStatusRenderer';
 import { AiChatToolWidget } from '@/ai-chat/tool-calls/components/AiChatToolWidget';
@@ -22,6 +26,13 @@ export const AiChatToolPartRenderer = ({
   isStreaming,
 }: AiChatToolPartRendererProps) => {
   const toolName = getToolName(toolPart);
+
+  if (
+    toolPart.state === 'output-available' &&
+    isAuthRequiredOutput(toolPart.output)
+  ) {
+    return <AiChatAuthRequiredCard output={toolPart.output} />;
+  }
 
   if (isPausingToolPart(toolPart)) {
     return (

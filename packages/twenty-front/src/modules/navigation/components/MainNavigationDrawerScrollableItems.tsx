@@ -5,6 +5,14 @@ import { useMainNavigationDrawerEmptyState } from '@/navigation/hooks/useMainNav
 import { NavigationDrawerOpenedSection } from '@/navigation-menu-item/display/sections/components/NavigationDrawerOpenedSection';
 import { NAVIGATION_DRAWER_SECTIONS_GAP } from '@/ui/navigation/navigation-drawer/constants/NavigationDrawerSectionsGap';
 import { NavigationDrawerWorkspaceSectionSkeletonLoader } from '@/object-metadata/components/NavigationDrawerWorkspaceSectionSkeletonLoader';
+import { NavigationDrawerItem } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerItem';
+import { NavigationDrawerSection } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerSection';
+import { NavigationDrawerSectionTitle } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerSectionTitle';
+import { useLingui } from '@lingui/react/macro';
+import { useLocation } from 'react-router-dom';
+import { AppPath } from 'twenty-shared/types';
+import { getAppPath } from 'twenty-shared/utils';
+import { IconApps } from 'twenty-ui/icon';
 
 import { styled } from '@linaria/react';
 import { lazy, Suspense } from 'react';
@@ -26,8 +34,13 @@ const StyledScrollableItemsContainer = styled.div<{ isFullHeight: boolean }>`
 `;
 
 export const MainNavigationDrawerScrollableItems = () => {
+  const { t } = useLingui();
+  const location = useLocation();
   const { activeNavigationMenuTab, emptyStateReason, isEditingEmptyTab } =
     useMainNavigationDrawerEmptyState();
+  const skillsPath = getAppPath(AppPath.Skills);
+  const isSkillsActive =
+    location.pathname === skillsPath || location.pathname.startsWith(`${skillsPath}/`);
   const isNavigationContentShown = !isDefined(emptyStateReason);
   const isEmptyStateShown = !isNavigationContentShown || isEditingEmptyTab;
 
@@ -44,6 +57,15 @@ export const MainNavigationDrawerScrollableItems = () => {
         <NavigationDrawerOpenedSection />
         <GettingStartedOpenedSection />
         <PagesNavigationDrawerSection />
+        <NavigationDrawerSection>
+          <NavigationDrawerSectionTitle label={t`Tienda`} />
+          <NavigationDrawerItem
+            label={t`Skills & Plugins`}
+            Icon={IconApps}
+            to={skillsPath}
+            active={isSkillsActive}
+          />
+        </NavigationDrawerSection>
         {isNavigationContentShown && (
           <Suspense
             fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}
@@ -64,6 +86,15 @@ export const MainNavigationDrawerScrollableItems = () => {
       <NavigationDrawerOpenedSection />
       <GettingStartedOpenedSection />
       <PagesNavigationDrawerSection />
+      <NavigationDrawerSection>
+        <NavigationDrawerSectionTitle label={t`Tienda`} />
+        <NavigationDrawerItem
+          label={t`Skills & Plugins`}
+          Icon={IconApps}
+          to={skillsPath}
+          active={isSkillsActive}
+        />
+      </NavigationDrawerSection>
       {isNavigationContentShown && (
         <Suspense fallback={<NavigationDrawerWorkspaceSectionSkeletonLoader />}>
           <NavigationMenuTabContent containerId={null} />

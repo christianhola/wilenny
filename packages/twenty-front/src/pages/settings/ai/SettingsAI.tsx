@@ -10,12 +10,12 @@ import { SettingsTabBar } from '@/settings/components/layout/SettingsTabBar';
 import { useSettingsActiveTabId } from '@/settings/components/layout/useSettingsActiveTabId';
 import { useHasPermissionFlag } from '@/settings/roles/hooks/useHasPermissionFlag';
 import { useIsFeatureEnabled } from '@/workspace/hooks/useIsFeatureEnabled';
-import { SettingsPath } from 'twenty-shared/types';
-import { getSettingsPath } from 'twenty-shared/utils';
+import { AppPath, SettingsPath } from 'twenty-shared/types';
+import { getAppPath, getSettingsPath } from 'twenty-shared/utils';
 import { Section } from 'twenty-ui/components/layout';
-import { IconPlus } from 'twenty-ui/icon';
+import { IconApps, IconPlus } from 'twenty-ui/icon';
 import { Button } from 'twenty-ui/primitives/input';
-import { SettingsAgentSkillsTab } from '~/pages/settings/ai/components/SettingsAgentSkillsTab';
+import { SkillsStoreContent } from '~/pages/skills/SkillsPage';
 import { SettingsAgentToolsTab } from '~/pages/settings/ai/components/SettingsAgentToolsTab';
 import { SettingsAiModelsTab } from '~/pages/settings/ai/components/SettingsAiModelsTab';
 import { SettingsAiUsageTab } from '~/pages/settings/ai/components/SettingsAiUsageTab';
@@ -93,12 +93,12 @@ export const SettingsAI = () => {
       actionButton={
         isSkillsTab ? (
           <NavigationButton
-            to={getSettingsPath(SettingsPath.AiNewSkill)}
-            startIcon={<IconPlus />}
+            to={getAppPath(AppPath.Skills)}
+            startIcon={<IconApps />}
             size="sm"
             variant="solid"
             color="accent"
-          >{t`New Skill`}</NavigationButton>
+          >{t`Abrir tienda`}</NavigationButton>
         ) : isToolsTab ? (
           <Button
             startIcon={<IconPlus />}
@@ -132,7 +132,7 @@ export const SettingsAI = () => {
             <SettingsMcpSetup />
           </>
         )}
-        {(isSkillsTab || isToolsTab || isUsageTab) && (
+        {(isToolsTab || isUsageTab) && (
           <Section.Root>
             <SettingsDiscoveryHeroCard
               lightSrc={AI_HERO_LIGHT}
@@ -143,7 +143,7 @@ export const SettingsAI = () => {
           </Section.Root>
         )}
         {isModelsTab && <SettingsAiModelsTab />}
-        {isSkillsTab && <SettingsAgentSkillsTab />}
+        {isSkillsTab && <SkillsStoreContent />}
         {isToolsTab && <SettingsMcpServersSection />}
         {isToolsTab && <SettingsAgentToolsTab />}
         {isUsageTab && <SettingsAiUsageTab />}
