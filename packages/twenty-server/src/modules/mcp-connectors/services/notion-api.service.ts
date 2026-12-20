@@ -136,11 +136,11 @@ export class NotionApiService extends RestMcpProviderService {
         inputSchema: z.object({
           databaseId: z.string().describe('Notion database id'),
           filter: z
-            .record(z.unknown())
+            .record(z.string(), z.unknown())
             .optional()
             .describe('Notion filter object'),
           sorts: z
-            .array(z.record(z.unknown()))
+            .array(z.record(z.string(), z.unknown()))
             .optional()
             .describe('Notion sorts array'),
           pageSize: z.number().int().min(1).max(100).optional(),
@@ -185,15 +185,15 @@ export class NotionApiService extends RestMcpProviderService {
             .optional()
             .describe('Page title when the parent is a page'),
           properties: z
-            .record(z.unknown())
+            .record(z.string(), z.unknown())
             .optional()
             .describe('Notion properties object'),
           children: z
-            .array(z.record(z.unknown()))
+            .array(z.record(z.string(), z.unknown()))
             .optional()
             .describe('Initial child blocks'),
           icon: z
-            .record(z.unknown())
+            .record(z.string(), z.unknown())
             .optional()
             .describe('Notion icon object'),
         }),
@@ -250,7 +250,7 @@ export class NotionApiService extends RestMcpProviderService {
         inputSchema: z.object({
           blockId: z.string().describe('Page id or block id to append to'),
           children: z
-            .array(z.record(z.unknown()))
+            .array(z.record(z.string(), z.unknown()))
             .describe('Notion block objects to append'),
           after: z
             .string()

@@ -184,6 +184,82 @@ export class RemoteMcpClientService {
     });
   }
 
+  // Convenience for remote MCP connectors that register through CIMD/DCR:
+  // resolves (and refreshes if needed) the caller's own token, then lists tools.
+  async listToolsForRemoteConnector({
+    workspaceId,
+    userId,
+    appId,
+    provider,
+    mcpUrl,
+  }: {
+    workspaceId: string;
+    userId: string;
+    appId: string;
+    provider: any;
+    mcpUrl: string;
+  }): Promise<Tool[]> {
+    const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
+      workspaceId,
+      userId,
+      source: 'mcp-connector',
+    });
+
+    const accessToken =
+      await this.connectorAccountService.resolveAccessTokenForUser({
+        workspaceId,
+        userId,
+        appId,
+        provider,
+        httpClient,
+      });
+
+    return this.listTools({ workspaceId, userId, appId, url: mcpUrl, accessToken });
+  }
+
+  async callToolForRemoteConnector({
+    workspaceId,
+    userId,
+    appId,
+    provider,
+    mcpUrl,
+    toolName,
+    toolArguments,
+  }: {
+    workspaceId: string;
+    userId: string;
+    appId: string;
+    provider: any;
+    mcpUrl: string;
+    toolName: string;
+    toolArguments: Record<string, unknown>;
+  }): Promise<CallToolResult> {
+    const httpClient = this.secureHttpClientService.getHttpClient(undefined, {
+      workspaceId,
+      userId,
+      source: 'mcp-connector',
+    });
+
+    const accessToken =
+      await this.connectorAccountService.resolveAccessTokenForUser({
+        workspaceId,
+        userId,
+        appId,
+        provider,
+        httpClient,
+      });
+
+    return this.callTool({
+      workspaceId,
+      userId,
+      appId,
+      url: mcpUrl,
+      accessToken,
+      toolName,
+      toolArguments,
+    });
+  }
+
   // Convenience used by callers that hold no token yet: resolves (and
   // refreshes if needed) the caller's own token through the account service.
   async listToolsForConnector({

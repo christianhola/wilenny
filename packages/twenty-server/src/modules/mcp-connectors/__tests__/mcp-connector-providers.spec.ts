@@ -16,16 +16,14 @@ const buildOAuthService = (env: Record<string, string | undefined>) => {
 };
 
 describe('MCP connector providers', () => {
-  it('registers Supabase and Linear with their own env vars', () => {
+  it('registers Supabase and Linear as remote MCP providers', () => {
     expect(MCP_CONNECTOR_PROVIDERS.supabase).toMatchObject({
-      clientIdEnvVar: 'SUPABASE_MCP_CLIENT_ID',
-      clientSecretEnvVar: 'SUPABASE_MCP_CLIENT_SECRET',
+      kind: 'remote-mcp',
+      mcpUrl: 'https://mcp.supabase.com/mcp',
     });
     expect(MCP_CONNECTOR_PROVIDERS.linear).toMatchObject({
-      clientIdEnvVar: 'LINEAR_MCP_CLIENT_ID',
-      clientSecretEnvVar: 'LINEAR_MCP_CLIENT_SECRET',
-      scopeSeparator: ',',
-      tokenEndpointAuth: 'body',
+      kind: 'remote-mcp',
+      mcpUrl: 'https://mcp.linear.app/mcp',
     });
   });
 
@@ -39,36 +37,27 @@ describe('MCP connector providers', () => {
     expect(MCP_CONNECTOR_PROVIDERS.cursor.scopes).toEqual(['agent:*']);
   });
 
-  it('accepts VERCEL_CLIENT_ID as fallback for Vercel', () => {
+  it('registers Vercel as a CIMD remote MCP provider', () => {
     const provider = MCP_CONNECTOR_PROVIDERS.vercel;
-    const service = buildOAuthService({
-      VERCEL_CLIENT_ID: 'legacy-client-id',
-      VERCEL_MCP_CLIENT_SECRET: 'secret',
-    });
 
-    expect(service.isProviderConfigured(provider)).toBe(true);
-    expect(service.resolveClientId(provider)).toBe('legacy-client-id');
+    expect(provider).toMatchObject({
+      kind: 'remote-mcp',
+      mcpUrl: 'https://mcp.vercel.com/',
+      registration: 'cimd',
+    });
+    expect(
+      buildOAuthService({}).isProviderConfigured(provider),
+    ).toBe(true);
   });
 
-  it('prefers VERCEL_MCP_CLIENT_ID when both are set', () => {
-    const provider = MCP_CONNECTOR_PROVIDERS.vercel;
+  it('builds the Canva authorize URL with its scopes', async () => {
+    const provider = MCP_CONNECTOR_PROVIDERS.canva;
     const service = buildOAuthService({
-      VERCEL_MCP_CLIENT_ID: 'new-client-id',
-      VERCEL_CLIENT_ID: 'legacy-client-id',
-      VERCEL_MCP_CLIENT_SECRET: 'secret',
-    });
-
-    expect(service.resolveClientId(provider)).toBe('new-client-id');
-  });
-
-  it('builds the Linear authorize URL with comma-separated scopes', () => {
-    const provider = MCP_CONNECTOR_PROVIDERS.linear;
-    const service = buildOAuthService({
-      LINEAR_MCP_CLIENT_ID: 'linear-client-id',
-      LINEAR_MCP_CLIENT_SECRET: 'linear-secret',
+      CANVA_MCP_CLIENT_ID: 'canva-client-id',
+      CANVA_MCP_CLIENT_SECRET: 'canva-secret',
     });
     const url = new URL(
-      service.buildAuthorizeUrl({
+      await service.buildAuthorizeUrl({
         provider,
         redirectUri: 'https://example.com/api/mcp/oauth/callback',
         userId: 'user-1',
@@ -76,7 +65,7 @@ describe('MCP connector providers', () => {
       }),
     );
 
-    expect(url.searchParams.get('client_id')).toBe('linear-client-id');
-    expect(url.searchParams.get('scope')).toBe('read');
+    expect(url.searchParams.get('client_id')).toBe('canva-client-id');
+    expect(url.searchParams.get('scope')).toBe('design:meta:read design:content:read');
   });
 });

@@ -40,6 +40,24 @@ import {
 export class McpOAuthCallbackController {
   private readonly logger = new Logger(McpOAuthCallbackController.name);
 
+  @Get('client-metadata')
+  clientMetadata(): Record<string, unknown> {
+    const serverUrl = String(
+      this.twentyConfigService.get('SERVER_URL' as any) || 'http://localhost:3000',
+    ).replace(/\/+$/, '');
+
+    return {
+      client_id: `${serverUrl}/mcp-connectors/client-metadata`,
+      client_name: 'Wilenny',
+      client_uri: serverUrl,
+      redirect_uris: [`${serverUrl}/api/mcp/oauth/callback`],
+      grant_types: ['authorization_code', 'refresh_token'],
+      response_types: ['code'],
+      token_endpoint_auth_method: 'none',
+      scope: 'default',
+    };
+  }
+
   constructor(
     private readonly accountService: McpConnectorAccountService,
     private readonly oauthService: McpConnectorOAuthService,

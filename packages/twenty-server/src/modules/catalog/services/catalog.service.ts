@@ -1276,7 +1276,7 @@ export class CatalogService {
       ...new Set(installed.map((entry) => entry.catalogItemId)),
     ];
     const items = await this.itemRepository.find({
-      where: { id: In(catalogItemIds), type: 'skill' },
+      where: { id: In(catalogItemIds), type: In(['skill', 'plugin']) },
     });
     const itemsById = new Map(items.map((item) => [item.id, item]));
     const skills: InstalledCatalogSkill[] = [];

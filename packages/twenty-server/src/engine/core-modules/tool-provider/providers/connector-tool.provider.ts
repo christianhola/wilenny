@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { PROPOSE_TOOL_CALL_TOOL_NAME, ToolCategory } from 'twenty-shared/ai';
-import { isDefined } from 'twenty-shared/utils';
+import { isDefined, isNonEmptyString } from 'twenty-shared/utils';
 
 import { type GenerateDescriptorOptions } from 'src/engine/core-modules/tool-provider/interfaces/generate-descriptor-options.type';
 import {
@@ -9,6 +9,8 @@ import {
   type ToolProviderExecuteArgs,
 } from 'src/engine/core-modules/tool-provider/interfaces/tool-provider.interface';
 import { McpToolProvider } from 'src/engine/core-modules/tool-provider/providers/mcp-tool.provider';
+import { RemoteMcpClientService } from 'src/modules/mcp-connectors/services/remote-mcp-client.service';
+import { getMcpConnectorProvider } from 'src/modules/mcp-connectors/providers/mcp-connector-providers.constant';
 import { type ToolContext } from 'src/engine/core-modules/tool-provider/types/tool-context.type';
 import { type ToolDescriptor } from 'src/engine/core-modules/tool-provider/types/tool-descriptor.type';
 import { type ToolIndexEntry } from 'src/engine/core-modules/tool-provider/types/tool-index-entry.type';
@@ -78,6 +80,7 @@ export class ConnectorToolProvider implements ToolProvider {
 
   constructor(
     private readonly mcpToolProvider: McpToolProvider,
+    private readonly remoteMcpClientService: RemoteMcpClientService,
     private readonly connectorAccountService: McpConnectorAccountService,
     private readonly gmailApiService: GmailApiService,
     private readonly googleCalendarApiService: GoogleCalendarApiService,
@@ -140,7 +143,19 @@ export class ConnectorToolProvider implements ToolProvider {
       toolNames,
     });
 
-    return [...nativeDescriptors, ...restDescriptors, ...notionDescriptors];
+    const remoteDescriptors = await this.buildRemoteMcpDescriptors({
+      context,
+      includeSchemas,
+      toolNames,
+      connectedAppIds,
+    });
+
+    return [
+      ...nativeDescriptors,
+      ...restDescriptors,
+      ...notionDescriptors,
+      ...remoteDescriptors,
+    ];
   }
 
   async execute({
@@ -211,6 +226,34 @@ export class ConnectorToolProvider implements ToolProvider {
           message: `Tool ${descriptor.name} requires a connected account`,
           error: 'No connection for this connector.',
         };
+      }
+
+      const provider = getMcpConnectorProvider(connector);
+
+      if (provider?.kind === 'remote-mcp' && provider.mcpUrl) {
+        try {
+          const result = await this.remoteMcpClientService.callToolForRemoteConnector({
+            workspaceId: context.workspaceId,
+            userId,
+            appId: connector,
+            provider,
+            mcpUrl: provider.mcpUrl,
+            toolName: rawToolName,
+            toolArguments: (args ?? {}) as Record<string, unknown>,
+          });
+
+          return {
+            success: true,
+            message: `${descriptor.name} executed`,
+            result: result as any,
+          };
+        } catch (error) {
+          return {
+            success: false,
+            message: `${descriptor.name} failed`,
+            error: error instanceof Error ? error.message : String(error),
+          };
+        }
       }
 
       const definitions =
@@ -303,6 +346,16 @@ export class ConnectorToolProvider implements ToolProvider {
       }
     }
 
+    // Remote MCP connectors expose tools named "<appId>_<toolName>".
+    const underscoreIndex = toolName.indexOf('_');
+    if (underscoreIndex > 0) {
+      const candidateAppId = toolName.slice(0, underscoreIndex);
+      const provider = getMcpConnectorProvider(candidateAppId);
+      if (provider?.kind === 'remote-mcp') {
+        return candidateAppId;
+      }
+    }
+
     return undefined;
   }
 
@@ -331,6 +384,76 @@ export class ConnectorToolProvider implements ToolProvider {
     return includeSchemas
       ? { ...entry, inputSchema: toToolJsonSchema(definition.inputSchema) }
       : entry;
+  }
+
+  private async buildRemoteMcpDescriptors({
+    context,
+    includeSchemas,
+    toolNames,
+    connectedAppIds,
+  }: {
+    context: ToolContext;
+    includeSchemas: boolean;
+    toolNames?: Set<string>;
+    connectedAppIds?: Set<string>;
+  }): Promise<(ToolIndexEntry | ToolDescriptor)[]> {
+    const userId = resolveConnectorUserId(context);
+    if (!isDefined(userId) || !connectedAppIds) {
+      return [];
+    }
+
+    const remoteAppIds = [...connectedAppIds].filter((appId) => {
+      const provider = getMcpConnectorProvider(appId);
+      return provider?.kind === 'remote-mcp' && isNonEmptyString(provider.mcpUrl);
+    });
+
+    const descriptors: (ToolIndexEntry | ToolDescriptor)[] = [];
+
+    for (const appId of remoteAppIds) {
+      const provider = getMcpConnectorProvider(appId);
+      if (!provider?.mcpUrl) {
+        continue;
+      }
+
+      try {
+        const tools = await this.remoteMcpClientService.listToolsForRemoteConnector({
+          workspaceId: context.workspaceId,
+          userId,
+          appId,
+          provider,
+          mcpUrl: provider.mcpUrl,
+        });
+
+        for (const tool of tools) {
+          const name = `${appId}_${tool.name}`;
+          if (isDefined(toolNames) && !toolNames.has(name)) {
+            continue;
+          }
+
+          const entry: ToolIndexEntry = {
+            name,
+            label: toToolLabel(tool.name),
+            description: tool.description ?? '',
+            category: ToolCategory.MCP,
+            executionRef: {
+              kind: 'static',
+              toolId: `${CONNECTOR_TOOL_ID_PREFIX}${appId}:${tool.name}`,
+            },
+            isOpenWorld: true,
+          };
+
+          descriptors.push(
+            includeSchemas
+              ? { ...entry, inputSchema: tool.inputSchema as any }
+              : entry,
+          );
+        }
+      } catch {
+        // ignore unreachable remote servers
+      }
+    }
+
+    return descriptors;
   }
 
   private async buildNotionDescriptors({

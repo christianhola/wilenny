@@ -15,12 +15,20 @@ export type McpConnectorProvider = {
   kind: 'remote-mcp' | 'rest-api';
   // Only for kind "remote-mcp".
   mcpUrl?: string;
-  authorizationEndpoint: string;
-  tokenEndpoint: string;
-  clientIdEnvVar: string;
+  // How the remote server registers this app. 'none' means it does not
+  // support automatic registration.
+  registration?: 'cimd' | 'dcr' | 'cimd-or-dcr' | 'none';
+  // Manual (env-based) OAuth endpoints. Optional for remote-mcp providers,
+  // which discover them from the server's Protected Resource / Authorization
+  // Server metadata.
+  authorizationEndpoint?: string;
+  tokenEndpoint?: string;
+  // Manual OAuth client credentials. Optional for remote-mcp providers that
+  // register automatically (CIMD / DCR).
+  clientIdEnvVar?: string;
   // Extra env vars accepted when the primary client id variable is unset.
   clientIdFallbackEnvVars?: string[];
-  clientSecretEnvVar: string;
+  clientSecretEnvVar?: string;
   scopes: string[];
   writeScopes?: string[];
   // Some providers (Linear) expect comma-separated scopes instead of spaces.

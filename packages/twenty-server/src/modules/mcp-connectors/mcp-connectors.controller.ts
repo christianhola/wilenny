@@ -70,14 +70,14 @@ export class McpConnectorsController {
   ) {}
 
   @Get(':appId/start')
-  start(
+  async start(
     @AuthWorkspace() workspace: FlatWorkspace,
     @AuthUser() user: UserEntity,
     @Param('appId') appId: string,
     @Query('returnTo') returnToQuery: string | undefined,
     @Query('write') writeQuery: string | undefined,
     @Req() req: Request,
-  ): { authorizationUrl: string; appId: string } {
+  ): Promise<{ authorizationUrl: string; appId: string }> {
     const provider = getMcpConnectorProvider(appId);
 
     if (!provider) {
@@ -96,7 +96,7 @@ export class McpConnectorsController {
         req.headers.origin ?? req.headers.referer,
       );
 
-    const authorizationUrl = this.oauthService.buildAuthorizeUrl({
+    const authorizationUrl = await this.oauthService.buildAuthorizeUrl({
       provider: this.withRequestedScopes(provider, writeQuery),
       redirectUri: buildMcpConnectorRedirectUri(this.twentyConfigService),
       userId: user.id,

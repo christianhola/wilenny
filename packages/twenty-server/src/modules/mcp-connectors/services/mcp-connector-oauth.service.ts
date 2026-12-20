@@ -34,19 +34,29 @@ const TOKEN_EXCHANGE_HTTP_CONTEXT = {
 // "not configured" instead of failing obscurely.
 @Injectable()
 export class McpConnectorOAuthService {
+  private readonly remoteDiscoveryCache = new Map<string, any>();
+
   constructor(
     private readonly twentyConfigService: TwentyConfigService,
     private readonly oauthStateService: McpConnectorOAuthStateService,
   ) {}
 
   isProviderConfigured(provider: McpConnectorProvider): boolean {
+    if (provider.kind === 'remote-mcp' && isNonEmptyString(provider.mcpUrl) && provider.registration !== 'none') {
+      return true;
+    }
+
     return (
       isNonEmptyString(this.resolveClientId(provider)) &&
-      isNonEmptyString(this.getEnvValue(provider.clientSecretEnvVar))
+      isNonEmptyString(
+        provider.clientSecretEnvVar
+          ? this.getEnvValue(provider.clientSecretEnvVar)
+          : undefined,
+      )
     );
   }
 
-  buildAuthorizeUrl({
+  async buildAuthorizeUrl({
     provider,
     redirectUri,
     userId,
@@ -58,10 +68,20 @@ export class McpConnectorOAuthService {
     userId: string;
     workspaceId: string;
     returnTo?: string;
-  }): string {
+  }): Promise<string> {
+    if (provider.kind === 'remote-mcp' && isNonEmptyString(provider.mcpUrl) && provider.registration !== 'none') {
+      return this.buildRemoteAuthorizeUrl({
+        provider,
+        redirectUri,
+        userId,
+        workspaceId,
+        returnTo,
+      });
+    }
+
     const clientId = this.resolveClientId(provider);
 
-    if (!isNonEmptyString(clientId) || !isNonEmptyString(this.getEnvValue(provider.clientSecretEnvVar))) {
+    if (!isNonEmptyString(clientId) || !isNonEmptyString(provider.clientSecretEnvVar ? this.getEnvValue(provider.clientSecretEnvVar) : undefined)) {
       throw new McpConnectorException(
         `Connector "${provider.appId}" is not configured: set ${this.describeClientIdEnvVars(provider)} and ${provider.clientSecretEnvVar}.`,
         McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
@@ -119,6 +139,15 @@ export class McpConnectorOAuthService {
     workspaceId: string;
     codeVerifier?: string;
   }): Promise<McpConnectorTokenResponse> {
+    if (provider.kind === 'remote-mcp' && isNonEmptyString(provider.mcpUrl) && provider.registration !== 'none') {
+      return this.exchangeRemoteCode({
+        provider,
+        code,
+        redirectUri,
+        codeVerifier,
+      });
+    }
+
     void workspaceId;
 
     const body = new URLSearchParams({
@@ -148,6 +177,9 @@ export class McpConnectorOAuthService {
     ];
 
     for (const name of names) {
+      if (!isNonEmptyString(name)) {
+        continue;
+      }
       const value = this.getEnvValue(name);
 
       if (isNonEmptyString(value)) {
@@ -178,6 +210,10 @@ export class McpConnectorOAuthService {
     httpClient: AxiosInstance;
     workspaceId: string;
   }): Promise<McpConnectorTokenResponse> {
+    if (provider.kind === 'remote-mcp' && isNonEmptyString(provider.mcpUrl) && provider.registration !== 'none') {
+      return this.refreshRemoteToken({ provider, refreshToken });
+    }
+
     void workspaceId;
 
     const response = await this.postToTokenEndpoint({
@@ -208,7 +244,14 @@ export class McpConnectorOAuthService {
     body: URLSearchParams;
   }): Promise<TokenEndpointResponse> {
     const clientId = this.resolveClientId(provider);
-    const clientSecret = this.getEnvValue(provider.clientSecretEnvVar);
+    const clientSecret = provider.clientSecretEnvVar ? this.getEnvValue(provider.clientSecretEnvVar) : undefined;
+
+    if (!isNonEmptyString(provider.tokenEndpoint)) {
+      throw new McpConnectorException(
+        `Connector "${provider.appId}" has no token endpoint`,
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
 
     if (!isNonEmptyString(clientId) || !isNonEmptyString(clientSecret)) {
       throw new McpConnectorException(
@@ -285,6 +328,355 @@ export class McpConnectorOAuthService {
 
   private codeChallengeFor(verifier: string): string {
     return createHash('sha256').update(verifier).digest('base64url');
+  }
+
+  private get cimdClientMetadataUrl(): string {
+    const serverUrl = String(
+      this.twentyConfigService.get('SERVER_URL' as any) || 'http://localhost:3000',
+    ).replace(/\/+$/, '');
+
+    return `${serverUrl}/mcp-connectors/client-metadata`;
+  }
+
+  private async buildRemoteAuthorizeUrl({
+    provider,
+    redirectUri,
+    userId,
+    workspaceId,
+    returnTo,
+  }: {
+    provider: McpConnectorProvider;
+    redirectUri: string;
+    userId: string;
+    workspaceId: string;
+    returnTo?: string;
+  }): Promise<string> {
+    const discovery = await this.discoverRemoteProvider(provider, redirectUri);
+    const codeVerifier = this.generateCodeVerifier();
+    const codeChallenge = this.codeChallengeFor(codeVerifier);
+    const state = this.oauthStateService.create({
+      userId,
+      workspaceId,
+      appId: provider.appId,
+      codeVerifier,
+      returnTo,
+    });
+
+    const scopes =
+      provider.scopes && provider.scopes.length > 0
+        ? provider.scopes
+        : discovery.scopes || [];
+
+    const params = new URLSearchParams({
+      response_type: 'code',
+      client_id: discovery.clientId,
+      redirect_uri: redirectUri,
+      state,
+      code_challenge: codeChallenge,
+      code_challenge_method: 'S256',
+    });
+
+    if (scopes.length > 0) {
+      params.set('scope', scopes.join(' '));
+    }
+
+    if (discovery.resource) {
+      params.set('resource', discovery.resource);
+    }
+
+    return `${discovery.authorizationEndpoint}?${params.toString()}`;
+  }
+
+  private async exchangeRemoteCode({
+    provider,
+    code,
+    redirectUri,
+    codeVerifier,
+  }: {
+    provider: McpConnectorProvider;
+    code: string;
+    redirectUri: string;
+    codeVerifier?: string;
+  }): Promise<McpConnectorTokenResponse> {
+    const discovery = await this.discoverRemoteProvider(provider, redirectUri);
+
+    const body = new URLSearchParams({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: redirectUri,
+    });
+
+    if (codeVerifier) {
+      body.set('code_verifier', codeVerifier);
+    }
+
+    body.set('client_id', discovery.clientId);
+    if (discovery.clientSecret) {
+      body.set('client_secret', discovery.clientSecret);
+    }
+
+    const response = await fetch(discovery.tokenEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+
+    if (!response.ok) {
+      throw new McpConnectorException(
+        `Token exchange for "${provider.appId}" failed: ${response.status} ${response.statusText}`,
+        McpConnectorExceptionCode.OAUTH_TOKEN_EXCHANGE_FAILED,
+      );
+    }
+
+    const data = (await response.json()) as any;
+
+    if (!data.access_token) {
+      throw new McpConnectorException(
+        `Token endpoint for "${provider.appId}" returned no access token`,
+        McpConnectorExceptionCode.OAUTH_TOKEN_EXCHANGE_FAILED,
+      );
+    }
+
+    const scopeString = data.scope ?? data.scope_granted ?? '';
+
+    return {
+      accessToken: data.access_token,
+      refreshToken: data.refresh_token ?? null,
+      expiresInSeconds:
+        typeof data.expires_in === 'number' && data.expires_in > 0
+          ? data.expires_in
+          : null,
+      scopes:
+        scopeString.length > 0
+          ? scopeString.split(/\s+/).filter(Boolean)
+          : [...provider.scopes],
+      providerAccountId: null,
+    };
+  }
+
+  private async refreshRemoteToken({
+    provider,
+    refreshToken,
+  }: {
+    provider: McpConnectorProvider;
+    refreshToken: string;
+  }): Promise<McpConnectorTokenResponse> {
+    const serverUrl = String(
+      this.twentyConfigService.get('SERVER_URL' as any) || 'http://localhost:3000',
+    ).replace(/\/+$/, '');
+    const redirectUri = `${serverUrl}/api/mcp/oauth/callback`;
+
+    // Re-discover (or reuse cache) so refresh works across restarts.
+    const discovery = await this.discoverRemoteProvider(provider, redirectUri);
+
+    const body = new URLSearchParams({
+      grant_type: 'refresh_token',
+      refresh_token: refreshToken,
+      client_id: discovery.clientId,
+    });
+
+    if (discovery.clientSecret) {
+      body.set('client_secret', discovery.clientSecret);
+    }
+
+    const response = await fetch(discovery.tokenEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+
+    if (!response.ok) {
+      throw new McpConnectorException(
+        `Token refresh for "${provider.appId}" failed: ${response.status} ${response.statusText}`,
+        McpConnectorExceptionCode.OAUTH_TOKEN_EXCHANGE_FAILED,
+      );
+    }
+
+    const data = (await response.json()) as any;
+
+    return {
+      accessToken: data.access_token,
+      refreshToken: data.refresh_token ?? refreshToken,
+      expiresInSeconds:
+        typeof data.expires_in === 'number' && data.expires_in > 0
+          ? data.expires_in
+          : null,
+      scopes:
+        typeof data.scope === 'string' && data.scope.length > 0
+          ? data.scope.split(/\s+/).filter(Boolean)
+          : [...provider.scopes],
+      providerAccountId: null,
+    };
+  }
+
+  private async discoverRemoteProvider(
+    provider: McpConnectorProvider,
+    redirectUri: string,
+  ): Promise<any> {
+    const cacheKey = `${provider.appId}:${redirectUri}`;
+    const cached = this.remoteDiscoveryCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
+    if (!isNonEmptyString(provider.mcpUrl)) {
+      throw new McpConnectorException(
+        `Connector "${provider.appId}" has no MCP URL`,
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
+
+    // Protected Resource Metadata
+    const prm = await this.fetchProtectedResourceMetadata(provider.mcpUrl);
+    const authServer = Array.isArray(prm.authorization_servers)
+      ? prm.authorization_servers[0]
+      : undefined;
+
+    if (!isNonEmptyString(authServer)) {
+      throw new McpConnectorException(
+        `Connector "${provider.appId}" publishes no authorization server`,
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
+
+    // Authorization Server Metadata
+    const asm = await this.fetchAuthorizationServerMetadata(authServer);
+
+    const cimdSupported = asm.client_id_metadata_document_supported === true;
+    let clientId: string;
+    let clientSecret: string | undefined;
+
+    if (cimdSupported) {
+      clientId = this.cimdClientMetadataUrl;
+    } else if (isNonEmptyString(asm.registration_endpoint)) {
+      const registration = await this.registerClientDynamically({
+        registrationEndpoint: asm.registration_endpoint,
+        redirectUri,
+        scopes: provider.scopes,
+      });
+      clientId = registration.client_id;
+      clientSecret = registration.client_secret;
+    } else {
+      throw new McpConnectorException(
+        `Connector "${provider.appId}" does not support CIMD or Dynamic Client Registration`,
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
+
+    const discovery = {
+      appId: provider.appId,
+      resource: prm.resource || provider.mcpUrl,
+      authorizationEndpoint: asm.authorization_endpoint,
+      tokenEndpoint: asm.token_endpoint,
+      clientId,
+      clientSecret,
+      scopes: Array.isArray(prm.scopes_supported)
+        ? prm.scopes_supported
+        : Array.isArray(asm.scopes_supported)
+          ? asm.scopes_supported
+          : provider.scopes,
+      cimdSupported,
+      redirectUri,
+    };
+
+    this.remoteDiscoveryCache.set(cacheKey, discovery);
+    return discovery;
+  }
+
+  private async fetchProtectedResourceMetadata(mcpUrl: string): Promise<any> {
+    const url = new URL(mcpUrl);
+    const pathSuffix = url.pathname && url.pathname !== '/' ? url.pathname : '';
+    const candidates = [
+      `${url.origin}/.well-known/oauth-protected-resource${pathSuffix}`,
+      `${url.origin}/.well-known/oauth-protected-resource`,
+    ];
+
+    for (const candidate of candidates) {
+      try {
+        const response = await fetch(candidate);
+        if (response.ok) {
+          return await response.json();
+        }
+      } catch {
+        // try next
+      }
+    }
+
+    throw new McpConnectorException(
+      'Protected resource metadata not found',
+      McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+    );
+  }
+
+  private async fetchAuthorizationServerMetadata(authServer: string): Promise<any> {
+    const base = authServer.replace(/\/+$/, '');
+    const candidates = [
+      `${base}/.well-known/oauth-authorization-server`,
+      `${base}/.well-known/openid-configuration`,
+    ];
+
+    for (const candidate of candidates) {
+      try {
+        const response = await fetch(candidate);
+        if (response.ok) {
+          return await response.json();
+        }
+      } catch {
+        // try next
+      }
+    }
+
+    throw new McpConnectorException(
+      'Authorization server metadata not found',
+      McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+    );
+  }
+
+  private async registerClientDynamically({
+    registrationEndpoint,
+    redirectUri,
+    scopes,
+  }: {
+    registrationEndpoint: string;
+    redirectUri: string;
+    scopes: string[];
+  }): Promise<{ client_id: string; client_secret?: string }> {
+    const metadata = {
+      client_name: 'Wilenny',
+      redirect_uris: [redirectUri],
+      grant_types: ['authorization_code', 'refresh_token'],
+      response_types: ['code'],
+      token_endpoint_auth_method: 'none',
+      scope: scopes.join(' '),
+      client_uri: this.cimdClientMetadataUrl.replace(/\/mcp-connectors\/client-metadata$/, ''),
+    };
+
+    const response = await fetch(registrationEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(metadata),
+    });
+
+    if (!response.ok) {
+      throw new McpConnectorException(
+        `Dynamic client registration failed: ${response.status} ${response.statusText}`,
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
+
+    const data = (await response.json()) as any;
+
+    if (!isNonEmptyString(data.client_id)) {
+      throw new McpConnectorException(
+        'Dynamic client registration returned no client_id',
+        McpConnectorExceptionCode.CONNECTOR_NOT_CONFIGURED,
+      );
+    }
+
+    return {
+      client_id: data.client_id,
+      client_secret: data.client_secret,
+    };
   }
 
   private getEnvValue(name: string): string | undefined {
