@@ -1475,6 +1475,16 @@ const ItemRow = ({
               {t`Remove from account`}
             </StyledRemoveButton>
           </>
+        ) : item.manifestJson?.runtime === 'local' ? (
+          <StyledAddPill
+            type="button"
+            disabled={busy}
+            onClick={() => onOpen(item)}
+            aria-label={`Ver instalación: ${name}`}
+          >
+            <KeylinePlusIcon size={16} />
+            Ver instalación
+          </StyledAddPill>
         ) : (
           <StyledAddPill
             type="button"
@@ -1564,6 +1574,16 @@ const GridItemCard = ({
               {t`Remove from account`}
             </StyledRemoveButton>
           </>
+        ) : item.manifestJson?.runtime === 'local' ? (
+          <StyledAddPill
+            type="button"
+            disabled={busy}
+            onClick={() => onOpen(item)}
+            aria-label={`Ver instalación: ${name}`}
+          >
+            <KeylinePlusIcon size={16} />
+            Ver instalación
+          </StyledAddPill>
         ) : (
           <StyledAddPill
             type="button"
