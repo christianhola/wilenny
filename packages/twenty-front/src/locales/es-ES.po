@@ -37801,3 +37801,204 @@ msgstr "Tabla de contenidos"
 #: src/modules/pages/extensions/TableOfContentsNodeView.tsx
 msgid "page.tocEmpty"
 msgstr "Sin títulos todavía. Añade un título para verlo aquí."
+
+#. js-lingui-id: VCaY2u
+#: src/pages/skills/SkillsPage.tsx
+msgid "A new version is available."
+msgstr "Hay una versión nueva disponible."
+
+#. js-lingui-id: hp8OtS
+#: src/pages/skills/SkillsPage.tsx
+msgid "Added"
+msgstr "Agregada"
+
+#. js-lingui-id: Z4OdvO
+#: src/pages/skills/SkillsPage.tsx
+msgid "Adding…"
+msgstr "Agregando…"
+
+#. js-lingui-id: NUrY9o
+#: src/pages/skills/SkillsPage.tsx
+msgid "Categories"
+msgstr "Categorías"
+
+#. js-lingui-id: l/BNQn
+#: src/pages/skills/SkillsPage.tsx
+msgid "Check status"
+msgstr "Comprobar estado"
+
+#. js-lingui-id: RLe7Vk
+#: src/pages/skills/SkillsPage.tsx
+msgid "Checking…"
+msgstr "Comprobando…"
+
+#. js-lingui-id: ot7qsv
+#: src/pages/skills/SkillsPage.tsx
+msgid "Clear all filters"
+msgstr "Limpiar filtros"
+
+#. js-lingui-id: V8yTm6
+#: src/pages/skills/SkillsPage.tsx
+msgid "Clear search"
+msgstr "Limpiar búsqueda"
+
+#. js-lingui-id: Q4Mc6P
+#: src/pages/skills/SkillsPage.tsx
+msgid "Connect with OAuth"
+msgstr "Conectar con OAuth"
+
+#. js-lingui-id: JrFTcr
+#: src/pages/skills/SkillsPage.tsx
+msgid "Connecting…"
+msgstr "Conectando…"
+
+#. js-lingui-id: I7u3lc
+#: src/pages/skills/SkillsPage.tsx
+msgid "Connector suggestions"
+msgstr "Sugerencias de conectores"
+
+#. js-lingui-id: ERuL1c
+#: src/pages/skills/SkillsPage.tsx
+msgid "Explore the catalog"
+msgstr "Explorar el catálogo"
+
+#. js-lingui-id: jq4+/E
+#: src/pages/skills/SkillsPage.tsx
+msgid "Import from GitHub"
+msgstr "Importar desde GitHub"
+
+#. js-lingui-id: skj9zM
+#: src/pages/skills/SkillsPage.tsx
+msgid "Importing…"
+msgstr "Importando…"
+
+#. js-lingui-id: mRSo8R
+#: src/pages/skills/SkillsPage.tsx
+msgid "Installed items"
+msgstr "Instalados"
+
+#. js-lingui-id: lmFIDg
+#: src/pages/skills/SkillsPage.tsx
+msgid "installed skill"
+msgstr "skill instalada"
+
+#. js-lingui-id: Hu4McV
+#: src/pages/skills/SkillsPage.tsx
+msgid "installed skills"
+msgstr "skills instaladas"
+
+#. js-lingui-id: 76H695
+#: src/pages/skills/SkillsPage.tsx
+msgid "Item type"
+msgstr "Tipo de elemento"
+
+#. js-lingui-id: y1ypMV
+#: src/pages/skills/SkillsPage.tsx
+msgid "Most popular"
+msgstr "Más populares"
+
+#. js-lingui-id: 0Xi13k
+#: src/pages/skills/SkillsPage.tsx
+msgid "Most recent"
+msgstr "Recientes"
+
+#. js-lingui-id: 5XMlyB
+#: src/pages/skills/SkillsPage.tsx
+msgid "No login"
+msgstr "Sin login"
+
+#. js-lingui-id: 1dhpFr
+#: src/pages/skills/SkillsPage.tsx
+msgid "No results."
+msgstr "Sin resultados."
+
+#. js-lingui-id: Wgi7Uf
+#: src/pages/skills/SkillsPage.tsx
+msgid "Paste the address of a public GitHub repository with skills or plugins."
+msgstr "Pega la dirección de un repositorio público de GitHub con skills o plugins."
+
+#. js-lingui-id: tsiTqO
+#: src/pages/skills/SkillsPage.tsx
+msgid "Paste your API key"
+msgstr "Pega tu clave de API"
+
+#. js-lingui-id: wUZgSn
+#: src/pages/skills/SkillsPage.tsx
+msgid "Remove from account"
+msgstr "Quitar"
+
+#. js-lingui-id: eJwJp/
+#: src/pages/skills/SkillsPage.tsx
+msgid "Repository address"
+msgstr "Dirección del repositorio"
+
+#. js-lingui-id: t/ai34
+#: src/pages/skills/SkillsPage.tsx
+msgid "Requires connection to use"
+msgstr "Requiere conexión al usar"
+
+#. js-lingui-id: mO8KLE
+#: src/pages/skills/SkillsPage.tsx
+msgid "results"
+msgstr "resultados"
+
+#. js-lingui-id: kx0s+n
+#: src/pages/skills/SkillsPage.tsx
+msgid "Results"
+msgstr "Resultados"
+
+#. js-lingui-id: QenO82
+#: src/pages/skills/SkillsPage.tsx
+msgid "Search plugins or skills"
+msgstr "Buscar plugins o skills"
+
+#. js-lingui-id: gukqfD
+#: src/pages/skills/SkillsPage.tsx
+msgid "See all"
+msgstr "Ver todo"
+
+#. js-lingui-id: hm7mn3
+#: src/pages/skills/SkillsPage.tsx
+msgid "Show connector suggestions"
+msgstr "Mostrar sugerencias de conectores"
+
+#. js-lingui-id: nkVq/f
+#: src/pages/skills/SkillsPage.tsx
+msgid "Sign in to add and save skills in your account."
+msgstr "Inicia sesión para agregar y guardar skills en tu cuenta."
+
+#. js-lingui-id: ZTESyZ
+#: src/pages/skills/SkillsPage.tsx
+msgid "Skills and plugins"
+msgstr "Skills y plugins"
+
+#. js-lingui-id: 4/iCqx
+#: src/pages/skills/SkillsPage.tsx
+msgid "Trending"
+msgstr "En tendencia"
+
+#. js-lingui-id: 6qZeEB
+#: src/pages/skills/SkillsPage.tsx
+msgid "View details for"
+msgstr "Ver detalle de"
+
+#. js-lingui-id: nS8VHJ
+#: src/pages/skills/SkillsPage.tsx
+msgid "When a skill needs a connector, a notice is shown to connect it."
+msgstr "Cuando una skill necesita un conector, se muestra un aviso para conectarlo."
+
+#. js-lingui-id: obr/jR
+#: src/pages/skills/SkillsPage.tsx
+msgid "With error"
+msgstr "Con error"
+
+#. js-lingui-id: PCQP/U
+#: src/pages/skills/SkillsPage.tsx
+msgid "You have not installed any skills yet. Add one from the catalog."
+msgstr "Aún no has instalado skills. Agrega una desde el catálogo."
+
+#. js-lingui-id: KR3Tt/
+#: src/pages/skills/SkillsPage.tsx
+msgid "Your installed skills"
+msgstr "Tus skills instaladas"
+

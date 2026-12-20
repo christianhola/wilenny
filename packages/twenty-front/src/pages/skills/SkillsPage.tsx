@@ -3,7 +3,8 @@ import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { styled } from '@linaria/react';
 import { useLingui } from '@lingui/react/macro';
-import { themeCssVariables } from 'twenty-ui/theme';
+import { MOBILE_VIEWPORT, themeCssVariables } from 'twenty-ui/theme';
+import { MOBILE_NAVIGATION_BAR_CLEARANCE } from '@/navigation/constants/MobileNavigationBarClearance';
 import { PageContainer } from '@/ui/layout/page/components/PageContainer';
 import { PageTitle } from '@/ui/utilities/page-title/components/PageTitle';
 import {
@@ -160,12 +161,6 @@ const typeLabel = (type: string) => {
   return 'Elemento';
 };
 
-const addLabel = (item: CatalogItem) => {
-  if (item.type === 'skill') return 'Agregar skill';
-  if (item.type === 'connector') return 'Agregar conector';
-  return 'Agregar plugin';
-};
-
 const availabilityLabel = (status: string) => {
   if (status === 'deprecated') return 'En desuso';
   if (status === 'retiring') return 'Se retirará pronto';
@@ -247,6 +242,12 @@ const StyledWrap = styled.div`
   @media (max-width: 640px) {
     padding: ${themeCssVariables.spacing[4]} ${themeCssVariables.spacing[3]}
       ${themeCssVariables.spacing[6]};
+  }
+
+  @media (max-width: ${MOBILE_VIEWPORT}px) {
+    padding-bottom: calc(
+      ${MOBILE_NAVIGATION_BAR_CLEARANCE} + ${themeCssVariables.spacing[4]}
+    );
   }
 `;
 
@@ -1432,14 +1433,14 @@ const ItemRow = ({
       <StyledCardButton
         type="button"
         onClick={() => onOpen(item)}
-        aria-label={`${t`Ver detalle de`} ${name}`}
+        aria-label={`${t`View details for`} ${name}`}
       >
         <ItemLogo item={item} />
         <StyledCardBody>
           <StyledNameRow>
             <StyledTitle>{name}</StyledTitle>
             {item.verified && (
-              <StyledVerified title={t`Verificado`}>
+              <StyledVerified title={t`Verified`}>
                 <KeylineCircleCheckIcon size={15} />
               </StyledVerified>
             )}
@@ -1462,16 +1463,16 @@ const ItemRow = ({
           <>
             <StyledInstalledPill>
               <KeylineCircleCheckIcon size={15} />
-              {t`Instalada`}
+              {t`Added`}
             </StyledInstalledPill>
             <StyledRemoveButton
               type="button"
               disabled={busy}
               onClick={() => onRemove(item)}
-              aria-label={`${t`Quitar`} ${name}`}
+              aria-label={`${t`Remove from account`} ${name}`}
             >
               <KeylineBinIcon size={15} />
-              {t`Quitar`}
+              {t`Remove from account`}
             </StyledRemoveButton>
           </>
         ) : (
@@ -1479,17 +1480,17 @@ const ItemRow = ({
             type="button"
             disabled={busy}
             onClick={() => onAdd(item)}
-            aria-label={`${addLabel(item)}: ${name}`}
+            aria-label={`Agregar: ${name}`}
           >
             {busy ? (
               <>
                 <KeylineRefreshCwIcon size={15} />
-                {t`Agregando…`}
+                {t`Adding…`}
               </>
             ) : (
               <>
                 <KeylinePlusIcon size={16} />
-                {addLabel(item)}
+                Agregar
               </>
             )}
           </StyledAddPill>
@@ -1524,14 +1525,14 @@ const GridItemCard = ({
       <StyledCardButton
         type="button"
         onClick={() => onOpen(item)}
-        aria-label={`${t`Ver detalle de`} ${name}`}
+        aria-label={`${t`View details for`} ${name}`}
       >
         <ItemLogo item={item} />
         <StyledCardBody>
           <StyledNameRow>
             <StyledTitle>{name}</StyledTitle>
             {item.verified && (
-              <StyledVerified title={t`Verificado`}>
+              <StyledVerified title={t`Verified`}>
                 <KeylineCircleCheckIcon size={15} />
               </StyledVerified>
             )}
@@ -1551,16 +1552,16 @@ const GridItemCard = ({
           <>
             <StyledInstalledPill>
               <KeylineCircleCheckIcon size={15} />
-              {t`Instalada`}
+              {t`Added`}
             </StyledInstalledPill>
             <StyledRemoveButton
               type="button"
               disabled={busy}
               onClick={() => onRemove(item)}
-              aria-label={`${t`Quitar`} ${name}`}
+              aria-label={`${t`Remove from account`} ${name}`}
             >
               <KeylineBinIcon size={15} />
-              {t`Quitar`}
+              {t`Remove from account`}
             </StyledRemoveButton>
           </>
         ) : (
@@ -1568,17 +1569,17 @@ const GridItemCard = ({
             type="button"
             disabled={busy}
             onClick={() => onAdd(item)}
-            aria-label={`${addLabel(item)}: ${name}`}
+            aria-label={`Agregar: ${name}`}
           >
             {busy ? (
               <>
                 <KeylineRefreshCwIcon size={15} />
-                {t`Agregando…`}
+                {t`Adding…`}
               </>
             ) : (
               <>
                 <KeylinePlusIcon size={16} />
-                {addLabel(item)}
+                Agregar
               </>
             )}
           </StyledAddPill>
@@ -1997,14 +1998,10 @@ export const SkillsStoreContent = () => {
   const exploreTitle = category
     ? category
     : debouncedQuery
-      ? `${t`Resultados`}: “${debouncedQuery}”`
+      ? `${t`Results`}: “${debouncedQuery}”`
       : tab === 'all'
-        ? t`Explorar el catálogo`
-        : tab === 'connector'
-          ? t`Conectores`
-          : tab === 'skill'
-            ? t`Skills`
-            : t`Plugins`;
+        ? t`Explore the catalog`
+        : tabLabel(tab);
 
   const visibleProviders = provider
     ? [
@@ -2025,29 +2022,29 @@ export const SkillsStoreContent = () => {
         <StyledSearchBox>
           <KeylineSearchIcon size={17} />
           <StyledSearchInput
-            placeholder={t`Buscar skills, plugins o conectores`}
+            placeholder={t`Search plugins or skills`}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label={t`Buscar skills, plugins o conectores`}
+            aria-label={t`Search plugins or skills`}
           />
           {query && (
             <StyledIconGhostButton
               type="button"
               onClick={() => setQuery('')}
-              aria-label={t`Limpiar búsqueda`}
-              title={t`Limpiar búsqueda`}
+              aria-label={t`Clear search`}
+              title={t`Clear search`}
             >
               <KeylineXIcon size={15} />
             </StyledIconGhostButton>
           )}
         </StyledSearchBox>
         <StyledLinkButton type="button" onClick={clearFilters}>
-          {t`Limpiar filtros`}
+          {t`Clear all filters`}
         </StyledLinkButton>
       </StyledSearchRow>
 
       <StyledHeaderRow>
-        <StyledTabs role="tablist" aria-label={t`Tipo de elemento`}>
+        <StyledTabs role="tablist" aria-label={t`Item type`}>
           {(['all', 'skill', 'plugin', 'connector'] as const).map((key) => (
             <StyledTab
               key={key}
@@ -2067,15 +2064,15 @@ export const SkillsStoreContent = () => {
               <KeylineListSortIcon size={16} />
             </StyledSelectIcon>
             <StyledSelect
-              aria-label={t`Ordenar por`}
+              aria-label={t`Sort by`}
               value={sort}
               onChange={(event) =>
                 setSort(event.target.value as SortKey)
               }
             >
-              <option value="popular">{t`Más populares`}</option>
-              <option value="recent">{t`Recientes`}</option>
-              <option value="name">{t`Nombre`}</option>
+              <option value="popular">{t`Most popular`}</option>
+              <option value="recent">{t`Most recent`}</option>
+              <option value="name">{t`Name`}</option>
             </StyledSelect>
             <StyledSelectChevron>
               <KeylineChevronDownIcon size={15} />
@@ -2090,12 +2087,12 @@ export const SkillsStoreContent = () => {
             <KeylineLockIcon size={18} />
             <span>
               {authNotice ??
-                t`Inicia sesión para agregar y guardar skills en tu cuenta.`}
+                t`Sign in to add and save skills in your account.`}
             </span>
           </StyledAuthBannerContent>
           <StyledAuthLink href="/welcome">
             <KeylineUserIcon size={16} />
-            {t`Iniciar sesión`}
+            {t`Sign in`}
           </StyledAuthLink>
         </StyledAuthBanner>
       )}
@@ -2121,12 +2118,12 @@ export const SkillsStoreContent = () => {
                     <KeylineBookmarkIcon size={22} />
                   </StyledLogo>
                   <StyledCardBody>
-                    <StyledNameRow>{t`Tus skills instaladas`}</StyledNameRow>
+                    <StyledNameRow>{t`Your installed skills`}</StyledNameRow>
                     <StyledMeta>
                       {installedSkills.length}{' '}
                       {installedSkills.length === 1
-                        ? t`skill instalada`
-                        : t`skills instaladas`}
+                        ? t`installed skill`
+                        : t`installed skills`}
                     </StyledMeta>
                   </StyledCardBody>
                   {showDeviceSkills ? (
@@ -2140,7 +2137,7 @@ export const SkillsStoreContent = () => {
                 <StyledListItem>
                   {installedSkills.length === 0 ? (
                     <StyledEmpty>
-                      {t`Aún no has instalado skills. Agrega una desde el catálogo.`}
+                      {t`You have not installed any skills yet. Add one from the catalog.`}
                     </StyledEmpty>
                   ) : (
                     <div style={{ width: '100%' }}>
@@ -2159,10 +2156,10 @@ export const SkillsStoreContent = () => {
                               type="button"
                               disabled={pendingRemoveId === entry.item.id}
                               onClick={() => void handleUninstall(entry.item!)}
-                              aria-label={`${t`Quitar`} ${installedName(entry)}`}
+                              aria-label={`${t`Remove from account`} ${installedName(entry)}`}
                             >
                               <KeylineBinIcon size={15} />
-                              {t`Quitar`}
+                              {t`Remove from account`}
                             </StyledRemoveButton>
                           )}
                         </StyledDeviceRow>
@@ -2175,21 +2172,21 @@ export const SkillsStoreContent = () => {
           </StyledSection>
 
           <StyledSection>
-            <StyledSectionTitle>{t`Sugerencias de conectores`}</StyledSectionTitle>
+            <StyledSectionTitle>{t`Connector suggestions`}</StyledSectionTitle>
             <StyledHint>
-              {t`Cuando una skill necesita un conector, se muestra un aviso para conectarlo.`}
+              {t`When a skill needs a connector, a notice is shown to connect it.`}
             </StyledHint>
             <StyledSwitchRow>
               <StyledCardBody>
                 <StyledSwitchLabel>
-                  {t`Mostrar sugerencias de conectores`}
+                  {t`Show connector suggestions`}
                 </StyledSwitchLabel>
               </StyledCardBody>
               <StyledSwitch
                 type="button"
                 role="switch"
                 aria-checked={connectorSuggestions}
-                aria-label={t`Sugerencias de conectores`}
+                aria-label={t`Connector suggestions`}
                 checked={connectorSuggestions}
                 disabled={prefBusy}
                 onClick={() => void toggleSuggestions()}
@@ -2205,12 +2202,12 @@ export const SkillsStoreContent = () => {
         <>
           <StyledSection>
             <StyledSectionHeader>
-              <StyledSectionTitle>{t`En tendencia`}</StyledSectionTitle>
+              <StyledSectionTitle>{t`Trending`}</StyledSectionTitle>
               <StyledLinkButton
                 type="button"
                 onClick={() => setShowAllTrending((value) => !value)}
               >
-                {showAllTrending ? t`Ver menos` : t`Ver todo`}
+                {showAllTrending ? t`See less` : t`See all`}
               </StyledLinkButton>
             </StyledSectionHeader>
             {loading && (
@@ -2221,7 +2218,7 @@ export const SkillsStoreContent = () => {
               </>
             )}
             {!loading && trending.length === 0 && (
-              <StyledEmpty>{t`Sin resultados.`}</StyledEmpty>
+              <StyledEmpty>{t`No results.`}</StyledEmpty>
             )}
             {!loading && trending.length > 0 && (
               <StyledListCard>
@@ -2248,12 +2245,12 @@ export const SkillsStoreContent = () => {
 
           <StyledSection>
             <StyledSectionHeader>
-              <StyledSectionTitle>{t`Categorías`}</StyledSectionTitle>
+              <StyledSectionTitle>{t`Categories`}</StyledSectionTitle>
               <StyledLinkButton
                 type="button"
                 onClick={() => setShowAllCategories((value) => !value)}
               >
-                {showAllCategories ? t`Ver menos` : t`Ver todo`}
+                {showAllCategories ? t`See less` : t`See all`}
               </StyledLinkButton>
             </StyledSectionHeader>
             <StyledListCard>
@@ -2289,13 +2286,13 @@ export const SkillsStoreContent = () => {
       {installedList.length > 0 && (
         <StyledSection>
           <StyledSectionHeader>
-            <StyledSectionTitle>{t`Instalados`}</StyledSectionTitle>
+            <StyledSectionTitle>{t`Installed items`}</StyledSectionTitle>
             {installed.length > 5 && (
               <StyledLinkButton
                 type="button"
                 onClick={() => setShowAllInstalled((value) => !value)}
               >
-                {showAllInstalled ? t`Ver menos` : t`Ver todo`}
+                {showAllInstalled ? t`See less` : t`See all`}
               </StyledLinkButton>
             )}
           </StyledSectionHeader>
@@ -2307,7 +2304,7 @@ export const SkillsStoreContent = () => {
                   onClick={() =>
                     entry.item && void openDetail(entry.item)
                   }
-                  aria-label={`${t`Ver detalle de`} ${installedName(entry)}`}
+                  aria-label={`${t`View details for`} ${installedName(entry)}`}
                 >
                   <StyledLogo>
                     {entry.item?.iconUrl ? (
@@ -2328,7 +2325,7 @@ export const SkillsStoreContent = () => {
                     <StyledNameRow>
                       <StyledTitle>{installedName(entry)}</StyledTitle>
                       {entry.item?.verified && (
-                        <StyledVerified title={t`Verificado`}>
+                        <StyledVerified title={t`Verified`}>
                           <KeylineCircleCheckIcon size={15} />
                         </StyledVerified>
                       )}
@@ -2342,17 +2339,17 @@ export const SkillsStoreContent = () => {
                 <StyledRowActions>
                   <StyledInstalledPill>
                     <KeylineCircleCheckIcon size={15} />
-                    {t`Instalada`}
+                    {t`Added`}
                   </StyledInstalledPill>
                   {entry.item && (
                     <StyledRemoveButton
                       type="button"
                       disabled={pendingRemoveId === entry.item.id}
                       onClick={() => void handleUninstall(entry.item!)}
-                      aria-label={`${t`Quitar`} ${installedName(entry)}`}
+                      aria-label={`${t`Remove from account`} ${installedName(entry)}`}
                     >
                       <KeylineBinIcon size={15} />
-                      {t`Quitar`}
+                      {t`Remove from account`}
                     </StyledRemoveButton>
                   )}
                 </StyledRowActions>
@@ -2368,13 +2365,13 @@ export const SkillsStoreContent = () => {
             <StyledSectionTitle>{exploreTitle}</StyledSectionTitle>
             {!loading && (
               <StyledMeta>
-                {items.length} {t`de`} {total} {t`resultados`}
+                {items.length} {t`of`} {total} {t`results`}
               </StyledMeta>
             )}
           </div>
           {(category || debouncedQuery || provider) && (
             <StyledLinkButton type="button" onClick={clearFilters}>
-              {t`Limpiar`}
+              {t`Clear`}
             </StyledLinkButton>
           )}
         </StyledSectionHeader>
@@ -2407,7 +2404,7 @@ export const SkillsStoreContent = () => {
           </>
         )}
         {!loading && items.length === 0 && (
-          <StyledEmpty>{t`Sin resultados.`}</StyledEmpty>
+          <StyledEmpty>{t`No results.`}</StyledEmpty>
         )}
         {!loading && items.length > 0 && (
           <StyledGrid>
@@ -2434,8 +2431,8 @@ export const SkillsStoreContent = () => {
             onClick={() => void loadMore()}
           >
             {loadingMore
-              ? t`Cargando…`
-              : `${t`Cargar más`} (${total - items.length})`}
+              ? t`Loading…`
+              : `${t`Load more`} (${total - items.length})`}
           </StyledLoadMore>
         )}
       </StyledSection>
@@ -2446,7 +2443,7 @@ export const SkillsStoreContent = () => {
           onClick={() => setImportOpen(true)}
         >
           <KeylineGitBranchIcon size={16} />
-          {t`Importar desde GitHub`}
+          {t`Import from GitHub`}
         </StyledSmallButton>
       </StyledFooterRow>
 
@@ -2468,7 +2465,7 @@ export const SkillsStoreContent = () => {
                   <StyledNameRow>
                     <StyledTitle>{itemName(detailItem)}</StyledTitle>
                     {detailItem.verified && (
-                      <StyledVerified title={t`Verificado`}>
+                      <StyledVerified title={t`Verified`}>
                         <KeylineCircleCheckIcon size={15} />
                       </StyledVerified>
                     )}
@@ -2479,14 +2476,14 @@ export const SkillsStoreContent = () => {
               <StyledIconButton
                 type="button"
                 onClick={() => setDetailItem(null)}
-                aria-label={t`Cerrar`}
-                title={t`Cerrar`}
+                aria-label={t`Close`}
+                title={t`Close`}
               >
                 <KeylineXIcon size={17} />
               </StyledIconButton>
             </StyledModalHeader>
 
-            {detailLoading && <StyledEmpty>{t`Cargando…`}</StyledEmpty>}
+            {detailLoading && <StyledEmpty>{t`Loading…`}</StyledEmpty>}
             {detailError && (
               <StyledError role="alert">
                 <KeylineCircleXIcon size={17} />
@@ -2504,8 +2501,8 @@ export const SkillsStoreContent = () => {
               <StyledBadge>{typeLabel(detailItem.type)}</StyledBadge>
               <StyledBadge>
                 {detailItem.authType === 'none'
-                  ? t`Sin login`
-                  : t`Requiere conexión al usar`}
+                  ? t`No login`
+                  : t`Requires connection to use`}
               </StyledBadge>
               {cleanText(detailItem.category) && (
                 <StyledBadge>
@@ -2581,12 +2578,12 @@ export const SkillsStoreContent = () => {
                   {pendingAddId === detailItem.id ? (
                     <>
                       <KeylineRefreshCwIcon size={15} />
-                      {t`Agregando…`}
+                      {t`Adding…`}
                     </>
                   ) : (
                     <>
                       <KeylinePlusIcon size={16} />
-                      {addLabel(detailItem)}
+                      Agregar
                     </>
                   )}
                 </StyledAddPill>
@@ -2594,7 +2591,7 @@ export const SkillsStoreContent = () => {
                 <>
                   <StyledInstalledPill>
                     <KeylineCircleCheckIcon size={15} />
-                    {t`Instalada`}
+                    {t`Added`}
                   </StyledInstalledPill>
                   <StyledRemoveButton
                     type="button"
@@ -2602,15 +2599,15 @@ export const SkillsStoreContent = () => {
                     onClick={() => void handleUninstall(detailItem)}
                   >
                     <KeylineBinIcon size={15} />
-                    {t`Quitar`}
+                    {t`Remove from account`}
                   </StyledRemoveButton>
                   <StyledSmallButton
                     type="button"
                     onClick={() => void handleToggleEnabled(detailItem)}
                   >
                     {detailInstalled.enabled
-                      ? t`Desactivar`
-                      : t`Activar`}
+                      ? t`Deactivate`
+                      : t`Activate`}
                   </StyledSmallButton>
                   <StyledSmallButton
                     type="button"
@@ -2618,8 +2615,8 @@ export const SkillsStoreContent = () => {
                     disabled={doctorBusy}
                   >
                     {doctorBusy
-                      ? t`Comprobando…`
-                      : t`Comprobar estado`}
+                      ? t`Checking…`
+                      : t`Check status`}
                   </StyledSmallButton>
                 </>
               )}
@@ -2633,12 +2630,12 @@ export const SkillsStoreContent = () => {
                 <StyledError role="status">
                   <KeylineRefreshCwIcon size={17} />
                   <span>
-                    {t`Hay una versión nueva disponible.`}{' '}
+                    {t`A new version is available.`}{' '}
                     <StyledLinkButton
                       type="button"
                       onClick={() => void handleInstall(detailItem)}
                     >
-                      {t`Actualizar`}
+                      {t`Update`}
                     </StyledLinkButton>
                   </span>
                 </StyledError>
@@ -2653,12 +2650,12 @@ export const SkillsStoreContent = () => {
                       {check.ok ? (
                         <>
                           <KeylineCircleCheckIcon size={15} />
-                          {t`Correcto`}
+                          {t`Succeeded`}
                         </>
                       ) : (
                         <>
                           <KeylineCircleXIcon size={15} />
-                          {t`Con error`}
+                          {t`With error`}
                         </>
                       )}
                     </span>
@@ -2669,9 +2666,9 @@ export const SkillsStoreContent = () => {
 
             {detailInstalled && detailItem.authType !== 'none' && (
               <StyledSection style={{ marginTop: 20, marginBottom: 0 }}>
-                <StyledSectionTitle>{t`Conexión`}</StyledSectionTitle>
+                <StyledSectionTitle>{t`Connection`}</StyledSectionTitle>
                 <StyledMeta>
-                  {t`Estado`}:{' '}
+                  {t`Status`}:{' '}
                   {statusLabel(detailInstalled.connectionStatus)}
                 </StyledMeta>
                 {detailInstalled.connectionStatus !== 'connected' && (
@@ -2686,16 +2683,16 @@ export const SkillsStoreContent = () => {
                           }
                         >
                           {connectBusy
-                            ? t`Conectando…`
-                            : t`Conectar con OAuth`}
+                            ? t`Connecting…`
+                            : t`Connect with OAuth`}
                         </StyledAddPill>
                       </StyledActions>
                     ) : (
                       <div style={{ marginTop: 12 }}>
                         <StyledInput
                           type="password"
-                          placeholder={t`Pega tu clave de API`}
-                          aria-label={t`Clave de API`}
+                          placeholder={t`Paste your API key`}
+                          aria-label={t`API key`}
                           value={apiKey}
                           onChange={(event) =>
                             setApiKey(event.target.value)
@@ -2710,8 +2707,8 @@ export const SkillsStoreContent = () => {
                             }
                           >
                             {connectBusy
-                              ? t`Conectando…`
-                              : t`Conectar`}
+                              ? t`Connecting…`
+                              : t`Connect`}
                           </StyledAddPill>
                         </StyledActions>
                       </div>
@@ -2740,23 +2737,23 @@ export const SkillsStoreContent = () => {
           <StyledModal
             role="dialog"
             aria-modal="true"
-            aria-label={t`Importar desde GitHub`}
+            aria-label={t`Import from GitHub`}
             style={{ maxWidth: 520 }}
             onClick={(event) => event.stopPropagation()}
           >
             <StyledModalHeader>
-              <StyledSectionTitle>{t`Importar desde GitHub`}</StyledSectionTitle>
+              <StyledSectionTitle>{t`Import from GitHub`}</StyledSectionTitle>
               <StyledIconButton
                 type="button"
                 onClick={() => setImportOpen(false)}
-                aria-label={t`Cerrar`}
-                title={t`Cerrar`}
+                aria-label={t`Close`}
+                title={t`Close`}
               >
                 <KeylineXIcon size={17} />
               </StyledIconButton>
             </StyledModalHeader>
             <StyledHint>
-              {t`Pega la dirección de un repositorio público de GitHub con skills o plugins.`}
+              {t`Paste the address of a public GitHub repository with skills or plugins.`}
             </StyledHint>
             {importError && (
               <StyledError
@@ -2770,7 +2767,7 @@ export const SkillsStoreContent = () => {
             <StyledInput
               style={{ marginTop: 12 }}
               placeholder="https://github.com/owner/repo"
-              aria-label={t`Dirección del repositorio`}
+              aria-label={t`Repository address`}
               value={importUrl}
               onChange={(event) => setImportUrl(event.target.value)}
             />
@@ -2780,13 +2777,13 @@ export const SkillsStoreContent = () => {
                 disabled={importBusy || !importUrl.trim()}
                 onClick={() => void handleImport()}
               >
-                {importBusy ? t`Importando…` : t`Importar`}
+                {importBusy ? t`Importing…` : t`Import`}
               </StyledAddPill>
               <StyledSmallButton
                 type="button"
                 onClick={() => setImportOpen(false)}
               >
-                {t`Cerrar`}
+                {t`Close`}
               </StyledSmallButton>
             </StyledActions>
           </StyledModal>
@@ -2800,7 +2797,7 @@ export const SkillsPage = () => {
   const { t } = useLingui();
   return (
     <PageContainer>
-      <PageTitle title={t`Skills y plugins`} />
+      <PageTitle title={t`Skills and plugins`} />
       <SkillsStoreContent />
     </PageContainer>
   );
