@@ -86,9 +86,9 @@ export class CatalogApiError extends Error {
 const readErrorMessage = async (response: Response): Promise<string> => {
   try {
     const body = (await response.json()) as any;
-    return body.messages?.[0] ?? body.message ?? body.error ?? 'Request failed.';
+    return body.messages?.[0] ?? body.message ?? body.error ?? 'No se pudo completar la solicitud.';
   } catch {
-    return 'Request failed.';
+    return 'No se pudo completar la solicitud.';
   }
 };
 
@@ -97,7 +97,7 @@ const parseJson = async <T>(response: Response): Promise<T> => {
     return (await response.json()) as T;
   } catch {
     throw new CatalogApiError(
-      'The server returned an unexpected response.',
+      'El servidor devolvió una respuesta inesperada.',
       response.status,
     );
   }
@@ -112,7 +112,7 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
       headers: { ...SESSION_HEADERS, ...(init?.headers ?? {}) },
     });
   } catch {
-    throw new CatalogApiError('Could not reach the server.', 0);
+    throw new CatalogApiError('No se pudo conectar con el servidor.', 0);
   }
   if (!response.ok) {
     throw new CatalogApiError(await readErrorMessage(response), response.status);
@@ -167,7 +167,7 @@ const requestUser = async <T>(path: string, init?: RequestInit): Promise<T> => {
       headers: { ...SESSION_HEADERS, ...(init?.headers ?? {}) },
     });
   } catch {
-    throw new CatalogApiError('Could not reach the server.', 0);
+    throw new CatalogApiError('No se pudo conectar con el servidor.', 0);
   }
   if (!response.ok) {
     throw new CatalogApiError(await readErrorMessage(response), response.status);

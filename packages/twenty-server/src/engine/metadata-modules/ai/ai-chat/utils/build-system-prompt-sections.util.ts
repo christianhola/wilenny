@@ -9,6 +9,8 @@ import { isDefined, isNonEmptyArray } from 'twenty-shared/utils';
 
 import { buildToolCatalogSection } from 'src/engine/core-modules/tool-provider/utils/build-tool-catalog-section.util';
 import { CHAT_SYSTEM_PROMPTS } from 'src/engine/metadata-modules/ai/ai-chat/constants/chat-system-prompts.constant';
+import { buildFindSkillsSection } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-find-skills-section.util';
+import { buildInstalledCatalogSkillsSection } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-installed-catalog-skills-section.util';
 import { buildReferencedSkillsSection } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-referenced-skills-section.util';
 import { buildSkillCatalogSection } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-skill-catalog-section.util';
 import { buildThreadMembersSection } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-thread-members-section.util';
@@ -32,6 +34,7 @@ export const buildSystemPromptSections = ({
   toolCatalog,
   skillCatalog,
   referencedSkills = [],
+  installedCatalogSkills = [],
   preloadedTools,
   uploadedFilesContext,
   workspaceInstructions,
@@ -48,6 +51,9 @@ export const buildSystemPromptSections = ({
   const skillCatalogSection = buildSkillCatalogSection(skillCatalog);
   const referencedSkillsSection =
     buildReferencedSkillsSection(referencedSkills);
+  const installedCatalogSkillsSection = buildInstalledCatalogSkillsSection(
+    installedCatalogSkills,
+  );
 
   // the generic record tools are sent directly, so their per-object counterparts are not listed
   const catalogToolsToList = toolCatalog.filter(
@@ -92,6 +98,10 @@ export const buildSystemPromptSections = ({
       title: 'Skill Catalog',
       content: skillCatalogSection,
     },
+    {
+      title: 'Skill Discovery (find-skills)',
+      content: buildFindSkillsSection(),
+    },
   ];
 
   const conversationSections: (SystemPromptSection | false)[] = [
@@ -102,6 +112,10 @@ export const buildSystemPromptSections = ({
     isNonEmptyString(referencedSkillsSection) && {
       title: 'Referenced Skills',
       content: referencedSkillsSection,
+    },
+    isNonEmptyString(installedCatalogSkillsSection) && {
+      title: 'Installed Catalog Skills',
+      content: installedCatalogSkillsSection,
     },
     isDefined(uploadedFilesContext) &&
       isNonEmptyArray(uploadedFilesContext.uploadedFiles) && {

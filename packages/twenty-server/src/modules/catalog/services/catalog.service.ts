@@ -5,6 +5,7 @@ import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
 
 import { TwentyConfigService } from 'src/engine/core-modules/twenty-config/twenty-config.service';
+import { type InstalledCatalogSkill } from 'src/engine/metadata-modules/ai/ai-chat/types/installed-catalog-skill.type';
 import { ConnectedAccountTokenEncryptionService } from 'src/engine/metadata-modules/connected-account/services/connected-account-token-encryption.service';
 
 import {
@@ -1250,6 +1251,101 @@ export class CatalogService {
       return getMcpConnectorProvider(appId) ? appId : undefined;
     }
     return undefined;
+  }
+
+  async findInstalledSkillsForUser(
+    workspaceId: string,
+    userId: string,
+  ): Promise<InstalledCatalogSkill[]> {
+    await this.ensureTablesExist();
+
+    const installed = await this.installedRepository.find({
+      where: { workspaceId, userId, installed: true, enabled: true },
+      order: { installedAt: 'DESC' },
+    });
+
+    if (installed.length === 0) return [];
+
+    const catalogItemIds = [
+      ...new Set(installed.map((entry) => entry.catalogItemId)),
+    ];
+    const items = await this.itemRepository.find({
+      where: { id: In(catalogItemIds), type: 'skill' },
+    });
+    const itemsById = new Map(items.map((item) => [item.id, item]));
+    const skills: InstalledCatalogSkill[] = [];
+
+    for (const installedEntry of installed) {
+      const item = itemsById.get(installedEntry.catalogItemId);
+      if (!item) continue;
+
+      if (
+        !item.rawMarkdown &&
+        item.sourceRepo &&
+        item.sourcePath &&
+        item.sourcePath.toLowerCase().endsWith('skill.md')
+      ) {
+        const [owner, repo] = item.sourceRepo.split('/');
+        if (owner && repo) {
+          try {
+            const markdown = await this.fetchRawGithub(
+              owner,
+              repo,
+              item.sourceRef || 'main',
+              item.sourcePath,
+            );
+            if (markdown) {
+              item.rawMarkdown = markdown;
+              await this.itemRepository.save(item);
+            }
+          } catch (error) {
+            this.logger.warn(
+              `Could not load SKILL.md for installed catalog skill ${item.slug}: ${error}`,
+            );
+          }
+        }
+      }
+
+      skills.push({
+        catalogItemId: item.id,
+        slug: item.slug,
+        name: item.name,
+        description: item.description,
+        content: item.rawMarkdown ?? item.description ?? '',
+        sourceRepo: item.sourceRepo,
+        sourcePath: item.sourcePath,
+        commitSha: item.commitSha,
+        installCommand: item.installCommand,
+      });
+    }
+
+    return skills;
+  }
+
+  async searchSkillsForAgent(query: string, limit = 8) {
+    const safeLimit = Math.min(Math.max(Math.trunc(limit || 8), 1), 15);
+    const result = await this.listItems({
+      q: query.trim() || undefined,
+      type: 'skill',
+      sort: 'popular',
+      page: 1,
+      limit: safeLimit,
+    });
+
+    return result.items.map((item) => ({
+      id: item.id,
+      slug: item.slug,
+      name: item.name,
+      description: item.description,
+      category: item.category,
+      publisher: item.publisherName,
+      sourceRepo: item.sourceRepo,
+      sourcePath: item.sourcePath,
+      starsCount: item.starsCount,
+      verified: item.verified,
+      installCommand: item.installCommand,
+      authType: item.authType,
+    }));
   }
 
   async installItem(workspaceId: string, userId: string, catalogItemId: string) {

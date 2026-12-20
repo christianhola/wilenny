@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 
 import { convertToModelMessages, hasToolCall } from 'ai';
 import {
@@ -38,7 +38,12 @@ import { AI_CHAT_WORKSPACE_SETUP_STREAM_FUNCTION_ID } from 'src/engine/metadata-
 import { AgentChatActorService } from 'src/engine/metadata-modules/ai/ai-chat/services/agent-chat-actor.service';
 import { AgentChatMessageReactionService } from 'src/engine/metadata-modules/ai/ai-chat/services/agent-chat-message-reaction.service';
 import { MessagePruningService } from 'src/engine/metadata-modules/ai/ai-chat/services/message-pruning.service';
+import {
+  createFindSkillsTool,
+  FIND_SKILLS_TOOL_NAME,
+} from 'src/engine/metadata-modules/ai/ai-chat/tools/find-skills.tool';
 import { createReactToMessageTool } from 'src/engine/metadata-modules/ai/ai-chat/tools/react-to-message.tool';
+import { type InstalledCatalogSkill } from 'src/engine/metadata-modules/ai/ai-chat/types/installed-catalog-skill.type';
 import { createWorkspaceSetupAskQuestionTool } from 'src/engine/metadata-modules/ai/ai-chat/tools/ask-question.tool';
 import { createHumanInputTools } from 'src/engine/metadata-modules/ai/ai-chat/tools/create-human-input-tools.util';
 import { createCompleteWorkspaceSetupTool } from 'src/engine/metadata-modules/ai/ai-chat/tools/complete-workspace-setup.tool';
@@ -75,6 +80,7 @@ import {
 } from 'src/engine/metadata-modules/ai/ai.exception';
 import { SkillService } from 'src/engine/metadata-modules/skill/skill.service';
 import { WorkspaceCacheService } from 'src/engine/workspace-cache/services/workspace-cache.service';
+import { CatalogService } from 'src/modules/catalog/services/catalog.service';
 
 type ChatExecutionOptions = {
   workspace: WorkspaceEntity;
@@ -114,7 +120,7 @@ type ChatExecutionProfile = Pick<
   loadSkillContext: () => Promise<
     Pick<
       Parameters<typeof buildFullSystemPrompt>[0],
-      'skillCatalog' | 'referencedSkills'
+      'skillCatalog' | 'referencedSkills' | 'installedCatalogSkills'
     >
   >;
   canMentionThreadMembers: boolean;
@@ -137,6 +143,8 @@ export class ChatExecutionService {
     private readonly agentTurnService: AgentTurnService,
     private readonly workspaceCacheService: WorkspaceCacheService,
     private readonly workspaceSchemaCardService: WorkspaceSchemaCardService,
+    @Optional()
+    private readonly catalogService?: CatalogService,
   ) {}
 
   async streamChat({
@@ -390,7 +398,11 @@ export class ChatExecutionService {
         },
         browsingContext: null,
         loadSkillContext: () =>
-          Promise.resolve({ skillCatalog: [], referencedSkills: [] }),
+          Promise.resolve({
+            skillCatalog: [],
+            referencedSkills: [],
+            installedCatalogSkills: [],
+          }),
         canMentionThreadMembers: false,
         hasFileTools: false,
       };
@@ -405,6 +417,27 @@ export class ChatExecutionService {
     const latestUserMessage = [...messages]
       .reverse()
       .find((message) => message.role === AgentMessageRole.USER);
+    const catalogService = this.catalogService;
+    const loadInstalledCatalogSkills = async (): Promise<
+      InstalledCatalogSkill[]
+    > => {
+      if (!catalogService || !toolContext.userId) {
+        return [];
+      }
+
+      try {
+        return await catalogService.findInstalledSkillsForUser(
+          workspace.id,
+          toolContext.userId,
+        );
+      } catch (error) {
+        this.logger.warn(
+          `Could not load installed catalog skills for workspace ${workspace.id}: ${formatErrorWithCause(error)}`,
+        );
+
+        return [];
+      }
+    };
     const assistantProfile: ChatExecutionProfile = {
       ...baseProfile,
       toolset: {
@@ -423,8 +456,8 @@ export class ChatExecutionService {
         },
         pausingTools: createHumanInputTools(),
         canProposeToolCalls: true,
-        extraTools:
-          isAiChatInboxEnabled && isDefined(latestUserMessage)
+        extraTools: {
+          ...(isAiChatInboxEnabled && isDefined(latestUserMessage)
             ? {
                 [REACT_TO_MESSAGE_TOOL_NAME]: createReactToMessageTool({
                   reactToLatestMemberMessage: (emoji) =>
@@ -436,16 +469,31 @@ export class ChatExecutionService {
                     }),
                 }),
               }
-            : {},
+            : {}),
+          ...(catalogService
+            ? {
+                [FIND_SKILLS_TOOL_NAME]: createFindSkillsTool({
+                  searchSkills: (query, limit) =>
+                    catalogService.searchSkillsForAgent(query, limit),
+                }),
+              }
+            : {}),
+        },
       },
       browsingContext,
-      loadSkillContext: async () => ({
-        skillCatalog: await this.skillService.findAllFlatSkills(workspace.id),
-        referencedSkills: await this.skillService.findFlatSkillsByIds(
-          collectReferencedSkillIds(messages),
-          workspace.id,
-        ),
-      }),
+      loadSkillContext: async () => {
+        const [skillCatalog, referencedSkills, installedCatalogSkills] =
+          await Promise.all([
+            this.skillService.findAllFlatSkills(workspace.id),
+            this.skillService.findFlatSkillsByIds(
+              collectReferencedSkillIds(messages),
+              workspace.id,
+            ),
+            loadInstalledCatalogSkills(),
+          ]);
+
+        return { skillCatalog, referencedSkills, installedCatalogSkills };
+      },
       canMentionThreadMembers: isAiChatInboxEnabled,
       hasFileTools: true,
     };

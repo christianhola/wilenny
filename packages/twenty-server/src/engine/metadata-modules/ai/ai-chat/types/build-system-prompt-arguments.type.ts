@@ -4,6 +4,7 @@ import { type AgentChatThreadMember } from 'src/engine/metadata-modules/ai/ai-ch
 import { type SystemPromptSection } from 'src/engine/metadata-modules/ai/ai-chat/types/system-prompt-section.type';
 import { type ReferencedSkill } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-referenced-skills-section.util';
 import { type UploadedFileReference } from 'src/engine/metadata-modules/ai/ai-chat/types/uploaded-file-reference.type';
+import { type InstalledCatalogSkill } from 'src/engine/metadata-modules/ai/ai-chat/types/installed-catalog-skill.type';
 import { type WorkspaceSchemaObject } from 'src/engine/core-modules/tool-provider/types/workspace-schema-object.type';
 import { type FlatSkill } from 'src/engine/metadata-modules/flat-skill/types/flat-skill.type';
 
@@ -13,6 +14,7 @@ export type BuildSystemPromptArguments = {
   toolCatalog: ToolIndexEntry[];
   skillCatalog: FlatSkill[];
   referencedSkills?: ReferencedSkill[];
+  installedCatalogSkills?: InstalledCatalogSkill[];
   preloadedTools: string[];
   uploadedFilesContext?: {
     uploadedFiles: UploadedFileReference[];

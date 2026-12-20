@@ -17,7 +17,9 @@ import { McpConnectorAccountService } from 'src/modules/mcp-connectors/services/
 import { CONNECTOR_APP_TOOL_PREFIXES } from 'src/engine/metadata-modules/ai/ai-agent-execution/services/agent-toolset.service';
 import { buildSystemPromptSections } from 'src/engine/metadata-modules/ai/ai-chat/utils/build-system-prompt-sections.util';
 import { type SystemPromptSection } from 'src/engine/metadata-modules/ai/ai-chat/types/system-prompt-section.type';
+import { type InstalledCatalogSkill } from 'src/engine/metadata-modules/ai/ai-chat/types/installed-catalog-skill.type';
 import { SkillService } from 'src/engine/metadata-modules/skill/skill.service';
+import { CatalogService } from 'src/modules/catalog/services/catalog.service';
 
 type SystemPromptPreview = {
   sections: (SystemPromptSection & { estimatedTokenCount: number })[];
@@ -37,6 +39,8 @@ export class SystemPromptBuilderService {
     private readonly workspaceSchemaCardService: WorkspaceSchemaCardService,
     @Optional()
     private readonly mcpConnectorAccountService?: McpConnectorAccountService,
+    @Optional()
+    private readonly catalogService?: CatalogService,
   ) {}
 
   async buildPreview({
@@ -115,6 +119,19 @@ export class SystemPromptBuilderService {
         : []),
     ];
 
+    let installedCatalogSkills: InstalledCatalogSkill[] = [];
+    if (this.catalogService && userId) {
+      try {
+        installedCatalogSkills =
+          await this.catalogService.findInstalledSkillsForUser(
+            workspaceId,
+            userId,
+          );
+      } catch {
+        installedCatalogSkills = [];
+      }
+    }
+
     const { sharedSections, conversationSections } = buildSystemPromptSections({
       assistantDisplayName: isAiChatInboxEnabled
         ? assistantProfile.displayName
@@ -122,6 +139,7 @@ export class SystemPromptBuilderService {
       instructionSections,
       toolCatalog,
       skillCatalog,
+      installedCatalogSkills,
       preloadedTools: [
         ...GENERIC_RECORD_TOOL_NAMES,
         ...AI_CHAT_TOOL_NAMES_TO_PRELOAD.filter((toolName) =>

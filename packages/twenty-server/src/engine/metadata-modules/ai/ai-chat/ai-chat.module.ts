@@ -25,6 +25,7 @@ import { FeatureFlagModule } from 'src/engine/core-modules/feature-flag/feature-
 import { FileEntity } from 'src/engine/core-modules/file/entities/file.entity';
 import { FileModule } from 'src/engine/core-modules/file/file.module';
 import { ToolProviderModule } from 'src/engine/core-modules/tool-provider/tool-provider.module';
+import { CatalogModule } from 'src/modules/catalog/catalog.module';
 import { McpConnectorsModule } from 'src/modules/mcp-connectors/mcp-connectors.module';
 import { UserWorkspaceModule } from 'src/engine/core-modules/user-workspace/user-workspace.module';
 import { WorkspaceEntity } from 'src/engine/core-modules/workspace/workspace.entity';
@@ -95,6 +96,7 @@ import { AgentChatWebPushNotificationService } from 'src/engine/metadata-modules
     AiBillingModule,
     MetricsModule,
     ToolProviderModule,
+    CatalogModule,
     McpConnectorsModule,
     AiFrontComponentModule,
     WebPushModule,
