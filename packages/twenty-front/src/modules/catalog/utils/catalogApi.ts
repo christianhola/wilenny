@@ -92,6 +92,17 @@ const readErrorMessage = async (response: Response): Promise<string> => {
   }
 };
 
+const parseJson = async <T>(response: Response): Promise<T> => {
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new CatalogApiError(
+      'The server returned an unexpected response.',
+      response.status,
+    );
+  }
+};
+
 const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
   let response: Response;
   try {
@@ -106,7 +117,7 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
   if (!response.ok) {
     throw new CatalogApiError(await readErrorMessage(response), response.status);
   }
-  return (await response.json()) as T;
+  return parseJson<T>(response);
 };
 
 export const listCatalogItems = (params: Record<string, string | boolean | number> = {}) => {
@@ -154,7 +165,7 @@ const requestUser = async <T>(path: string, init?: RequestInit): Promise<T> => {
   if (!response.ok) {
     throw new CatalogApiError(await readErrorMessage(response), response.status);
   }
-  return (await response.json()) as T;
+  return parseJson<T>(response);
 };
 
 export const listUserItems = () => requestUser<UserInstalledItem[]>('');
