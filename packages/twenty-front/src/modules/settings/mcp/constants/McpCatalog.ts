@@ -41,6 +41,7 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'stripe',
   'supabase',
   'vercel',
+  'firecrawl',
   'gdrive',
   'gmail',
   'google-calendar',
@@ -56,17 +57,21 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'google-admin',
   'google-slides',
   'canva',
-  'vercel',
   'cursor',
-  'supabase',
-  'linear',
-  'figma',
-  'slack',
   'twitter',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>
   MCP_CONNECTABLE_APP_IDS.some((appId) => appId === id);
+
+export const MCP_REQUIRES_CONFIGURATION_APP_IDS = [
+  'github',
+  'figma',
+  'slack',
+] as const;
+
+export const isMcpCatalogIdRequiresConfiguration = (id: string): boolean =>
+  MCP_REQUIRES_CONFIGURATION_APP_IDS.some((appId) => appId === id);
 
 // Local registry of client cards. Only ids in MCP_CONNECTABLE_APP_IDS get a
 // working "Conectar" button; the rest are hidden from the catalog.
@@ -568,7 +573,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-docs.svg',
   },
   {
     id: 'google-sheets',
@@ -586,7 +591,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-sheets.svg',
   },
   {
     id: 'google-contacts',
@@ -604,7 +609,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-contacts.svg',
   },
   {
     id: 'google-analytics',
@@ -622,7 +627,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-analytics.svg',
   },
   {
     id: 'google-meet',
@@ -640,7 +645,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-meet.svg',
   },
   {
     id: 'google-chat',
@@ -658,7 +663,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-chat.svg',
   },
   {
     id: 'google-forms',
@@ -676,7 +681,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-forms.svg',
   },
   {
     id: 'google-business-profile',
@@ -694,7 +699,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-business-profile.svg',
   },
   {
     id: 'google-apps-script',
@@ -712,7 +717,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-apps-script.svg',
   },
   {
     id: 'google-admin',
@@ -730,7 +735,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-admin.svg',
   },
   {
     id: 'google-slides',
@@ -748,7 +753,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://policies.google.com/terms',
     family: 'google',
     isVerified: false,
-    logoFile: 'google-drive.svg',
+    logoFile: 'google-slides.svg',
   },
   {
     id: 'canva',
@@ -1225,6 +1230,24 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     family: 'resto',
     isVerified: true,
     logoFile: null,
+  },
+  {
+    id: 'firecrawl',
+    name: 'Firecrawl',
+    tagline: 'Extrae contenido web y busca en la web',
+    description:
+      'Extrae contenido de páginas web y busca en la web. Cada acción pasa por los permisos de tu cuenta.',
+    functions: 'Extrae contenido web y busca',
+    features: 'Extraer páginas, buscar en la web, obtener markdown',
+    developer: 'Firecrawl',
+    version: '1.0.0',
+    websiteLabel: 'www.firecrawl.dev',
+    websiteUrl: 'https://www.firecrawl.dev',
+    privacyUrl: 'https://www.firecrawl.dev/privacy',
+    termsUrl: 'https://www.firecrawl.dev/terms',
+    family: 'resto',
+    isVerified: true,
+    logoFile: 'firecrawl.svg',
   },
 
 ];

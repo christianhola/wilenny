@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
   MCP_CATALOG,
   isMcpCatalogIdConnectable,
+  isMcpCatalogIdRequiresConfiguration,
   type McpCatalogEntry,
   type McpCatalogFamily,
 } from '@/settings/mcp/constants/McpCatalog';
@@ -212,6 +213,13 @@ const StyledConnectButton = styled.button`
   }
 `;
 
+const StyledConfigBadge = styled.span`
+  color: ${themeCssVariables.font.color.tertiary};
+  font-size: ${themeCssVariables.font.size.sm};
+  font-weight: ${themeCssVariables.font.weight.medium};
+  padding: 0 ${themeCssVariables.spacing[2]};
+`;
+
 const StyledFilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -302,6 +310,10 @@ export const SettingsMcpCatalog = ({
       )
     : availableEntries;
 
+  const requiresConfigEntries = MCP_CATALOG.filter((entry) =>
+    isMcpCatalogIdRequiresConfiguration(entry.id),
+  );
+
   return (
     <StyledContainer>
       <StyledTitle>MCP</StyledTitle>
@@ -383,6 +395,29 @@ export const SettingsMcpCatalog = ({
         <StyledEmptyMessage>
           No queda ningún cliente para conectar.
         </StyledEmptyMessage>
+      )}
+      {requiresConfigEntries.length > 0 && (
+        <>
+          <StyledGroupLabel>Requiere configuración</StyledGroupLabel>
+          <StyledCatalogGrid>
+            {requiresConfigEntries.map((entry) => (
+              <StyledCardRow key={entry.id}>
+                <StyledOpenButton
+                  type="button"
+                  onClick={() => onOpenEntry(entry)}
+                  aria-label={entry.name}
+                >
+                  <McpCatalogLogo entry={entry} size={44} />
+                  <StyledText>
+                    <StyledName>{entry.name}</StyledName>
+                    <StyledDescription>{entry.tagline}</StyledDescription>
+                  </StyledText>
+                </StyledOpenButton>
+                <StyledConfigBadge>Requiere configuración</StyledConfigBadge>
+              </StyledCardRow>
+            ))}
+          </StyledCatalogGrid>
+        </>
       )}
     </StyledContainer>
   );

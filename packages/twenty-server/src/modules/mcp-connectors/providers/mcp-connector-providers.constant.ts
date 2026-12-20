@@ -344,6 +344,13 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     scopes: ['file_content:read'],
     extraAuthorizeParams: {},
   },
+  firecrawl: {
+    appId: 'firecrawl',
+    kind: 'remote-mcp',
+    mcpUrl: 'https://mcp.firecrawl.dev/v2/mcp-oauth',
+    registration: 'cimd-or-dcr',
+    scopes: [],
+  },
 };
 
 export const getMcpConnectorProvider = (
