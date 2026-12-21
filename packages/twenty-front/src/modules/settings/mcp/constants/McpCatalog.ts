@@ -41,6 +41,19 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'supabase',
   'vercel',
   'firecrawl',
+] as const;
+
+export const isMcpCatalogIdConnectable = (id: string): boolean =>
+  MCP_CONNECTABLE_APP_IDS.some((appId) => appId === id);
+
+// Connectors that need a manually created OAuth app (client id/secret in a
+// portal) are NOT one-click. They are shown as "requiere configuracion" without
+// a Conectar button. Only remote MCPs with automatic OAuth discovery
+// (CIMD/DCR) stay connectable above.
+export const MCP_REQUIRES_CONFIGURATION_APP_IDS = [
+  'github',
+  'figma',
+  'slack',
   'gdrive',
   'gmail',
   'google-calendar',
@@ -57,15 +70,6 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'google-slides',
   'canva',
   'cursor',
-] as const;
-
-export const isMcpCatalogIdConnectable = (id: string): boolean =>
-  MCP_CONNECTABLE_APP_IDS.some((appId) => appId === id);
-
-export const MCP_REQUIRES_CONFIGURATION_APP_IDS = [
-  'github',
-  'figma',
-  'slack',
 ] as const;
 
 export const isMcpCatalogIdRequiresConfiguration = (id: string): boolean =>
