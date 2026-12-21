@@ -131,10 +131,6 @@ export const SettingsMcpSetup = () => {
 
   const showConnectorNotice = (message: string) => {
     setConnectorNotice(message);
-    window.clearTimeout(connectorNoticeTimer.current);
-    connectorNoticeTimer.current = window.setTimeout(() => {
-      setConnectorNotice(null);
-    }, 8000);
   };
 
   // The catalog shows only this user's real server connections. Until the

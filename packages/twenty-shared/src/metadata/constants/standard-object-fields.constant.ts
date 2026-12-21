@@ -1301,8 +1301,8 @@ export const STANDARD_OBJECT_FIELDS = {
     parentPage: { universalIdentifier: '8789c863-1a7e-47fb-ba4e-88358b9e3369' },
     subPages: { universalIdentifier: '6c18cd32-57f6-40dc-b570-152c2278d9f9' },
     blocks: { universalIdentifier: '360b13ad-ca0a-40e7-a3ee-fc80ad43b6a8' },
-    pageComments: { universalIdentifier: '11111111-2222-3333-4444-55555555555d' },
-    pageVersions: { universalIdentifier: '22222222-3333-4444-5555-666666666668' },
+    pageComments: { universalIdentifier: '11111111-2222-4333-8444-55555555555d' },
+    pageVersions: { universalIdentifier: '22222222-3333-4444-8555-666666666668' },
   },
   block: {
     ...buildStandardObjectSystemFields(
@@ -1316,21 +1316,21 @@ export const STANDARD_OBJECT_FIELDS = {
     ...buildStandardObjectSystemFields(
       STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageComment,
     ),
-    page: { universalIdentifier: '11111111-2222-3333-4444-555555555555' },
-    blockId: { universalIdentifier: '11111111-2222-3333-4444-555555555556' },
-    parentComment: { universalIdentifier: '11111111-2222-3333-4444-555555555557' },
-    childComments: { universalIdentifier: '11111111-2222-3333-4444-55555555555c' },
-    body: { universalIdentifier: '11111111-2222-3333-4444-555555555558' },
-    status: { universalIdentifier: '11111111-2222-3333-4444-555555555559' },
-    resolvedByUserId: { universalIdentifier: '11111111-2222-3333-4444-55555555555a' },
-    resolvedAt: { universalIdentifier: '11111111-2222-3333-4444-55555555555b' },
+    page: { universalIdentifier: '11111111-2222-4333-8444-555555555555' },
+    blockId: { universalIdentifier: '11111111-2222-4333-8444-555555555556' },
+    parentComment: { universalIdentifier: '11111111-2222-4333-8444-555555555557' },
+    childComments: { universalIdentifier: '11111111-2222-4333-8444-55555555555c' },
+    body: { universalIdentifier: '11111111-2222-4333-8444-555555555558' },
+    status: { universalIdentifier: '11111111-2222-4333-8444-555555555559' },
+    resolvedByUserId: { universalIdentifier: '11111111-2222-4333-8444-55555555555a' },
+    resolvedAt: { universalIdentifier: '11111111-2222-4333-8444-55555555555b' },
   },
   pageVersion: {
     ...buildStandardObjectSystemFields(
       STANDARD_OBJECT_UNIVERSAL_IDENTIFIERS.pageVersion,
     ),
-    page: { universalIdentifier: '22222222-3333-4444-5555-666666666666' },
-    document: { universalIdentifier: '22222222-3333-4444-5555-666666666667' },
+    page: { universalIdentifier: '22222222-3333-4444-8555-666666666666' },
+    document: { universalIdentifier: '22222222-3333-4444-8555-666666666667' },
   },
   noteTarget: {
     target: { universalIdentifier: '20202020-f635-435d-ab8d-e1168b375c70' },

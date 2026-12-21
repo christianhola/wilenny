@@ -287,7 +287,7 @@ export const buildPageCommentStandardFlatFieldMetadatas = (
       ),
       icon: 'IconCheck',
       isNullable: false,
-      defaultValue: 'open',
+      defaultValue: "'open'",
     },
   }),
   resolvedByUserId: createStandardFieldFlatMetadata({

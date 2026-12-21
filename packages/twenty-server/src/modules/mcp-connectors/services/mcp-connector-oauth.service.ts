@@ -552,7 +552,7 @@ export class McpConnectorOAuthService {
       const registration = await this.registerClientDynamically({
         registrationEndpoint: asm.registration_endpoint,
         redirectUri,
-        scopes: provider.scopes,
+        scopes: Array.from(new Set([...provider.scopes, ...(provider.writeScopes ?? [])])),
       });
       clientId = registration.client_id;
       clientSecret = registration.client_secret;

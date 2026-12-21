@@ -261,6 +261,7 @@ export const MCP_CONNECTOR_PROVIDERS: Record<string, McpConnectorProvider> = {
     mcpUrl: 'https://mcp.calendly.com',
     registration: 'dcr',
     scopes: ['mcp:scheduling:read'],
+    writeScopes: ['mcp:scheduling:write'],
   },
   productboard: {
     appId: 'productboard',

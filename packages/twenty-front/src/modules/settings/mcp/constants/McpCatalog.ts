@@ -37,7 +37,6 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'posthog',
   'string',
   'dovetail',
-  'jotform',
   'stripe',
   'supabase',
   'vercel',
@@ -58,7 +57,6 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'google-slides',
   'canva',
   'cursor',
-  'twitter',
 ] as const;
 
 export const isMcpCatalogIdConnectable = (id: string): boolean =>
@@ -156,42 +154,6 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     family: 'resto',
     isVerified: true,
     logoFile: 'slack-icon.svg',
-  },
-  {
-    id: 'twitter',
-    name: 'X (Twitter)',
-    tagline: 'Lee y publica en X',
-    description:
-      'Lee tu timeline y publica tweets. Cada acción pasa por los permisos de tu cuenta.',
-    functions: 'Lee timeline y publica tweets',
-    features: 'Leer timeline, publicar tweets, buscar usuarios',
-    developer: 'X Corp.',
-    version: '1.0.0',
-    websiteLabel: 'www.x.com',
-    websiteUrl: 'https://x.com',
-    privacyUrl: 'https://x.com/privacy',
-    termsUrl: 'https://x.com/tos',
-    family: 'resto',
-    isVerified: true,
-    logoFile: 'x-icon.svg',
-  },
-  {
-    id: 'stripe',
-    name: 'Stripe',
-    tagline: 'Consulta pagos y clientes',
-    description:
-      'Consulta pagos y clientes. Detalles por confirmar antes de verificar esta conexión.',
-    functions: 'Consulta de pagos y clientes',
-    features: 'Consultar pagos, consultar clientes',
-    developer: 'Stripe, Inc.',
-    version: '—',
-    websiteLabel: 'www.stripe.com',
-    websiteUrl: 'https://stripe.com',
-    privacyUrl: 'https://stripe.com/privacy',
-    termsUrl: 'https://stripe.com/legal',
-    family: 'resto',
-    isVerified: false,
-    logoFile: 'stripe.svg',
   },
   {
     id: 'figma',
@@ -771,7 +733,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://www.canva.com/policies/terms-of-use/',
     family: 'resto',
     isVerified: false,
-    logoFile: null,
+    logoFile: 'canva-icon.svg',
   },
   {
     id: 'vercel',
@@ -1043,7 +1005,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://clickup.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'clickup-icon.svg',
   },
   {
     id: 'atlassian',
@@ -1060,7 +1022,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://www.atlassian.com/legal/customer-agreement',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'atlassian-icon.svg',
   },  {
     id: 'productboard',
     name: 'Productboard',
@@ -1076,7 +1038,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://www.productboard.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'productboard-icon.svg',
   },
   {
     id: 'calendly',
@@ -1093,7 +1055,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://calendly.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'calendly-icon.svg',
   },
   {
     id: 'sentry',
@@ -1110,7 +1072,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://sentry.io/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'sentry-icon.svg',
   },
   {
     id: 'postman',
@@ -1127,7 +1089,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://www.postman.com/legal/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'postman-icon.svg',
   },
   {
     id: 'cloudflare',
@@ -1144,7 +1106,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://www.cloudflare.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'cloudflare-icon.svg',
   },
   {
     id: 'posthog',
@@ -1161,7 +1123,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://posthog.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'posthog-icon.svg',
   },
   {
     id: 'string',
@@ -1178,7 +1140,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://usestring.ai/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'string-icon.svg',
   },
   {
     id: 'dovetail',
@@ -1195,24 +1157,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://dovetail.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
-  },
-  {
-    id: 'jotform',
-    name: 'Jotform',
-    tagline: 'Gestiona formularios y respuestas',
-    description: 'Gestiona formularios y respuestas en Jotform. Cada acción pasa por los permisos de tu cuenta.',
-    functions: 'Gestiona formularios y respuestas',
-    features: 'Listar formularios, leer respuestas, crear formularios',
-    developer: 'Jotform',
-    version: '1.0.0',
-    websiteLabel: 'www.jotform.com',
-    websiteUrl: 'https://www.jotform.com',
-    privacyUrl: 'https://www.jotform.com/privacy',
-    termsUrl: 'https://www.jotform.com/terms',
-    family: 'resto',
-    isVerified: true,
-    logoFile: null,
+    logoFile: 'dovetail-icon.svg',
   },
   {
     id: 'stripe',
@@ -1229,7 +1174,7 @@ export const MCP_CATALOG: McpCatalogEntry[] = [
     termsUrl: 'https://stripe.com/terms',
     family: 'resto',
     isVerified: true,
-    logoFile: null,
+    logoFile: 'stripe.svg',
   },
   {
     id: 'firecrawl',

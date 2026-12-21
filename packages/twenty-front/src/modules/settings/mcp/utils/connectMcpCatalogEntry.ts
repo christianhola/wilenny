@@ -64,6 +64,9 @@ const readErrorMessage = async (response: Response): Promise<string> => {
         'Falta configuración en el servidor (variables de entorno).'
       );
     }
+    if (code === 'CONNECTOR_NOT_CONFIGURED') {
+      return 'Este conector no está disponible ahora (el proveedor rechazó la conexión). Prueba con otro conector o inténtalo más tarde.';
+    }
 
     return (
       body.messages?.[0] ??

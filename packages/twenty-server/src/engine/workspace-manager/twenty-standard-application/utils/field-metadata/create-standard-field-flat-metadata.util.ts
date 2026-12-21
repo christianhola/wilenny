@@ -99,7 +99,7 @@ export const createStandardFieldFlatMetadata = <
     isSystemSideEffect: isPartialSystemFieldName(name),
     isNullable,
     isUnique,
-    isSearchable: searchFields.some((searchField) => searchField.name === name),
+    isSearchable: (searchFields ?? []).some((searchField) => searchField.name === name),
     isAuditLogged: isAuditLoggableFieldType(type),
     isUIEditable,
     disabledFieldPermissionActions:
