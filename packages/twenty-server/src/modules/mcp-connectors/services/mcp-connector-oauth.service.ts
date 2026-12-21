@@ -546,9 +546,13 @@ export class McpConnectorOAuthService {
     let clientId: string;
     let clientSecret: string | undefined;
 
-    if (cimdSupported) {
-      clientId = this.cimdClientMetadataUrl;
-    } else if (isNonEmptyString(asm.registration_endpoint)) {
+    // Prefer Dynamic Client Registration over CIMD whenever the authorization
+    // server offers it: DCR returns a real client_id that works in every
+    // environment (including local dev, where the CIMD metadata URL points at
+    // localhost and cannot be fetched by the provider). CIMD is only used as
+    // a fallback for servers that support it but expose no registration
+    // endpoint.
+    if (isNonEmptyString(asm.registration_endpoint)) {
       const registration = await this.registerClientDynamically({
         registrationEndpoint: asm.registration_endpoint,
         redirectUri,
@@ -556,6 +560,8 @@ export class McpConnectorOAuthService {
       });
       clientId = registration.client_id;
       clientSecret = registration.client_secret;
+    } else if (cimdSupported) {
+      clientId = this.cimdClientMetadataUrl;
     } else {
       throw new McpConnectorException(
         `Connector "${provider.appId}" does not support CIMD or Dynamic Client Registration`,

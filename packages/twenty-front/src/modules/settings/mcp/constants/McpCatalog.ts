@@ -36,8 +36,6 @@ export const MCP_CONNECTABLE_APP_IDS = [
   'cloudflare',
   'posthog',
   'string',
-  'dovetail',
-  'stripe',
   'supabase',
   'vercel',
   'firecrawl',
